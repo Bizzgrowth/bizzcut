@@ -33,7 +33,20 @@ CORTAR POR FRASES (con muchas tomas, después de inventario.py):
   ]
   Cada frase se corta pegada a la voz: el borde se ajusta con la energía del audio (no corta finales de palabra) y las
   pausas internas de más de "pausa_max" (0,40 s por defecto) se quitan. Entre frases queda un respiro natural (~0,2 s).
+  Si al quitar una pausa queda un salto dentro del mismo plano, las piezas alternan encuadre (punch-in de 1,12×, o
+  vuelta a 1,0 si el bloque ya tiene zoom): es corte seco, no transición. "punch": false lo desactiva.
   Ajustes opcionales en la raíz o en cada toma: "pausa_max", "aire_antes" (0,06), "aire_despues" (0,14).
+  "mantener_pausas": true en un bloque deja ese tramo ENTERO, con sus silencios, de la primera frase a la última: para
+  pausas intencionales (muestra algo, escribe, un gesto, una reacción). "extender": [antes, después] suma segundos a los
+  bordes del tramo (por ejemplo, para dejar que termine de mostrar el celular). También sirve sin mantener_pausas.
+
+B-ROLL PEGADO A UN BLOQUE ("cubrir"): tapa la imagen del bloque con otros videos, uno tras otro, mientras la voz del
+bloque sigue. Es lo normal para las tomas de VOZ EN OFF (la cámara apuntando a la pared) y para mostrar pantallas:
+    {"frases": ["A010#1"], "cubrir": [{"video": "tomas/celular.mov", "desde": 3.0, "dur": 4.5},
+                                     {"video": "tomas/celular.mov", "desde": 68.0}],   // el último llena hasta el final
+     "cubrir_desde": 0.5}                                    // opcional: segundos de cara antes de que entre el B-roll
+  El audio del B-roll NUNCA se usa (suele traer voces de fondo). Si el B-roll se acaba antes, se ve la toma de abajo.
+  Si se cambian frases o el orden, el B-roll se mueve con su bloque: no hay que recalcular tiempos.
   Deja salida/corte_mapa.txt: qué frase cae en qué segundo del reel.
 """
 import argparse
@@ -64,7 +77,7 @@ def duracion(f):
 
 def rms_10ms(archivo, cache={}):
     if archivo not in cache:
-        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", archivo, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", archivo, "-map", "0:a:0", "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
                            capture_output=True)
         x = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
         n = len(x) // 160
@@ -79,10 +92,14 @@ def borde(archivo, t, direccion, limite, maximo):
     e, umbral = rms_10ms(archivo)
     # umbral bajo: las "s" finales y las respiraciones tienen poca energía y no se pueden comer
     hay_voz = lambda x: 0 <= int(x * 100) < len(e) and e[int(x * 100)] >= umbral * 0.5
-    if not hay_voz(t) and not hay_voz(t - 0.01 * direccion):
-        for k in range(1, 16 if direccion > 0 else 9):   # hacia adentro, poco: 0,15 s al final, 0,08 s al inicio
+    # voz sostenida = 5 de los 6 cuadros de 10 ms hacia adentro: un clic o un roce del micrófono no cuentan como voz
+    sostenida = lambda x: sum(hay_voz(x - 0.01 * j * direccion) for j in range(6)) >= 5
+    if not sostenida(t):
+        # hacia adentro: al final poco (0,15 s: las colas de palabra son suaves); al inicio hasta 0,45 s, porque
+        # Whisper suele pegar la primera palabra al arranque de la toma
+        for k in range(1, 16 if direccion > 0 else 46):
             x = t - 0.01 * k * direccion
-            if hay_voz(x):
+            if sostenida(x):
                 return x
         return t
     k = 0
@@ -105,9 +122,9 @@ def expandir_frases(m, base):
     por_id = {f["id"]: f for f in inv["frases"]}
     orden = {f["id"]: k for k, f in enumerate(inv["frases"])}
     tomas = []
-    for tm in m["tomas"]:
+    for nb, tm in enumerate(m["tomas"]):
         if "frases" not in tm:
-            tomas.append(tm)
+            tomas.append({**tm, "_bloque": nb})
             continue
         ids = tm["frases"]
         if isinstance(ids, str):
@@ -123,6 +140,28 @@ def expandir_frases(m, base):
         a_ini = tm.get("aire_antes", m.get("aire_antes", 0.06))
         a_fin = tm.get("aire_despues", m.get("aire_despues", 0.14))
         primera = True
+        arranque = len(tomas)
+        if tm.get("mantener_pausas"):
+            tomas_ids = {por_id[i]["toma"] for i in ids}
+            if len(tomas_ids) != 1:
+                sys.exit(f"mantener_pausas: todas las frases deben ser de la misma toma ({ids})")
+            fr0, fr1 = por_id[ids[0]], por_id[ids[-1]]
+            archivo = inv["tomas"][fr0["toma"]]["archivo"]
+            dur_t = inv["tomas"][fr0["toma"]]["dur"]
+            todas_pal = [w for f in inv["frases"] if f["toma"] == fr0["toma"] for w in f["palabras"]]
+            k0 = todas_pal.index(fr0["palabras"][0]); k1 = todas_pal.index(fr1["palabras"][-1])
+            lim_ini = todas_pal[k0 - 1]["h"] + 0.02 if k0 > 0 else 0.0
+            lim_fin = todas_pal[k1 + 1]["d"] - 0.02 if k1 + 1 < len(todas_pal) else dur_t
+            ext = tm.get("extender", [0, 0])
+            d = max(0.0, max(lim_ini, borde(archivo, fr0["palabras"][0]["d"], -1, lim_ini, 0.25) - a_ini) - ext[0])
+            h = min(dur_t, min(lim_fin, borde(archivo, fr1["palabras"][-1]["h"], +1, lim_fin, 0.35) + a_fin) + ext[1])
+            pieza = {"archivo": archivo, "desde": round(d, 3), "hasta": round(h, 3), "_frase": f"{ids[0]}…{ids[-1]}",
+                     "_texto": " ".join(por_id[i]["texto"] for i in ids), "_bloque": nb}
+            for k in ("zoom", "entrada"):
+                if k in tm:
+                    pieza[k] = tm[k]
+            tomas.append(pieza)
+            continue
         for fid in ids:
             fr = por_id[fid]
             archivo = inv["tomas"][fr["toma"]]["archivo"]
@@ -142,7 +181,7 @@ def expandir_frases(m, base):
                 d = max(lim_ini, borde(archivo, tr[0]["d"], -1, lim_ini, 0.25) - a_ini)
                 h = min(lim_fin, borde(archivo, tr[-1]["h"], +1, lim_fin, 0.35) + a_fin)
                 pieza = {"archivo": archivo, "desde": round(d, 3), "hasta": round(h, 3), "_frase": fid,
-                         "_texto": " ".join(w["p"] for w in tr)}
+                         "_texto": " ".join(w["p"] for w in tr), "_bloque": nb}
                 for k in ("zoom",):
                     if k in tm:
                         pieza[k] = tm[k]
@@ -150,6 +189,36 @@ def expandir_frases(m, base):
                     pieza["entrada"] = tm["entrada"]
                 primera = False
                 tomas.append(pieza)
+        if not tm.get("mantener_pausas"):
+            # 1) si entre dos piezas de la misma toma se quitó casi nada (< 0,15 s), no se corta: una sola pieza
+            piezas = []
+            for x in tomas[arranque:]:
+                if piezas and x["archivo"] == piezas[-1]["archivo"] and piezas[-1]["desde"] < x["desde"] and x["desde"] - piezas[-1]["hasta"] < 0.15:
+                    piezas[-1]["hasta"] = max(piezas[-1]["hasta"], x["hasta"])
+                    piezas[-1]["_texto"] += " " + x["_texto"]
+                    if x["_frase"] not in piezas[-1]["_frase"]:
+                        piezas[-1]["_frase"] += "+" + x["_frase"].split("#")[-1]
+                else:
+                    piezas.append(x)
+            # 2) salto dentro del mismo plano (se quitó una pausa): punch-in alterno para que el salto no se note.
+            #    Es un corte seco con otro encuadre, no una transición. "punch": false lo desactiva.
+            base_z = tm.get("zoom", 1.0)
+            otro_z = 1.0 if base_z >= 1.1 else round(base_z * 1.12, 3)
+            for j, x in enumerate(piezas):
+                if tm.get("punch", True) and len(piezas) > 1:
+                    z = base_z if j % 2 == 0 else otro_z
+                    if z != 1.0:
+                        x["zoom"] = z
+                    else:
+                        x.pop("zoom", None)
+            tomas[arranque:] = piezas
+        if tm.get("extender") and not tm.get("mantener_pausas"):   # p. ej. dejar el giro después de "ven y te muestro"
+            ext = tm["extender"]
+            ini = next(x for x in tomas if x["_bloque"] == nb)
+            fin = tomas[-1]
+            dur_t = inv["tomas"][por_id[ids[0]]["toma"]]["dur"]
+            ini["desde"] = round(max(0.0, ini["desde"] - ext[0]), 3)
+            fin["hasta"] = round(min(inv["tomas"][por_id[ids[-1]]["toma"]]["dur"], fin["hasta"] + ext[1]), 3)
     return tomas, []
 
 
@@ -169,6 +238,8 @@ def main():
     mapa = []
     vs, as_ = [], []
     t = 0.0
+    for tm in m["tomas"]:   # cada pieza dura un número exacto de cuadros: si no, la imagen se desfasa de la voz y del B-roll
+        tm["hasta"] = round(tm["desde"] + round((tm["hasta"] - tm["desde"]) * FPS) / FPS, 4)
     for i, tm in enumerate(m["tomas"]):
         dur = tm["hasta"] - tm["desde"]
         if dur <= 0:
@@ -192,17 +263,49 @@ def main():
         t += dur
     total = t
     filtros.append(f"{''.join(v + a_ for v, a_ in zip(vs, as_))}concat=n={len(vs)}:v=1:a=1[v0][voz]")
+    # B-roll de cada bloque ("cubrir"): se traduce a "encima" con tiempos del reel
+    bloques_org = json.loads(mj.read_text())["tomas"]
+    inicio_pieza, acum = [], 0.0
+    for tm in m["tomas"]:
+        inicio_pieza.append(acum); acum += tm["hasta"] - tm["desde"]
+    encima = list(m.get("encima", []))
+    for nb, b in enumerate(bloques_org):
+        if not b.get("cubrir"):
+            continue
+        idxs = [k for k, tm in enumerate(m["tomas"]) if tm.get("_bloque") == nb]
+        b0 = inicio_pieza[idxs[0]]
+        b1 = inicio_pieza[idxs[-1]] + m["tomas"][idxs[-1]]["hasta"] - m["tomas"][idxs[-1]]["desde"]
+        tt = b0 + b.get("cubrir_desde", 0.0)
+        for j, c in enumerate(b["cubrir"]):
+            ultimo = j == len(b["cubrir"]) - 1
+            dur = (b1 - tt) if (ultimo and "dur" not in c) else min(c["dur"], b1 - tt)
+            queda = duracion(ruta(c["video"])) - c.get("desde", 0.0)
+            if dur > queda + 0.01:
+                print(f"⚠ bloque {nb + 1}: el B-roll {pathlib.Path(c['video']).name} desde {c.get('desde', 0.0)} solo tiene "
+                      f"{queda:.2f} s y se piden {dur:.2f} s: se vería la toma de abajo. Ajusta 'desde' o 'dur'.")
+            dur = round(round(dur * FPS) / FPS, 4)
+            if dur <= 0.05:
+                break
+            encima.append({"video": c["video"], "inicio": round(tt, 3), "desde": c.get("desde", 0.0), "dur": round(dur, 3),
+                           **({"zoom": c["zoom"]} if "zoom" in c else {})})
+            mapa.append(f"{tt:7.2f}–{tt + dur:7.2f}  ↳ B-roll {pathlib.Path(c['video']).name} {c.get('desde', 0.0):.1f}+{dur:.1f}s")
+            tt = round(tt + dur, 4)
     actual = "[v0]"
 
     if not a.solo_corte:
-        for k, e in enumerate(m.get("encima", [])):
+        for k, e in enumerate(encima):
             idx = sum(1 for x in entradas if x == "-i")
             desde = e.get("desde", 0.0)
             dur = e.get("dur") or (duracion(ruta(e["video"])) - desde)
             entradas += ["-ss", str(desde), "-t", f"{dur:.3f}", "-i", ruta(e["video"])]
             fin = e["inicio"] + dur
-            filtros.append(f"[{idx}:v]{LLENAR},setpts=PTS-STARTPTS+{e['inicio']}/TB[e{k}]")
-            filtros.append(f"{actual}[e{k}]overlay=eof_action=pass:enable='between(t,{e['inicio']},{fin:.3f})'[ve{k}]")
+            z = e.get("zoom", 1.0)
+            zoom = f",scale=trunc(iw*{z}/2)*2:trunc(ih*{z}/2)*2,crop={W}:{H},setsar=1" if z != 1.0 else ""
+            # tpad: sostiene el último cuadro. Al pasar de 60 a 30 fps el clip puede quedar un cuadro corto, y en ese hueco
+            # se vería la toma de abajo (la pared de una voz en off). La ventana 'enable' sigue mandando dónde termina.
+            filtros.append(f"[{idx}:v]{LLENAR}{zoom},trim=duration={dur:.3f},setpts=PTS-STARTPTS,"
+                           f"tpad=stop_mode=clone:stop_duration=0.2,setpts=PTS+{e['inicio']}/TB[e{k}]")
+            filtros.append(f"{actual}[e{k}]overlay=eof_action=pass:enable='gte(t,{e['inicio']})*lt(t,{fin:.3f})'[ve{k}]")
             actual = f"[ve{k}]"
         for k, d in enumerate(sorted(cortes + m.get("destellos", []))):
             t0 = max(0.0, d - 0.08)
@@ -238,9 +341,10 @@ def main():
     print(f"{len(m['tomas'])} tomas · {total:.2f} s → {salida}")
     subprocess.run(cmd, check=True)
     print(f"listo: {salida} ({total:.2f} s)")
+    mapa.sort(key=lambda l: (float(l.split("–")[0]), "↳" in l))
     (pathlib.Path(salida).parent / "corte_mapa.txt").write_text("\n".join(mapa) + "\n")
     if a.solo_corte:   # lo que se espera oír: transcribir.py lo compara con lo que de verdad quedó
-        esperado = [{"t": float(l.split("–")[0]), "texto": tm.get("_texto", "")} for l, tm in zip(mapa, m["tomas"])]
+        esperado = [{"t": inicio_pieza[k], "texto": tm.get("_texto", "")} for k, tm in enumerate(m["tomas"])]
         (pathlib.Path(salida).parent / "corte_esperado.json").write_text(json.dumps(esperado, ensure_ascii=False))
     if a.solo_corte:
         print("Siguiente paso: transcribir este corte (kit/herramientas/transcribir.py). "

@@ -29,7 +29,7 @@ como cómo cuando más menos tan también""".split())
 
 
 def extraer_audio(video, wav):
-    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-vn", "-ac", "1", "-ar", "16000",
+    subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(video), "-map", "0:a:0", "-vn", "-ac", "1", "-ar", "16000",
                     "-c:a", "pcm_s16le", str(wav)], check=True)
 
 

@@ -16,6 +16,11 @@ Marcas en inventario.md:
     ⟲  frase repetida en otra parte (ver su grupo G#)
     ✂  arranque falso: empieza igual que la frase siguiente y se corta
     ·· pausa larga antes de la frase (segundos)
+
+Silencios: cada tramo sin voz de 0,8 s o más se mide con el MOVIMIENTO de la imagen. No todo silencio sobra:
+    ▲ con movimiento: muestra algo, escribe, señala, gesto, reacción, B-roll → probablemente intencional: mirar antes de cortar
+    · quieto: aire muerto, espera, arranque → normalmente se corta
+Para los de 1,2 s o más deja 3 fotogramas en silencios/<toma>_<segundo>.jpg, para mirar qué pasa.
 """
 import argparse
 import difflib
@@ -52,7 +57,7 @@ def probe(f):
 
 
 def audio16k(f):
-    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(f), "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(f), "-map", "0:a:0", "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
                        capture_output=True)
     return np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
 
@@ -77,6 +82,49 @@ def sanear(palabras):
         if w["h"] - w["d"] > maximo + 0.5:
             w["d"] = round(w["h"] - maximo, 2)
     return palabras
+
+
+def movimiento(f, dur):
+    """Diferencia media entre fotogramas (0-255) a 5 fps, sobre una versión chica en gris: cuánto se mueve la imagen."""
+    r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(f), "-vf", "fps=5,scale=64:114,format=gray",
+                        "-f", "rawvideo", "-"], capture_output=True)
+    x = np.frombuffer(r.stdout, dtype=np.uint8)
+    n = len(x) // (64 * 114)
+    if n < 2:
+        return []
+    fr = x[:n * 64 * 114].reshape(n, -1).astype(np.int16)
+    return [0.0] + [round(float(v), 2) for v in np.abs(np.diff(fr, axis=0)).mean(1)]
+
+
+def silencios_de(t, minimo=0.8):
+    """Tramos sin voz de la toma, con su movimiento medio."""
+    pal, dur, mov = t["palabras"], t["info"]["dur"], t.get("movimiento") or []
+    cortes = [0.0] + [x for w in pal for x in (w["d"], w["h"])] + [dur]
+    out = []
+    for a, b in zip(cortes[0::2], cortes[1::2]):
+        if b - a >= minimo:
+            seg = mov[int(a * 5) + 1:int(b * 5) + 1]
+            m = round(float(np.mean(seg)), 1) if seg else 0.0
+            out.append({"d": round(a, 2), "h": round(b, 2), "mov": m, "accion": m >= 2.0})
+    return out
+
+
+def fotos_silencio(t, s, carpeta, fnt):
+    from PIL import Image, ImageDraw
+    ims = []
+    for x in (s["d"] + 0.15, (s["d"] + s["h"]) / 2, s["h"] - 0.15):
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{x:.2f}", "-i", str(t["archivo"]), "-frames:v", "1",
+                            "-vf", "scale=200:-2", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True)
+        if r.stdout:
+            im = Image.open(io.BytesIO(r.stdout)).convert("RGB")
+            ImageDraw.Draw(im).text((4, 4), f"{x:.1f}s", fill=(255, 255, 0), font=fnt)
+            ims.append(im)
+    if ims:
+        hoja = Image.new("RGB", (sum(i.width + 4 for i in ims), max(i.height for i in ims)), (20, 20, 20))
+        x = 0
+        for im in ims:
+            hoja.paste(im, (x, 0)); x += im.width + 4
+        hoja.save(carpeta / f"{t['stem']}_{s['d']:.1f}.jpg", quality=80)
 
 
 def frases_de(palabras, stem):
@@ -208,9 +256,13 @@ def main():
                 palabras = transcribir(modelo, audio16k(f))
             datos = {"firma": firma, "info": info, "palabras": palabras}
             cache.write_text(json.dumps(datos, ensure_ascii=False))
+        if "movimiento" not in datos:
+            datos["movimiento"] = movimiento(f, datos["info"]["dur"])
+            cache.write_text(json.dumps(datos, ensure_ascii=False))
         else:
             print(f"[{k + 1}/{len(archivos)}] {f.name}: ya estaba en caché", file=sys.stderr)
-        tomas.append({"stem": stem, "archivo": f, "info": datos["info"], "palabras": datos["palabras"], "orden": k})
+        tomas.append({"stem": stem, "archivo": f, "info": datos["info"], "palabras": datos["palabras"], "orden": k,
+                      "movimiento": datos.get("movimiento", [])})
 
     todas = []
     for t in tomas:
@@ -227,7 +279,8 @@ def main():
         "tomas": {t["stem"]: {"archivo": rel(t["archivo"]), **t["info"]} for t in tomas},
         "frases": [{"id": fr["id"], "toma": fr["id"].split("#")[0], "d": fr["d"], "h": fr["h"], "texto": fr["texto"],
                     "grupo": fr.get("grupo"), "recomendada": fr.get("recomendada", False), "arranque_falso": fr.get("arranque_falso", False),
-                    "palabras": fr["palabras"]} for fr in todas]}, ensure_ascii=False, indent=1))
+                    "palabras": fr["palabras"]} for fr in todas],
+        "silencios": {t["stem"]: silencios_de(t) for t in tomas}}, ensure_ascii=False, indent=1))
 
     # inventario.md
     L = [f"# Inventario de tomas · {carpeta.name}", "",
@@ -244,7 +297,14 @@ def main():
         L += ["", f"## {t['stem']}  ·  `{t['archivo'].name}`  ·  {t['info']['dur']:.1f} s", ""]
         if not t["frases"]:
             L.append("_(sin voz: B-roll o toma muda)_")
+        sil = {s_["h"]: s_ for s_ in silencios_de(t)}
+        t["silencios"] = list(sil.values())
+        def linea_sil(s_):
+            return (f"  - {'▲' if s_['accion'] else '·'} silencio {s_['d']:.2f}–{s_['h']:.2f} ({s_['h'] - s_['d']:.1f} s) "
+                    f"{'con movimiento' if s_['accion'] else 'quieto'} [{s_['mov']}]")
         for fr in t["frases"]:
+            if fr["d"] in sil:
+                L.append(linea_sil(sil.pop(fr["d"])))
             marcas = ""
             if fr.get("grupo"):
                 marcas += f" {'★' if fr.get('recomendada') else '⟲'}{fr['grupo']}"
@@ -252,6 +312,8 @@ def main():
                 marcas += " ✂"
             pausa = f" ··{fr['pausa_antes']:.1f}s" if fr["pausa_antes"] >= 1.5 else ""
             L.append(f"- `{fr['id']}` {fr['d']:7.2f}–{fr['h']:7.2f}{pausa}{marcas}  {fr['texto']}")
+        for s_ in sil.values():                     # silencios que no preceden a una frase (final de toma o toma muda)
+            L.append(linea_sil(s_))
     if ngrupos:
         L += ["", "## Frases repetidas", "", "★ = recomendada (la última completa). Escúchalas si dudas: a veces la buena es otra.", ""]
         por = {}
@@ -265,6 +327,15 @@ def main():
             L.append("")
     (sal / "inventario.md").write_text("\n".join(L) + "\n")
     miniaturas(tomas, sal / "tomas.jpg")
+    from PIL import ImageFont
+    fuentes = ["/System/Library/Fonts/Supplemental/Arial Bold.ttf", "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"]
+    ruta_f = next((x for x in fuentes if pathlib.Path(x).exists()), None)
+    fnt = ImageFont.truetype(ruta_f, 16) if ruta_f else ImageFont.load_default()
+    (sal / "silencios").mkdir(exist_ok=True)
+    for t in tomas:
+        for s_ in t["silencios"]:
+            if s_["h"] - s_["d"] >= 1.2:
+                fotos_silencio(t, s_, sal / "silencios", fnt)
     print(f"listo: {sal}/inventario.md · frases.json · tomas.jpg")
 
 

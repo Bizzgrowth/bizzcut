@@ -15,10 +15,12 @@ Lo normal: decenas de tomas, repeticiones, arranques falsos y silencios. Al prin
 2. Lee el `_inventario/inventario.md` completo y mira `tomas.jpg`.
 3. Arma el **mapa del material**: qué temas o reels hay, qué frases dicen cada cosa, qué versión usar de las repetidas (★ es la última completa, pero escucha si dudas) y qué tomas son B-roll.
 4. Muéstraselo a Dayanne antes de cortar.
-5. Corta por frases (`"frases": [...]` en `montaje.json`).
+5. Corta por frases (`"frases": [...]` en `montaje.json`). Las voces en off y las pantallas se cubren con `"cubrir"`. Antes de quitar un silencio marcado ▲, mira su foto: puede ser un gesto o algo que está mostrando.
 6. Verifica: `transcribir.py` sobre el corte avisa si se comió o se coló alguna palabra.
 
 ## Reglas que no se rompen
+- **Corte seco por defecto.** Los saltos dentro del mismo plano se tapan con punch-in, que es automático. Destellos: 1 o 2 por reel como máximo.
+- **El audio del B-roll no se usa nunca.**
 - **Solo tomas en crudo.** Nunca uses como base un video ya editado, porque sus subtítulos quemados quedarían duplicados con los nuestros. Nunca tapes ni borres textos quemados con desenfoques, parches o rellenos. Si solo hay un video editado, avisa y pide las tomas originales.
 - **Datos reales del caso.** Nombres, mensajes, horas, canales y cifras salen del cliente. Si faltan, se preguntan; no se inventan.
 - **Nada oscuro por defecto.** Las paletas oscuras ya fueron rechazadas: fondos claros o de color vivo, como el violeta del estilo caso-cliente.

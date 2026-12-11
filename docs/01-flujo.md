@@ -75,6 +75,35 @@ Hay tres caminos. Todos terminan en `salida/corte.mp4`.
 - Las pausas internas de más de 0,40 s se quitan. Entre frases queda un respiro natural de unos 0,2 s.
 - Si hace falta ajustar, van en la raíz del `montaje.json` o en cada bloque: `"pausa_max"`, `"aire_antes"` (0,06) y `"aire_despues"` (0,14).
 
+**Cómo leer el material (lo que se aprendió con el primer cliente):**
+- **Tomas a cámara:** Dayanne habla mirando a la cámara. Su imagen y su voz van juntas.
+- **Tomas de voz en off:** la cámara apunta a la pared o al techo, pero la voz es buena. Se reconocen en `tomas.jpg` (no aparece nadie) y por el % de voz alto. Su imagen **nunca** se ve: se cubre entera con B-roll o con un gráfico (`"cubrir"`).
+- **B-roll** (pantallas, celular, manos): su audio **nunca** se usa, porque suele traer comentarios de quien graba. Ojo: el inventario transcribe esos comentarios como si fueran frases.
+- **Huecos:** si una voz en off habla de algo que no se grabó (por ejemplo, el CRM), se cubre con una escena de gráficos del estilo, o se pide la captura de pantalla.
+
+**Los silencios no siempre sobran.** El inventario marca cada silencio:
+- `▲` **con movimiento:** muestra algo, escribe, señala, se gira hacia la pantalla después de "ven y te muestro". Se mira la foto en `_inventario/silencios/` antes de decidir.
+- `·` **quieto:** aire muerto. Se corta.
+
+Para conservar un movimiento se usa `"extender": [0, 0.9]`, que deja 0,9 s después de la última frase (el giro). Para conservar un tramo entero con sus pausas se usa `"mantener_pausas": true`.
+
+**Cortes y transiciones** (la regla que más se nota):
+- **Corte seco** siempre, por defecto.
+- **Salto dentro del mismo plano** (se quitó una pausa): `armar.py` alterna solo el encuadre, con un punch-in de 1,12×. Es un corte, no un efecto.
+- **Dos tomas seguidas con el mismo encuadre:** `"zoom": 1.12` en la segunda.
+- **A cámara ↔ B-roll:** corte seco. El giro de Dayanne hacia la pantalla ya es la transición: se corta sobre el movimiento.
+- **Destello:** como máximo 1 o 2 en todo el reel, al entrar a un acto nuevo. Nunca en cada corte.
+
+**B-roll pegado al bloque.** Con `"cubrir"`, el B-roll se mueve con su frase si se cambia el orden:
+
+```json
+{"frases": "A010#1-A010#2",
+ "cubrir": [{"video": "../../material/cliente/tomas/IMG_4006.MOV", "desde": 9.0, "dur": 2.8},
+            {"video": "../../material/cliente/tomas/IMG_4007.MOV", "desde": 69.5}]}
+```
+
+El último tramo llena hasta el final del bloque. Para que cada imagen caiga sobre su palabra, se usan los tiempos por palabra de `frases.json`. Por ejemplo, la foto amoblada aparece justo cuando dice "editar fotografías".
+
 **B. Con reel-studio.** Funciona bien cuando hay una o pocas tomas largas: tiene `find_retakes`, `cut_silences`, punch-ins, transiciones, recorte de persona, música y máster. Se exporta **sin subtítulos** y en `montaje.json` queda como una sola toma:
 
 ```json

@@ -1,0 +1,31 @@
+{
+  "inventario": "../../material/gyg/_inventario/frases.json",
+  "tomas": [
+    {"frases": ["DJI_20261208214717_0963_D#1"]},
+    {"frases": "DJI_20261208214857_0965_D#1-DJI_20261208214857_0965_D#2", "zoom": 1.12, "extender": [0, 0.9]},
+    {"frases": ["DJI_20261208215706_0967_D#1"],
+     "cubrir": [{"video": "salida/pendiente_canales.mp4"}]},
+    {"frases": "DJI_20261208220356_0976_D#1-DJI_20261208220356_0976_D#2",
+     "cubrir": [{"video": "../../material/gyg/tomas/DJI_20261208220143_0974_D.MP4", "desde": 2.2, "dur": 1.3},
+                {"video": "salida/pendiente_crm.mp4"}]},
+    {"frases": ["DJI_20261208220530_0979_D#1"], "extender": [0, 0.2]},
+    {"frases": "DJI_20261208221921_0982_D#1-DJI_20261208221921_0982_D#2",
+     "cubrir": [{"video": "../../material/gyg/tomas/IMG_4002.MOV", "desde": 7.0, "dur": 4.6},
+                {"video": "../../material/gyg/tomas/IMG_4002.MOV", "desde": 2.0, "dur": 4.6},
+                {"video": "../../material/gyg/tomas/IMG_4002.MOV", "desde": 9.5}]},
+    {"frases": "DJI_20261208224031_0988_D#1-DJI_20261208224031_0988_D#2", "extender": [0, 0.6], "entrada": "destello"},
+    {"frases": "DJI_20261208224127_0991_D#1-DJI_20261208224127_0991_D#2",
+     "cubrir": [{"video": "../../material/gyg/tomas/IMG_4006.MOV", "desde": 4.0, "dur": 2.6},
+                {"video": "../../material/gyg/tomas/IMG_4006.MOV", "desde": 9.0, "dur": 2.8},
+                {"video": "../../material/gyg/tomas/IMG_4006.MOV", "desde": 18.5, "dur": 4.9},
+                {"video": "../../material/gyg/tomas/IMG_4007.MOV", "desde": 8.5, "dur": 2.1},
+                {"video": "../../material/gyg/tomas/IMG_4007.MOV", "desde": 20.5, "dur": 2.0},
+                {"video": "../../material/gyg/tomas/IMG_4007.MOV", "desde": 13.0, "dur": 0.7},
+                {"video": "../../material/gyg/tomas/IMG_4007.MOV", "desde": 69.5, "dur": 1.9},
+                {"video": "../../material/gyg/tomas/IMG_4007.MOV", "desde": 78.0}]},
+    {"frases": ["DJI_20261208224215_0992_D#1"], "extender": [0, 0.55]},
+    {"frases": "DJI_20261208224442_0996_D#1-DJI_20261208224442_0996_D#2", "zoom": 1.12}
+  ],
+  "audio": {"lufs": -14, "pico": -1.5},
+  "salida": "salida/v1.mp4"
+}
