@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<style>
+  @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  .canal { position: absolute; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 44px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 22px 40px -14px rgba(40,6,90,.6), inset 0 0 0 4px rgba(255,255,255,.45); z-index: 4; }
+  .canal svg { width: 96px; height: 96px; }
+  .canal .nom { position: absolute; top: 186px; left: 50%; transform: translateX(-50%); font: 700 30px "Inter CC", sans-serif; color: #fff; white-space: nowrap;
+    text-shadow: 0 2px 8px rgba(40,0,70,.45); }
+  svg.lineas { position: absolute; inset: 0; z-index: 3; }
+  .pill { position: absolute; left: 540px; top: 1012px; transform: translate(-50%,-50%); width: 580px; height: 58px; border-radius: 999px;
+    background: rgba(255,255,255,.96); box-shadow: 0 14px 30px -12px rgba(40,6,90,.55); z-index: 6; }
+  .pill > div { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #2A0E4A; font: 700 27px "Inter CC", sans-serif; white-space: nowrap; }
+  .pill i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; margin-right: 12px; }
+  .chat { position: absolute; left: 110px; top: 1090px; width: 860px; height: 470px; border-radius: 40px; background: #fff; overflow: hidden; z-index: 5;
+    box-shadow: 0 40px 90px -24px rgba(40,6,90,.65); font: 600 30px "Inter CC6", sans-serif; color: #2A0E4A; display: flex; flex-direction: column; }
+  .chat .cab { display: flex; align-items: center; gap: 18px; padding: 22px 28px; border-bottom: 2px solid #F1E8FB; flex: none; position: relative; }
+  .chat .ava { width: 62px; height: 62px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; flex: none; }
+  .chat .ava svg { width: 38px; height: 38px; }
+  .chat .n1 { font: 700 31px "Inter CC", sans-serif; }
+  .chat .n2 { font: 600 22px "Inter CC6", sans-serif; color: #8a72a8; }
+  .chat .hora { position: absolute; right: 26px; top: 50%; transform: translateY(-50%); border-radius: 999px; padding: 10px 18px; background: #2A0E4A; color: #fff;
+    font: 700 24px "Inter CC", sans-serif; white-space: nowrap; }
+  .chat .burbujas { flex: 1; display: flex; flex-direction: column; gap: 16px; padding: 22px 28px; box-sizing: border-box; }
+  .b { max-width: 600px; padding: 18px 24px; border-radius: 28px; line-height: 1.3; flex: none; }
+  .b.cli { align-self: flex-start; background: #F1E8FB; border-bottom-left-radius: 8px; transform-origin: 0% 100%; }
+  .b.ag { align-self: flex-end; background: linear-gradient(160deg,#A45BF0,#8E3DE2); color: #fff; border-bottom-right-radius: 8px; transform-origin: 100% 100%; }
+  .tags { position: absolute; left: 110px; top: 1090px; width: 860px; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; z-index: 7; }
+  .tag { border-radius: 999px; padding: 16px 26px; background: #fff; color: #2A0E4A; font: 700 32px "Inter CC", sans-serif; white-space: nowrap;
+    box-shadow: 0 16px 30px -12px rgba(40,6,90,.55); }
+  .crm { position: absolute; left: 90px; top: 1130px; width: 900px; height: 430px; border-radius: 40px; box-sizing: border-box; z-index: 5;
+    background: linear-gradient(160deg, rgba(255,255,255,.36), rgba(255,255,255,.16)); border: 2px solid rgba(255,255,255,.6);
+    box-shadow: 0 40px 90px -30px rgba(40,6,90,.6), inset 0 1px 0 rgba(255,255,255,.7); }
+  .crm .tit { position: absolute; left: 40px; top: 30px; font: 700 34px "Inter CC", sans-serif; color: #fff; }
+  .crm .col { position: absolute; left: 40px; top: 96px; font: 700 24px "Inter CC", sans-serif; color: rgba(255,255,255,.85); letter-spacing: .5px; }
+  .crm .ok { position: absolute; right: 36px; top: 26px; border-radius: 999px; padding: 10px 20px; background: #2EB872; color: #fff; font: 700 26px "Inter CC", sans-serif; white-space: nowrap; }
+  .lead { position: absolute; left: 130px; width: 820px; height: 150px; border-radius: 28px; box-sizing: border-box; padding: 0 28px; background: rgba(255,255,255,.95);
+    display: flex; align-items: center; gap: 22px; box-shadow: 0 14px 30px -14px rgba(40,6,90,.5); font: 600 24px "Inter CC6", sans-serif; color: #2A0E4A; z-index: 6; }
+  .lead .ico { width: 70px; height: 70px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; flex: none; }
+  .lead .ico svg { width: 42px; height: 42px; }
+  .lead .tx { flex: 1; min-width: 0; }
+  .lead .tx b { display: block; font: 700 30px "Inter CC", sans-serif; margin-bottom: 8px; }
+  .lead .tx span { color: #7d6799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; }
+  .lead .nuevo { border-radius: 999px; padding: 10px 18px; background: #EFE4FB; color: #8E3DE2; font: 700 22px "Inter CC", sans-serif; white-space: nowrap; flex: none; }
+  .fantasma { position: absolute; left: 130px; width: 820px; height: 110px; border-radius: 26px; background: rgba(255,255,255,.35); z-index: 5; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="../../kit/estilos/caso-cliente/caso.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="escena-canales" data-width="1080" data-height="1920" data-duration="12.7">
+  <div class="cc-escena"></div>
+  <div class="cc-luz" id="luz" style="left:380px;top:-300px"></div>
+</div>
+<script>
+// Tramo de voz en off DJI_..._0967 ("Primero, conectamos los canales…"). La escena empieza con la toma (segundo 0,0 de la toma),
+// así que los tiempos de palabra de frases.json valen tal cual.
+const WA = '<svg viewBox="0 0 48 48"><path d="M24 5a19 19 0 0 0-16.3 28.8L5 43l9.5-2.5A19 19 0 1 0 24 5z" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M16.6 14.6c1-1 2.7-1 3.3.4l1.7 3.8c.3.8 0 1.7-.6 2.3l-1.3 1.3c1.5 2.9 3.8 5.2 6.7 6.7l1.3-1.3c.6-.6 1.5-.9 2.3-.6l3.8 1.7c1.4.6 1.4 2.3.4 3.3-2.1 2.1-5.2 2.7-8.8.8-4.2-2.3-7.6-5.7-9.8-9.8-1.9-3.6-1.3-6.7.8-8.8z" fill="#fff"/></svg>';
+const IG = '<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="11" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="34.5" cy="13.5" r="2.6" fill="#fff"/></svg>';
+const FWA = "#25D366", FIG = "linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)";
+
+document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => document.fonts.load('600 30px "Inter CC6"')).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const raiz = document.getElementById("raiz");
+  const mk = (cls, html, padre = raiz) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; padre.appendChild(e); return e; };
+  tl.fromTo("#luz", { rotation: -10, x: 0 }, { rotation: 10, x: -90, duration: 12.7, ease: "none" }, 0);
+
+  // ---- "Primero, conectamos los canales… como WhatsApp e Instagram" ----
+  const AG = { x: 540, y: 860 };
+  const canales = [[FWA, WA, "WhatsApp", 250, 560, 2.6], [FIG, IG, "Instagram", 830, 560, 3.4]].map(([f, ico, nom, x, y, tn], i) => {
+    const c = mk("canal", ico + `<div class="nom">${nom}</div>`);
+    Object.assign(c.style, { left: x + "px", top: y + "px", background: f });
+    tl.set(c, { autoAlpha: 0 }, 0);
+    tl.fromTo(c, { autoAlpha: 0, scale: 0.5, y: 50 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.45, ease: "back.out(1.8)" }, 0.9 + i * 0.18);
+    tl.to(c, { y: "-=14", duration: 1.3, ease: "sine.inOut", yoyo: true, repeat: 1 }, 1.4 + i * 0.3);
+    // se destaca cuando se nombra
+    tl.fromTo(c, { scale: 1 }, { scale: 1.16, duration: 0.18, yoyo: true, repeat: 1, ease: "power2.out" }, tn);
+    return { c, x, y };
+  });
+
+  // ---- "a un agente de inteligencia artificial": aparece el agente y los canales se conectan a él ----
+  const tA = 4.4;
+  const ag = CC.insignia(tl, raiz, { icono: "robot", x: AG.x / 1080, y: AG.y / 1920, t: tA - 0.1, tam: 210 });
+  ag.style.zIndex = 5;
+  const lin = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  lin.setAttribute("viewBox", "0 0 1080 1920"); lin.setAttribute("class", "lineas"); raiz.appendChild(lin);
+  canales.forEach(({ x, y }, i) => {
+    const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+    p.setAttribute("d", `M${x} ${y + 60} Q ${(x + AG.x) / 2} ${AG.y - 20} ${AG.x + (x < 540 ? -100 : 100)} ${AG.y}`);
+    Object.entries({ stroke: "rgba(255,255,255,.85)", "stroke-width": 5, "stroke-dasharray": "12 14", fill: "none", "stroke-linecap": "round" }).forEach(([k, v]) => p.setAttribute(k, v));
+    lin.appendChild(p);
+    tl.set(p, { autoAlpha: 0 }, 0);
+    tl.to(p, { autoAlpha: 1, duration: 0.25 }, tA + 0.15 + i * 0.1);
+    tl.fromTo(p, { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": -260 }, duration: 8.3 - tA, ease: "none" }, tA);
+  });
+  [0, 1].forEach((k) => {
+    const a = mk("", ""); Object.assign(a.style, { position: "absolute", left: AG.x + "px", top: AG.y + "px", borderRadius: "50%", border: "3px solid rgba(255,255,255,.7)", zIndex: 4 });
+    tl.set(a, { autoAlpha: 0 }, 0);
+    tl.fromTo(a, { width: 210, height: 210, marginLeft: -105, marginTop: -105, autoAlpha: 0.7 },
+      { width: 520, height: 520, marginLeft: -260, marginTop: -260, autoAlpha: 0, duration: 1.5, ease: "power1.out", repeat: 1 }, tA + k * 0.6);
+  });
+  // estado del agente
+  const pill = mk("pill", "");
+  const est = [["en línea", "#3BE07A"], ["respondiendo…", "#C9A0FF"], ["identificando…", "#8CF5FF"], ["registrando en el CRM…", "#C9A0FF"], ["✓ oportunidad registrada", "#3BE07A"]]
+    .map(([t, c]) => { const e = mk("", `<i style="background:${c};box-shadow:0 0 10px ${c}"></i>Agente IA · ${t}`, pill); tl.set(e, { autoAlpha: 0 }, 0); return e; });
+  const estado = (i, t) => { est.forEach((e, j) => tl.set(e, { autoAlpha: j === i ? 1 : 0 }, t)); tl.fromTo(pill, { scale: 0.94 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, t); };
+  tl.set(pill, { autoAlpha: 0 }, 0);
+  tl.fromTo(pill, { autoAlpha: 0, y: -10 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)" }, tA + 0.3);
+  estado(0, tA + 0.3);
+
+  // ---- "que atiende a los clientes 24/7": llega un mensaje de noche y el agente responde ----
+  const tC = 5.6;
+  const chat = mk("chat", `<div class="cab"><div class="ava">${WA}</div><div><div class="n1">Camilo R.</div><div class="n2">WhatsApp · cliente nuevo</div></div>
+      <div class="hora">🌙 11:48 p. m.</div></div><div class="burbujas"></div>`);
+  const burb = chat.querySelector(".burbujas"), hora = chat.querySelector(".hora");
+  tl.set(chat, { autoAlpha: 0 }, 0);
+  tl.fromTo(chat, { autoAlpha: 0, y: 60, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, tC);
+  tl.set(hora, { autoAlpha: 0 }, 0);
+  tl.fromTo(hora, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 6.6);   // "24/7"
+  const burbuja = (cls, html) => { const e = mk("b " + cls, html, burb); return e; };
+  const pop = (e, t) => { tl.set(e, { autoAlpha: 0 }, 0); tl.fromTo(e, { autoAlpha: 0, y: 14, scale: 0.92 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.24, ease: "back.out(2)" }, t); };
+  const m1 = burbuja("cli", "Hola 👋 busco apartamento de 2 habitaciones en Cajicá, hasta 450 millones");
+  pop(m1, tC + 0.3);
+  const RESP = "¡Hola Camilo! Tengo 3 opciones para ti 🏡 ¿Te las envío?";
+  const m2 = burbuja("ag", [...RESP].map((ch) => `<span class="ch">${ch}</span>`).join(""));
+  tl.set(m2, { autoAlpha: 0 }, 0); tl.set(m2, { autoAlpha: 1 }, 6.9);
+  const chs = m2.querySelectorAll(".ch"); tl.set(chs, { opacity: 0 }, 0);
+  chs.forEach((c, k) => tl.set(c, { opacity: 1 }, 6.9 + k * 0.014));
+  estado(1, 6.7);
+  tl.fromTo(ag, { y: 0 }, { y: -12, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 7.7);
+
+  // ---- "e identifica qué tipo de propiedad buscan": el chat se va y quedan los datos del cliente ----
+  estado(2, 8.0);
+  tl.to(chat, { autoAlpha: 0, y: -30, scale: 0.92, duration: 0.3, ease: "power2.in" }, 8.15);
+  const tags = mk("tags", "");
+  const T_TAGS = [["🏢 Apartamento", 8.6], ["🛏 2 habitaciones", 8.85], ["📍 Cajicá", 9.1], ["💰 Hasta $450 M", 9.6]];
+  const tagEls = T_TAGS.map(([t, s]) => { const e = mk("tag", t, tags); tl.set(e, { autoAlpha: 0 }, 0);
+    tl.fromTo(e, { autoAlpha: 0, scale: 0.6, y: 20 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.3, ease: "back.out(2.4)" }, s); return e; });
+  tl.set(tags, { top: 1180 }, 0);
+
+  // ---- "y registra cada oportunidad en el CRM": los datos se vuelven una ficha que entra al CRM ----
+  estado(3, 10.1);
+  const crm = mk("crm", `<div class="tit">CRM · GyG Constructora</div><div class="col">NUEVAS OPORTUNIDADES</div><div class="ok">✓ Registrada</div>`);
+  tl.set(crm, { autoAlpha: 0 }, 0);
+  tl.fromTo(crm, { autoAlpha: 0, y: 50, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 10.1);
+  tl.to(tags, { y: -260, scale: 0.8, autoAlpha: 0, duration: 0.4, ease: "power3.in" }, 10.15);
+  // filas que ya estaban (otras oportunidades), más tenues
+  { const f = mk("fantasma", ""); f.style.top = "1260px"; tl.set(f, { autoAlpha: 0 }, 0);   // otra oportunidad que ya estaba: baja para dar lugar
+    tl.to(f, { autoAlpha: 1, duration: 0.3 }, 10.3); tl.to(f, { y: 166, duration: 0.35, ease: "power2.inOut" }, 10.85); }
+  const lead = mk("lead", `<div class="ico">${WA}</div><div class="tx"><b>Camilo R.</b><span>Apartamento · 2 hab · Cajicá · hasta $450 M</span></div><div class="nuevo">● Nuevo</div>`);
+  lead.style.top = "1260px";
+  tl.set(lead, { autoAlpha: 0 }, 0);
+  // la ficha baja desde el agente hasta su lugar en el CRM
+  tl.fromTo(lead, { autoAlpha: 0, y: -330, scale: 0.55 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.55, ease: "power3.inOut" }, 10.75);
+  tl.fromTo(ag, { scale: 1 }, { scale: 1.1, duration: 0.14, yoyo: true, repeat: 1 }, 10.7);
+  const ok = crm.querySelector(".ok"); tl.set(ok, { autoAlpha: 0 }, 0);
+  tl.fromTo(ok, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(2.5)" }, 11.9);
+  estado(4, 11.9);
+
+  // ---- subtítulos en la franja de arriba ----
+  const S = (t0, t1, lineas) => ({ t0, t1, y: 0.15, modo: "tenue", ancho: 0.5, lineas: lineas.map(([nivel, palabras]) => ({ nivel, palabras })) });
+  CC.subtitulos(tl, raiz, [
+    S(0.0, 2.4, [["relleno", [["Primero,", 0.0], ["conectamos", 0.7], ["los", 1.1]]], ["clave", [["canales", 1.3]]], ["remate", [["de", 1.6], ["comunicación", 1.7]]]]),
+    S(2.4, 3.8, [["relleno", [["como", 2.4]]], ["clave", [["WhatsApp", 2.6]]], ["remate", [["e", 3.0], ["Instagram", 3.4]]]]),
+    S(3.8, 5.4, [["relleno", [["a", 3.8], ["un", 4.2]]], ["clave", [["agente", 4.4]]], ["remate", [["de", 4.7], ["inteligencia", 4.8], ["artificial", 5.1]]]]),
+    S(5.4, 7.4, [["relleno", [["que", 5.4], ["atiende", 5.7], ["a", 6.0], ["los", 6.2], ["clientes", 6.2]]], ["clave", [["24/7", 6.6]]]]),
+    S(7.4, 10.0, [["relleno", [["e", 7.4], ["identifica", 8.0], ["qué", 8.6], ["tipo", 8.8], ["de", 9.0]]], ["clave", [["propiedad", 9.1]]], ["remate", [["buscan", 9.6]]]]),
+    S(10.0, 12.7, [["relleno", [["y", 10.0], ["registra", 10.1], ["cada", 10.5]]], ["clave", [["oportunidad", 10.9]]], ["remate", [["en", 11.4], ["el", 11.7], ["CRM", 11.9]]]]),
+  ]);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["escena-canales"] = tl;
+});
+</script>
+</body></html>
