@@ -13,9 +13,9 @@
 const R = (n, ws) => ({ nivel: n, palabras: ws });                // nivel: "relleno" | "clave" | "remate"
 const B = (t0, t1, lineas, extra = {}) => ({ t0, t1, lineas, ...extra });
 const INVITADO = { invitado: true };                              // cuando habla el cliente: primera línea en verde lima
-// Posición y tamaño FIJOS para todo el reel: abajo, con la base en 1420 px (justo encima de la interfaz de las redes,
-// CC.ZONA.abajo = 1440). La clave no pasa de 130 px para que el bloque no suba más allá del pecho.
-const BASE = { abajo: 1420, claveMax: 130 };
+// Posición y tamaño FIJOS para todo el reel: abajo, con la base en 1500 px (encima del usuario y la descripción
+// de una publicación normal, CC.ZONA.abajo = 1500). La clave no pasa de 130 px para que el bloque no suba más allá del pecho.
+const BASE = { abajo: 1500, claveMax: 130 };
 // Insignias: arriba, en un lugar fijo dentro de la zona segura (y = 0,22 → 422 px), lejos de la cara.
 const ARRIBA = 0.22;
 const BLOQUES = [
@@ -28,7 +28,7 @@ const BLOQUES = [
   B(5.56, 7.34, [R("relleno", [["donde", 5.56], ["almacenar", 5.76], ["esas", 6.24]]), R("clave", [["conversaciones", 6.70]])]),
   B(7.34, 9.54, [R("relleno", [["y", 7.34], ["poderles", 7.60], ["hacer", 7.96], ["un", 8.14]]), R("clave", [["seguimiento", 8.28]]), R("remate", [["correspondiente", 8.68]])]),
   B(9.54, 10.60, [R("relleno", [["Y", 9.54], ["para", 9.64], ["eso", 9.86]]), R("clave", [["creamos", 10.12]])]),
-  B(10.60, 11.98, [R("relleno", [["un", 10.60]]), R("clave", [["CRM", 10.86]])]),
+  B(10.60, 11.98, [R("relleno", [["un", 10.60]]), R("clave", [["ARM", 10.86]])]),
   B(11.98, 13.46, [R("relleno", [["un", 11.98], ["gestor", 12.34], ["de", 12.78]]), R("clave", [["relaciones", 12.92]])]),
   B(13.46, 14.44, [R("clave", [["agéntico", 13.46]])]),
   B(14.44, 15.95, [R("relleno", [["Ven", 14.44], ["y", 14.60], ["te", 14.72]]), R("clave", [["muestro", 14.78]])]),

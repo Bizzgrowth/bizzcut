@@ -94,7 +94,7 @@
   //   derecha (940–1080): me gusta, comentarios, compartir, audio · izquierda: 64 px de margen
   // (medidas de reel-studio, scenes/safe-zones.json: TikTok abajo 1440 · Reels 1250 y Shorts 1248 son las de anuncios,
   //  donde además aparece un botón; en publicaciones normales la descripción cerrada ocupa desde ~1440)
-  const ZONA = { izq: 64, der: 940, arriba: 270, abajo: 1440 };
+  const ZONA = { izq: 64, der: 940, arriba: 270, abajo: 1500 };
 
   /** Si el subtítulo se sale de la zona segura, primero se achica (si es más ancho que la zona) y después se mueve
    *  hacia adentro. Se mide con todas las palabras puestas, antes de animar. */

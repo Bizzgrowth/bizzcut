@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<style>
+  @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #cam { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  .ab { position: absolute; left: 0; top: 0; }
+  /* tipografía cinética: la palabra dicha, grande, con el degradado y el contorno de la clave */
+  .grande { font: 700 200px "Tinos CC", serif; white-space: nowrap; line-height: 1; padding: .12em .06em .2em;
+    background: linear-gradient(180deg, #F6B8FF 0%, #E07BFF 45%, #C04DF2 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 2px #2A0045) drop-shadow(0 0 2px #2A0045) drop-shadow(0 8px 14px rgba(30,0,50,.55)); }
+  .grande.blanca { background: linear-gradient(180deg, #fff 0%, #F3E6FF 100%); -webkit-background-clip: text; background-clip: text; }
+  .chico { font: 700 58px "Inter CC", sans-serif; color: #fff; white-space: nowrap; letter-spacing: -.5px;
+    text-shadow: 0 0 2px rgba(30,0,50,.9), 0 0 4px rgba(30,0,50,.6), 0 3px 10px rgba(30,0,50,.6); }
+  .app { width: 340px; height: 340px; border-radius: 86px; display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 40px 70px -24px rgba(40,6,90,.7), inset 0 0 0 6px rgba(255,255,255,.45), inset 0 10px 24px rgba(255,255,255,.35); }
+  .app svg { width: 58%; height: 58%; }
+  .app .burbuja { position: absolute; top: -18px; right: -22px; background: #E0242E; color: #fff; font: 700 46px "Inter CC", sans-serif; border-radius: 30px; padding: 6px 18px; border: 5px solid #fff; }
+  .bot { width: 400px; height: 400px; border-radius: 110px; display: flex; align-items: center; justify-content: center;
+    background: linear-gradient(165deg, rgba(255,255,255,.55), rgba(220,190,255,.28)); border: 4px solid rgba(255,255,255,.8);
+    box-shadow: 0 0 0 14px rgba(255,255,255,.12), 0 0 90px rgba(214,140,255,.85), 0 50px 90px -30px rgba(40,6,90,.7); }
+  .bot svg { width: 66%; height: 66%; filter: drop-shadow(0 8px 6px rgba(40,0,70,.45)); }
+  .anillo { width: 640px; height: 640px; border-radius: 50%; border: 6px dashed rgba(255,255,255,.55); }
+  svg.lineas { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .chat { width: 820px; border-radius: 46px; background: #fff; overflow: hidden; box-shadow: 0 50px 100px -30px rgba(40,6,90,.75);
+    font: 600 38px "Inter CC6", sans-serif; color: #2A0E4A; }
+  .chat .cab { display: flex; align-items: center; gap: 20px; padding: 26px 32px; border-bottom: 3px solid #F1E8FB; }
+  .chat .ava { width: 76px; height: 76px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; }
+  .chat .ava svg { width: 46px; height: 46px; }
+  .chat .n1 { font: 700 38px "Inter CC", sans-serif; } .chat .n2 { font: 600 26px "Inter CC6", sans-serif; color: #8a72a8; }
+  .chat .cuerpo { padding: 28px 32px 34px; display: flex; flex-direction: column; gap: 20px; }
+  .b { max-width: 690px; padding: 22px 28px; border-radius: 32px; line-height: 1.32; }
+  .b.cli { align-self: flex-start; background: #F1E8FB; border-bottom-left-radius: 10px; transform-origin: 0% 100%; }
+  .b.ag { align-self: flex-end; background: linear-gradient(160deg,#A45BF0,#8E3DE2); color: #fff; border-bottom-right-radius: 10px; transform-origin: 100% 100%; }
+  .m { border-radius: 10px; padding: 0 6px; margin: 0 -6px; background-image: linear-gradient(#FFE27A, #FFD23F); background-repeat: no-repeat; background-size: 0% 100%; }
+  .escribe { align-self: flex-end; background: #EDE1FA; border-radius: 30px; padding: 22px 30px; display: flex; gap: 12px; }
+  .escribe i { width: 16px; height: 16px; border-radius: 50%; background: #9A6BD8; display: block; }
+  .ficha { border-radius: 999px; padding: 24px 40px; background: #fff; color: #2A0E4A; font: 700 56px "Inter CC", sans-serif; white-space: nowrap;
+    box-shadow: 0 24px 44px -18px rgba(40,6,90,.65); }
+  .sello { font: 700 280px "Tinos CC", serif; line-height: 1; color: #fff; padding: 20px 60px 30px; border-radius: 60px;
+    background: linear-gradient(160deg, #B566F5, #7D2FD0); border: 6px solid #fff; box-shadow: 0 40px 80px -24px rgba(40,6,90,.8); }
+  .lead { width: 780px; border-radius: 40px; padding: 30px 34px; box-sizing: border-box; background: #fff; display: flex; align-items: center; gap: 26px;
+    box-shadow: 0 34px 70px -24px rgba(40,6,90,.7); font: 600 32px "Inter CC6", sans-serif; color: #7d6799; }
+  .lead .ico { width: 96px; height: 96px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; flex: none; }
+  .lead .ico svg { width: 58px; height: 58px; }
+  .lead b { display: block; font: 700 42px "Inter CC", sans-serif; color: #2A0E4A; margin-bottom: 6px; }
+  .lead .nuevo { margin-left: auto; border-radius: 999px; padding: 12px 22px; background: #EFE4FB; color: #8E3DE2; font: 700 28px "Inter CC", sans-serif; white-space: nowrap; }
+  .panel { width: 840px; height: 600px; border-radius: 54px; box-sizing: border-box;
+    background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); border: 3px solid rgba(255,255,255,.7);
+    box-shadow: 0 50px 100px -30px rgba(40,6,90,.7), inset 0 2px 0 rgba(255,255,255,.8); }
+  .panel .tit { position: absolute; left: 40px; top: 38px; font: 700 36px "Inter CC", sans-serif; color: #fff; }
+  .panel .fila { position: absolute; left: 40px; width: 760px; height: 120px; border-radius: 30px; background: rgba(255,255,255,.3); }
+  .panel .ok { position: absolute; right: 40px; top: 30px; border-radius: 999px; padding: 12px 24px; background: #2EB872; color: #fff; font: 700 32px "Inter CC", sans-serif; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="../../kit/estilos/caso-cliente/caso.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="escena-canales-v2" data-width="1080" data-height="1920" data-duration="12.7">
+  <div class="cc-escena"></div>
+  <div class="cc-luz" id="luz" style="left:380px;top:-300px"></div>
+  <div id="cam"></div>
+</div>
+<script>
+// Voz en off DJI_..._0967: "Primero, conectamos los canales de comunicación como WhatsApp e Instagram a un agente de
+// inteligencia artificial que atiende a los clientes 24-7 e identifica qué tipo de propiedad buscan y registra cada
+// oportunidad en el ARM." Tiempos = segundos de la toma (la escena empieza con ella).
+// Idea: la palabra dicha entra GRANDE y manda; cuando llega lo que la muestra, se encoge, se acomoda y le cede el sitio.
+// Todo cabe en la zona segura de Reels/TikTok: y 270–1500, x 64–940.
+const WA = CC.ICONOS.whatsapp;
+const IG = '<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="11" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="34.5" cy="13.5" r="2.6" fill="#fff"/></svg>';
+
+document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => document.fonts.load('600 30px "Inter CC6"')).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const cam = document.getElementById("cam");
+  // elemento centrado en (x, y): el centrado va en GSAP (xPercent/yPercent), nunca en el CSS
+  const el = (cls, html, x, y, padre = cam) => {
+    const e = document.createElement("div"); e.className = "ab " + cls; e.innerHTML = html; padre.appendChild(e);
+    gsap.set(e, { left: x, top: y, xPercent: -50, yPercent: -50, autoAlpha: 0 }); return e;
+  };
+  const entra = (e, t, desde = {}, d = 0.35, ease = "back.out(1.8)") =>
+    tl.fromTo(e, { autoAlpha: 0, scale: 0.6, filter: "blur(10px)", ...desde }, { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, filter: "blur(0px)", duration: d, ease }, t);
+  const sale = (e, t, a = {}, d = 0.25) => tl.to(e, { autoAlpha: 0, scale: 0.7, filter: "blur(8px)", duration: d, ease: "power2.in", ...a }, t);
+
+  tl.fromTo("#luz", { rotation: -14, x: 40 }, { rotation: 12, x: -120, duration: 12.7, ease: "none" }, 0);
+  // la zona segura va de x 64 a 940: su centro está en 502, no en 540 → toda la cámara se corre 38 px a la izquierda
+  gsap.set(cam, { x: -38, y: 60 });   // y: baja todo hacia el centro de la zona segura (270–1500)
+  tl.fromTo(cam, { scale: 1.06 }, { scale: 1, duration: 3.8, ease: "power1.out" }, 0);
+
+  // ---- 1 · "Primero, conectamos" : una palabra enorme ----
+  const primero = el("chico", "Primero,", 540, 720);
+  const conecta = el("grande", "conectamos", 540, 860);
+  gsap.set(conecta, { fontSize: 150 });
+  entra(primero, 0.0, { y: 30 }, 0.3, "power3.out");
+  entra(conecta, 0.62, { scale: 1.5 }, 0.4, "expo.out");
+  // ---- "los canales de comunicación": conectamos sube y se hace título; "canales" toma el centro ----
+  tl.to(primero, { autoAlpha: 0, y: -60, duration: 0.3, ease: "power2.in" }, 1.1);
+  tl.to(conecta, { top: 400, scale: 0.42, duration: 0.45, ease: "expo.inOut" }, 1.1);
+  const canales = el("grande", "canales", 540, 830); gsap.set(canales, { fontSize: 230 });
+  const decom = el("chico", "de comunicación", 540, 990);
+  entra(canales, 1.28, { scale: 1.6, y: 60 }, 0.4, "expo.out");
+  entra(decom, 1.66, { y: 24 }, 0.3, "power3.out");
+
+  // ---- 2 · WhatsApp e Instagram: los íconos entran grandes y empujan el texto ----
+  sale(canales, 2.36, { y: -120 }); sale(decom, 2.36, { y: -80 });
+  tl.to(conecta, { autoAlpha: 0, duration: 0.2 }, 2.36);
+  const wa = el("app", WA + '<span class="burbuja">+99</span>', 540, 820); wa.style.background = "#25D366";
+  const ig = el("app", IG + '<span class="burbuja">+99</span>', 540, 820);
+  ig.style.background = "linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)";
+  const tWA = el("grande blanca", "WhatsApp", 540, 1130); gsap.set(tWA, { fontSize: 150 });
+  const tIG = el("grande blanca", "Instagram", 540, 1130); gsap.set(tIG, { fontSize: 150 });
+  entra(wa, 2.6, { x: -700, rotation: -30, scale: 0.8 }, 0.45, "back.out(1.4)");
+  entra(tWA, 2.66, { y: 40 }, 0.3, "power3.out");
+  tl.to(wa, { left: 300, top: 760, scale: 0.72, rotation: -6, duration: 0.45, ease: "expo.inOut" }, 3.08);
+  sale(tWA, 3.08, { y: -40 }, 0.2);
+  tl.set(ig, { left: 780, top: 760 }, 3.0);
+  entra(ig, 3.36, { x: 700, rotation: 30, scale: 0.8 }, 0.45, "back.out(1.4)");
+  tl.to(ig, { rotation: 6, duration: 0.3 }, 3.7);
+  entra(tIG, 3.42, { y: 40 }, 0.3, "power3.out");
+
+  // ---- 3 · "a un agente de inteligencia artificial": los canales suben, el agente nace en el centro ----
+  sale(tIG, 3.84, { y: -40 }, 0.2);
+  tl.to(wa, { left: 250, top: 430, scale: 0.42, rotation: 0, duration: 0.5, ease: "expo.inOut" }, 3.86);
+  tl.to(ig, { left: 830, top: 430, scale: 0.42, rotation: 0, duration: 0.5, ease: "expo.inOut" }, 3.86);
+  const anillo = el("anillo", "", 540, 830);
+  const bot = el("bot", CC.ICONOS.robot, 540, 830);
+  const lin = document.createElementNS("http://www.w3.org/2000/svg", "svg"); lin.setAttribute("class", "lineas ab"); cam.insertBefore(lin, anillo);
+  lin.innerHTML = '<path id="l1" d="M300 500 Q330 700 440 760" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="16 16" stroke-linecap="round"/>' +
+                  '<path id="l2" d="M780 500 Q750 700 640 760" fill="none" stroke="#fff" stroke-width="7" stroke-dasharray="16 16" stroke-linecap="round"/>';
+  gsap.set(lin, { autoAlpha: 0 });
+  entra(bot, 4.36, { scale: 0.2, rotation: -20 }, 0.5, "back.out(2)");
+  tl.fromTo(anillo, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.6, ease: "expo.out" }, 4.4);
+  tl.to(anillo, { rotation: 90, duration: 4, ease: "none" }, 4.4);
+  tl.fromTo(lin, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2 }, 4.5);
+  tl.fromTo(lin.querySelectorAll("path"), { strokeDashoffset: 300 }, { strokeDashoffset: 0, duration: 1.2, ease: "none" }, 4.5);
+  const agente = el("grande", "agente IA", 540, 1200); gsap.set(agente, { fontSize: 170 });
+  entra(agente, 4.4, { scale: 1.4 }, 0.4, "expo.out");
+  const intart = el("chico", "de inteligencia artificial", 540, 1330);
+  entra(intart, 4.78, { y: 20 }, 0.3, "power3.out");
+
+  // ---- 4 · "que atiende a los clientes 24-7": los canales entran al agente, llega la conversación ----
+  tl.to([wa, ig], { left: 540, top: 830, scale: 0, duration: 0.4, ease: "power3.in" }, 5.36);
+  tl.to(lin, { autoAlpha: 0, duration: 0.2 }, 5.36);
+  sale(agente, 5.4, { y: 60 }); sale(intart, 5.4, { y: 40 });
+  tl.to(bot, { top: 440, scale: 0.5, duration: 0.55, ease: "expo.inOut" }, 5.5);
+  tl.to(anillo, { top: 440, scale: 0.5, autoAlpha: 0.6, duration: 0.55, ease: "expo.inOut" }, 5.5);
+  const chat = el("chat", `<div class="cab"><div class="ava">${WA}</div><div><div class="n1">Camilo R.</div><div class="n2">WhatsApp · 11:48 p. m.</div></div></div>
+    <div class="cuerpo"><div class="b cli">Hola 👋 busco <span class="m" id="m1">apartamento</span> de <span class="m" id="m2">2 habitaciones</span> en <span class="m" id="m3">Cajicá</span>, hasta <span class="m" id="m4">450 millones</span></div>
+    <div class="escribe"><i></i><i></i><i></i></div>
+    <div class="b ag">¡Hola Camilo! Tengo 3 opciones para ti 🏡</div></div>`, 540, 940);
+  const cli = chat.querySelector(".cli"), esc = chat.querySelector(".escribe"), ag = chat.querySelector(".ag");
+  gsap.set([cli, esc, ag], { autoAlpha: 0 });
+  tl.fromTo(chat, { autoAlpha: 0, y: 700 }, { autoAlpha: 1, y: 0, duration: 0.55, ease: "expo.out" }, 5.6);
+  tl.fromTo(cli, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 5.9);
+  tl.fromTo(esc, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.15 }, 6.3);
+  tl.fromTo(esc.querySelectorAll("i"), { y: 0 }, { y: -10, duration: 0.2, stagger: 0.08, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.3);
+  tl.set(esc, { display: "none" }, 7.0);
+  tl.fromTo(ag, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 7.0);
+  // 24/7: un sello que cae encima, torcido
+  const sello = el("sello", "24/7", 560, 1270);
+  tl.fromTo(sello, { autoAlpha: 0, scale: 2.4, rotation: -18 }, { autoAlpha: 1, scale: 1, rotation: -7, duration: 0.32, ease: "power4.in" }, 6.5);
+  tl.to(cam, { x: -28, y: 52, duration: 0.05, yoyo: true, repeat: 3, ease: "none" }, 6.82);   // golpe del sello
+  tl.to(sello, { scale: 0.5, left: 830, top: 300, rotation: -4, duration: 0.5, ease: "expo.inOut" }, 7.4);
+
+  // ---- 5 · "e identifica qué tipo de propiedad buscan": se marca lo que pide y sale del chat ----
+  ["m1", "m2", "m3", "m4"].forEach((id, i) => tl.to(chat.querySelector("#" + id), { backgroundSize: "100% 100%", duration: 0.25, ease: "power2.out" }, [7.98, 8.58, 9.02, 9.5][i]));
+  tl.to(cam, { scale: 1.12, duration: 1.4, ease: "power2.inOut" }, 7.9);
+  const fichas = [["🏢 Apartamento", 330, 560], ["🛏 2 habitaciones", 650, 720], ["📍 Cajicá", 360, 880], ["💰 Hasta $450 M", 640, 1040]]
+    .map(([tx, x, y]) => el("ficha", tx, x, y));
+  tl.to(cam, { scale: 1, duration: 0.5, ease: "expo.inOut" }, 9.85);
+  tl.to(chat, { y: 500, autoAlpha: 0, scale: 0.8, duration: 0.45, ease: "power3.in" }, 9.8);
+  tl.to([bot, anillo], { autoAlpha: 0, scale: 0.3, duration: 0.3, ease: "power2.in" }, 8.8);
+  tl.to(sello, { autoAlpha: 0, scale: 0.3, duration: 0.25, ease: "power2.in" }, 8.8);
+  const propiedad = el("grande", "propiedad", 540, 400); gsap.set(propiedad, { fontSize: 160 });
+  entra(propiedad, 9.12, { scale: 1.5 }, 0.4, "expo.out");
+  tl.to(propiedad, { top: 330, scale: 0.6, duration: 0.4, ease: "expo.inOut" }, 9.85);
+  fichas.forEach((f, i) => tl.fromTo(f, { autoAlpha: 0, y: 260, scale: 0.4, rotation: (i % 2 ? 8 : -8) },
+    { autoAlpha: 1, y: 0, scale: 1, rotation: (i % 2 ? 3 : -3), duration: 0.45, ease: "back.out(1.6)" }, 10.0 + i * 0.09));
+
+  // ---- 6 · "y registra cada oportunidad en el ARM": las fichas se juntan en una oportunidad que entra al ARM ----
+  sale(propiedad, 10.5, { y: -40 });
+  tl.to(fichas, { left: 540, top: 800, scale: 0.2, autoAlpha: 0, rotation: 0, duration: 0.4, ease: "power3.in", stagger: 0.04 }, 10.45);
+  const lead = el("lead", `<div class="ico">${WA}</div><div><b>Camilo R.</b><span style="white-space:nowrap">2 hab · Cajicá · $450 M</span></div><div class="nuevo">Nueva</div>`, 540, 800);
+  entra(lead, 10.82, { scale: 0.3 }, 0.4, "back.out(2)");
+  const opor = el("chico", "nueva oportunidad", 540, 640);
+  entra(opor, 10.86, { y: 20 }, 0.3, "power3.out");
+  const arm = el("grande", "ARM", 540, 420); gsap.set(arm, { fontSize: 300 });
+  sale(opor, 11.55, { y: -30 }, 0.2);
+  entra(arm, 11.8, { scale: 1.8 }, 0.35, "expo.out");
+  const panel = el("panel", '<div class="tit">ARM · GyG Constructora</div><div class="ok">✓ Registrada</div><div class="fila" style="top:300px"></div><div class="fila" style="top:440px"></div>', 540, 1080);
+  const ok = panel.querySelector(".ok"); gsap.set(ok, { autoAlpha: 0 });
+  tl.fromTo(panel, { autoAlpha: 0, y: 700 }, { autoAlpha: 1, y: 0, duration: 0.5, ease: "expo.out" }, 11.4);
+  tl.to(lead, { top: 1000, scale: 0.92, duration: 0.45, ease: "expo.inOut" }, 11.84);
+  tl.fromTo(ok, { autoAlpha: 0, scale: 0.4 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 12.15);
+  tl.to(cam, { scale: 1.04, duration: 1, ease: "power1.out" }, 11.7);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["escena-canales-v2"] = tl;
+});
+</script>
+</body></html>

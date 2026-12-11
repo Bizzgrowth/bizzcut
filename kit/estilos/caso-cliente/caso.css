@@ -15,9 +15,10 @@
   /* contorno oscuro apretado + sombra: se lee igual sobre la cara, una pantalla blanca o un fondo violeta */
   text-shadow: 0 0 2px rgba(30, 0, 50, .9), 0 0 4px rgba(30, 0, 50, .6), 0 2px 8px rgba(30, 0, 50, .7), 0 0 22px rgba(30, 0, 50, .35); }
 .cc-sub .clave { font: 700 100px "Tinos CC", "Times New Roman", serif; letter-spacing: .5px; margin-top: -.40em; position: relative; z-index: 1;
-  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, .55)) drop-shadow(0 3px 1.5px rgba(60, 0, 90, .65)) drop-shadow(0 0 14px rgba(176, 64, 232, .55)); }
+  /* contorno oscuro doble y apretado: el morado se separa del fondo aunque la toma sea rosada o violeta */
+  filter: drop-shadow(0 0 1.5px #2A0045) drop-shadow(0 0 1.5px #2A0045) drop-shadow(0 3px 4px rgba(30, 0, 50, .7)) drop-shadow(0 0 12px rgba(176, 64, 232, .45)); }
 /* el degradado va en cada palabra (así se puede ocultar palabra por palabra) y con aire para acentos y descendentes */
-.cc-sub .clave .p { background: linear-gradient(180deg, #E57BFF 0%, #C548F0 50%, #9A2AD6 100%); -webkit-background-clip: text; background-clip: text;
+.cc-sub .clave .p { background: linear-gradient(180deg, #F6B8FF 0%, #E07BFF 45%, #C04DF2 100%); -webkit-background-clip: text; background-clip: text;
   color: transparent; padding: .16em .04em .22em; margin: -.16em -.04em -.22em; transform-origin: 50% 60%; }
 .cc-sub .remate { font: 700 44px "Inter CC", Inter, sans-serif; color: rgba(247, 238, 255, .9); margin-top: -.18em; position: relative; z-index: 2;
   text-shadow: 0 0 2px rgba(30, 0, 50, .9), 0 0 4px rgba(30, 0, 50, .6), 0 2px 8px rgba(30, 0, 50, .7); }

@@ -38,7 +38,7 @@ def fuente(tam):
     return ImageFont.load_default()
 
 
-ZONA = {"izq": 64, "der": 940, "arriba": 270, "abajo": 1440}   # en 1080×1920, igual que CC.ZONA
+ZONA = {"izq": 64, "der": 940, "arriba": 270, "abajo": 1500}   # en 1080×1920, igual que CC.ZONA
 
 
 def zonas(img):

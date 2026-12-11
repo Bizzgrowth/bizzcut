@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<style>
+  @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
+  html, body { margin: 0; background: #000; }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  #cam, #frente { position: absolute; inset: 0; transform-origin: 540px 900px; }
+  .ab { position: absolute; left: 0; top: 0; }
+  .grande { font: 700 200px "Tinos CC", serif; white-space: nowrap; line-height: 1; padding: .12em .06em .2em;
+    background: linear-gradient(180deg, #F6B8FF 0%, #E07BFF 45%, #C04DF2 100%); -webkit-background-clip: text; background-clip: text; color: transparent;
+    filter: drop-shadow(0 0 2px #2A0045) drop-shadow(0 0 2px #2A0045) drop-shadow(0 8px 14px rgba(30,0,50,.55)); }
+  .grande.blanca { background: linear-gradient(180deg, #fff 0%, #F3E6FF 100%); -webkit-background-clip: text; background-clip: text; }
+  .chico { font: 700 58px "Inter CC", sans-serif; color: #fff; white-space: nowrap; letter-spacing: -.5px;
+    text-shadow: 0 0 2px rgba(30,0,50,.9), 0 0 4px rgba(30,0,50,.6), 0 3px 10px rgba(30,0,50,.6); }
+  .num { font: 700 380px "Tinos CC", serif; line-height: 1; color: #fff; filter: drop-shadow(0 0 2px #2A0045) drop-shadow(0 14px 24px rgba(30,0,50,.55)); }
+  .panel { width: 860px; height: 780px; border-radius: 50px; box-sizing: border-box;
+    background: linear-gradient(160deg, rgba(255,255,255,.42), rgba(255,255,255,.16)); border: 3px solid rgba(255,255,255,.7);
+    box-shadow: 0 50px 100px -30px rgba(40,6,90,.7), inset 0 2px 0 rgba(255,255,255,.8); }
+  .panel .tit { position: absolute; left: 36px; top: 30px; font: 700 38px "Inter CC", sans-serif; color: #fff; }
+  .panel .cuenta { position: absolute; right: 32px; top: 24px; border-radius: 999px; padding: 10px 22px; background: #fff; color: #2A0E4A; font: 700 30px "Inter CC", sans-serif; }
+  .colt { width: 260px; height: 54px; border-radius: 18px; background: rgba(255,255,255,.3); color: #fff; font: 700 27px "Inter CC", sans-serif;
+    display: flex; align-items: center; justify-content: center; white-space: nowrap; }
+  .card { width: 260px; height: 170px; border-radius: 26px; background: #fff; box-sizing: border-box; padding: 18px 18px; color: #2A0E4A;
+    box-shadow: 0 16px 34px -14px rgba(40,6,90,.55); font: 600 21px "Inter CC6", sans-serif; }
+  .card .n { display: flex; align-items: center; gap: 10px; font: 700 27px "Inter CC", sans-serif; }
+  .card .n i { width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex: none; }
+  .card .n i svg { width: 22px; height: 22px; }
+  .card .ap { display: inline-block; margin-top: 12px; border-radius: 10px; padding: 4px 10px; background: #EFE4FB; color: #8E3DE2; font: 700 20px "Inter CC", sans-serif; }
+  .card .ms { margin-top: 10px; color: #7d6799; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card .estado { position: absolute; left: 18px; bottom: 16px; font: 700 21px "Inter CC", sans-serif; color: #2EB872; }
+  .chat { width: 820px; border-radius: 46px; background: #fff; overflow: hidden; box-shadow: 0 50px 100px -30px rgba(40,6,90,.8);
+    font: 600 36px "Inter CC6", sans-serif; color: #2A0E4A; }
+  .chat .cab { display: flex; align-items: center; gap: 20px; padding: 24px 30px; border-bottom: 3px solid #F1E8FB; }
+  .chat .ava { width: 72px; height: 72px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; }
+  .chat .ava svg { width: 44px; height: 44px; }
+  .chat .n1 { font: 700 36px "Inter CC", sans-serif; } .chat .n2 { font: 600 24px "Inter CC6", sans-serif; color: #8a72a8; }
+  .chat .cuerpo { padding: 26px 30px 30px; display: flex; flex-direction: column; gap: 18px; }
+  .b { max-width: 640px; padding: 20px 26px; border-radius: 30px; line-height: 1.3; }
+  .b.cli { align-self: flex-start; background: #F1E8FB; border-bottom-left-radius: 10px; transform-origin: 0% 100%; }
+  .b.ag { align-self: flex-end; background: linear-gradient(160deg,#A45BF0,#8E3DE2); color: #fff; border-bottom-right-radius: 10px; transform-origin: 100% 100%; }
+  .prop { width: 760px; border-radius: 40px; background: #fff; overflow: hidden; display: flex; box-shadow: 0 40px 80px -26px rgba(40,6,90,.8); }
+  .prop .foto { width: 290px; height: 250px; flex: none; background: linear-gradient(180deg, #CDE7FF 0%, #EAF4FF 55%, #E8DCCB 55%, #D8C6AE 100%); position: relative; }
+  .prop .foto svg { position: absolute; left: 30px; top: 40px; width: 230px; }
+  .prop .tx { padding: 34px 34px; font: 600 28px "Inter CC6", sans-serif; color: #7d6799; }
+  .prop .tx b { display: block; font: 700 40px "Inter CC", sans-serif; color: #2A0E4A; margin-bottom: 10px; }
+  .prop .tx .precio { display: block; margin-top: 18px; font: 700 46px "Inter CC", sans-serif; color: #2EB872; }
+  .accion { border-radius: 999px; padding: 18px 30px; background: #2A0E4A; color: #fff; font: 700 38px "Inter CC", sans-serif; white-space: nowrap;
+    box-shadow: 0 20px 40px -16px rgba(40,6,90,.7); }
+  .hito { width: 700px; height: 118px; border-radius: 34px; background: #fff; box-sizing: border-box; padding: 0 34px; display: flex; align-items: center; gap: 24px;
+    font: 700 42px "Inter CC", sans-serif; color: #2A0E4A; box-shadow: 0 24px 50px -20px rgba(40,6,90,.7); }
+  .hito small { margin-left: auto; font: 600 30px "Inter CC6", sans-serif; color: #8a72a8; }
+  .riel { width: 8px; height: 560px; border-radius: 4px; background: rgba(255,255,255,.7); }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="../../kit/estilos/caso-cliente/caso.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="escena-crm-v2" data-width="1080" data-height="1920" data-duration="10.3">
+  <div class="cc-escena"></div>
+  <div class="cc-luz" id="luz" style="left:-500px;top:900px"></div>
+  <div id="cam"></div>
+  <div id="frente"></div>
+</div>
+<script>
+// Voz en off DJI_..._0976: "Aquí puedes ver todos tus leads, sus conversaciones, qué propiedades les interesan y en qué
+// etapa del proceso comercial están. Así, tu equipo sabe exactamente a quién contactar y cuándo hacer seguimiento."
+// La escena empieza en el segundo 30,00 del reel ("todos" cae en 0,0). Leads ficticios; propiedades y precios de la web del cliente.
+// #cam: el tablero (se acerca y se aleja). #frente: lo que se pone encima (chat, propiedad, palabras grandes), sin zoom.
+const WA = CC.ICONOS.whatsapp;
+const IG = '<svg viewBox="0 0 48 48"><rect x="6" y="6" width="36" height="36" rx="11" fill="none" stroke="#fff" stroke-width="4"/><circle cx="24" cy="24" r="8" fill="none" stroke="#fff" stroke-width="4"/><circle cx="34.5" cy="13.5" r="2.6" fill="#fff"/></svg>';
+const FIG = "linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 60%,#962FBF 80%,#4F5BD5)";
+const CASA = '<svg viewBox="0 0 230 180"><path d="M20 80 L115 12 L210 80" fill="#fff" stroke="#8E3DE2" stroke-width="8" stroke-linejoin="round"/><rect x="40" y="76" width="150" height="100" fill="#fff" stroke="#8E3DE2" stroke-width="8"/><rect x="62" y="100" width="40" height="34" rx="4" fill="#9DD0FF"/><rect x="128" y="100" width="40" height="34" rx="4" fill="#9DD0FF"/><rect x="96" y="130" width="38" height="46" rx="4" fill="#C04DF2"/></svg>';
+
+document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => document.fonts.load('600 30px "Inter CC6"')).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const cam = document.getElementById("cam"), frente = document.getElementById("frente");
+  const el = (cls, html, x, y, padre = frente) => {
+    const e = document.createElement("div"); e.className = "ab " + cls; e.innerHTML = html; padre.appendChild(e);
+    gsap.set(e, { left: x, top: y, xPercent: -50, yPercent: -50, autoAlpha: 0 }); return e;
+  };
+  const entra = (e, t, desde = {}, d = 0.35, ease = "back.out(1.8)") =>
+    tl.fromTo(e, { autoAlpha: 0, scale: 0.6, filter: "blur(10px)", ...desde }, { autoAlpha: 1, scale: 1, x: 0, y: 0, rotation: 0, filter: "blur(0px)", duration: d, ease }, t);
+  const sale = (e, t, a = {}, d = 0.25) => tl.to(e, { autoAlpha: 0, scale: 0.7, filter: "blur(8px)", duration: d, ease: "power2.in", ...a }, t);
+
+  // la zona segura va de x 64 a 940: su centro está en 502 → las dos capas se corren 38 px a la izquierda
+  gsap.set([cam, frente], { x: -38 });
+  tl.fromTo("#luz", { rotation: 10, x: 0 }, { rotation: -12, x: 160, duration: 10.3, ease: "none" }, 0);
+
+  // ---- 1 · "todos tus leads": un contador enorme ----
+  const nums = [];
+  for (let n = 1; n <= 24; n++) { const e = el("num", String(n), 540, 760); nums.push(e); }
+  nums.forEach((e, i) => { const t = 0.02 + i * 0.026; tl.set(e, { autoAlpha: 1 }, t); if (i < 23) tl.set(e, { autoAlpha: 0 }, t + 0.026); });
+  tl.fromTo(nums, { scale: 1.5 }, { scale: 1, duration: 0.6, ease: "expo.out" }, 0.0);
+  const leads = el("grande", "leads", 540, 1040); gsap.set(leads, { fontSize: 210 });
+  const todos = el("chico", "todos tus", 540, 520);
+  entra(todos, 0.0, { y: 20 }, 0.3, "power3.out");
+  entra(leads, 0.42, { scale: 1.5 }, 0.4, "expo.out");
+
+  // ---- 2 · el tablero se arma detrás; "sus conversaciones": la cámara entra a la tarjeta de Camilo ----
+  sale(todos, 0.92, { y: -40 }); sale(leads, 0.92, { y: 60 });
+  tl.to(nums[23], { autoAlpha: 0, scale: 0.3, top: 560, duration: 0.3, ease: "power3.in" }, 0.92);
+  const panel = el("panel", '<div class="tit">ARM · GyG Constructora</div><div class="cuenta">Leads: 24</div>', 540, 900, cam);
+  tl.fromTo(panel, { autoAlpha: 0, scale: 0.85, y: 80 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "expo.out" }, 0.95);
+  const CX = [270, 550, 830], CY = [800, 990, 1180];
+  const cols = ["Nuevo", "Contactado", "Visita agendada"].map((c, i) => el("colt", c, CX[i], 670, cam));
+  tl.fromTo(cols, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.25, stagger: 0.04 }, 1.0);
+  const card = (nom, red, ap, ms, c, r) => el("card", `<div class="n"><i style="background:${red === "ig" ? FIG : "#25D366"}">${red === "ig" ? IG : WA}</i>${nom}</div><div class="ap">${ap}</div><div class="ms">${ms}</div>`, CX[c], CY[r], cam);
+  const camilo = card("Camilo R.", "wa", "Apto 101 · Cajicá", "“¿Te las envío? 🏡”", 0, 0);
+  const otras = [card("Paola G.", "ig", "Apto 406 · Cajicá", "“¿Tiene parqueadero?”", 0, 1), card("Julián P.", "wa", "Apto 203 · Bogotá", "“Busco para arriendo”", 0, 2),
+    card("Andrés M.", "ig", "Apto 406 · Cajicá", "“Quiero agendar visita”", 1, 0), card("Diana C.", "wa", "Apto 101 · Cajicá", "“¿Aceptan subsidio?”", 1, 1),
+    card("Valentina S.", "wa", "Apto 502 · Bogotá", "“Visita sábado 10:00”", 2, 0)];
+  tl.fromTo([camilo, ...otras], { autoAlpha: 0, y: 60, scale: 0.8 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.3, stagger: 0.035, ease: "back.out(1.6)" }, 1.0);
+  // empujón de cámara a Camilo (270, 800): con origen (540, 900) y escala 2 → x = 502 - 540 + 2·270 = 502, y = 900 - 2·800 + 900 = 200
+  tl.to(cam, { scale: 2, x: 502 - 540 - 2 * (270 - 540), y: -2 * (800 - 900), duration: 0.5, ease: "expo.inOut" }, 1.25);
+  tl.to(cam, { filter: "blur(10px)", duration: 0.25 }, 1.55);
+  const conv = el("chico", "sus conversaciones", 540, 420);
+  entra(conv, 1.08, { y: 20 }, 0.3, "power3.out");
+  const chat = el("chat", `<div class="cab"><div class="ava">${WA}</div><div><div class="n1">Camilo R.</div><div class="n2">WhatsApp · atendido por el agente IA</div></div></div>
+    <div class="cuerpo"><div class="b cli">Hola 👋 busco apartamento de 2 habitaciones en Cajicá, hasta 450 millones</div><div class="b ag">¡Hola Camilo! Tengo 3 opciones para ti 🏡</div></div>`, 540, 860);
+  const [b1, b2] = chat.querySelectorAll(".b"); gsap.set([b1, b2], { autoAlpha: 0 });
+  tl.fromTo(chat, { autoAlpha: 0, scale: 0.5, y: 60 }, { autoAlpha: 1, scale: 1, y: 0, duration: 0.4, ease: "back.out(1.5)" }, 1.45);
+  tl.fromTo(b1, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.6);
+  tl.fromTo(b2, { autoAlpha: 0, scale: 0.6 }, { autoAlpha: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 1.85);
+
+  // ---- 3 · "qué propiedades les interesan": la propiedad sale del chat, grande ----
+  sale(conv, 2.0, { y: -40 });
+  const props = el("grande", "propiedades", 540, 400); gsap.set(props, { fontSize: 150 });
+  entra(props, 2.08, { scale: 1.5 }, 0.4, "expo.out");
+  tl.to(chat, { top: 700, scale: 0.86, duration: 0.45, ease: "expo.inOut" }, 2.1);
+  const prop = el("prop", `<div class="foto">${CASA}</div><div class="tx"><b>Apartamento 101</b>Cajicá · 2 habitaciones<span class="precio">$302.353.400</span></div>`, 540, 1130);
+  tl.fromTo(prop, { autoAlpha: 0, y: 420, rotation: 6 }, { autoAlpha: 1, y: 0, rotation: -2, duration: 0.5, ease: "back.out(1.4)" }, 2.25);
+  const interesa = el("chico", "les interesan", 540, 1340);
+  entra(interesa, 2.6, { y: 20 }, 0.3, "power3.out");
+
+  // ---- 4 · "en qué etapa del proceso comercial están": vuelve el tablero y Camilo avanza de columna ----
+  sale(props, 3.3, { y: -40 }); sale(interesa, 3.3);
+  tl.to([chat, prop], { autoAlpha: 0, scale: 0.6, y: 200, duration: 0.3, ease: "power2.in" }, 3.3);
+  tl.to(cam, { scale: 1, x: -38, y: 0, filter: "blur(0px)", duration: 0.55, ease: "expo.inOut" }, 3.3);
+  const etapa = el("grande", "etapa", 540, 400); gsap.set(etapa, { fontSize: 200 });
+  entra(etapa, 3.76, { scale: 1.6 }, 0.4, "expo.out");
+  [3.62, 4.12, 4.56].forEach((t, i) => {
+    tl.to(cols[i], { backgroundColor: "#ffffff", color: "#8E3DE2", scale: 1.08, duration: 0.15 }, t);
+    if (i < 2) tl.to(cols[i], { backgroundColor: "rgba(255,255,255,.3)", color: "#ffffff", scale: 1, duration: 0.2 }, [4.12, 4.56][i]);
+  });
+  tl.to(camilo, { left: CX[1], top: CY[2], scale: 1.1, duration: 0.4, ease: "expo.inOut" }, 4.15);
+  tl.to(camilo, { left: CX[2], top: CY[1], scale: 1.1, duration: 0.4, ease: "expo.inOut" }, 4.6);
+  tl.to(camilo, { scale: 1, duration: 0.2 }, 5.05);
+  const est = document.createElement("div"); est.className = "estado"; est.textContent = "✓ Visita sáb 11:00"; camilo.appendChild(est);
+  const ms0 = camilo.querySelector(".ms");
+  tl.set(ms0, { autoAlpha: 0 }, 4.98); tl.fromTo(est, { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, duration: 0.25 }, 4.98);
+  gsap.set(est, { autoAlpha: 0 });
+  tl.to(etapa, { top: 330, scale: 0.55, duration: 0.4, ease: "expo.inOut" }, 4.3);
+  const proceso = el("chico", "del proceso comercial", 540, 420);
+  entra(proceso, 4.5, { y: 20 }, 0.3, "power3.out");
+
+  // ---- 5 · "tu equipo sabe exactamente a quién contactar": el tablero se aparta y sale la acción ----
+  sale(etapa, 5.7); sale(proceso, 5.7);
+  tl.to(cam, { scale: 0.8, y: 260, autoAlpha: 0.35, filter: "blur(6px)", duration: 0.6, ease: "expo.inOut" }, 5.8);
+  const equipo = el("chico", "tu equipo sabe exactamente", 540, 420);
+  entra(equipo, 6.36, { y: 20 }, 0.3, "power3.out");
+  const quien = el("grande", "¿a quién?", 540, 640); gsap.set(quien, { fontSize: 190 });
+  entra(quien, 7.6, { scale: 1.6 }, 0.4, "expo.out");
+  const llamar = [["Paola G.", "📞 Llamar hoy 4 p. m.", 860], ["Andrés M.", "📞 Llamar hoy 5 p. m.", 1060]].map(([n, a, y]) =>
+    el("hito", `${n}<small>${a}</small>`, 540, y));
+  llamar.forEach((h, i) => entra(h, 7.9 + i * 0.12, { x: i ? 300 : -300 }, 0.4, "back.out(1.5)"));
+
+  // ---- 6 · "y cuándo hacer seguimiento": la palabra cambia y aparecen los recordatorios en una línea de tiempo ----
+  sale(quien, 8.5, { y: -60 }); sale(equipo, 8.5, { y: -30 });
+  llamar.forEach((h) => tl.to(h, { autoAlpha: 0, x: -200, duration: 0.3, ease: "power2.in" }, 8.5));
+  const cuando = el("grande", "¿cuándo?", 540, 420); gsap.set(cuando, { fontSize: 190 });
+  entra(cuando, 8.88, { scale: 1.6 }, 0.4, "expo.out");
+  const riel = el("riel", "", 230, 1010);
+  tl.fromTo(riel, { autoAlpha: 1, scaleY: 0, transformOrigin: "50% 0%" }, { scaleY: 1, duration: 0.6, ease: "power2.out" }, 9.0);
+  const hitos = [["🔔 Hoy", "4:00 p. m.", 820], ["🔔 Mañana", "10:00 a. m.", 1010], ["🔔 Viernes", "Seguimiento", 1200]].map(([a, b, y]) => el("hito", `${a}<small>${b}</small>`, 580, y));
+  hitos.forEach((h, i) => entra(h, 9.2 + i * 0.14, { x: 260 }, 0.4, "back.out(1.5)"));
+  const seg = el("chico", "hacer seguimiento", 540, 560);
+  entra(seg, 9.4, { y: 20 }, 0.3, "power3.out");
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["escena-crm-v2"] = tl;
+});
+</script>
+</body></html>

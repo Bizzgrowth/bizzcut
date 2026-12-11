@@ -20,7 +20,7 @@
       ],
       "cubrir": [
         {
-          "video": "salida/escena_canales.mp4"
+          "video": "salida/escena_canales_v2.mp4"
         }
       ]
     },
@@ -33,7 +33,7 @@
           "dur": 1.3
         },
         {
-          "video": "salida/escena_crm.mp4"
+          "video": "salida/escena_crm_v2.mp4"
         }
       ]
     },
@@ -120,6 +120,6 @@
     "lufs": -14,
     "pico": -1.5
   },
-  "salida": "salida/v3.mp4",
+  "salida": "salida/v5.mp4",
   "capa": "salida/capa_subs.mov"
 }

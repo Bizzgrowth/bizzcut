@@ -107,7 +107,7 @@ document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 1
   });
   // estado del agente
   const pill = mk("pill", "");
-  const est = [["en línea", "#3BE07A"], ["respondiendo…", "#C9A0FF"], ["identificando…", "#8CF5FF"], ["registrando en el CRM…", "#C9A0FF"], ["✓ oportunidad registrada", "#3BE07A"]]
+  const est = [["en línea", "#3BE07A"], ["respondiendo…", "#C9A0FF"], ["identificando…", "#8CF5FF"], ["registrando en el ARM…", "#C9A0FF"], ["✓ oportunidad registrada", "#3BE07A"]]
     .map(([t, c]) => { const e = mk("", `<i style="background:${c};box-shadow:0 0 10px ${c}"></i>Agente IA · ${t}`, pill); tl.set(e, { autoAlpha: 0 }, 0); return e; });
   const estado = (i, t) => { est.forEach((e, j) => tl.set(e, { autoAlpha: j === i ? 1 : 0 }, t)); tl.fromTo(pill, { scale: 0.94 }, { scale: 1, duration: 0.2, ease: "back.out(2)" }, t); };
   tl.set(pill, { autoAlpha: 0 }, 0);
@@ -146,7 +146,7 @@ document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 1
 
   // ---- "y registra cada oportunidad en el CRM": los datos se vuelven una ficha que entra al CRM ----
   estado(3, 10.1);
-  const crm = mk("crm", `<div class="tit">CRM · GyG Constructora</div><div class="col">NUEVAS OPORTUNIDADES</div><div class="ok">✓ Registrada</div>`);
+  const crm = mk("crm", `<div class="tit">ARM · GyG Constructora</div><div class="col">NUEVAS OPORTUNIDADES</div><div class="ok">✓ Registrada</div>`);
   tl.set(crm, { autoAlpha: 0 }, 0);
   tl.fromTo(crm, { autoAlpha: 0, y: 50, scale: 0.94 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "power3.out" }, 10.1);
   tl.to(tags, { y: -260, scale: 0.8, autoAlpha: 0, duration: 0.4, ease: "power3.in" }, 10.15);
@@ -171,7 +171,7 @@ document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 1
     S(3.8, 5.4, [["relleno", [["a", 3.8], ["un", 4.2]]], ["clave", [["agente", 4.4]]], ["remate", [["de", 4.7], ["inteligencia", 4.8], ["artificial", 5.1]]]]),
     S(5.4, 7.4, [["relleno", [["que", 5.4], ["atiende", 5.7], ["a", 6.0], ["los", 6.2], ["clientes", 6.2]]], ["clave", [["24/7", 6.6]]]]),
     S(7.4, 10.0, [["relleno", [["e", 7.4], ["identifica", 8.0], ["qué", 8.6], ["tipo", 8.8], ["de", 9.0]]], ["clave", [["propiedad", 9.1]]], ["remate", [["buscan", 9.6]]]]),
-    S(10.0, 12.7, [["relleno", [["y", 10.0], ["registra", 10.1], ["cada", 10.5]]], ["clave", [["oportunidad", 10.9]]], ["remate", [["en", 11.4], ["el", 11.7], ["CRM", 11.9]]]]),
+    S(10.0, 12.7, [["relleno", [["y", 10.0], ["registra", 10.1], ["cada", 10.5]]], ["clave", [["oportunidad", 10.9]]], ["remate", [["en", 11.4], ["el", 11.7], ["ARM", 11.9]]]]),
   ]);
   window.__timelines = window.__timelines || {};
   window.__timelines["escena-canales"] = tl;
