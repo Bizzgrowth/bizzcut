@@ -5,6 +5,8 @@
   @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
   html, body { margin: 0; background: #000; }
   #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  /* todo el gráfico, encogido dentro de la zona segura de Reels/TikTok (CC.ZONA); los subtítulos van aparte, arriba */
+  #contenido { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 975px; transform: translate(-38px,-5px) scale(.80); }
   .canal { position: absolute; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 44px; display: flex; align-items: center; justify-content: center;
     box-shadow: 0 22px 40px -14px rgba(40,6,90,.6), inset 0 0 0 4px rgba(255,255,255,.45); z-index: 4; }
   .canal svg { width: 96px; height: 96px; }
@@ -53,6 +55,7 @@
 <div id="raiz" data-composition-id="escena-canales" data-width="1080" data-height="1920" data-duration="12.7">
   <div class="cc-escena"></div>
   <div class="cc-luz" id="luz" style="left:380px;top:-300px"></div>
+  <div id="contenido"></div>
 </div>
 <script>
 // Tramo de voz en off DJI_..._0967 ("Primero, conectamos los canales…"). La escena empieza con la toma (segundo 0,0 de la toma),
@@ -64,7 +67,8 @@ const FWA = "#25D366", FIG = "linear-gradient(45deg,#FEDA75,#FA7E1E 30%,#D62976 
 document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => document.fonts.load('600 30px "Inter CC6"')).then(() => {
   const tl = gsap.timeline({ paused: true });
   const raiz = document.getElementById("raiz");
-  const mk = (cls, html, padre = raiz) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; padre.appendChild(e); return e; };
+  const cont = document.getElementById("contenido");
+  const mk = (cls, html, padre = cont) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; padre.appendChild(e); return e; };
   tl.fromTo("#luz", { rotation: -10, x: 0 }, { rotation: 10, x: -90, duration: 12.7, ease: "none" }, 0);
 
   // ---- "Primero, conectamos los canales… como WhatsApp e Instagram" ----
@@ -82,10 +86,10 @@ document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 1
 
   // ---- "a un agente de inteligencia artificial": aparece el agente y los canales se conectan a él ----
   const tA = 4.4;
-  const ag = CC.insignia(tl, raiz, { icono: "robot", x: AG.x / 1080, y: AG.y / 1920, t: tA - 0.1, tam: 210 });
+  const ag = CC.insignia(tl, cont, { icono: "robot", x: AG.x / 1080, y: AG.y / 1920, t: tA - 0.1, tam: 210 });
   ag.style.zIndex = 5;
   const lin = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  lin.setAttribute("viewBox", "0 0 1080 1920"); lin.setAttribute("class", "lineas"); raiz.appendChild(lin);
+  lin.setAttribute("viewBox", "0 0 1080 1920"); lin.setAttribute("class", "lineas"); cont.appendChild(lin);
   canales.forEach(({ x, y }, i) => {
     const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
     p.setAttribute("d", `M${x} ${y + 60} Q ${(x + AG.x) / 2} ${AG.y - 20} ${AG.x + (x < 540 ? -100 : 100)} ${AG.y}`);

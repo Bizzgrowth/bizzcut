@@ -120,5 +120,6 @@
     "lufs": -14,
     "pico": -1.5
   },
-  "salida": "salida/v2.mp4"
+  "salida": "salida/v3.mp4",
+  "capa": "salida/capa_subs.mov"
 }

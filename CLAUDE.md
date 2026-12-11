@@ -21,6 +21,7 @@ Lo normal: decenas de tomas, repeticiones, arranques falsos y silencios. Al prin
 ## Reglas que no se rompen
 - **Corte seco por defecto.** Los saltos dentro del mismo plano se tapan con punch-in, que es automático. Destellos: 1 o 2 por reel como máximo.
 - **El audio del B-roll no se usa nunca.**
+- **Zona segura de Reels/TikTok:** nada importante por encima de 250 px, por debajo de 1440 px ni a la derecha de 940 px. Los subtítulos se ajustan solos (`CC.ZONA`); las escenas y las insignias, no. Se revisa con `revisar.py --zonas`.
 - **Solo tomas en crudo.** Nunca uses como base un video ya editado, porque sus subtítulos quemados quedarían duplicados con los nuestros. Nunca tapes ni borres textos quemados con desenfoques, parches o rellenos. Si solo hay un video editado, avisa y pide las tomas originales.
 - **Datos reales del caso.** Nombres, mensajes, horas, canales y cifras salen del cliente. Si faltan, se preguntan; no se inventan.
 - **Nada oscuro por defecto.** Las paletas oscuras ya fueron rechazadas: fondos claros o de color vivo, como el violeta del estilo caso-cliente.

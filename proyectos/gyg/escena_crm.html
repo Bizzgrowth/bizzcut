@@ -5,6 +5,8 @@
   @font-face { font-family: "Inter CC6"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
   html, body { margin: 0; background: #000; }
   #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+  /* todo el gráfico, encogido dentro de la zona segura de Reels/TikTok (CC.ZONA); los subtítulos van aparte, arriba */
+  #contenido { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; transform: translate(-38px,-10px) scale(.876); }
   .panel { position: absolute; left: 40px; top: 500px; width: 1000px; height: 920px; border-radius: 44px; box-sizing: border-box;
     background: linear-gradient(160deg, rgba(255,255,255,.34), rgba(255,255,255,.14)); border: 2px solid rgba(255,255,255,.6);
     box-shadow: 0 40px 90px -30px rgba(40,6,90,.6), inset 0 1px 0 rgba(255,255,255,.7); }
@@ -46,6 +48,7 @@
 <div id="raiz" data-composition-id="escena-crm" data-width="1080" data-height="1920" data-duration="10.3">
   <div class="cc-escena"></div>
   <div class="cc-luz" id="luz" style="left:-200px;top:-420px"></div>
+  <div id="contenido"></div>
 </div>
 <script>
 // Voz en off DJI_..._0976 ("…todos tus leads, sus conversaciones…"). La escena entra a los 2,75 s de esa toma (antes se ve a
@@ -68,7 +71,8 @@ const LEADS = [
 document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => document.fonts.load('600 30px "Inter CC6"')).then(() => {
   const tl = gsap.timeline({ paused: true });
   const raiz = document.getElementById("raiz");
-  const mk = (cls, html, padre = raiz) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; padre.appendChild(e); return e; };
+  const cont = document.getElementById("contenido");
+  const mk = (cls, html, padre = cont) => { const e = document.createElement("div"); e.className = cls; e.innerHTML = html; padre.appendChild(e); return e; };
   tl.fromTo("#luz", { rotation: 0, x: 0 }, { rotation: 14, x: 80, duration: 10.3, ease: "none" }, 0);
 
   // ---- el tablero del CRM y "todos tus leads" ----

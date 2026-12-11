@@ -7,6 +7,7 @@
 //             insignia: { icono: "diente"|"colombia"|"<svg…>"|emoji, t, burbuja } }
 //   modo: "aparecer" (sobre cámara: cada palabra entra cuando se dice) o "tenue" (gráficos: se ven al 35 % hasta su tiempo).
 //   La clave entra con pop + desenfoque.
+//   Zona segura: cada bloque se ajusta solo para no quedar debajo de la interfaz de Reels/TikTok (ver CC.ZONA).
 (function () {
   const ICONOS = {
     whatsapp: '<svg viewBox="0 0 48 48"><path d="M24 5a19 19 0 0 0-16.3 28.8L5 43l9.5-2.5A19 19 0 1 0 24 5z" fill="none" stroke="#fff" stroke-width="3.6"/><path d="M16.6 14.6c1-1 2.7-1 3.3.4l1.7 3.8c.3.8 0 1.7-.6 2.3l-1.3 1.3c1.5 2.9 3.8 5.2 6.7 6.7l1.3-1.3c.6-.6 1.5-.9 2.3-.6l3.8 1.7c1.4.6 1.4 2.3.4 3.3-2.1 2.1-5.2 2.7-8.8.8-4.2-2.3-7.6-5.7-9.8-9.8-1.9-3.6-1.3-6.7.8-8.8z" fill="#fff"/></svg>',
@@ -43,6 +44,7 @@
       const w = c.getBoundingClientRect().width;
       c.style.fontSize = Math.max(92, Math.min(210, (100 * (b.ancho ?? 0.52) * W) / w)) + "px";
     });
+    zonaSegura(el, cont);
     // animación
     tl.set(el, { autoAlpha: 0 }, 0);
     tl.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, b.t0);
@@ -77,6 +79,29 @@
     return el;
   }
 
+  // Zona segura de Reels / TikTok / Shorts en un cuadro de 1080×1920. Fuera de aquí la tapan:
+  //   arriba (0–250): encabezado "Reels", cámara, pestañas · abajo (1440–1920): usuario, descripción, música
+  //   derecha (940–1080): me gusta, comentarios, compartir, audio · izquierda: 64 px de margen
+  const ZONA = { izq: 64, der: 940, arriba: 250, abajo: 1440 };
+
+  /** Si el subtítulo se sale de la zona segura, primero se achica (si es más ancho que la zona) y después se mueve
+   *  hacia adentro. Se mide con todas las palabras puestas, antes de animar. */
+  function zonaSegura(el, cont) {
+    const k = cont.clientWidth / 1080, Z = { izq: ZONA.izq * k, der: ZONA.der * k, arriba: ZONA.arriba * k, abajo: ZONA.abajo * k };
+    const caja = () => { const r = el.getBoundingClientRect(), c = cont.getBoundingClientRect();
+      return { l: r.left - c.left, r: r.right - c.left, t: r.top - c.top, b: r.bottom - c.top, w: r.width, h: r.height }; };
+    let r = caja();
+    const f = Math.min((Z.der - Z.izq) / r.w, (Z.abajo - Z.arriba) / r.h, 1);
+    if (f < 1) {
+      el.querySelectorAll(".l").forEach((ln) => { ln.style.fontSize = parseFloat(getComputedStyle(ln).fontSize) * f * 0.98 + "px"; });
+      r = caja();
+    }
+    const dx = r.l < Z.izq ? Z.izq - r.l : (r.r > Z.der ? Z.der - r.r : 0);
+    const dy = r.t < Z.arriba ? Z.arriba - r.t : (r.b > Z.abajo ? Z.abajo - r.b : 0);
+    if (dx || dy) { el.style.left = parseFloat(el.style.left) + dx + "px"; el.style.top = parseFloat(el.style.top) + dy + "px"; }
+    el.dataset.zona = f < 1 || dx || dy ? `ajustado (×${f.toFixed(2)}, ${Math.round(dx)}, ${Math.round(dy)})` : "ok";
+  }
+
   function subtitulos(tl, cont, bloques) { return bloques.map((b) => bloque(tl, cont, b)); }
 
   /** Insignia suelta (para escenas): aparece con pop en t y se va en t1. */
@@ -92,5 +117,5 @@
     return ins;
   }
 
-  window.CC = { subtitulos, insignia, ICONOS };
+  window.CC = { subtitulos, insignia, ICONOS, ZONA };
 })();

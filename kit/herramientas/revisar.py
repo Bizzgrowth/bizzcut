@@ -5,6 +5,10 @@ Uso (desde la raíz del repo, con el entorno activado):
     python kit/herramientas/revisar.py salida/final.mp4 --cada 1              # más denso
     python kit/herramientas/revisar.py salida/final.mp4 --uniones 24,37.1     # fotograma por fotograma alrededor de cada corte
     python kit/herramientas/revisar.py salida/final.mp4 --en 3.2,10.5 --grande # fotogramas sueltos a tamaño completo
+    python kit/herramientas/revisar.py salida/final.mp4 --zonas               # + la interfaz de Reels/TikTok marcada en rojo
+
+--zonas pinta en rojo lo que tapa la interfaz de las redes (arriba, abajo y la columna de botones a la derecha): ningún
+subtítulo ni dato importante puede quedar ahí. Son las mismas medidas que CC.ZONA en kit/estilos/caso-cliente/caso.js.
 
 Deja las imágenes junto al video, en <video>_revision/ (hoja.jpg, union_24.0.jpg, f_3.2.png…).
 Cada miniatura lleva su tiempo escrito encima.
@@ -17,12 +21,13 @@ import subprocess
 from PIL import Image, ImageDraw, ImageFont
 
 
-def fotograma(video, t, ancho):
+def fotograma(video, t, ancho, con_zonas=False):
     r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-ss", f"{t:.3f}", "-i", str(video), "-frames:v", "1",
                         "-vf", f"scale={ancho}:-2", "-f", "image2pipe", "-c:v", "png", "-"], capture_output=True)
     if not r.stdout:
         return None
-    return Image.open(io.BytesIO(r.stdout)).convert("RGB")
+    im = Image.open(io.BytesIO(r.stdout)).convert("RGB")
+    return zonas(im) if con_zonas else im
 
 
 def fuente(tam):
@@ -31,6 +36,22 @@ def fuente(tam):
         if pathlib.Path(f).exists():
             return ImageFont.truetype(f, tam)
     return ImageFont.load_default()
+
+
+ZONA = {"izq": 64, "der": 940, "arriba": 250, "abajo": 1440}   # en 1080×1920, igual que CC.ZONA
+
+
+def zonas(img):
+    """Marca en rojo translúcido lo que tapa la interfaz de Reels/TikTok/Shorts."""
+    k = img.width / 1080
+    capa = Image.new("RGBA", img.size, (0, 0, 0, 0))
+    d = ImageDraw.Draw(capa)
+    rojo = (255, 40, 60, 90)
+    d.rectangle((0, 0, img.width, ZONA["arriba"] * k), fill=rojo)
+    d.rectangle((0, ZONA["abajo"] * k, img.width, img.height), fill=rojo)
+    d.rectangle((ZONA["der"] * k, ZONA["arriba"] * k, img.width, ZONA["abajo"] * k), fill=rojo)
+    d.rectangle((0, ZONA["arriba"] * k, ZONA["izq"] * k, ZONA["abajo"] * k), fill=rojo)
+    return Image.alpha_composite(img.convert("RGBA"), capa).convert("RGB")
 
 
 def rotular(img, texto):
@@ -60,6 +81,7 @@ def main():
     ap.add_argument("--uniones", help="tiempos de corte, separados por comas")
     ap.add_argument("--en", help="tiempos sueltos, separados por comas")
     ap.add_argument("--grande", action="store_true", help="con --en: a tamaño completo")
+    ap.add_argument("--zonas", action="store_true", help="marca en rojo la interfaz de Reels/TikTok (zona no segura)")
     a = ap.parse_args()
     v = pathlib.Path(a.video)
     dest = v.with_name(v.stem + "_revision")
@@ -68,7 +90,7 @@ def main():
                                capture_output=True, text=True).stdout)
     if a.en:
         for t in [float(x) for x in a.en.split(",")]:
-            im = fotograma(v, t, 1080 if a.grande else 540)
+            im = fotograma(v, t, 1080 if a.grande else 540, a.zonas)
             if im:
                 im.save(dest / f"f_{t}.png")
                 print(f"  → {dest / f'f_{t}.png'}")
@@ -76,13 +98,13 @@ def main():
     if a.uniones:
         for c in [float(x) for x in a.uniones.split(",")]:
             ts = [c + k / 30 for k in range(-6, 12)]   # de 0,2 s antes a 0,4 s después, cuadro por cuadro
-            hoja([rotular(i, f"{t:.2f}") for t in ts if (i := fotograma(v, t, 180))], 9, dest / f"union_{c}.jpg")
+            hoja([rotular(i, f"{t:.2f}") for t in ts if (i := fotograma(v, t, 180, a.zonas))], 9, dest / f"union_{c}.jpg")
         return
     ts, t = [], 0.0
     while t < dur - 0.05:
         ts.append(t)
         t += a.cada
-    hoja([rotular(i, f"{t:.1f}s") for t in ts if (i := fotograma(v, t, 240))], 8, dest / "hoja.jpg")
+    hoja([rotular(i, f"{t:.1f}s") for t in ts if (i := fotograma(v, t, 240, a.zonas))], 8, dest / ("hoja_zonas.jpg" if a.zonas else "hoja.jpg"))
 
 
 if __name__ == "__main__":

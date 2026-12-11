@@ -6,18 +6,75 @@
 <script src="../../kit/estilos/caso-cliente/caso.js"></script>
 </head><body>
 <!-- data-duration = duración EXACTA del reel cortado (la imprime armar.py --solo-corte) -->
-<div id="raiz" data-composition-id="capa-subs" data-width="1080" data-height="1920" data-duration="60"></div>
+<div id="raiz" data-composition-id="capa-subs" data-width="1080" data-height="1920" data-duration="97.7"></div>
 <script>
 // Subtítulos de las partes de cámara y B-roll. Las escenas de gráficos traen los suyos (franja de arriba).
 // Tiempos en segundos DEL REEL CORTADO, sacados de palabras.json (transcribir.py). Guía: docs/02-subtitulos.md
 const R = (n, ws) => ({ nivel: n, palabras: ws });                // nivel: "relleno" | "clave" | "remate"
 const B = (t0, t1, lineas, extra = {}) => ({ t0, t1, lineas, ...extra });
 const INVITADO = { invitado: true };                              // cuando habla el cliente: primera línea en verde lima
+const Y = 0.64;   // centro del subtítulo: queda dentro de la zona segura (CC.ZONA) con margen; caso.js corrige si algo se sale
 const BLOQUES = [
-  // Pega aquí el contenido de bloques_borrador.js y corrígelo. Ejemplo:
-  B(0.00, 1.30, [R("relleno", [["Acompáñame", 0.0], ["a", 0.64]]), R("clave", [["automatizar", 0.78]])]),
-  B(1.30, 2.18, [R("relleno", [["un", 1.30]]), R("clave", [["consultorio", 1.62]])], { insignia: { icono: "diente", t: 1.66 } }),
-];
+  // ---- gancho (cámara) ----
+  B(0.00, 1.60, [R("relleno", [["Uno", 0.0], ["de", 0.22], ["los", 0.30], ["mayores", 0.40]]), R("clave", [["problemas", 0.66]]), R("remate", [["que", 1.02], ["hemos", 1.20], ["visto", 1.34]])]),
+  B(1.60, 2.40, [R("relleno", [["en", 1.60], ["las", 1.70]]), R("clave", [["inmobiliarias", 1.82]])]),
+  B(2.40, 3.56, [R("relleno", [["es", 2.40], ["que", 2.60], ["reciben", 2.72]]), R("clave", [["leads", 3.14]]), R("remate", [["por", 3.34]])]),
+  B(3.56, 4.64, [R("clave", [["WhatsApp", 3.56]]), R("remate", [["e", 3.90], ["Instagram", 4.24]])], { insignia: { icono: "whatsapp", t: 3.62, burbuja: "+99", y: 0.47 } }),
+  B(4.64, 5.56, [R("relleno", [["y", 4.64], ["no", 4.84], ["tienen", 4.96], ["un", 5.16]]), R("clave", [["lugar", 5.32]])]),
+  B(5.56, 7.34, [R("relleno", [["donde", 5.56], ["almacenar", 5.76], ["esas", 6.24]]), R("clave", [["conversaciones", 6.70]])]),
+  B(7.34, 9.54, [R("relleno", [["y", 7.34], ["poderles", 7.60], ["hacer", 7.96], ["un", 8.14]]), R("clave", [["seguimiento", 8.28]]), R("remate", [["correspondiente", 8.68]])]),
+  B(9.54, 10.60, [R("relleno", [["Y", 9.54], ["para", 9.64], ["eso", 9.86]]), R("clave", [["creamos", 10.12]])]),
+  B(10.60, 11.98, [R("relleno", [["un", 10.60]]), R("clave", [["CRM", 10.86]])]),
+  B(11.98, 13.46, [R("relleno", [["un", 11.98], ["gestor", 12.34], ["de", 12.78]]), R("clave", [["relaciones", 12.92]])]),
+  B(13.46, 14.44, [R("clave", [["agéntico", 13.46]])]),
+  B(14.44, 15.95, [R("relleno", [["Ven", 14.44], ["y", 14.60], ["te", 14.72]]), R("clave", [["muestro", 14.78]])]),
+  // 16,00–28,70: escena de canales (trae sus subtítulos)
+  B(28.80, 30.00, [R("relleno", [["Aquí", 28.80], ["puedes", 29.36]]), R("clave", [["ver", 29.76]])]),
+  // 30,00–40,27: escena del CRM (trae sus subtítulos)
+  B(40.30, 41.70, [R("relleno", [["Pero,", 40.30], ["¿de", 40.88], ["dónde", 41.08]]), R("clave", [["obtiene", 41.30]])]),
+  B(41.70, 42.44, [R("relleno", [["la", 41.72]]), R("clave", [["gente", 41.86]]), R("remate", [["toda", 42.08], ["esta", 42.30]])]),
+  B(42.44, 44.32, [R("relleno", [["información", 42.44], ["de", 42.80], ["las", 43.04]]), R("clave", [["propiedades?", 43.16]])]),
+  // ---- catálogo (B-roll de la web) ----
+  B(44.32, 45.92, [R("relleno", [["Creamos", 44.32], ["un", 44.84], ["cerebro", 45.02]]), R("clave", [["inmobiliario", 45.34]])]),
+  B(45.92, 47.16, [R("relleno", [["que", 45.92], ["funciona", 46.06], ["como", 46.44]]), R("clave", [["catálogo", 46.70]])]),
+  B(47.16, 48.60, [R("relleno", [["digital", 47.16], ["y", 47.56]]), R("clave", [["website", 47.84]])]),
+  B(48.60, 50.78, [R("relleno", [["donde", 48.60], ["están", 49.02], ["todos", 49.28], ["los", 49.60]]), R("clave", [["listings", 49.82]]), R("remate", [["activos", 50.20]])]),
+  B(50.78, 52.86, [R("relleno", [["sus", 50.78]]), R("clave", [["fotografías", 50.88]]), R("remate", [["precios", 51.86], ["y", 52.22], ["características", 52.38]])]),
+  B(52.86, 56.02, [R("relleno", [["Así,", 52.86], ["cuando", 53.84], ["el", 53.98]]), R("clave", [["cliente", 54.16]]), R("remate", [["pregunta", 54.52], ["por", 54.86], ["una", 55.06], ["propiedad", 55.20]])]),
+  B(56.02, 57.28, [R("relleno", [["el", 56.02]]), R("clave", [["agente", 56.12]]), R("remate", [["de", 56.44], ["inteligencia", 56.58], ["artificial", 56.90]])]),
+  B(57.28, 59.20, [R("relleno", [["consulta", 57.28], ["la", 58.04], ["información", 58.14]]), R("clave", [["actualizada", 58.54]])]),
+  B(59.20, 62.04, [R("relleno", [["y", 59.20], ["puede", 59.62], ["recomendarle", 59.88], ["las", 60.50]]), R("clave", [["opciones", 60.72]]), R("remate", [["disponibles", 61.10]])]),
+  // ---- empleado IA (cámara) ----
+  B(62.04, 63.36, [R("relleno", [["Finalmente,", 62.04], ["tendría", 62.68], ["un", 62.92]]), R("clave", [["empleado", 63.06]])]),
+  B(63.36, 64.20, [R("relleno", [["de", 63.36]]), R("clave", [["inteligencia", 63.44]]), R("remate", [["artificial", 63.80]])]),
+  B(64.20, 65.54, [R("relleno", [["al", 64.20], ["cual", 64.54], ["pueda", 64.72]]), R("clave", [["pedirle", 65.00]])]),
+  B(65.54, 67.68, [R("relleno", [["prácticamente", 65.54], ["cualquier", 66.02]]), R("clave", [["tarea", 66.46]]), R("remate", [["de", 66.80], ["mi", 66.94], ["operación", 67.04]])]),
+  B(67.68, 68.78, [R("relleno", [["Ven", 67.68], ["y", 67.84], ["te", 67.92]]), R("clave", [["muestro", 67.96]])]),
+  // ---- empleado IA (B-roll del celular) ----
+  B(68.78, 70.16, [R("relleno", [["Aquí", 68.78], ["tengo", 69.08], ["a", 69.32], ["mi", 69.46]]), R("clave", [["empleado", 69.48]]), R("remate", [["IA", 69.82]])]),
+  B(70.16, 71.12, [R("relleno", [["y", 70.16], ["puedo", 70.36]]), R("clave", [["preguntarle", 70.56]])]),
+  B(71.12, 72.52, [R("relleno", [["cómo", 71.12], ["va", 71.40], ["mi", 71.54]]), R("clave", [["negocio", 71.66]])]),
+  B(72.52, 73.48, [R("relleno", [["puedo", 72.52], ["obtener", 72.78]]), R("clave", [["información", 73.14]])]),
+  B(73.48, 74.42, [R("relleno", [["en", 73.48]]), R("clave", [["tiempo", 73.68]]), R("remate", [["real", 73.88]])]),
+  B(74.42, 75.46, [R("relleno", [["cuántos", 74.42]]), R("clave", [["leads", 74.68]]), R("remate", [["llegaron", 74.82]])]),
+  B(75.46, 76.48, [R("relleno", [["cuántas", 75.46]]), R("clave", [["citas", 75.70]]), R("remate", [["tuvimos", 75.96]])]),
+  B(76.48, 77.52, [R("relleno", [["o", 76.48], ["qué", 76.92]]), R("clave", [["propiedades", 77.02]])]),
+  B(77.52, 79.16, [R("relleno", [["necesitamos", 77.52], ["hacerle", 78.10]]), R("clave", [["seguimiento", 78.48]])]),
+  B(79.16, 80.76, [R("relleno", [["Pero", 79.16], ["también", 79.32], ["puedo", 79.70]]), R("clave", [["delegarle", 80.00]]), R("remate", [["tareas", 80.44]])]),
+  B(80.76, 83.00, [R("relleno", [["como", 80.76], ["actualizar", 80.94], ["la", 81.34]]), R("clave", [["información", 81.46]]), R("remate", [["de", 81.78], ["una", 81.98], ["propiedad", 82.08]])]),
+  B(83.00, 84.32, [R("relleno", [["editar", 83.00]]), R("clave", [["fotografías", 83.36]])]),
+  B(84.32, 85.36, [R("relleno", [["modificar", 84.32], ["los", 84.74]]), R("clave", [["listings", 84.96]])]),
+  B(85.36, 87.78, [R("relleno", [["o", 85.36], ["gestionar", 85.88], ["información", 86.44], ["del", 86.88]]), R("clave", [["inventario", 87.12]])]),
+  // ---- cierre (cámara) ----
+  B(87.78, 88.84, [R("relleno", [["Y", 87.78], ["todo", 87.92], ["lo", 88.12], ["puedo", 88.28]]), R("clave", [["manejar", 88.44]])]),
+  B(88.84, 90.77, [R("relleno", [["desde", 88.84], ["mi", 89.28]]), R("clave", [["WhatsApp", 89.48]])], { insignia: { icono: "whatsapp", t: 89.52, y: 0.47 } }),
+  B(90.80, 91.60, [R("relleno", [["Y", 90.80], ["así", 90.86]]), R("clave", [["conectaría", 91.02]])]),
+  B(91.60, 92.48, [R("clave", [["inteligencia", 91.60]]), R("remate", [["artificial", 92.18]])]),
+  B(92.48, 94.14, [R("relleno", [["para", 92.48], ["toda", 93.08], ["mi", 93.32]]), R("clave", [["inmobiliaria", 93.48]])]),
+  B(94.14, 95.44, [R("relleno", [["Si", 94.14], ["quieres", 94.40], ["hacer", 94.66], ["lo", 94.88]]), R("clave", [["mismo", 95.00]])]),
+  B(95.44, 96.56, [R("relleno", [["comenta", 95.44], ["la", 95.66], ["palabra", 95.78]]), R("clave", [["IA", 96.10]]), R("remate", [["y", 96.50]])], { insignia: { icono: "robot", t: 96.12, y: 0.47 } }),
+  B(96.56, 97.70, [R("relleno", [["te", 96.56], ["mando", 96.66], ["toda", 96.94], ["la", 97.06]]), R("clave", [["información", 97.20]])]),
+].map((b) => ({ y: Y, ...b }));
 document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => {
   const tl = gsap.timeline({ paused: true });
   CC.subtitulos(tl, document.getElementById("raiz"), BLOQUES);
