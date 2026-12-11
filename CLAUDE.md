@@ -1,0 +1,41 @@
+# Kit "estilo caso cliente" · instrucciones para Claude
+
+Aquí se editan reels verticales (1080×1920, 30 fps) de **casos de cliente** en el estilo violeta de Bizzgrowth, a partir de **tomas en crudo**. Dayanne narra y graba; tú preparas el corte, los subtítulos, las escenas de gráficos, el armado y la revisión.
+
+## Antes de empezar un reel
+1. Lee `docs/01-flujo.md` (el flujo completo) y `docs/estilo.md` (el estilo y qué se mejoró del original).
+2. Mira el ejemplo `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
+3. Si el entorno no está instalado (falta `.venv/` o `kit/herramientas/node_modules/`), corre `./instalar.sh`.
+
+## Reglas que no se rompen
+- **Solo tomas en crudo.** Nunca uses como base un video ya editado, porque sus subtítulos quemados quedarían duplicados con los nuestros. Nunca tapes ni borres textos quemados con desenfoques, parches o rellenos. Si solo hay un video editado, avisa y pide las tomas originales.
+- **Datos reales del caso.** Nombres, mensajes, horas, canales y cifras salen del cliente. Si faltan, se preguntan; no se inventan.
+- **Español real**, como se habla. Los términos que se dicen en inglés (dashboard, lead) quedan en inglés.
+- **Animación determinista.** Todo va en la línea de tiempo GSAP pausada:
+  - nada de `tl.call`, `onUpdate`, `setTimeout`, `@keyframes`, `transition` ni `Math.random`;
+  - los cambios de estado se hacen con `tl.set` y tweens.
+- **Sin desbordes.** Cumple las reglas de `docs/03-escenas.md`: flex para el texto variable, ancho del texto más largo, `nowrap` + `ellipsis`, escritura letra por letra con el texto completo invisible desde el inicio.
+- **Una sola franja de subtítulos** en las escenas (`y: 0.15`, `modo: "tenue"`). En los tramos con escena, los bloques se sacan de `capa_subs.html`.
+- **Revisión con fotos.** Usa `render.js --fotos` y `revisar.py`. No abras videos en un reproductor para revisarlos. Revisa antes de decir que algo está listo y di qué revisaste.
+- **No sobrescribas** un `salida/final.mp4` que Dayanne ya tenga o haya publicado: guarda la versión nueva con otro nombre (`final_v2.mp4`).
+
+## Comandos (desde la raíz del repo; Python con `source .venv/bin/activate`)
+| Para | Comando |
+|---|---|
+| Reel nuevo | `./nuevo_reel.sh <nombre>` |
+| Unir las tomas | `python kit/herramientas/armar.py proyectos/<r>/montaje.json --solo-corte` |
+| Transcribir el corte | `python kit/herramientas/transcribir.py proyectos/<r>/salida/corte.mp4 proyectos/<r>` |
+| Fotos de una composición | `node kit/herramientas/render.js proyectos/<r> <comp>.html - --fotos 1,4,8 --carpeta proyectos/<r>/salida/fotos` |
+| Capa de subtítulos | `node kit/herramientas/render.js proyectos/<r> capa_subs.html proyectos/<r>/salida/capa_subs.mov --alfa` |
+| Escena | `node kit/herramientas/render.js proyectos/<r> escena_x.html proyectos/<r>/salida/escena_x.mp4` |
+| Armar | `python kit/herramientas/armar.py proyectos/<r>/montaje.json [--rapido]` |
+| Revisar | `python kit/herramientas/revisar.py proyectos/<r>/salida/final.mp4 [--uniones t1,t2] [--en t --grande]` |
+
+## reel-studio
+Para cortar mucho material, punch-ins, transiciones, el recorte de la persona, música y máster, usa **reel-studio** (`../reel-studio`, por MCP). Ver `docs/05-reel-studio.md`. El estilo medido es `st_caso-cliente-violeta`. Se exporta **sin subtítulos**, porque los subtítulos los pone este kit.
+
+## Dónde está cada cosa
+- `kit/estilos/caso-cliente/`: `caso.css` y `caso.js` (`CC.subtitulos`, `CC.insignia`, `CC.ICONOS`). API en `docs/02-subtitulos.md`.
+- `kit/herramientas/`: `render.js`, `armar.py`, `transcribir.py`, `revisar.py`.
+- `proyectos/_plantilla/`: `capa_subs.html`, `escena_plantilla.html` y `montaje.json`.
+- `referencia/`: mediciones del reel original (tokens, análisis, fotogramas). Son de consulta: no hay que editarlas.

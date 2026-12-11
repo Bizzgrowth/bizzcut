@@ -1,0 +1,2779 @@
+{
+ "ref": "r_7e56b46b920edade",
+ "kind": "video",
+ "file": "fede_ref.mov",
+ "heuristics": "transitions, motion level, camera, voice / music / effects, beats, hits, text areas, captions and structure are heuristics from measurements (frame differences, optical flow, VAD, spectral features): read them as hints and check the keyframes and the contact sheet",
+ "palette": {
+  "overall": [
+   {
+    "hex": "#A460E1",
+    "share": 0.281
+   },
+   {
+    "hex": "#A3A4A2",
+    "share": 0.195
+   },
+   {
+    "hex": "#CDC5D7",
+    "share": 0.145
+   },
+   {
+    "hex": "#867E69",
+    "share": 0.133
+   },
+   {
+    "hex": "#1C1B1F",
+    "share": 0.124
+   },
+   {
+    "hex": "#454350",
+    "share": 0.122
+   }
+  ],
+  "look": {
+   "brightness": "mid",
+   "luminance": 0.486,
+   "saturation": 0.299,
+   "colourful": "moderate",
+   "contrast": 0.216
+  },
+  "suggested_scene_palette": {
+   "bg": "#0d0812",
+   "accent": "#a460e1",
+   "accent2": "#df90d0"
+  },
+  "note": "the reference's look; build with the client's brand colours, use these only to match the mood"
+ },
+ "video": {
+  "duration": 81.2,
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "aspect": "9:16",
+  "orientation": "portrait",
+  "has_audio": true,
+  "frames": 2436
+ },
+ "pacing": {
+  "cuts": 10,
+  "cuts_per_min": 7.389,
+  "shot_mean": 7.382,
+  "shot_median": 7.2,
+  "shot_min": 1.766,
+  "shot_max": 13.2,
+  "regularity_cv": 0.479,
+  "cuts_per_min_by_third": [
+   8.867,
+   4.433,
+   8.867
+  ],
+  "transition_types": {
+   "flash": 4,
+   "zoom": 2,
+   "cut": 4
+  }
+ },
+ "transitions": [
+  {
+   "type": "flash",
+   "dur": 0.167,
+   "strength": 120.367,
+   "t": 4.8,
+   "start": 4.767
+  },
+  {
+   "type": "zoom",
+   "dur": 0,
+   "strength": 23.271,
+   "direction": "in",
+   "rate": 0.023,
+   "cut": true,
+   "t": 14.967,
+   "start": 14.967
+  },
+  {
+   "type": "flash",
+   "dur": 0.233,
+   "strength": 131.095,
+   "t": 16.733,
+   "start": 16.667
+  },
+  {
+   "type": "cut",
+   "dur": 0,
+   "strength": 22.935,
+   "t": 23.933,
+   "start": 23.933
+  },
+  {
+   "type": "zoom",
+   "dur": 0,
+   "strength": 53.602,
+   "direction": "in",
+   "rate": 0.02,
+   "cut": true,
+   "t": 37.133,
+   "start": 37.133
+  },
+  {
+   "type": "cut",
+   "dur": 0,
+   "strength": 27.305,
+   "t": 41.333,
+   "start": 41.333
+  },
+  {
+   "type": "flash",
+   "dur": 0.267,
+   "strength": 82.655,
+   "t": 54.233,
+   "start": 54
+  },
+  {
+   "type": "cut",
+   "dur": 0,
+   "strength": 83.995,
+   "t": 62.633,
+   "start": 62.633
+  },
+  {
+   "type": "cut",
+   "dur": 0,
+   "strength": 23.435,
+   "t": 67.1,
+   "start": 67.1
+  },
+  {
+   "type": "flash",
+   "dur": 0.233,
+   "strength": 95.279,
+   "t": 76.067,
+   "start": 76.033
+  }
+ ],
+ "shots": [
+  {
+   "n": 1,
+   "s": 0,
+   "e": 4.8,
+   "dur": 4.8,
+   "transition_in": null,
+   "kind": "talking head",
+   "faces": {
+    "count": 1,
+    "x": 0.445,
+    "y": 0.524,
+    "h": 0.224
+   },
+   "motion": {
+    "energy": 10.078,
+    "level": "high",
+    "camera": "pan / moving"
+   },
+   "palette": [
+    "#8C8280",
+    "#AEA5A0",
+    "#2A201C"
+   ],
+   "text_boxes": [
+    [
+     0.275,
+     0.273,
+     0.114,
+     0.031
+    ],
+    [
+     0.275,
+     0.305,
+     0.111,
+     0.03
+    ],
+    [
+     0.275,
+     0.334,
+     0.122,
+     0.014
+    ],
+    [
+     0.308,
+     0.689,
+     0.381,
+     0.072
+    ],
+    [
+     0.931,
+     0.938,
+     0.053,
+     0.014
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_001.jpg",
+   "keyframe_t": 2.436,
+   "inline": true
+  },
+  {
+   "n": 2,
+   "s": 4.8,
+   "e": 14.967,
+   "dur": 10.167,
+   "transition_in": "flash",
+   "kind": "person",
+   "faces": {
+    "count": 2,
+    "x": 0.399,
+    "y": 0.448,
+    "h": 0.064
+   },
+   "motion": {
+    "energy": 1.545,
+    "level": "low",
+    "camera": "static"
+   },
+   "palette": [
+    "#8E9192",
+    "#64666B",
+    "#2C2E3C"
+   ],
+   "text_boxes": [
+    [
+     0.428,
+     0.672,
+     0.089,
+     0.028
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_002.jpg",
+   "keyframe_t": 10.015,
+   "inline": true
+  },
+  {
+   "n": 3,
+   "s": 14.967,
+   "e": 16.733,
+   "dur": 1.766,
+   "transition_in": "zoom",
+   "kind": "person",
+   "faces": {
+    "count": 2,
+    "x": 0.832,
+    "y": 0.451,
+    "h": 0.091
+   },
+   "motion": {
+    "energy": 5.116,
+    "level": "medium",
+    "camera": "handheld / subject motion"
+   },
+   "palette": [
+    "#7A776A",
+    "#81949D",
+    "#484B5B"
+   ],
+   "text_boxes": [
+    [
+     0.436,
+     0.173,
+     0.122,
+     0.025
+    ],
+    [
+     0.908,
+     0.688,
+     0.092,
+     0.014
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_003.jpg",
+   "keyframe_t": 15.969,
+   "inline": true
+  },
+  {
+   "n": 4,
+   "s": 16.733,
+   "e": 23.933,
+   "dur": 7.2,
+   "transition_in": "flash",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 4.28,
+    "level": "medium",
+    "camera": "handheld / subject motion"
+   },
+   "palette": [
+    "#C3BDC8",
+    "#121312",
+    "#383634"
+   ],
+   "text_boxes": [
+    [
+     0.328,
+     0.148,
+     0.167,
+     0.011
+    ],
+    [
+     0.403,
+     0.303,
+     0.033,
+     0.011
+    ],
+    [
+     0.619,
+     0.448,
+     0.164,
+     0.025
+    ],
+    [
+     0.089,
+     0.533,
+     0.106,
+     0.022
+    ],
+    [
+     0.069,
+     0.566,
+     0.083,
+     0.023
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_004.jpg",
+   "keyframe_t": 20.3,
+   "inline": true
+  },
+  {
+   "n": 5,
+   "s": 23.933,
+   "e": 37.133,
+   "dur": 13.2,
+   "transition_in": "cut",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 1.21,
+    "level": "low",
+    "camera": "static"
+   },
+   "palette": [
+    "#A968E8",
+    "#954ED8",
+    "#7949B1"
+   ],
+   "text_boxes": [
+    [
+     0.375,
+     0.186,
+     0.242,
+     0.028
+    ],
+    [
+     0.392,
+     0.234,
+     0.153,
+     0.034
+    ],
+    [
+     0.233,
+     0.356,
+     0.103,
+     0.019
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_005.jpg",
+   "keyframe_t": 30.585,
+   "inline": true
+  },
+  {
+   "n": 6,
+   "s": 37.133,
+   "e": 41.333,
+   "dur": 4.2,
+   "transition_in": "zoom",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 8.482,
+    "level": "high",
+    "camera": "pan / moving"
+   },
+   "palette": [
+    "#4A4E4A",
+    "#E6E2EF",
+    "#817C72"
+   ],
+   "text_boxes": [
+    [
+     0.411,
+     0.436,
+     0.072,
+     0.02
+    ],
+    [
+     0.008,
+     0.478,
+     0.05,
+     0.016
+    ],
+    [
+     0.308,
+     0.714,
+     0.331,
+     0.113
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_006.jpg",
+   "keyframe_t": 39.247,
+   "inline": true
+  },
+  {
+   "n": 7,
+   "s": 41.333,
+   "e": 54.233,
+   "dur": 12.9,
+   "transition_in": "cut",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 1.297,
+    "level": "low",
+    "camera": "static"
+   },
+   "palette": [
+    "#AA6BE8",
+    "#9149D3",
+    "#F0E2FC"
+   ],
+   "text_boxes": [
+    [
+     0.339,
+     0.623,
+     0.328,
+     0.019
+    ],
+    [
+     0.306,
+     0.714,
+     0.389,
+     0.052
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_007.jpg",
+   "keyframe_t": 47.908,
+   "inline": true
+  },
+  {
+   "n": 8,
+   "s": 54.233,
+   "e": 62.633,
+   "dur": 8.4,
+   "transition_in": "flash",
+   "kind": "person",
+   "faces": {
+    "count": 2,
+    "x": 0.643,
+    "y": 0.447,
+    "h": 0.107
+   },
+   "motion": {
+    "energy": 1.824,
+    "level": "low",
+    "camera": "static"
+   },
+   "palette": [
+    "#A3A3A2",
+    "#C0C3C2",
+    "#242843"
+   ],
+   "text_boxes": [
+    [
+     0.147,
+     0.828,
+     0.086,
+     0.023
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_008.jpg",
+   "keyframe_t": 58.464,
+   "inline": true
+  },
+  {
+   "n": 9,
+   "s": 62.633,
+   "e": 67.1,
+   "dur": 4.467,
+   "transition_in": "cut",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 6.395,
+    "level": "medium",
+    "camera": "handheld / subject motion"
+   },
+   "palette": [
+    "#37353B",
+    "#959895",
+    "#1A1B1D"
+   ],
+   "text_boxes": [
+    [
+     0.236,
+     0.15,
+     0.047,
+     0.009
+    ],
+    [
+     0.2,
+     0.155,
+     0.269,
+     0.033
+    ],
+    [
+     0.889,
+     0.245,
+     0.111,
+     0.027
+    ],
+    [
+     0.458,
+     0.291,
+     0.114,
+     0.03
+    ],
+    [
+     0.114,
+     0.33,
+     0.458,
+     0.139
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_009.jpg",
+   "keyframe_t": 64.96,
+   "inline": true
+  },
+  {
+   "n": 10,
+   "s": 67.1,
+   "e": 76.067,
+   "dur": 8.967,
+   "transition_in": "cut",
+   "kind": "no person",
+   "faces": {
+    "count": 0
+   },
+   "motion": {
+    "energy": 1.258,
+    "level": "low",
+    "camera": "static"
+   },
+   "palette": [
+    "#A554E2",
+    "#B872F0",
+    "#CB91E8"
+   ],
+   "text_boxes": [
+    [
+     0.336,
+     0.713,
+     0.389,
+     0.036
+    ]
+   ],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_010.jpg",
+   "keyframe_t": 71.456,
+   "inline": true
+  },
+  {
+   "n": 11,
+   "s": 76.067,
+   "e": 81.2,
+   "dur": 5.133,
+   "transition_in": "flash",
+   "kind": "talking head",
+   "faces": {
+    "count": 2,
+    "x": 0.188,
+    "y": 0.595,
+    "h": 0.139
+   },
+   "motion": {
+    "energy": 2.721,
+    "level": "medium",
+    "camera": "handheld / subject motion"
+   },
+   "palette": [
+    "#A3A09D",
+    "#BFC0BE",
+    "#26283A"
+   ],
+   "text_boxes": [],
+   "keyframe": "/media/fede-final-f8e55f82/references/7e56b46b920edade/shots/shot_011.jpg",
+   "keyframe_t": 78.764,
+   "inline": true
+  }
+ ],
+ "text": {
+  "frames_with_text": 0.66,
+  "captions_likely": false,
+  "caption_band_y": null,
+  "changes_per_min": 134.483,
+  "changes": [
+   0.541,
+   0.812,
+   1.083,
+   1.624,
+   1.895,
+   2.165,
+   2.436,
+   2.707,
+   2.977,
+   3.248,
+   3.519,
+   3.789,
+   4.06,
+   6.767,
+   7.037,
+   8.391,
+   8.661,
+   11.097,
+   11.368,
+   12.18,
+   12.451,
+   14.887,
+   15.969,
+   16.24,
+   17.052,
+   17.323,
+   17.593,
+   17.864,
+   18.135,
+   18.405,
+   18.676,
+   18.947,
+   19.488,
+   19.759,
+   20.029,
+   20.3,
+   20.571,
+   20.841,
+   21.112,
+   21.383,
+   21.653,
+   21.924,
+   22.195,
+   22.736,
+   23.007,
+   23.277,
+   23.548,
+   23.819,
+   24.36,
+   24.631,
+   25.172,
+   25.443,
+   25.984,
+   26.525,
+   27.337,
+   27.608,
+   27.879,
+   28.42,
+   28.691,
+   29.232,
+   29.503,
+   29.773,
+   30.856,
+   31.397,
+   31.668,
+   31.939,
+   32.209,
+   32.751,
+   33.292,
+   33.563,
+   34.104,
+   34.375,
+   34.916,
+   35.187,
+   35.999,
+   36.269,
+   36.54,
+   36.811,
+   37.081,
+   37.623,
+   37.893,
+   38.164,
+   38.435,
+   38.705,
+   38.976,
+   39.247,
+   39.517,
+   39.788,
+   40.059,
+   40.329,
+   40.6,
+   40.871,
+   41.141,
+   41.683,
+   42.224,
+   42.765,
+   43.036,
+   43.307,
+   43.577,
+   44.119,
+   44.389,
+   44.931,
+   45.201,
+   45.472,
+   45.743,
+   46.013,
+   46.555,
+   46.825,
+   47.096,
+   47.367,
+   47.637,
+   48.449,
+   49.261,
+   49.532,
+   49.803,
+   50.073,
+   50.344,
+   50.615,
+   50.885,
+   51.156,
+   51.697,
+   51.968,
+   53.051,
+   53.592,
+   54.133,
+   54.675,
+   54.945,
+   55.216,
+   55.757,
+   57.381,
+   57.652,
+   57.923,
+   58.193,
+   58.464,
+   58.735,
+   59.005,
+   59.547,
+   59.817,
+   60.359,
+   60.9,
+   61.712,
+   61.983,
+   62.253,
+   62.524,
+   63.065,
+   63.336,
+   63.607,
+   63.877,
+   64.148,
+   64.689,
+   64.96,
+   65.231,
+   65.501,
+   65.772,
+   66.043,
+   66.313,
+   66.584,
+   66.855,
+   67.396,
+   67.667,
+   67.937,
+   68.208,
+   68.479,
+   68.749,
+   69.02,
+   69.291,
+   71.185,
+   71.456,
+   71.727,
+   71.997,
+   72.268,
+   73.351,
+   73.621,
+   74.163,
+   74.975,
+   75.245,
+   75.787,
+   76.057,
+   76.869,
+   77.681,
+   77.952,
+   78.223
+  ],
+  "note": "text areas are found from stroke patterns, not read (no OCR): look at the keyframes for the words and the type"
+ },
+ "contact_sheet": "/media/fede-final-f8e55f82/references/7e56b46b920edade/contact.jpg",
+ "contact_step": 2,
+ "audio": {
+  "present": true,
+  "loudness_lufs": -15.32,
+  "true_peak_db": 1.6,
+  "voice": {
+   "present": true,
+   "ratio": 0.983,
+   "segments": [
+    [
+     0.068,
+     31.708
+    ],
+    [
+     31.972,
+     40.86
+    ],
+    [
+     41.636,
+     80.86
+    ]
+   ],
+   "vad": true
+  },
+  "music": {
+   "present": false,
+   "confidence": "low",
+   "score": 0.32,
+   "tonal_ratio": 0.008,
+   "tonal_outside_speech": 0.146,
+   "bed_under_voice": false
+  },
+  "effects": {
+   "present": false,
+   "hits_outside_speech": 1,
+   "note": "a hit inside speech may be a plosive or a word onset"
+  },
+  "beat": {
+   "periodic": true,
+   "bpm": 100.8,
+   "strength": 0.182,
+   "first": 0.096,
+   "period": 0.595,
+   "beats": [
+    0.096,
+    0.691,
+    1.287,
+    1.882,
+    2.478,
+    3.073,
+    3.669,
+    4.264,
+    4.859,
+    5.455,
+    6.05,
+    6.646,
+    7.241,
+    7.837,
+    8.432,
+    9.028,
+    9.623,
+    10.218,
+    10.814,
+    11.409,
+    12.005,
+    12.6,
+    13.196,
+    13.791,
+    14.386,
+    14.982,
+    15.577,
+    16.173,
+    16.768,
+    17.364,
+    17.959,
+    18.554,
+    19.15,
+    19.745,
+    20.341,
+    20.936,
+    21.532,
+    22.127,
+    22.723,
+    23.318,
+    23.913,
+    24.509,
+    25.104,
+    25.7,
+    26.295,
+    26.891,
+    27.486,
+    28.081,
+    28.677,
+    29.272,
+    29.868,
+    30.463,
+    31.059,
+    31.654,
+    32.249,
+    32.845,
+    33.44,
+    34.036,
+    34.631,
+    35.227,
+    35.822,
+    36.417,
+    37.013,
+    37.608
+   ],
+   "beats_total": 137
+  },
+  "hits": [
+   {
+    "t": 0.048,
+    "strength": 1.255,
+    "jump_db": 10.1,
+    "in_speech": false
+   },
+   {
+    "t": 0.688,
+    "strength": 1.368,
+    "jump_db": 11.9,
+    "in_speech": true
+   },
+   {
+    "t": 1.84,
+    "strength": 1.586,
+    "jump_db": 16.2,
+    "in_speech": true
+   },
+   {
+    "t": 2.176,
+    "strength": 1.197,
+    "jump_db": 12.6,
+    "in_speech": true
+   },
+   {
+    "t": 3.248,
+    "strength": 1.474,
+    "jump_db": 14.2,
+    "in_speech": true
+   },
+   {
+    "t": 3.792,
+    "strength": 1.089,
+    "jump_db": 15,
+    "in_speech": true
+   },
+   {
+    "t": 4.304,
+    "strength": 1.118,
+    "jump_db": 9.4,
+    "in_speech": true
+   },
+   {
+    "t": 4.896,
+    "strength": 1.09,
+    "jump_db": 23.5,
+    "in_speech": true
+   },
+   {
+    "t": 5.552,
+    "strength": 1.802,
+    "jump_db": 25.3,
+    "in_speech": true
+   },
+   {
+    "t": 6.08,
+    "strength": 1.302,
+    "jump_db": 17.9,
+    "in_speech": true
+   },
+   {
+    "t": 6.816,
+    "strength": 1.202,
+    "jump_db": 9.5,
+    "in_speech": true
+   },
+   {
+    "t": 9.056,
+    "strength": 1.164,
+    "jump_db": 13.3,
+    "in_speech": true
+   },
+   {
+    "t": 12.112,
+    "strength": 1.214,
+    "jump_db": 24.2,
+    "in_speech": true
+   },
+   {
+    "t": 12.848,
+    "strength": 1.654,
+    "jump_db": 12.3,
+    "in_speech": true
+   },
+   {
+    "t": 18.976,
+    "strength": 1.119,
+    "jump_db": 7.1,
+    "in_speech": true
+   },
+   {
+    "t": 20.784,
+    "strength": 1.032,
+    "jump_db": 13.1,
+    "in_speech": true
+   },
+   {
+    "t": 21.584,
+    "strength": 1.228,
+    "jump_db": 9.1,
+    "in_speech": true
+   },
+   {
+    "t": 23.92,
+    "strength": 2.121,
+    "jump_db": 11.1,
+    "in_speech": true
+   },
+   {
+    "t": 24.976,
+    "strength": 1.917,
+    "jump_db": 17.3,
+    "in_speech": true
+   },
+   {
+    "t": 26.576,
+    "strength": 1.387,
+    "jump_db": 13.9,
+    "in_speech": true
+   },
+   {
+    "t": 29.984,
+    "strength": 1.162,
+    "jump_db": 14.4,
+    "in_speech": true
+   },
+   {
+    "t": 30.464,
+    "strength": 1.358,
+    "jump_db": 13.6,
+    "in_speech": true
+   },
+   {
+    "t": 31.344,
+    "strength": 1.341,
+    "jump_db": 7.4,
+    "in_speech": true
+   },
+   {
+    "t": 31.984,
+    "strength": 1.598,
+    "jump_db": 12.8,
+    "in_speech": true
+   },
+   {
+    "t": 34.08,
+    "strength": 2.214,
+    "jump_db": 7.3,
+    "in_speech": true
+   },
+   {
+    "t": 35.952,
+    "strength": 1.296,
+    "jump_db": 7,
+    "in_speech": true
+   },
+   {
+    "t": 39.024,
+    "strength": 1.041,
+    "jump_db": 21.8,
+    "in_speech": true
+   },
+   {
+    "t": 40.672,
+    "strength": 1.58,
+    "jump_db": 12,
+    "in_speech": true
+   },
+   {
+    "t": 45.44,
+    "strength": 1.033,
+    "jump_db": 18.9,
+    "in_speech": true
+   },
+   {
+    "t": 46.56,
+    "strength": 1.085,
+    "jump_db": 9.5,
+    "in_speech": true
+   },
+   {
+    "t": 47.04,
+    "strength": 2.12,
+    "jump_db": 31.2,
+    "in_speech": true
+   },
+   {
+    "t": 47.824,
+    "strength": 1.321,
+    "jump_db": 9.8,
+    "in_speech": true
+   },
+   {
+    "t": 48.624,
+    "strength": 1.52,
+    "jump_db": 11.2,
+    "in_speech": true
+   },
+   {
+    "t": 48.816,
+    "strength": 1.053,
+    "jump_db": 14.2,
+    "in_speech": true
+   },
+   {
+    "t": 49.024,
+    "strength": 1.076,
+    "jump_db": 7.2,
+    "in_speech": true
+   },
+   {
+    "t": 49.296,
+    "strength": 1.017,
+    "jump_db": 11.5,
+    "in_speech": true
+   },
+   {
+    "t": 50.496,
+    "strength": 1.289,
+    "jump_db": 15.8,
+    "in_speech": true
+   },
+   {
+    "t": 51.088,
+    "strength": 1.061,
+    "jump_db": 10.7,
+    "in_speech": true
+   },
+   {
+    "t": 51.488,
+    "strength": 1.297,
+    "jump_db": 23.8,
+    "in_speech": true
+   },
+   {
+    "t": 53.472,
+    "strength": 1.213,
+    "jump_db": 8.4,
+    "in_speech": true
+   },
+   {
+    "t": 58.24,
+    "strength": 1.802,
+    "jump_db": 23.2,
+    "in_speech": true
+   },
+   {
+    "t": 60.432,
+    "strength": 1.178,
+    "jump_db": 10.6,
+    "in_speech": true
+   },
+   {
+    "t": 61.504,
+    "strength": 1.073,
+    "jump_db": 7,
+    "in_speech": true
+   },
+   {
+    "t": 62.688,
+    "strength": 1.125,
+    "jump_db": 14,
+    "in_speech": true
+   },
+   {
+    "t": 63.008,
+    "strength": 1.133,
+    "jump_db": 13.7,
+    "in_speech": true
+   },
+   {
+    "t": 63.184,
+    "strength": 1.678,
+    "jump_db": 21.1,
+    "in_speech": true
+   },
+   {
+    "t": 65.008,
+    "strength": 1.132,
+    "jump_db": 32.5,
+    "in_speech": true
+   },
+   {
+    "t": 66.8,
+    "strength": 1.067,
+    "jump_db": 6.4,
+    "in_speech": true
+   },
+   {
+    "t": 67.056,
+    "strength": 1.213,
+    "jump_db": 9,
+    "in_speech": true
+   },
+   {
+    "t": 69.568,
+    "strength": 1.021,
+    "jump_db": 22,
+    "in_speech": true
+   },
+   {
+    "t": 72.736,
+    "strength": 1.852,
+    "jump_db": 24.1,
+    "in_speech": true
+   },
+   {
+    "t": 74.336,
+    "strength": 1.117,
+    "jump_db": 6.6,
+    "in_speech": true
+   },
+   {
+    "t": 74.928,
+    "strength": 1.186,
+    "jump_db": 9.4,
+    "in_speech": true
+   },
+   {
+    "t": 75.008,
+    "strength": 1.615,
+    "jump_db": 8.4,
+    "in_speech": true
+   },
+   {
+    "t": 75.232,
+    "strength": 1.317,
+    "jump_db": 9.8,
+    "in_speech": true
+   },
+   {
+    "t": 75.52,
+    "strength": 1.278,
+    "jump_db": 9.9,
+    "in_speech": true
+   },
+   {
+    "t": 75.968,
+    "strength": 1.189,
+    "jump_db": 9.4,
+    "in_speech": true
+   },
+   {
+    "t": 76.992,
+    "strength": 1.036,
+    "jump_db": 20.3,
+    "in_speech": true
+   },
+   {
+    "t": 77.312,
+    "strength": 1.75,
+    "jump_db": 16.9,
+    "in_speech": true
+   },
+   {
+    "t": 79.904,
+    "strength": 1.809,
+    "jump_db": 6.8,
+    "in_speech": true
+   }
+  ],
+  "timeline": [
+   {
+    "label": "speech",
+    "s": 0,
+    "e": 81.136
+   }
+  ]
+ },
+ "transcript": {
+  "language": "es",
+  "prob": 0.996,
+  "model": "small",
+  "words": [
+   {
+    "w": "Acompañenme",
+    "s": 0,
+    "e": 0.62
+   },
+   {
+    "w": "a",
+    "s": 0.62,
+    "e": 0.66
+   },
+   {
+    "w": "automatizar",
+    "s": 0.66,
+    "e": 1.22
+   },
+   {
+    "w": "un",
+    "s": 1.22,
+    "e": 1.44
+   },
+   {
+    "w": "consultorio",
+    "s": 1.44,
+    "e": 2.1
+   },
+   {
+    "w": "de",
+    "s": 2.1,
+    "e": 2.26
+   },
+   {
+    "w": "uno",
+    "s": 2.26,
+    "e": 2.42
+   },
+   {
+    "w": "de",
+    "s": 2.42,
+    "e": 2.54
+   },
+   {
+    "w": "los",
+    "s": 2.54,
+    "e": 2.64
+   },
+   {
+    "w": "mejores",
+    "s": 2.64,
+    "e": 2.92
+   },
+   {
+    "w": "autólogos",
+    "s": 2.92,
+    "e": 3.62
+   },
+   {
+    "w": "del",
+    "s": 3.62,
+    "e": 3.7
+   },
+   {
+    "w": "país.",
+    "s": 3.7,
+    "e": 3.98
+   },
+   {
+    "w": "Bueno,",
+    "s": 4.4,
+    "e": 5.1
+   },
+   {
+    "w": "Fede,",
+    "s": 5.24,
+    "e": 5.4
+   },
+   {
+    "w": "tú",
+    "s": 5.6,
+    "e": 5.66
+   },
+   {
+    "w": "como",
+    "s": 5.66,
+    "e": 5.86
+   },
+   {
+    "w": "antólogo",
+    "s": 5.86,
+    "e": 6.36
+   },
+   {
+    "w": "cuéntanos",
+    "s": 6.36,
+    "e": 6.98
+   },
+   {
+    "w": "donde",
+    "s": 6.98,
+    "e": 7.2
+   },
+   {
+    "w": "es",
+    "s": 7.2,
+    "e": 7.32
+   },
+   {
+    "w": "que",
+    "s": 7.32,
+    "e": 7.4
+   },
+   {
+    "w": "se",
+    "s": 7.4,
+    "e": 7.52
+   },
+   {
+    "w": "te",
+    "s": 7.52,
+    "e": 7.64
+   },
+   {
+    "w": "va",
+    "s": 7.64,
+    "e": 7.74
+   },
+   {
+    "w": "la",
+    "s": 7.74,
+    "e": 7.84
+   },
+   {
+    "w": "mayor",
+    "s": 7.84,
+    "e": 8.06
+   },
+   {
+    "w": "cantidad",
+    "s": 8.06,
+    "e": 8.38
+   },
+   {
+    "w": "de",
+    "s": 8.38,
+    "e": 8.64
+   },
+   {
+    "w": "tiempo.",
+    "s": 8.64,
+    "e": 8.94
+   },
+   {
+    "w": "Contestamos",
+    "s": 9.2,
+    "e": 9.6
+   },
+   {
+    "w": "todos",
+    "s": 9.6,
+    "e": 9.72
+   },
+   {
+    "w": "los",
+    "s": 9.72,
+    "e": 9.88
+   },
+   {
+    "w": "mensajes",
+    "s": 9.88,
+    "e": 10.2
+   },
+   {
+    "w": "de",
+    "s": 10.2,
+    "e": 10.36
+   },
+   {
+    "w": "WhatsApp",
+    "s": 10.36,
+    "e": 10.64
+   },
+   {
+    "w": "y",
+    "s": 10.64,
+    "e": 11.04
+   },
+   {
+    "w": "agendando",
+    "s": 11.04,
+    "e": 11.46
+   },
+   {
+    "w": "las",
+    "s": 11.46,
+    "e": 11.58
+   },
+   {
+    "w": "citas.",
+    "s": 11.58,
+    "e": 11.98
+   },
+   {
+    "w": "¿Ya",
+    "s": 12.14,
+    "e": 12.22
+   },
+   {
+    "w": "habías",
+    "s": 12.22,
+    "e": 12.4
+   },
+   {
+    "w": "probado",
+    "s": 12.4,
+    "e": 12.74
+   },
+   {
+    "w": "de",
+    "s": 12.74,
+    "e": 12.84
+   },
+   {
+    "w": "pronto",
+    "s": 12.84,
+    "e": 13
+   },
+   {
+    "w": "automatizarlo",
+    "s": 13,
+    "e": 13.88
+   },
+   {
+    "w": "o",
+    "s": 13.88,
+    "e": 13.98
+   },
+   {
+    "w": "implementar",
+    "s": 13.98,
+    "e": 14.5
+   },
+   {
+    "w": "una",
+    "s": 14.5,
+    "e": 14.66
+   },
+   {
+    "w": "ida?",
+    "s": 14.66,
+    "e": 14.86
+   },
+   {
+    "w": "Sería",
+    "s": 15.08,
+    "e": 15.34
+   },
+   {
+    "w": "genial.",
+    "s": 15.34,
+    "e": 15.56
+   },
+   {
+    "w": "Vamos",
+    "s": 15.92,
+    "e": 16.08
+   },
+   {
+    "w": "a",
+    "s": 16.08,
+    "e": 16.26
+   },
+   {
+    "w": "verlo.",
+    "s": 16.26,
+    "e": 16.58
+   },
+   {
+    "w": "A",
+    "s": 16.8,
+    "e": 16.94
+   },
+   {
+    "w": "este",
+    "s": 16.94,
+    "e": 17.18
+   },
+   {
+    "w": "antólogo",
+    "s": 17.18,
+    "e": 17.72
+   },
+   {
+    "w": "le",
+    "s": 17.72,
+    "e": 17.94
+   },
+   {
+    "w": "montamos",
+    "s": 17.94,
+    "e": 18.3
+   },
+   {
+    "w": "un",
+    "s": 18.3,
+    "e": 18.48
+   },
+   {
+    "w": "sistema",
+    "s": 18.48,
+    "e": 18.86
+   },
+   {
+    "w": "que",
+    "s": 18.86,
+    "e": 19.06
+   },
+   {
+    "w": "convierte",
+    "s": 19.06,
+    "e": 19.54
+   },
+   {
+    "w": "cada",
+    "s": 19.54,
+    "e": 19.86
+   },
+   {
+    "w": "mensaje",
+    "s": 19.86,
+    "e": 20.44
+   },
+   {
+    "w": "en",
+    "s": 20.44,
+    "e": 20.62
+   },
+   {
+    "w": "un",
+    "s": 20.62,
+    "e": 20.72
+   },
+   {
+    "w": "paciente",
+    "s": 20.72,
+    "e": 21.12
+   },
+   {
+    "w": "agendado,",
+    "s": 21.12,
+    "e": 21.62
+   },
+   {
+    "w": "sin",
+    "s": 21.74,
+    "e": 21.86
+   },
+   {
+    "w": "que",
+    "s": 21.86,
+    "e": 22.06
+   },
+   {
+    "w": "él",
+    "s": 22.06,
+    "e": 22.2
+   },
+   {
+    "w": "tenga",
+    "s": 22.2,
+    "e": 22.4
+   },
+   {
+    "w": "que",
+    "s": 22.4,
+    "e": 22.58
+   },
+   {
+    "w": "estar",
+    "s": 22.58,
+    "e": 22.76
+   },
+   {
+    "w": "pendiente",
+    "s": 22.76,
+    "e": 23.22
+   },
+   {
+    "w": "del",
+    "s": 23.22,
+    "e": 23.38
+   },
+   {
+    "w": "teléfono.",
+    "s": 23.38,
+    "e": 23.82
+   },
+   {
+    "w": "Todo",
+    "s": 23.96,
+    "e": 24.06
+   },
+   {
+    "w": "lo",
+    "s": 24.06,
+    "e": 24.18
+   },
+   {
+    "w": "que",
+    "s": 24.18,
+    "e": 24.34
+   },
+   {
+    "w": "vivía",
+    "s": 24.34,
+    "e": 24.72
+   },
+   {
+    "w": "disperso,",
+    "s": 24.72,
+    "e": 25.3
+   },
+   {
+    "w": "los",
+    "s": 25.34,
+    "e": 25.42
+   },
+   {
+    "w": "mensajes",
+    "s": 25.42,
+    "e": 25.82
+   },
+   {
+    "w": "de",
+    "s": 25.82,
+    "e": 26
+   },
+   {
+    "w": "Instagram,",
+    "s": 26,
+    "e": 26.36
+   },
+   {
+    "w": "los",
+    "s": 26.64,
+    "e": 26.68
+   },
+   {
+    "w": "de",
+    "s": 26.68,
+    "e": 26.82
+   },
+   {
+    "w": "WhatsApp,",
+    "s": 26.82,
+    "e": 27.22
+   },
+   {
+    "w": "los",
+    "s": 27.48,
+    "e": 27.58
+   },
+   {
+    "w": "datos",
+    "s": 27.58,
+    "e": 27.86
+   },
+   {
+    "w": "de",
+    "s": 27.86,
+    "e": 28.06
+   },
+   {
+    "w": "cada",
+    "s": 28.06,
+    "e": 28.22
+   },
+   {
+    "w": "persona,",
+    "s": 28.22,
+    "e": 28.6
+   },
+   {
+    "w": "las",
+    "s": 28.96,
+    "e": 29.08
+   },
+   {
+    "w": "citas,",
+    "s": 29.08,
+    "e": 29.88
+   },
+   {
+    "w": "ahora",
+    "s": 30,
+    "e": 30.3
+   },
+   {
+    "w": "viven",
+    "s": 30.3,
+    "e": 30.8
+   },
+   {
+    "w": "en",
+    "s": 30.8,
+    "e": 30.92
+   },
+   {
+    "w": "un",
+    "s": 30.92,
+    "e": 31
+   },
+   {
+    "w": "solo",
+    "s": 31,
+    "e": 31.18
+   },
+   {
+    "w": "lugar.",
+    "s": 31.18,
+    "e": 31.46
+   },
+   {
+    "w": "Una",
+    "s": 31.84,
+    "e": 32.18
+   },
+   {
+    "w": "gente",
+    "s": 32.18,
+    "e": 32.52
+   },
+   {
+    "w": "omnicanal",
+    "s": 32.52,
+    "e": 33.28
+   },
+   {
+    "w": "que",
+    "s": 33.28,
+    "e": 33.38
+   },
+   {
+    "w": "centraliza",
+    "s": 33.38,
+    "e": 33.9
+   },
+   {
+    "w": "cada",
+    "s": 33.9,
+    "e": 34.26
+   },
+   {
+    "w": "conversación",
+    "s": 34.26,
+    "e": 35
+   },
+   {
+    "w": "y",
+    "s": 35,
+    "e": 35.14
+   },
+   {
+    "w": "las",
+    "s": 35.14,
+    "e": 35.28
+   },
+   {
+    "w": "gestiona",
+    "s": 35.28,
+    "e": 35.8
+   },
+   {
+    "w": "automáticamente,",
+    "s": 35.8,
+    "e": 36.72
+   },
+   {
+    "w": "mientras",
+    "s": 37.12,
+    "e": 37.46
+   },
+   {
+    "w": "el",
+    "s": 37.46,
+    "e": 37.74
+   },
+   {
+    "w": "dashboard",
+    "s": 37.74,
+    "e": 38.04
+   },
+   {
+    "w": "le",
+    "s": 38.04,
+    "e": 38.3
+   },
+   {
+    "w": "muestra",
+    "s": 38.3,
+    "e": 38.66
+   },
+   {
+    "w": "en",
+    "s": 38.66,
+    "e": 38.8
+   },
+   {
+    "w": "tiempo",
+    "s": 38.8,
+    "e": 39.06
+   },
+   {
+    "w": "real",
+    "s": 39.06,
+    "e": 39.38
+   },
+   {
+    "w": "cuánto",
+    "s": 39.38,
+    "e": 39.98
+   },
+   {
+    "w": "está",
+    "s": 39.98,
+    "e": 40.12
+   },
+   {
+    "w": "convirtiendo.",
+    "s": 40.12,
+    "e": 40.76
+   },
+   {
+    "w": "¿Alguien",
+    "s": 41.3,
+    "e": 41.78
+   },
+   {
+    "w": "dejó",
+    "s": 41.78,
+    "e": 42.04
+   },
+   {
+    "w": "sus",
+    "s": 42.04,
+    "e": 42.14
+   },
+   {
+    "w": "datos",
+    "s": 42.14,
+    "e": 42.38
+   },
+   {
+    "w": "en",
+    "s": 42.38,
+    "e": 42.62
+   },
+   {
+    "w": "una",
+    "s": 42.62,
+    "e": 42.74
+   },
+   {
+    "w": "anunció?",
+    "s": 42.74,
+    "e": 43.18
+   },
+   {
+    "w": "En",
+    "s": 43.36,
+    "e": 43.52
+   },
+   {
+    "w": "segundos,",
+    "s": 43.52,
+    "e": 44.04
+   },
+   {
+    "w": "una",
+    "s": 44.06,
+    "e": 44.26
+   },
+   {
+    "w": "gente",
+    "s": 44.26,
+    "e": 44.48
+   },
+   {
+    "w": "de",
+    "s": 44.48,
+    "e": 44.68
+   },
+   {
+    "w": "voz",
+    "s": 44.68,
+    "e": 44.82
+   },
+   {
+    "w": "lo",
+    "s": 44.82,
+    "e": 45
+   },
+   {
+    "w": "llamará",
+    "s": 45,
+    "e": 45.36
+   },
+   {
+    "w": "para",
+    "s": 45.36,
+    "e": 45.64
+   },
+   {
+    "w": "agendar,",
+    "s": 45.64,
+    "e": 45.96
+   },
+   {
+    "w": "sin",
+    "s": 46.24,
+    "e": 46.36
+   },
+   {
+    "w": "esperar.",
+    "s": 46.36,
+    "e": 46.76
+   },
+   {
+    "w": "Para",
+    "s": 47,
+    "e": 47.2
+   },
+   {
+    "w": "dar",
+    "s": 47.2,
+    "e": 47.4
+   },
+   {
+    "w": "que",
+    "s": 47.4,
+    "e": 47.56
+   },
+   {
+    "w": "un",
+    "s": 47.56,
+    "e": 47.66
+   },
+   {
+    "w": "queso",
+    "s": 47.66,
+    "e": 47.84
+   },
+   {
+    "w": "exacto",
+    "s": 47.84,
+    "e": 48.34
+   },
+   {
+    "w": "y",
+    "s": 48.34,
+    "e": 48.48
+   },
+   {
+    "w": "un",
+    "s": 48.48,
+    "e": 48.56
+   },
+   {
+    "w": "plan",
+    "s": 48.56,
+    "e": 48.72
+   },
+   {
+    "w": "personalizado",
+    "s": 48.72,
+    "e": 49.52
+   },
+   {
+    "w": "lo",
+    "s": 49.52,
+    "e": 49.8
+   },
+   {
+    "w": "ideal",
+    "s": 49.8,
+    "e": 49.98
+   },
+   {
+    "w": "es",
+    "s": 49.98,
+    "e": 50.18
+   },
+   {
+    "w": "una",
+    "s": 50.18,
+    "e": 50.32
+   },
+   {
+    "w": "ayuda",
+    "s": 50.32,
+    "e": 50.5
+   },
+   {
+    "w": "de",
+    "s": 50.5,
+    "e": 50.72
+   },
+   {
+    "w": "valoración,",
+    "s": 50.72,
+    "e": 51.22
+   },
+   {
+    "w": "se",
+    "s": 51.34,
+    "e": 51.44
+   },
+   {
+    "w": "parece",
+    "s": 51.44,
+    "e": 51.66
+   },
+   {
+    "w": "bien.",
+    "s": 51.66,
+    "e": 52.04
+   },
+   {
+    "w": "Y",
+    "s": 52.24,
+    "e": 52.34
+   },
+   {
+    "w": "sin",
+    "s": 52.34,
+    "e": 52.54
+   },
+   {
+    "w": "dejar",
+    "s": 52.54,
+    "e": 52.86
+   },
+   {
+    "w": "que",
+    "s": 52.86,
+    "e": 53
+   },
+   {
+    "w": "los",
+    "s": 53,
+    "e": 53.16
+   },
+   {
+    "w": "leads",
+    "s": 53.16,
+    "e": 53.36
+   },
+   {
+    "w": "estén",
+    "s": 53.36,
+    "e": 53.62
+   },
+   {
+    "w": "fríes.",
+    "s": 53.62,
+    "e": 53.98
+   },
+   {
+    "w": "Y",
+    "s": 54.16,
+    "e": 54.2
+   },
+   {
+    "w": "el",
+    "s": 54.2,
+    "e": 54.3
+   },
+   {
+    "w": "sistema",
+    "s": 54.3,
+    "e": 54.58
+   },
+   {
+    "w": "no",
+    "s": 54.58,
+    "e": 54.94
+   },
+   {
+    "w": "solo",
+    "s": 54.94,
+    "e": 55.1
+   },
+   {
+    "w": "se",
+    "s": 55.1,
+    "e": 55.26
+   },
+   {
+    "w": "detiene",
+    "s": 55.26,
+    "e": 55.56
+   },
+   {
+    "w": "cuando",
+    "s": 55.56,
+    "e": 55.78
+   },
+   {
+    "w": "se",
+    "s": 55.78,
+    "e": 55.98
+   },
+   {
+    "w": "cierra",
+    "s": 55.98,
+    "e": 56.2
+   },
+   {
+    "w": "la",
+    "s": 56.2,
+    "e": 56.36
+   },
+   {
+    "w": "venta,",
+    "s": 56.36,
+    "e": 56.78
+   },
+   {
+    "w": "le",
+    "s": 56.98,
+    "e": 57.12
+   },
+   {
+    "w": "hace",
+    "s": 57.12,
+    "e": 57.42
+   },
+   {
+    "w": "asigimiento",
+    "s": 57.42,
+    "e": 58.02
+   },
+   {
+    "w": "al",
+    "s": 58.02,
+    "e": 58.24
+   },
+   {
+    "w": "paciente,",
+    "s": 58.24,
+    "e": 58.66
+   },
+   {
+    "w": "le",
+    "s": 58.84,
+    "e": 58.88
+   },
+   {
+    "w": "pregunta",
+    "s": 58.88,
+    "e": 59.18
+   },
+   {
+    "w": "cómo",
+    "s": 59.18,
+    "e": 59.52
+   },
+   {
+    "w": "va",
+    "s": 59.52,
+    "e": 59.7
+   },
+   {
+    "w": "su",
+    "s": 59.7,
+    "e": 59.82
+   },
+   {
+    "w": "tratamiento,",
+    "s": 59.82,
+    "e": 60.38
+   },
+   {
+    "w": "lo",
+    "s": 60.68,
+    "e": 60.78
+   },
+   {
+    "w": "saludan",
+    "s": 60.78,
+    "e": 61.12
+   },
+   {
+    "w": "su",
+    "s": 61.12,
+    "e": 61.26
+   },
+   {
+    "w": "cumpleaños",
+    "s": 61.26,
+    "e": 61.72
+   },
+   {
+    "w": "con",
+    "s": 61.72,
+    "e": 61.94
+   },
+   {
+    "w": "un",
+    "s": 61.94,
+    "e": 62.06
+   },
+   {
+    "w": "descuento",
+    "s": 62.06,
+    "e": 62.52
+   },
+   {
+    "w": "y",
+    "s": 62.52,
+    "e": 62.82
+   },
+   {
+    "w": "lo",
+    "s": 62.82,
+    "e": 62.94
+   },
+   {
+    "w": "contacta",
+    "s": 62.94,
+    "e": 63.5
+   },
+   {
+    "w": "seis",
+    "s": 63.5,
+    "e": 63.82
+   },
+   {
+    "w": "meses",
+    "s": 63.82,
+    "e": 64.1
+   },
+   {
+    "w": "después",
+    "s": 64.1,
+    "e": 64.56
+   },
+   {
+    "w": "para",
+    "s": 64.56,
+    "e": 65.16
+   },
+   {
+    "w": "recordarle",
+    "s": 65.16,
+    "e": 65.84
+   },
+   {
+    "w": "su",
+    "s": 65.84,
+    "e": 66.14
+   },
+   {
+    "w": "limpieza",
+    "s": 66.14,
+    "e": 66.56
+   },
+   {
+    "w": "dental.",
+    "s": 66.56,
+    "e": 66.88
+   },
+   {
+    "w": "El",
+    "s": 67.1,
+    "e": 67.2
+   },
+   {
+    "w": "resultado,",
+    "s": 67.2,
+    "e": 67.62
+   },
+   {
+    "w": "un",
+    "s": 67.98,
+    "e": 68.12
+   },
+   {
+    "w": "consultorio",
+    "s": 68.12,
+    "e": 68.76
+   },
+   {
+    "w": "que",
+    "s": 68.76,
+    "e": 68.9
+   },
+   {
+    "w": "deja",
+    "s": 68.9,
+    "e": 69.1
+   },
+   {
+    "w": "de",
+    "s": 69.1,
+    "e": 69.24
+   },
+   {
+    "w": "perder",
+    "s": 69.24,
+    "e": 69.44
+   },
+   {
+    "w": "pacientes",
+    "s": 69.44,
+    "e": 70
+   },
+   {
+    "w": "por",
+    "s": 70,
+    "e": 70.34
+   },
+   {
+    "w": "no",
+    "s": 70.34,
+    "e": 70.5
+   },
+   {
+    "w": "responder",
+    "s": 70.5,
+    "e": 70.78
+   },
+   {
+    "w": "y",
+    "s": 70.9,
+    "e": 71.54
+   },
+   {
+    "w": "cada",
+    "s": 71.54,
+    "e": 71.76
+   },
+   {
+    "w": "persona",
+    "s": 71.76,
+    "e": 72.04
+   },
+   {
+    "w": "que",
+    "s": 72.04,
+    "e": 72.38
+   },
+   {
+    "w": "entre,",
+    "s": 72.38,
+    "e": 72.6
+   },
+   {
+    "w": "recibe",
+    "s": 72.88,
+    "e": 73.22
+   },
+   {
+    "w": "atención",
+    "s": 73.22,
+    "e": 73.6
+   },
+   {
+    "w": "de",
+    "s": 73.6,
+    "e": 73.92
+   },
+   {
+    "w": "principio",
+    "s": 73.92,
+    "e": 74.24
+   },
+   {
+    "w": "a",
+    "s": 74.24,
+    "e": 74.66
+   },
+   {
+    "w": "fin,",
+    "s": 74.66,
+    "e": 74.84
+   },
+   {
+    "w": "automáticamente.",
+    "s": 74.98,
+    "e": 75.84
+   },
+   {
+    "w": "No",
+    "s": 76.08,
+    "e": 76.22
+   },
+   {
+    "w": "fue",
+    "s": 76.22,
+    "e": 76.4
+   },
+   {
+    "w": "después",
+    "s": 76.4,
+    "e": 76.62
+   },
+   {
+    "w": "de",
+    "s": 76.62,
+    "e": 76.86
+   },
+   {
+    "w": "este",
+    "s": 76.86,
+    "e": 77.1
+   },
+   {
+    "w": "demo",
+    "s": 77.1,
+    "e": 77.5
+   },
+   {
+    "w": "que",
+    "s": 77.5,
+    "e": 77.66
+   },
+   {
+    "w": "te",
+    "s": 77.66,
+    "e": 77.76
+   },
+   {
+    "w": "hicimos",
+    "s": 77.76,
+    "e": 78.02
+   },
+   {
+    "w": "que",
+    "s": 78.02,
+    "e": 78.16
+   },
+   {
+    "w": "te",
+    "s": 78.16,
+    "e": 78.26
+   },
+   {
+    "w": "parece",
+    "s": 78.26,
+    "e": 78.44
+   },
+   {
+    "w": "el",
+    "s": 78.44,
+    "e": 78.6
+   },
+   {
+    "w": "sistema.",
+    "s": 78.6,
+    "e": 78.92
+   },
+   {
+    "w": "Excelente,",
+    "s": 79.32,
+    "e": 79.8
+   },
+   {
+    "w": "demasiado",
+    "s": 79.94,
+    "e": 80.24
+   },
+   {
+    "w": "práctico.",
+    "s": 80.24,
+    "e": 80.76
+   }
+  ]
+ },
+ "structure": {
+  "heuristic": true,
+  "basis": "shot boundaries, speech pauses (VAD / words), palette and shot-kind changes, sound hits, text changes",
+  "pattern": "no person 63 %, person 25 %, talking head 12 %; a cut every 7.382 s on average (7.389 per minute); voice 98 %; no clear music; beat ~100.8 BPM",
+  "parts": [
+   {
+    "role": "hook",
+    "start": 0,
+    "end": 4.19,
+    "dur": 4.19,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 0.984,
+    "shot_kinds": {
+     "talking head": 1
+    },
+    "motion": 10.078,
+    "text_changes": 13,
+    "sound_hits": 1,
+    "words": 13,
+    "words_per_min": 186.158,
+    "colour": "#8C8280"
+   },
+   {
+    "role": "section 1",
+    "start": 4.19,
+    "end": 16.733,
+    "dur": 12.543,
+    "shots": 3,
+    "cuts": 2,
+    "cuts_per_min": 9.567,
+    "speech_ratio": 1,
+    "shot_kinds": {
+     "person": 0.951,
+     "talking head": 0.049
+    },
+    "motion": 5.58,
+    "text_changes": 11,
+    "sound_hits": 2,
+    "words": 42,
+    "words_per_min": 200.909,
+    "colour": "#8C8280"
+   },
+   {
+    "role": "section 2",
+    "start": 16.733,
+    "end": 23.933,
+    "dur": 7.2,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 1,
+    "shot_kinds": {
+     "no person": 1
+    },
+    "motion": 4.28,
+    "text_changes": 24,
+    "sound_hits": 1,
+    "words": 24,
+    "words_per_min": 200,
+    "colour": "#C3BDC8"
+   },
+   {
+    "role": "section 3",
+    "start": 23.933,
+    "end": 31.84,
+    "dur": 7.907,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 0.983,
+    "shot_kinds": {
+     "no person": 1
+    },
+    "motion": 1.21,
+    "text_changes": 17,
+    "sound_hits": 1,
+    "words": 25,
+    "words_per_min": 189.705,
+    "colour": "#A968E8"
+   },
+   {
+    "role": "section 4",
+    "start": 31.84,
+    "end": 41.333,
+    "dur": 9.493,
+    "shots": 2,
+    "cuts": 1,
+    "cuts_per_min": 6.32,
+    "speech_ratio": 0.936,
+    "shot_kinds": {
+     "no person": 1
+    },
+    "motion": 4.846,
+    "text_changes": 28,
+    "sound_hits": 3,
+    "words": 23,
+    "words_per_min": 145.37,
+    "colour": "#A968E8"
+   },
+   {
+    "role": "section 5",
+    "start": 41.333,
+    "end": 54.233,
+    "dur": 12.9,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 0.977,
+    "shot_kinds": {
+     "no person": 1
+    },
+    "motion": 1.297,
+    "text_changes": 32,
+    "sound_hits": 2,
+    "words": 48,
+    "words_per_min": 223.256,
+    "colour": "#AA6BE8"
+   },
+   {
+    "role": "section 6",
+    "start": 54.233,
+    "end": 62.633,
+    "dur": 8.4,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 1,
+    "shot_kinds": {
+     "person": 1
+    },
+    "motion": 1.824,
+    "text_changes": 19,
+    "sound_hits": 1,
+    "words": 29,
+    "words_per_min": 207.143,
+    "colour": "#A3A3A2"
+   },
+   {
+    "role": "section 7",
+    "start": 62.633,
+    "end": 76.067,
+    "dur": 13.434,
+    "shots": 2,
+    "cuts": 1,
+    "cuts_per_min": 4.466,
+    "speech_ratio": 1,
+    "shot_kinds": {
+     "no person": 1
+    },
+    "motion": 3.826,
+    "text_changes": 34,
+    "sound_hits": 3,
+    "words": 34,
+    "words_per_min": 151.854,
+    "colour": "#37353B"
+   },
+   {
+    "role": "close",
+    "start": 76.067,
+    "end": 81.2,
+    "dur": 5.133,
+    "shots": 1,
+    "cuts": 0,
+    "cuts_per_min": 0,
+    "speech_ratio": 0.934,
+    "shot_kinds": {
+     "talking head": 1
+    },
+    "motion": 2.721,
+    "text_changes": 4,
+    "sound_hits": 2,
+    "words": 17,
+    "words_per_min": 198.714,
+    "colour": "#A3A09D"
+   }
+  ],
+  "beats": [
+   4.19,
+   16.733,
+   23.933,
+   31.84,
+   41.333,
+   54.233,
+   62.633,
+   76.067
+  ]
+ },
+ "timings": {
+  "decode": 46.335,
+  "transitions": 0.485,
+  "shots": 2.946,
+  "text": 2.868,
+  "sheet": 0.286,
+  "audio": 8.574,
+  "total": 53.212,
+  "transcript": 53.128
+ },
+ "next": "look at the contact sheet and the keyframes (layout, type, on-screen text, characters, UI); reference_frames {id, ref, times | shot} for more; then write the beats and map them to recipes (prompt adapt_reference, get_recipe adapt-a-reference). Never reuse its footage, music, logos, characters or copy."
+}

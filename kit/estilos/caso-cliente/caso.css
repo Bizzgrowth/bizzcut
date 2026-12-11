@@ -1,0 +1,45 @@
+/* Estilo "caso cliente violeta" (ver docs/estilo.md y referencia/tokens.json).
+   Las fuentes se resuelven relativas a este CSS (kit/fuentes). Desde proyectos/<reel>/: href="../../kit/estilos/caso-cliente/caso.css" */
+@font-face { font-family: "Inter CC"; font-weight: 700; src: url("../../fuentes/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Tinos CC"; font-weight: 700; src: url("../../fuentes/tinos-700.woff2") format("woff2"); }
+
+:root {
+  --cc-fondo-1: #8E3DE2; --cc-fondo-2: #A974EC; --cc-fondo-3: #AC81E6;
+  --cc-acento: #A460E1; --cc-acento-2: #DF90D0; --cc-lima: #AAE330; --cc-tinta: #2A0E4A;
+}
+
+/* ---------- subtítulo de 3 niveles ---------- */
+.cc-sub { position: absolute; transform: translate(-50%, -50%); text-align: center; line-height: 1; white-space: nowrap; pointer-events: none; }
+.cc-sub .l { display: block; }
+.cc-sub .relleno { font: 700 58px "Inter CC", Inter, sans-serif; color: #F7EEFF; letter-spacing: -0.6px; position: relative; z-index: 2;
+  text-shadow: 0 2px 6px rgba(40, 0, 60, .5), 0 0 16px rgba(240, 220, 255, .35); }
+.cc-sub .clave { font: 700 100px "Tinos CC", "Times New Roman", serif; letter-spacing: .5px; margin-top: -.40em; position: relative; z-index: 1;
+  filter: drop-shadow(0 3px 1.5px rgba(60, 0, 90, .65)) drop-shadow(0 0 14px rgba(176, 64, 232, .55)); }
+/* el degradado va en cada palabra (así se puede ocultar palabra por palabra) y con aire para acentos y descendentes */
+.cc-sub .clave .p { background: linear-gradient(180deg, #E57BFF 0%, #C548F0 50%, #9A2AD6 100%); -webkit-background-clip: text; background-clip: text;
+  color: transparent; padding: .16em .04em .22em; margin: -.16em -.04em -.22em; transform-origin: 50% 60%; }
+.cc-sub .remate { font: 700 44px "Inter CC", Inter, sans-serif; color: rgba(247, 238, 255, .9); margin-top: -.18em; position: relative; z-index: 2;
+  text-shadow: 0 2px 6px rgba(40, 0, 60, .45); }
+.cc-sub.invitado .relleno.primera { color: var(--cc-lima); text-shadow: 0 2px 6px rgba(20, 40, 0, .45), 0 0 14px rgba(170, 227, 48, .35); }
+.cc-sub.zigzag { text-align: left; }
+.cc-sub.zigzag .relleno.primera { margin-left: -.25em; }
+.cc-sub.zigzag .clave { margin-top: -.46em; }
+.cc-sub.zigzag .remate { text-align: right; margin-right: -.6em; margin-top: -.42em; }
+.cc-sub .p { display: inline-block; }
+
+/* ---------- insignia de vidrio ---------- */
+.cc-ins { position: absolute; transform: translate(-50%, -50%); width: 168px; height: 168px; border-radius: 30px;
+  background: linear-gradient(165deg, rgba(178, 128, 232, .62), rgba(130, 80, 205, .58)); border: 3px solid #EBD2FF;
+  box-shadow: 0 0 0 1px rgba(235, 200, 255, .55), 0 0 32px rgba(196, 110, 255, .8), inset 0 2px 0 rgba(255, 255, 255, .45), inset 0 -14px 26px rgba(80, 20, 150, .35);
+  display: flex; align-items: center; justify-content: center; }
+.cc-ins svg { width: 62%; height: 62%; filter: drop-shadow(0 5px 3px rgba(40, 0, 70, .55)); }
+.cc-ins .burbuja { position: absolute; top: -12px; right: -14px; background: #E0242E; color: #fff; font: 700 24px "Inter CC", sans-serif;
+  border-radius: 16px; padding: 3px 9px; border: 3px solid #fff; }
+
+/* ---------- escenas de gráficos ---------- */
+.cc-escena { position: absolute; inset: 0; overflow: hidden;
+  background: radial-gradient(120% 80% at 30% 0%, #9B4BEA 0%, transparent 60%), linear-gradient(180deg, var(--cc-fondo-1) 0%, var(--cc-fondo-2) 55%, var(--cc-fondo-3) 100%); }
+.cc-luz { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; border: 90px solid rgba(255, 255, 255, .85); filter: blur(28px); opacity: .55; }
+.cc-vidrio { position: absolute; border-radius: 34px; background: linear-gradient(160deg, rgba(255, 255, 255, .30), rgba(255, 255, 255, .12));
+  border: 2px solid rgba(255, 255, 255, .55); box-shadow: 0 30px 60px -20px rgba(50, 10, 100, .45), inset 0 1px 0 rgba(255, 255, 255, .6);
+  backdrop-filter: blur(14px); }

@@ -1,0 +1,15 @@
+# entornos
+.venv/
+node_modules/
+__pycache__/
+# material de cada reel: pesado y del cliente; no va al repo
+proyectos/*/tomas/
+proyectos/*/salida/
+proyectos/*/palabras.json
+proyectos/*/bloques_borrador.js
+*.mp4
+*.mov
+*.wav
+*.mp3
+*.m4a
+.DS_Store

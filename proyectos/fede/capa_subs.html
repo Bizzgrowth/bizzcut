@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<style>html,body{margin:0;background:transparent}#raiz{position:relative;width:1080px;height:1920px;overflow:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="../../kit/estilos/caso-cliente/caso.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="capa-subs" data-width="1080" data-height="1920" data-duration="81.2"></div>
+<script>
+// Subtítulos de las partes de cámara y B-roll del reel completo (las escenas de gráficos traen los suyos).
+// Tiempos de palabra: transcripción faster-whisper medium, corregida ("odontólogo", "un anuncio").
+const R = (n, ws) => ({ nivel: n, palabras: ws });
+const B = (t0, t1, lineas, extra = {}) => ({ t0, t1, lineas, ...extra });
+const FEDE = { invitado: true };
+const BLOQUES = [
+  B(0.00, 1.30, [R("relleno", [["Acompáñame", 0.0], ["a", 0.64]]), R("clave", [["automatizar", 0.78]])]),
+  B(1.30, 2.18, [R("relleno", [["un", 1.30]]), R("clave", [["consultorio", 1.62]])]),
+  B(2.18, 3.12, [R("relleno", [["de", 2.18], ["uno", 2.38], ["de", 2.5], ["los", 2.6]]), R("clave", [["mejores", 2.76]])]),
+  B(3.12, 4.20, [R("clave", [["odontólogos", 3.12]]), R("remate", [["del", 3.62], ["país", 3.80]])],
+    { insignia: [{ icono: "diente", t: 3.16, t1: 3.86 }, { icono: "colombia", t: 3.86, t1: 4.44, tam: 190, crece: { t: 4.18, s: 1.42, dy: -150 } }] }),
+  B(4.98, 5.60, [R("relleno", [["Bueno", 4.98]]), R("clave", [["Fede", 5.26]])]),
+  B(5.60, 6.50, [R("relleno", [["tú", 5.6], ["como", 5.74]]), R("clave", [["odontólogo", 5.98]])]),
+  B(6.50, 7.50, [R("relleno", [["cuéntanos", 6.5]]), R("clave", [["dónde", 7.06]]), R("remate", [["es", 7.28], ["que", 7.4]])]),
+  B(7.50, 9.26, [R("relleno", [["se", 7.5], ["te", 7.62], ["va", 7.72], ["la", 7.8]]), R("clave", [["mayor", 7.98]]), R("remate", [["cantidad", 8.2], ["de", 8.58], ["tiempo", 8.8]])]),
+  B(9.26, 10.26, [R("relleno", [["Contestamos", 9.26], ["todos", 9.68], ["los", 9.82]]), R("clave", [["mensajes", 10.06]])], FEDE),
+  B(10.26, 11.16, [R("relleno", [["de", 10.26]]), R("clave", [["WhatsApp", 10.48]])], { ...FEDE, insignia: { icono: "whatsapp", t: 10.5, burbuja: "+99" } }),
+  B(11.16, 12.18, [R("relleno", [["y", 10.78], ["agendando", 11.16], ["las", 11.52]]), R("clave", [["citas", 11.72]])], FEDE),
+  B(12.18, 13.96, [R("relleno", [["¿Ya", 12.18], ["habías", 12.3], ["probado", 12.46]]), R("clave", [["automatizarlo", 13.14]])]),
+  B(13.96, 15.04, [R("relleno", [["o", 13.96], ["implementar", 14.12], ["una", 14.54]]), R("clave", [["IA?", 14.76]])], { insignia: { icono: "robot", t: 14.78 } }),
+  B(15.04, 16.00, [R("relleno", [["Sería", 15.04]]), R("clave", [["genial", 15.42]])], FEDE),
+  B(16.00, 16.86, [R("relleno", [["Vamos", 16.0], ["a", 16.18]]), R("clave", [["verlo", 16.38]])]),
+  B(16.86, 18.04, [R("relleno", [["A", 16.86], ["este", 17.1]]), R("clave", [["odontólogo", 17.28]])]),
+  B(18.04, 18.96, [R("relleno", [["le", 17.8], ["montamos", 18.04], ["un", 18.38]]), R("clave", [["sistema", 18.58]])]),
+  B(18.96, 20.54, [R("relleno", [["que", 18.96], ["convierte", 19.3], ["cada", 19.68]]), R("clave", [["mensaje", 20.02]])]),
+  B(20.54, 21.76, [R("relleno", [["en", 20.54], ["un", 20.72]]), R("clave", [["paciente", 20.88]]), R("remate", [["agendado", 21.24]])]),
+  B(21.76, 24.00, [R("relleno", [["sin", 21.76], ["que", 22.0], ["él", 22.12], ["tenga", 22.3], ["que", 22.5], ["estar", 22.7]]), R("clave", [["pendiente", 22.92]]), R("remate", [["del", 23.3], ["teléfono", 23.48]])]),
+  // B-roll del dashboard
+  B(37.34, 38.16, [R("relleno", [["mientras", 37.34], ["el", 37.6]]), R("clave", [["dashboard", 37.84]])]),
+  B(38.16, 39.56, [R("relleno", [["le", 38.16], ["muestra", 38.42], ["en", 38.7]]), R("clave", [["tiempo", 38.9], ["real", 39.16]])]),
+  B(39.56, 41.45, [R("relleno", [["cuánto", 39.56], ["está", 40.06]]), R("clave", [["convirtiendo", 40.22]])]),
+  // Dayanne recortada sobre violeta: franja de arriba, modo tenue
+  B(41.50, 43.38, [R("relleno", [["¿Alguien", 41.5], ["dejó", 41.88], ["sus", 42.06]]), R("clave", [["datos", 42.2]]), R("remate", [["en", 42.48], ["un", 42.7], ["anuncio?", 42.86]])], { y: 0.15, modo: "tenue" }),
+  // seguimiento (plano a dos y laptop)
+  B(54.16, 55.16, [R("relleno", [["Y", 54.16], ["el", 54.28]]), R("clave", [["sistema", 54.46]]), R("remate", [["no", 54.8], ["solo", 55.02]])]),
+  B(55.16, 56.82, [R("relleno", [["se", 55.16], ["detiene", 55.4], ["cuando", 55.66], ["se", 55.88], ["cierra", 56.1], ["la", 56.28]]), R("clave", [["venta", 56.5]])]),
+  B(56.82, 58.92, [R("relleno", [["le", 56.82], ["hace", 57.22]]), R("clave", [["seguimiento", 57.56]]), R("remate", [["al", 58.14], ["paciente", 58.28]])]),
+  B(58.92, 60.80, [R("relleno", [["le", 58.92], ["pregunta", 59.06], ["cómo", 59.34], ["va", 59.6], ["su", 59.74]]), R("clave", [["tratamiento", 59.94]])]),
+  B(60.80, 62.64, [R("relleno", [["lo", 60.8], ["saluda", 60.92], ["en", 61.14], ["su", 61.26]]), R("clave", [["cumpleaños", 61.38]]), R("remate", [["con", 61.82], ["un", 62.02], ["descuento", 62.24]])],
+    { insignia: { icono: "torta", t: 61.42, t1: 62.6 } }),
+  B(62.64, 64.84, [R("relleno", [["y", 62.64], ["lo", 62.86], ["contacta", 63.18]]), R("clave", [["seis", 63.66], ["meses", 63.94]]), R("remate", [["después", 64.26]])]),
+  B(64.84, 67.15, [R("relleno", [["para", 64.84], ["recordarle", 65.38], ["su", 66.02]]), R("clave", [["limpieza", 66.22]]), R("remate", [["dental", 66.68]])],
+    { insignia: { icono: "diente", t: 66.26, t1: 67.1 } }),
+  // cierre
+  B(76.20, 78.18, [R("relleno", [["Bueno,", 76.2], ["pues", 76.54], ["después", 76.64], ["de", 76.86], ["este", 77.04]]), R("clave", [["demo", 77.36]]), R("remate", [["que", 77.58], ["te", 77.74], ["hicimos", 77.84]])]),
+  B(78.18, 79.40, [R("relleno", [["¿qué", 78.18], ["te", 78.24], ["parece", 78.4], ["el", 78.5]]), R("clave", [["sistema?", 78.72]])]),
+  B(79.40, 81.20, [R("relleno", [["Excelente", 79.4]]), R("clave", [["Demasiado", 80.12]]), R("remate", [["práctico", 80.36]])], { ...FEDE, x: 0.56, alinear: "zigzag" }),
+];
+document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  CC.subtitulos(tl, document.getElementById("raiz"), BLOQUES);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["capa-subs"] = tl;
+});
+</script>
+</body></html>

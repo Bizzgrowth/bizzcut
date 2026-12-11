@@ -1,0 +1,25 @@
+[  0.00-  4.68] Acompañame a automatizar un consultorio de uno de los mejores ontólogos del país, vamos.
+[  4.98-  9.02] Bueno Fede, tú como ontólogo cuéntanos dónde es que se te va la mayor cantidad de tiempo.
+[  9.26- 12.06] Contestamos todos los mensajes de WhatsApp y agendando las citas.
+[ 12.18- 14.96] ¿Ya habías probado de pronto automatizarlo o implementar una IA?
+[ 15.04- 15.76] Sería genial.
+[ 16.00- 16.66] Vamos a verlo.
+[ 16.86- 21.72] A este ontólogo le montamos un sistema que convierte cada mensaje en un paciente agendado,
+[ 21.76- 23.88] sin que él tenga que estar pendiente del teléfono.
+[ 24.02- 28.76] Todo lo que vivía dispersó los mensajes de Instagram, los de WhatsApp, los datos de cada persona,
+[ 28.76- 31.64] las citas ahora viven en un solo lugar.
+[ 32.08- 37.20] Un agente omnicanal que centraliza cada conversación y las gestiona automáticamente,
+[ 37.34- 41.16] mientras el dashboard le muestra en tiempo real cuánto está convirtiendo.
+[ 41.50- 43.18] ¿Alguien dejó sus datos en una anuncio?
+[ 43.38- 46.88] En segundos, un agente de voz lo llamará para agendar, sin esperar.
+[ 47.06- 51.34] Para darte un precio exacto y un plan personalizado, lo ideal es una cita de valoración,
+[ 51.46- 52.04] ¿te parece bien?
+[ 52.16- 54.02] Y sin dejar que los leads estén fríos.
+[ 54.16- 56.82] Y el sistema no solo se detiene cuando se cierra la venta,
+[ 56.82- 60.56] le hace seguimiento al paciente, le pregunta cómo va su tratamiento,
+[ 60.80- 64.84] lo saluda en su cumpleaños con un descuento y lo contacta seis meses después
+[ 64.84- 67.00] para recordarle su limpieza dental.
+[ 67.18- 71.34] El resultado, un consultorio que deja de perder pacientes por no responder a ti.
+[ 71.56- 76.02] Y cada persona que entre, recibe atención de principio a fin automáticamente.
+[ 76.20- 79.00] Bueno, pues después de este demo que te hicimos, ¿qué te parece el sistema?
+[ 79.40- 80.82] Excelente, demasiado práctico.

@@ -1,0 +1,118 @@
+{
+ "name": "Caso cliente violeta",
+ "version": 1,
+ "source": {
+  "kind": "references",
+  "references": 1,
+  "seconds": 81.2,
+  "refs": [
+   "r_7e56b46b920edade"
+  ]
+ },
+ "format": "portrait videos, mostly without a person on screen, without burned-in captions, a cut every 8.12 s",
+ "orientation": "portrait",
+ "pace": {
+  "cuts_per_min": 7.39,
+  "cuts_per_10s": 1.23,
+  "median_shot_s": 7.2,
+  "regularity_cv": 0.48,
+  "wpm": 191.8,
+  "pause_median_s": 0.26,
+  "max_pause_s": 0.4,
+  "cuts_by_third": [
+   8.87,
+   4.43,
+   8.87
+  ]
+ },
+ "transitions": {
+  "per_min": 7.39,
+  "mix": {
+   "flash": 0.4,
+   "zoom": 0.2,
+   "cut": 0.4
+  }
+ },
+ "zoom": {
+  "per_min": 1.48,
+  "kind": "punch",
+  "on": "sentence_start"
+ },
+ "camera": {
+  "pan / moving": 0.11,
+  "static": 0.66,
+  "handheld / subject motion": 0.23
+ },
+ "captions": {
+  "present": true,
+  "share": 0,
+  "y": 0.73,
+  "size": 0.05,
+  "words_per_caption": 3,
+  "changes_per_min": 134.48,
+  "accent": "#D05AF7",
+  "font": "Inter:700",
+  "case": "lower"
+ },
+ "text": {
+  "share": 0.66,
+  "changes_per_min": 134.48
+ },
+ "face": {
+  "talking_head_share": 0.12,
+  "height": 0.182,
+  "y": 0.56
+ },
+ "look": {
+  "palette": [
+   "#A460E1",
+   "#A3A4A2"
+  ]
+ },
+ "sound": {
+  "music_share": 1,
+  "music_bed_share": 0,
+  "sfx_per_min": 0.74,
+  "hits_on_cut_share": 0,
+  "loudness_lufs": -15.3,
+  "bpm": 100.8
+ },
+ "hook": {
+  "first_word_s": 0,
+  "first_cut_s": 4.8,
+  "first_text_s": 0.54
+ },
+ "spread": {},
+ "warnings": [
+  "only 1 reference: 3 to 6 of the same format make a reliable style"
+ ],
+ "rules": [
+  "Subtítulos en 3 niveles: relleno en Inter 700 blanco chico con halo suave; la palabra clave en Tinos/Times 700 grande, degradado violeta #E27CFF a #B23EE8 con sombra violeta oscura; el remate chico debajo. La clave pisa un poco la línea de arriba.",
+  "Las palabras que todavía no se dijeron se ven tenues (35 % de opacidad) hasta que se dicen.",
+  "Una persona, un color: la voz principal usa clave violeta; el invitado o cliente usa clave verde lima #AAE330.",
+  "La palabra clave es el sustantivo o verbo con más peso de la frase (automatizar, odontólogos, solo, pendiente, responder); nunca un artículo ni un conector.",
+  "Insignia de vidrio (cuadro redondeado violeta translúcido con borde luminoso) con un ícono o emoji debajo de la clave cuando se nombra un objeto o lugar (diente, país, WhatsApp +99); entra con pop de 6 cuadros.",
+  "Gráficos sobre degradado violeta #8E3DE2 a #AC81E6 con una curva de luz blanca suave; nunca más de 2,5 s sin un cambio visible dentro del gráfico.",
+  "En las escenas de gráficos los subtítulos van en una sola franja reservada (arriba, y 0,10-0,22) y nunca se encima un texto sobre otro.",
+  "Un solo sistema de íconos en todo el video (3D emoji volumétrico o vidrio), no mezclar robots planos negros con íconos 3D.",
+  "Los ejemplos se muestran con pantallas reales o recreadas con datos concretos (nombre del paciente, hora de la cita, mensaje), no con íconos genéricos.",
+  "El audio nunca pasa de -1 dBTP: la referencia satura a +1,6 dBFS y eso no se copia.",
+  "Cerrar con una llamada a la acción hablada y en pantalla; la referencia no tiene ninguna."
+ ],
+ "per_reference": [
+  {
+   "ref": "r_7e56b46b920edade",
+   "duration": 81.2,
+   "cuts_per_min": 7.389,
+   "wpm": 191.84,
+   "captions": false,
+   "music": false,
+   "zooms_per_min": 1.478,
+   "pattern": "no person 63 %, person 25 %, talking head 12 %; a cut every 7.382 s on average (7.389 per minute); voice 98 %; no clear music; beat ~100.8 BPM"
+  }
+ ],
+ "heuristics": "cuts, transitions, camera moves, faces, text areas, caption band and size, music, effects and pauses are measured by heuristics (frame differences, optical flow, face detection, stroke patterns without OCR, VAD and spectral features): look at the references' keyframes before trusting a number that matters, and correct the style with update_style (font, accent, case are never measured: set them after looking)",
+ "id": "st_caso-cliente-violeta",
+ "created": "2026-12-09T00:05:38.751Z",
+ "updated": "2026-12-09T00:07:16.640Z"
+}

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../../kit/estilos/caso-cliente/caso.css">
+<style>html,body{margin:0;background:transparent}#raiz{position:relative;width:1080px;height:1920px;overflow:hidden}</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="../../kit/estilos/caso-cliente/caso.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="subs-gancho" data-width="1080" data-height="1920" data-duration="4.8"></div>
+<script>
+// Gancho del reel de referencia, con los tiempos de palabra de la transcripción (faster-whisper medium).
+document.fonts.load('700 58px "Inter CC"').then(() => document.fonts.load('700 100px "Tinos CC"')).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const raiz = document.getElementById("raiz");
+  CC.subtitulos(tl, raiz, [
+    { t0: 0.00, t1: 1.30, lineas: [{ nivel: "relleno", palabras: [["Acompáñame", 0.0], ["a", 0.64]] }, { nivel: "clave", palabras: [["automatizar", 0.78]] }] },
+    { t0: 1.30, t1: 2.18, lineas: [{ nivel: "relleno", palabras: [["un", 1.30]] }, { nivel: "clave", palabras: [["consultorio", 1.62]] }] },
+    { t0: 2.18, t1: 3.12, lineas: [{ nivel: "relleno", palabras: [["de", 2.18], ["uno", 2.38], ["de", 2.5], ["los", 2.6]] }, { nivel: "clave", palabras: [["mejores", 2.76]] }] },
+    { t0: 3.12, t1: 4.20, lineas: [{ nivel: "clave", palabras: [["odontólogos", 3.12]] }, { nivel: "remate", palabras: [["del", 3.62], ["país", 3.80]] }],
+      insignia: [{ icono: "diente", t: 3.16, t1: 3.86 }, { icono: "colombia", t: 3.86, t1: 4.44, tam: 190, crece: { t: 4.18, s: 1.42, dy: -150 } }] },
+  ]);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["subs-gancho"] = tl;
+});
+</script>
+</body></html>
