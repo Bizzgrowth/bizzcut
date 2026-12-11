@@ -1,4 +1,4 @@
-/* Estilo "caso cliente violeta" (ver docs/estilo.md y referencia/tokens.json).
+/* Estilo "caso cliente violeta" (ver docs/estilos/caso-cliente.md y referencia/tokens.json).
    Las fuentes se resuelven relativas a este CSS (kit/fuentes). Desde proyectos/<reel>/: href="../../kit/estilos/caso-cliente/caso.css" */
 @font-face { font-family: "Inter CC"; font-weight: 700; src: url("../../fuentes/inter-700.woff2") format("woff2"); }
 @font-face { font-family: "Tinos CC"; font-weight: 700; src: url("../../fuentes/tinos-700.woff2") format("woff2"); }

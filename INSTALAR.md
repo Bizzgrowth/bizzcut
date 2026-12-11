@@ -3,8 +3,8 @@
 ## Lo rápido (macOS o Linux)
 
 ```bash
-git clone https://github.com/Bizzgrowth/estilo-caso-cliente.git
-cd estilo-caso-cliente
+gh repo clone Bizzgrowth/bizzcut
+cd bizzcut
 ./instalar.sh
 ```
 
@@ -35,7 +35,7 @@ Los dos repos son privados de la organización **Bizzgrowth** en GitHub, así qu
 ```bash
 brew install gh        # o https://cli.github.com
 gh auth login
-gh repo clone Bizzgrowth/estilo-caso-cliente
+gh repo clone Bizzgrowth/bizzcut
 ```
 
 ## Conectar reel-studio con Claude Code

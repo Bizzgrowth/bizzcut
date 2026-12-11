@@ -1,4 +1,4 @@
-# reel-studio + este kit
+# reel-studio + Bizzcut
 
 **[reel-studio](https://github.com/Bizzgrowth/reel-studio)** (repo privado de Bizzgrowth) es el editor con IA del equipo. Tiene casi todo lo que un reel necesita **además** de los subtítulos y gráficos de este kit. Se usa para el paso 1 del flujo, el corte. El resto lo hace este kit.
 
@@ -19,7 +19,7 @@
 ```bash
 gh repo clone Bizzgrowth/reel-studio ../reel-studio
 cd ../reel-studio && python3 setup_env.py          # entorno, modelos, música, editor (tarda la primera vez)
-cd ../estilo-caso-cliente && ./reel-studio/importar_estilo.sh
+cd ../bizzcut && ./reel-studio/importar_estilo.sh
 ```
 
 Para usarlo, se deja el servidor corriendo y se conecta Claude Code por MCP:

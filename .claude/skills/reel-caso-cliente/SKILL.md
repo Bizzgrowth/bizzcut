@@ -1,6 +1,6 @@
 ---
 name: reel-caso-cliente
-description: Edita un reel vertical de caso de cliente en el estilo violeta de Bizzgrowth a partir de tomas en crudo (corte, transcripción, subtítulos de 3 niveles con insignias, escenas de gráficos con el caso concreto, armado y revisión con fotos). Úsala cuando pidan editar, subtitular, armar o mejorar un reel "estilo caso cliente", "como el de Fede" o "estilo violeta".
+description: (Bizzcut) Edita un reel vertical de caso de cliente con el estilo caso-cliente (violeta) a partir de tomas en crudo (corte, transcripción, subtítulos de 3 niveles con insignias, escenas de gráficos con el caso concreto, armado y revisión con fotos). Úsala cuando pidan editar, subtitular, armar o mejorar un reel "estilo caso cliente", "como el de Fede" o "estilo violeta".
 ---
 
 # Editar un reel de caso de cliente

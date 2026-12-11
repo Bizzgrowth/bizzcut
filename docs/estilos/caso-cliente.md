@@ -1,4 +1,4 @@
-# Estilo "caso cliente violeta"
+# Estilo caso-cliente (violeta)
 
 **Referencia:** el reel "Fede" (9:16, 81 s): un caso de cliente en un consultorio odontológico, con Dayanne y Fede. El video original no está en el repo; sus fotogramas sí, en `referencia/img/`.
 

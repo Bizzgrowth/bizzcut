@@ -1,10 +1,12 @@
-# Kit "estilo caso cliente" · instrucciones para Claude
+# Bizzcut · instrucciones para Claude
 
-Aquí se editan reels verticales (1080×1920, 30 fps) de **casos de cliente** en el estilo violeta de Bizzgrowth, a partir de **tomas en crudo**. Dayanne narra y graba; tú preparas el corte, los subtítulos, las escenas de gráficos, el armado y la revisión.
+Bizzcut es el kit de edición de reels de Bizzgrowth. Los reels son verticales (1080×1920, 30 fps) y se hacen a partir de **tomas en crudo**. Dayanne narra y graba; tú preparas el corte, los subtítulos, las escenas de gráficos, el armado y la revisión.
+
+Cada look es un **estilo** en `kit/estilos/<nombre>/`, con su ficha en `docs/estilos/<nombre>.md`. Hoy hay uno: **caso-cliente** (violeta), para casos de clientes. Si piden un video que no es un caso de cliente, pregunta qué estilo usar o si se arma uno nuevo (ver "Agregar un estilo" en el README). No fuerces caso-cliente en todo.
 
 ## Antes de empezar un reel
-1. Lee `docs/01-flujo.md` (el flujo completo) y `docs/estilo.md` (el estilo y qué se mejoró del original).
-2. Mira el ejemplo `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
+1. Lee `docs/01-flujo.md` (el flujo completo, igual para todos los estilos) y la ficha del estilo elegido (`docs/estilos/caso-cliente.md`).
+2. Mira el ejemplo del estilo: para caso-cliente, `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
 3. Si el entorno no está instalado (falta `.venv/` o `kit/herramientas/node_modules/`), corre `./instalar.sh`.
 
 ## Reglas que no se rompen

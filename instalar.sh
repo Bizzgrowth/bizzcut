@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Instala todo lo que necesita el kit "estilo caso cliente" (macOS o Linux). Se puede correr las veces que quieras.
+# Instala todo lo que necesita Bizzcut (macOS o Linux). Se puede correr las veces que quieras.
 #   ./instalar.sh                 kit + reel-studio (en ../reel-studio)
 #   ./instalar.sh --sin-reel      solo el kit
 set -euo pipefail
@@ -43,4 +43,4 @@ else
   ./reel-studio/importar_estilo.sh
 fi
 echo
-[[ $FALTA == 0 ]] && echo "Todo listo. Empieza por docs/01-flujo.md (o pídele a tu Claude: \"editemos un reel nuevo en estilo caso cliente\")."
+[[ $FALTA == 0 ]] && echo "Todo listo. Empieza por docs/01-flujo.md (o pídele a tu Claude: \"editemos un reel nuevo con el estilo caso-cliente\")."
