@@ -13,3 +13,7 @@ proyectos/*/bloques_borrador.js
 *.mp3
 *.m4a
 .DS_Store
+
+# material en crudo (muchas tomas, pesado): se inventaría con inventario.py, no va al repo
+material/*
+!material/LEEME.md

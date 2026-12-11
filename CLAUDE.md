@@ -9,9 +9,20 @@ Cada look es un **estilo** en `kit/estilos/<nombre>/`, con su ficha en `docs/est
 2. Mira el ejemplo del estilo: para caso-cliente, `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
 3. Si el entorno no está instalado (falta `.venv/` o `kit/herramientas/node_modules/`), corre `./instalar.sh`.
 
+## Cuando llega mucho material
+Lo normal: decenas de tomas, repeticiones, arranques falsos y silencios. Al principio no tiene sentido, y es normal.
+1. `inventario.py` sobre la carpeta (`material/<sesión>/`). Transcribe una vez y queda en caché.
+2. Lee el `_inventario/inventario.md` completo y mira `tomas.jpg`.
+3. Arma el **mapa del material**: qué temas o reels hay, qué frases dicen cada cosa, qué versión usar de las repetidas (★ es la última completa, pero escucha si dudas) y qué tomas son B-roll.
+4. Muéstraselo a Dayanne antes de cortar.
+5. Corta por frases (`"frases": [...]` en `montaje.json`).
+6. Verifica: `transcribir.py` sobre el corte avisa si se comió o se coló alguna palabra.
+
 ## Reglas que no se rompen
 - **Solo tomas en crudo.** Nunca uses como base un video ya editado, porque sus subtítulos quemados quedarían duplicados con los nuestros. Nunca tapes ni borres textos quemados con desenfoques, parches o rellenos. Si solo hay un video editado, avisa y pide las tomas originales.
 - **Datos reales del caso.** Nombres, mensajes, horas, canales y cifras salen del cliente. Si faltan, se preguntan; no se inventan.
+- **Nada oscuro por defecto.** Las paletas oscuras ya fueron rechazadas: fondos claros o de color vivo, como el violeta del estilo caso-cliente.
+- **Vertical pensado para vertical.** Nada de recortar un diseño horizontal: cada escena se compone para 1080×1920.
 - **Español real**, como se habla. Los términos que se dicen en inglés (dashboard, lead) quedan en inglés.
 - **Animación determinista.** Todo va en la línea de tiempo GSAP pausada:
   - nada de `tl.call`, `onUpdate`, `setTimeout`, `@keyframes`, `transition` ni `Math.random`;
@@ -24,8 +35,9 @@ Cada look es un **estilo** en `kit/estilos/<nombre>/`, con su ficha en `docs/est
 ## Comandos (desde la raíz del repo; Python con `source .venv/bin/activate`)
 | Para | Comando |
 |---|---|
+| Inventario de muchas tomas (primer paso) | `python kit/herramientas/inventario.py material/<sesión>` |
 | Reel nuevo | `./nuevo_reel.sh <nombre>` |
-| Unir las tomas | `python kit/herramientas/armar.py proyectos/<r>/montaje.json --solo-corte` |
+| Cortar (por frases, por segundos o el export de reel-studio) | `python kit/herramientas/armar.py proyectos/<r>/montaje.json --solo-corte` |
 | Transcribir el corte | `python kit/herramientas/transcribir.py proyectos/<r>/salida/corte.mp4 proyectos/<r>` |
 | Fotos de una composición | `node kit/herramientas/render.js proyectos/<r> <comp>.html - --fotos 1,4,8 --carpeta proyectos/<r>/salida/fotos` |
 | Capa de subtítulos | `node kit/herramientas/render.js proyectos/<r> capa_subs.html proyectos/<r>/salida/capa_subs.mov --alfa` |

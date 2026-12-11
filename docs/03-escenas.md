@@ -82,3 +82,11 @@ Colores, en variables CSS: `--cc-fondo-1/2/3`, `--cc-acento`, `--cc-lima` y `--c
 - **Escritura letra por letra:** el texto completo se pone desde el inicio, invisible, y se van mostrando las letras. Así la burbuja ya tiene su tamaño final y no salta.
 - **La zona de abajo del celular** (la interfaz de Reels: descripción, botones) queda libre de información importante. Nada clave por debajo de `y ≈ 0.82` ni pegado al borde derecho.
 - **Se revisa a resolución completa** en los instantes de cambio y en el último fotograma (ver [04-revision.md](04-revision.md)).
+
+## Recursos para gráficos más ricos
+
+- **[diagram-design](https://github.com/cathrynlavery/diagram-design):** 44 tipos de diagrama en HTML+SVG, cada uno en un solo archivo, con animación opcional. Sirve para explicar una arquitectura, un flujo o un proceso; se adapta a la paleta y se monta en una escena.
+- **[anatomy](https://github.com/wheresryan22/anatomy):** "máquinas" isométricas que explican una idea pieza por pieza. Es más trabajo, pero luce mucho para un "cómo funciona".
+- **[awesome-opus5-5-videos](https://github.com/yihui-dev/awesome-opus5-5-videos):** catálogo de 513 prompts de video hechos con Claude (motion, explainer, 3D), con etiquetas de técnica. Sirve para buscar ideas de animación, como tipografía cinética, morphing de interfaces o teléfonos con UI.
+
+Las ideas se toman de ahí, pero la escena se construye con las reglas de esta guía: línea de tiempo pausada, sin desbordes y con datos reales.

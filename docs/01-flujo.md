@@ -3,39 +3,79 @@
 Los comandos se corren desde la raíz del repo. Los de Python, con el entorno activado (`source .venv/bin/activate`).
 
 ```
-tomas en crudo ──► 1. corte ──► 2. transcripción ──► 3. guion visual
-                                                      │
-                       ┌──────────────────────────────┤
-                       ▼                              ▼
-              4. capa de subtítulos          5. escenas de gráficos
-                       └──────────────┬───────────────┘
-                                      ▼
-                              6. armado ──► 7. revisión ──► final.mp4
+material ──► 0. inventario ──► 1. corte ──► 2. transcripción ──► 3. guion visual
+                                                                      │
+                                         ┌────────────────────────────┤
+                                         ▼                            ▼
+                               4. capa de subtítulos       5. escenas de gráficos
+                                         └─────────────┬──────────────┘
+                                                       ▼
+                                   6. armado ──► 7. revisión ──► final.mp4
 ```
 
 > **Regla de oro:** solo se trabaja con **tomas en crudo**, sin subtítulos ni gráficos quemados. Un video ya editado trae sus propios textos: los nuestros quedarían encima, duplicados. Y no se tapan ni se borran textos quemados con desenfoques o rellenos, porque siempre se nota.
 
 ---
 
-## 0. Crear el reel
+## 0. Inventario del material (cuando hay muchas tomas)
+
+Al principio, con muchas tomas, nada tiene sentido: hay repeticiones, arranques falsos, pausas y pruebas. Por eso, antes de pensar en el reel, **se inventaría todo**:
+
+```bash
+python kit/herramientas/inventario.py material/2026-12-sesion-clinica
+```
+
+Este paso:
+- transcribe cada toma **una sola vez**, con `large-v3-turbo`, que tarda más o menos lo que dura el material;
+- guarda el resultado en caché: si llegan más tomas, se corre igual y solo transcribe las nuevas;
+- deja todo en `material/2026-12-sesion-clinica/_inventario/`.
+
+Qué deja:
+- **`inventario.md`:** una tabla por toma (duración, formato, % de voz, cómo empieza) y todas sus frases con id y tiempos. Las marcas:
+  - `★G3`: la mejor versión de una frase repetida, la última completa;
+  - `⟲G3`: otra versión de la misma frase;
+  - `✂`: arranque falso;
+  - `··4.2s`: pausa larga.
+- **`tomas.jpg`:** una miniatura por toma, para ver qué es cámara, pantalla o B-roll.
+- **`frases.json`:** lo que usa `armar.py`.
+
+Con el inventario se arma el **mapa del material**:
+- qué temas o videos hay;
+- qué frases dicen cada cosa;
+- cuál versión usar de cada frase repetida;
+- qué tomas son B-roll.
+
+Ese mapa se le muestra a Dayanne antes de cortar: así se acuerda qué reel sale de qué parte.
+
+## 0b. Crear el reel
 
 ```bash
 ./nuevo_reel.sh clinica-sonrisa
 ```
 
-Copia las tomas a `proyectos/clinica-sonrisa/tomas/`: los videos del celular tal cual, sin exportar ni recomprimir.
+Si no se hizo inventario (pocas tomas), las tomas se copian a `proyectos/clinica-sonrisa/tomas/`, tal cual salen del celular.
 
-## 1. Corte (las tomas en orden, sin lo que sobra)
+## 1. Corte (las frases en orden, sin silencios ni repeticiones)
 
-Hay dos caminos. Los dos terminan en `salida/corte.mp4`.
+Hay tres caminos. Todos terminan en `salida/corte.mp4`.
 
-**A. Con reel-studio (recomendado cuando hay mucho material).** Sirve para:
-- quitar silencios y tomas repetidas;
-- punch-ins y transiciones;
-- recortar a la persona sobre el fondo violeta;
-- música y máster.
+**A. Por frases del inventario (el camino normal con muchas tomas).** En `montaje.json`:
 
-Se exporta **sin subtítulos**, porque los subtítulos los pone este kit, y en `montaje.json` queda como una sola toma:
+```json
+"inventario": "../../material/2026-12-sesion-clinica/_inventario/frases.json",
+"tomas": [
+  {"frases": ["IMG_0412#2"]},
+  {"frases": "IMG_0415#1-IMG_0415#4", "zoom": 1.15},
+  {"frases": ["IMG_0420#3", "IMG_0420#5"], "entrada": "destello"}
+]
+```
+
+- Cada bloque reúne frases de **una misma toma**. Se pueden saltar frases: `#3, #5` deja fuera la `#4`.
+- Los bordes se ajustan a la **voz real**, por la energía del audio: no se comen finales de palabra (ni las "s") y no queda aire muerto.
+- Las pausas internas de más de 0,40 s se quitan. Entre frases queda un respiro natural de unos 0,2 s.
+- Si hace falta ajustar, van en la raíz del `montaje.json` o en cada bloque: `"pausa_max"`, `"aire_antes"` (0,06) y `"aire_despues"` (0,14).
+
+**B. Con reel-studio.** Funciona bien cuando hay una o pocas tomas largas: tiene `find_retakes`, `cut_silences`, punch-ins, transiciones, recorte de persona, música y máster. Se exporta **sin subtítulos** y en `montaje.json` queda como una sola toma:
 
 ```json
 "tomas": [{"archivo": "tomas/corte_reel_studio.mp4", "desde": 0, "hasta": 58.4}]
@@ -43,32 +83,18 @@ Se exporta **sin subtítulos**, porque los subtítulos los pone este kit, y en `
 
 Ver [05-reel-studio.md](05-reel-studio.md).
 
-**B. A mano, en `montaje.json`.** Para encontrar los tiempos, transcribe cada toma:
+**C. A mano, por segundos.** Por ejemplo `{"archivo": "tomas/A001.mov", "desde": 1.20, "hasta": 5.90}`, con `zoom` y `"entrada": "destello"` igual que arriba.
 
-```bash
-python kit/herramientas/transcribir.py proyectos/clinica-sonrisa/tomas/A001.mov proyectos/clinica-sonrisa/tomas/A001_texto
-```
-
-Con eso, en `transcripcion.txt` se ve en qué segundo dice cada frase. Después se escriben las tomas en orden:
-
-```json
-"tomas": [
-  {"archivo": "tomas/A001.mov", "desde": 1.20, "hasta": 5.90},
-  {"archivo": "tomas/A003.mov", "desde": 0.40, "hasta": 11.10, "entrada": "destello"},
-  {"archivo": "tomas/A003.mov", "desde": 14.00, "hasta": 19.50, "zoom": 1.15}
-]
-```
-
-- `zoom`: punch-in fijo durante esa toma, de 1.1 a 1.25.
-- `"entrada": "destello"`: flash blanco en ese corte.
-
-Al terminar, en cualquiera de los dos caminos:
+Después, en cualquiera de los tres caminos:
 
 ```bash
 python kit/herramientas/armar.py proyectos/clinica-sonrisa/montaje.json --solo-corte
 ```
 
-Este paso deja `salida/corte.mp4` e imprime la **duración exacta** del reel. Esa duración se usa en el paso 4.
+Este paso deja:
+- `salida/corte.mp4`;
+- `salida/corte_mapa.txt`, que dice qué frase cae en qué segundo del reel;
+- la **duración exacta**, que imprime en pantalla.
 
 ## 2. Transcripción con tiempos por palabra
 
@@ -81,7 +107,11 @@ Deja tres archivos:
 - `transcripcion.txt`: frases con tiempos;
 - `bloques_borrador.js`: los subtítulos ya agrupados.
 
-Corrige lo que Whisper entienda mal, sobre todo nombres y términos ("ontólogo" → "odontólogo").
+Si el corte salió por frases (camino A), al final **compara lo que se oye con las frases elegidas**:
+- `✓ El corte dice exactamente las frases elegidas`: el corte está bien;
+- `⚠ … se esperaba «las citas» y se oye «la cita»`: en ese segundo se comió o se coló algo. Se revisa y se ajusta `aire_despues`, `aire_antes` o los ids. Algunas diferencias son solo errores de transcripción.
+
+Corrige lo que Whisper entienda mal, sobre todo nombres y términos.
 
 **Siempre se transcribe el corte, no las tomas.** Los tiempos de los subtítulos son los del reel final.
 

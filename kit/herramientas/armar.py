@@ -23,12 +23,27 @@ montaje.json (rutas relativas a la carpeta del montaje.json; tiempos en segundos
   "salida": "salida/final.mp4"
 }
 "inicio" de "encima", "destellos" y los tiempos de los subtítulos son del REEL (después de cortar), no de las tomas.
+
+CORTAR POR FRASES (con muchas tomas, después de inventario.py):
+  "inventario": "inventario/frases.json",
+  "tomas": [
+    {"frases": ["A003#2", "A003#3"]},            // frases de una misma toma, en el orden que se quieran
+    {"frases": "A005#1-A005#4", "zoom": 1.15},     // rango
+    {"frases": ["A007#2"], "entrada": "destello"}
+  ]
+  Cada frase se corta pegada a la voz: el borde se ajusta con la energía del audio (no corta finales de palabra) y las
+  pausas internas de más de "pausa_max" (0,40 s por defecto) se quitan. Entre frases queda un respiro natural (~0,2 s).
+  Ajustes opcionales en la raíz o en cada toma: "pausa_max", "aire_antes" (0,06), "aire_despues" (0,14).
+  Deja salida/corte_mapa.txt: qué frase cae en qué segundo del reel.
 """
 import argparse
 import json
 import pathlib
+import re
 import subprocess
 import sys
+
+import numpy as np
 
 W, H, FPS = 1080, 1920, 30
 LLENAR = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1,fps={FPS}"
@@ -47,6 +62,97 @@ def duracion(f):
     return float(r.stdout.strip())
 
 
+def rms_10ms(archivo, cache={}):
+    if archivo not in cache:
+        r = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", archivo, "-vn", "-ac", "1", "-ar", "16000", "-f", "s16le", "-"],
+                           capture_output=True)
+        x = np.frombuffer(r.stdout, dtype=np.int16).astype(np.float32) / 32768
+        n = len(x) // 160
+        e = np.sqrt((x[:n * 160].reshape(n, 160) ** 2).mean(1)) if n else np.zeros(1)
+        cache[archivo] = (e, max(float(np.percentile(e, 15)) * 3.0, 0.006))
+    return cache[archivo]
+
+
+def borde(archivo, t, direccion, limite, maximo):
+    """Ajusta el borde de una frase a la voz real. Whisper suele alargar los finales y adelantar los inicios: primero
+    recorta hacia adentro (hasta 0,4 s) si ahí no hay voz; si la voz sigue, extiende hacia afuera (hasta 'maximo')."""
+    e, umbral = rms_10ms(archivo)
+    # umbral bajo: las "s" finales y las respiraciones tienen poca energía y no se pueden comer
+    hay_voz = lambda x: 0 <= int(x * 100) < len(e) and e[int(x * 100)] >= umbral * 0.5
+    if not hay_voz(t) and not hay_voz(t - 0.01 * direccion):
+        for k in range(1, 16 if direccion > 0 else 9):   # hacia adentro, poco: 0,15 s al final, 0,08 s al inicio
+            x = t - 0.01 * k * direccion
+            if hay_voz(x):
+                return x
+        return t
+    k = 0
+    while k * 0.01 < maximo:                         # hacia afuera: la voz sigue más allá de lo que marcó Whisper
+        x = t + 0.01 * direccion
+        if (direccion < 0 and x <= limite) or (direccion > 0 and x >= limite) or not hay_voz(x):
+            break
+        t = x
+        k += 1
+    return t
+
+
+def expandir_frases(m, base):
+    """Convierte las tomas {"frases": [...]} en tomas {"archivo", "desde", "hasta"} cortadas pegadas a la voz."""
+    if not any("frases" in tm for tm in m["tomas"]):
+        return m["tomas"], []
+    if "inventario" not in m:
+        sys.exit('montaje.json usa "frases": falta "inventario": "inventario/frases.json"')
+    inv = json.loads((base / m["inventario"]).read_text())
+    por_id = {f["id"]: f for f in inv["frases"]}
+    orden = {f["id"]: k for k, f in enumerate(inv["frases"])}
+    tomas = []
+    for tm in m["tomas"]:
+        if "frases" not in tm:
+            tomas.append(tm)
+            continue
+        ids = tm["frases"]
+        if isinstance(ids, str):
+            rango = re.match(r"^(.+#\d+)-(.+#\d+)$", ids.strip())
+            a, b = (rango.group(1), rango.group(2)) if rango else (ids.strip(), ids.strip())
+            if a not in orden or b not in orden:
+                sys.exit(f"rango de frases desconocido: {ids}")
+            ids = [f["id"] for f in inv["frases"] if orden[a] <= orden[f["id"]] <= orden[b]]
+        faltan = [i for i in ids if i not in por_id]
+        if faltan:
+            sys.exit(f"frases que no están en el inventario: {faltan}")
+        pmax = tm.get("pausa_max", m.get("pausa_max", 0.40))
+        a_ini = tm.get("aire_antes", m.get("aire_antes", 0.06))
+        a_fin = tm.get("aire_despues", m.get("aire_despues", 0.14))
+        primera = True
+        for fid in ids:
+            fr = por_id[fid]
+            archivo = inv["tomas"][fr["toma"]]["archivo"]
+            todas_pal = [w for f in inv["frases"] if f["toma"] == fr["toma"] for w in f["palabras"]]
+            pal = fr["palabras"]
+            # tramos de la frase separados por pausas internas largas
+            tramos, act = [], [pal[0]]
+            for w0, w1 in zip(pal, pal[1:]):
+                if w1["d"] - w0["h"] > pmax:
+                    tramos.append(act); act = []
+                act.append(w1)
+            tramos.append(act)
+            for tr in tramos:
+                k0 = todas_pal.index(tr[0]); k1 = todas_pal.index(tr[-1])
+                lim_ini = todas_pal[k0 - 1]["h"] + 0.02 if k0 > 0 else 0.0
+                lim_fin = todas_pal[k1 + 1]["d"] - 0.02 if k1 + 1 < len(todas_pal) else inv["tomas"][fr["toma"]]["dur"]
+                d = max(lim_ini, borde(archivo, tr[0]["d"], -1, lim_ini, 0.25) - a_ini)
+                h = min(lim_fin, borde(archivo, tr[-1]["h"], +1, lim_fin, 0.35) + a_fin)
+                pieza = {"archivo": archivo, "desde": round(d, 3), "hasta": round(h, 3), "_frase": fid,
+                         "_texto": " ".join(w["p"] for w in tr)}
+                for k in ("zoom",):
+                    if k in tm:
+                        pieza[k] = tm[k]
+                if primera and tm.get("entrada"):
+                    pieza["entrada"] = tm["entrada"]
+                primera = False
+                tomas.append(pieza)
+    return tomas, []
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("montaje")
@@ -58,7 +164,9 @@ def main():
     m = json.loads(mj.read_text())
     ruta = lambda p: str((base / p).resolve())
 
+    m["tomas"], _ = expandir_frases(m, base)
     entradas, filtros, cortes = [], [], []
+    mapa = []
     vs, as_ = [], []
     t = 0.0
     for i, tm in enumerate(m["tomas"]):
@@ -68,15 +176,19 @@ def main():
         idx = sum(1 for e in entradas if e == "-i")
         entradas += ["-ss", str(tm["desde"]), "-t", f"{dur:.3f}", "-i", ruta(tm["archivo"])]
         z = tm.get("zoom", 1.0)
-        zoom = f",scale=iw*{z}:ih*{z},crop={W}:{H}" if z != 1.0 else ""
+        zoom = f",scale=trunc(iw*{z}/2)*2:trunc(ih*{z}/2)*2,crop={W}:{H},setsar=1" if z != 1.0 else ""
         filtros.append(f"[{idx}:v]{LLENAR}{zoom},trim=duration={dur:.3f},setpts=PTS-STARTPTS[tv{i}]")
         if tiene_audio(ruta(tm["archivo"])):
-            filtros.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={dur:.3f},asetpts=PTS-STARTPTS[ta{i}]")
+            # fundidos de 12 ms en cada borde: sin clics en las uniones
+            filtros.append(f"[{idx}:a]aresample=48000,aformat=channel_layouts=stereo,atrim=duration={dur:.3f},asetpts=PTS-STARTPTS,"
+                           f"afade=t=in:d=0.012,afade=t=out:st={max(0.0, dur - 0.012):.3f}:d=0.012[ta{i}]")
         else:
             filtros.append(f"anullsrc=r=48000:cl=stereo,atrim=duration={dur:.3f}[ta{i}]")
         vs.append(f"[tv{i}]"); as_.append(f"[ta{i}]")
         if tm.get("entrada") == "destello" and t > 0:
             cortes.append(t)
+        origen = tm.get("_frase") or f"{pathlib.Path(tm['archivo']).name} {tm['desde']:.2f}–{tm['hasta']:.2f}"
+        mapa.append(f"{t:7.2f}–{t + dur:7.2f}  {origen}  {tm.get('_texto', '')}")
         t += dur
     total = t
     filtros.append(f"{''.join(v + a_ for v, a_ in zip(vs, as_))}concat=n={len(vs)}:v=1:a=1[v0][voz]")
@@ -126,6 +238,10 @@ def main():
     print(f"{len(m['tomas'])} tomas · {total:.2f} s → {salida}")
     subprocess.run(cmd, check=True)
     print(f"listo: {salida} ({total:.2f} s)")
+    (pathlib.Path(salida).parent / "corte_mapa.txt").write_text("\n".join(mapa) + "\n")
+    if a.solo_corte:   # lo que se espera oír: transcribir.py lo compara con lo que de verdad quedó
+        esperado = [{"t": float(l.split("–")[0]), "texto": tm.get("_texto", "")} for l, tm in zip(mapa, m["tomas"])]
+        (pathlib.Path(salida).parent / "corte_esperado.json").write_text(json.dumps(esperado, ensure_ascii=False))
     if a.solo_corte:
         print("Siguiente paso: transcribir este corte (kit/herramientas/transcribir.py). "
               f"La capa de subtítulos debe durar {total:.2f} s (data-duration en capa_subs.html).")

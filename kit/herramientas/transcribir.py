@@ -95,7 +95,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("video")
     ap.add_argument("carpeta", help="carpeta del reel (proyectos/<reel>)")
-    ap.add_argument("--modelo", default="medium", help="modelo de Whisper: small (rápido), medium (por defecto), large-v3 (el mejor)")
+    ap.add_argument("--modelo", default="large-v3-turbo", help="modelo de Whisper: large-v3-turbo (por defecto: rápido y preciso), medium, small (más rápido), large-v3 (el más lento)")
     ap.add_argument("--idioma", default="es")
     a = ap.parse_args()
     dest = pathlib.Path(a.carpeta)
@@ -109,6 +109,31 @@ def main():
     (dest / "transcripcion.txt").write_text("\n".join(f"[{d:6.2f} - {h:6.2f}] {t}" for d, h, t in frases) + "\n")
     (dest / "bloques_borrador.js").write_text(a_js(bloques(palabras)))
     print(f"{len(palabras)} palabras → {dest}/palabras.json, transcripcion.txt, bloques_borrador.js")
+    comparar_con_esperado(pathlib.Path(a.video), palabras)
+
+
+def comparar_con_esperado(video, palabras):
+    """Si el video es un corte de armar.py, compara lo que se oye con las frases elegidas: palabras comidas o colados."""
+    esp = video.with_name("corte_esperado.json")
+    if not esp.exists():
+        return
+    import difflib
+    n = lambda t: re.sub(r"[^\wáéíóúñü ]", " ", t.lower()).split()
+    piezas = json.loads(esp.read_text())
+    esperado = [w for p in piezas for w in n(p["texto"])]
+    oido = [(w2, x["d"]) for x in palabras for w2 in n(x["p"])]
+    sm = difflib.SequenceMatcher(None, esperado, [w for w, _ in oido], autojunk=False)
+    problemas = []
+    for op, i1, i2, j1, j2 in sm.get_opcodes():
+        if op == "equal":
+            continue
+        t = oido[j1][1] if j1 < len(oido) else (oido[-1][1] if oido else 0)
+        problemas.append(f"  {t:6.2f} s  se esperaba «{' '.join(esperado[i1:i2]) or '—'}» y se oye «{' '.join(w for w, _ in oido[j1:j2]) or '—'}»")
+    if problemas:
+        print(f"\n⚠ El corte no suena exactamente como las frases elegidas ({len(problemas)} diferencias). Revisa con el oído o "
+              "ajusta 'aire_antes' / 'aire_despues' / los ids. Algunas son solo errores de transcripción:\n" + "\n".join(problemas))
+    else:
+        print("✓ El corte dice exactamente las frases elegidas: ninguna palabra comida ni colada.")
 
 
 if __name__ == "__main__":

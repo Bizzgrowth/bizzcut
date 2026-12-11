@@ -11,10 +11,11 @@ Sigue `docs/01-flujo.md` en orden. Lo esencial:
    - `./nuevo_reel.sh <nombre>` si no existe la carpeta.
    - Confirma que `proyectos/<r>/tomas/` tiene **tomas en crudo**, sin subtítulos quemados. Si solo hay un video editado, detente y pide las tomas.
 2. **Corta.**
+   - Con muchas tomas, primero `inventario.py` sobre la carpeta del material. Arma el mapa del material (qué frase va, qué versión de las repetidas) y muéstraselo a Dayanne. Después corta por frases (`"frases": [...]`).
    - Con poco material, usa `montaje.json` → `armar.py --solo-corte`.
    - Con mucho, usa reel-studio (`docs/05-reel-studio.md`) y exporta sin subtítulos.
    - Anota la duración exacta que imprime.
-3. **Transcribe el corte** con `transcribir.py`. Corrige nombres y términos en `palabras.json` y en el borrador.
+3. **Transcribe el corte** con `transcribir.py`. Si dice `⚠`, revisa esas uniones antes de seguir. Corrige nombres y términos en `palabras.json` y en el borrador.
 4. **Guion visual.** Una tabla de tramos con qué se dice y qué se ve: cámara, B-roll o escena.
    - Va escena cuando se explica **cómo funciona** algo; se muestra el caso concreto.
    - Pregunta a Dayanne los datos reales que falten: nombres, mensajes, horas, cifras.

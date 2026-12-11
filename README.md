@@ -35,7 +35,8 @@ Los estilos nuevos van al lado, en `kit/estilos/<nombre>/`. Ver [Agregar un esti
 | Carpeta | Qué es |
 |---|---|
 | `kit/estilos/<estilo>/` | Los estilos. `caso-cliente/` trae `caso.css` (colores, tipografías, vidrio) y `caso.js` (`CC.subtitulos`, `CC.insignia`, íconos) |
-| `kit/herramientas/` | `render.js` convierte HTML a video. `armar.py` arma el reel desde las tomas. `transcribir.py` da tiempos por palabra y un borrador de subtítulos. `revisar.py` hace hojas de fotogramas para revisar |
+| `kit/herramientas/` | `inventario.py` ordena muchas tomas: qué dice cada una y qué frases se repitieron. `armar.py` corta por frases pegado a la voz y arma el reel. `transcribir.py` da tiempos por palabra y un borrador de subtítulos, y verifica el corte. `render.js` convierte HTML a video. `revisar.py` hace hojas de fotogramas |
+| `material/` | Donde se suelta el material en crudo (no va al repo) |
 | `kit/fuentes/` | Inter y Tinos (licencias libres, ver `kit/fuentes/LICENCIAS.md`) |
 | `proyectos/fede/` | **Ejemplo completo del estilo caso-cliente:** el reel de la Clínica Fede (subtítulos y las 3 escenas de gráficos) |
 | `proyectos/_plantilla/` | Lo que se copia al crear un reel nuevo (`./nuevo_reel.sh`) |
@@ -56,7 +57,7 @@ Después, abre Claude Code en esta carpeta y dile, por ejemplo:
 
 > "Editemos el reel `mi-reel` con el estilo caso-cliente. Las tomas están en `proyectos/mi-reel/tomas/`."
 
-Claude sigue `docs/01-flujo.md`: cortar, transcribir, subtitular, crear las escenas, armar y revisar.
+Claude sigue `docs/01-flujo.md`: inventariar el material, cortar, transcribir, subtitular, crear las escenas, armar y revisar.
 
 ## La guía
 
