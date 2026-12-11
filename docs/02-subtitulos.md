@@ -30,7 +30,8 @@ B(3.12, 4.20, [
 |---|---|---|
 | `invitado: true` | | habla el cliente o invitado: la primera línea va en **verde lima #AAE330** |
 | `alinear: "zigzag"` | | relleno a la izquierda, clave al centro y remate a la derecha (cierres, frases cortas) |
-| `x`, `y` | 0–1 del cuadro | posición. Sobre cámara: `y: 0.64`. En gráficos: `y: 0.15` (la zona segura lo baja a 250 px) |
+| `abajo` | px de 1080×1920 | base del bloque. Sobre cámara, **fija para todo el reel**: `abajo: 1420` con `claveMax: 130`. No se mide la cara ni se achica: ella se mueve; tamaño y posición fijos |
+| `x`, `y` | 0–1 del cuadro | posición sin `abajo`. En gráficos: `y: 0.15` |
 | `modo` | `"aparecer"` (por defecto) o `"tenue"` | `tenue`: las palabras se ven al 35 % hasta que se dicen. Se usa en las escenas de gráficos |
 | `ancho` | 0.52 por defecto | ancho máximo de la clave, como fracción del cuadro |
 | `insignia` | objeto o lista | ver abajo |
@@ -41,14 +42,14 @@ La interfaz de las redes tapa parte del video. En un cuadro de 1080×1920:
 
 | Zona | Qué la tapa | Límite |
 |---|---|---|
-| Arriba | "Reels", cámara, pestañas | nada importante por encima de **250 px** |
+| Arriba | "Reels", cámara, pestañas | nada importante por encima de **270 px** |
 | Abajo | usuario, descripción, música, botón de seguir | nada importante por debajo de **1440 px** |
 | Derecha | me gusta, comentarios, compartir, audio | nada importante a la derecha de **940 px** |
 | Izquierda | borde | margen de **64 px** |
 
 - `caso.js` mide cada subtítulo al crearlo. Si se sale, lo achica (si es más ancho que la zona) y lo mueve hacia adentro. Las medidas están en `CC.ZONA`.
 - Las **escenas de gráficos** también tienen que caber: su contenido va dentro de la zona segura y por debajo de la franja de subtítulos.
-- Las **insignias** no se ajustan solas: se les da `y` a mano (por ejemplo `y: 0.47`, encima del texto).
+- Las **insignias** van arriba, en un lugar fijo (`y: 0.22`), nunca encima de la cara.
 - **Siempre se revisa con la zona marcada:** `python kit/herramientas/revisar.py salida/final.mp4 --zonas` pinta en rojo lo que tapa la interfaz.
 
 ## Cómo elegir la clave

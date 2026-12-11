@@ -35,7 +35,8 @@ const VW = +((_html.match(/data-width="(\d+)"/) || [])[1] || 1920), VH = +((_htm
 const FPS = 30;
 // 1 proceso por defecto: con 2 o más Chrome a la vez, a veces uno compone una franja de mosaicos de otra zona (piezas
 // duplicadas y corridas por unos fotogramas; Día 3, v2_21 a los 23,6 s), incluso sin GPU. Más rápido no vale si sale roto.
-const WORKERS = +opt('workers', 1);
+// procesos en paralelo: 3 si sobra memoria (cada Chrome usa ~1,5 GB), 1 si no. --workers N lo fija a mano.
+const WORKERS = +opt('workers', require('os').freemem() > 8e9 ? 3 : 1);
 const RAPIDO = process.argv.includes('--rapido');   // sin doble captura (solo pruebas)
 const GPU = !flag('cpu');
 const ALFA = flag('alfa');   // capa transparente (subtítulos, flechas, callouts): PNG con alfa en .mov, para montarla en kit/editor
@@ -206,6 +207,8 @@ async function fotos(url) {
     const p = (await br.pages())[0] || await br.newPage();
     await prepare(p, url);
     const cdp = await p.createCDPSession();
+    // --alfa también en las fotos: PNG transparente, para ponerlo encima de un cuadro del video y revisarlo de verdad
+    if (ALFA) await cdp.send('Emulation.setDefaultBackgroundColorOverride', { color: { r: 0, g: 0, b: 0, a: 0 } });
     const ts = FOTOS.split(',').map(Number);
     await p.evaluate(t => window.__seek(t), ts[0]); await cdp.send('Page.captureScreenshot', { format: 'png' });
     for (const [i, t] of ts.entries()) {

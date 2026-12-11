@@ -2,7 +2,7 @@
 // Tiempos en segundos de la composición. Ver docs/02-subtitulos.md y docs/03-escenas.md.
 //
 // CC.subtitulos(tl, cont, bloques)
-//   bloque: { t0, t1, x=.5, y=.725, alinear: "centro"|"zigzag", invitado, ancho=.52,
+//   bloque: { t0, t1, x=.5, y=.725, abajo (px: base del bloque), alinear: "centro"|"zigzag", invitado, ancho=.52, claveMax=210,
 //             lineas: [{ nivel: "relleno"|"clave"|"remate", palabras: [["Acompañame", 0.0], ["a", 0.64]] }],
 //             insignia: { icono: "diente"|"colombia"|"<svg…>"|emoji, t, burbuja } }
 //   modo: "aparecer" (sobre cámara: cada palabra entra cuando se dice) o "tenue" (gráficos: se ven al 35 % hasta su tiempo).
@@ -42,10 +42,19 @@
     el.querySelectorAll(".clave").forEach((c) => {
       c.style.fontSize = "100px";
       const w = c.getBoundingClientRect().width;
-      c.style.fontSize = Math.max(92, Math.min(210, (100 * (b.ancho ?? 0.52) * W) / w)) + "px";
+      c.style.fontSize = Math.max(92, Math.min(b.claveMax ?? 210, (100 * (b.ancho ?? 0.52) * W) / w)) + "px";
     });
+    // abajo: el borde INFERIOR del bloque queda en esa altura (px de un cuadro de 1080×1920), sea cual sea su alto.
+    // Así todos los subtítulos de cámara comparten la misma base, pegada al límite de abajo de la zona segura.
+    if (b.abajo != null) {
+      const r = el.getBoundingClientRect(), c = cont.getBoundingClientRect();
+      el.style.top = parseFloat(el.style.top) + (b.abajo * H / 1920 - (r.bottom - c.top)) + "px";
+    }
     zonaSegura(el, cont);
     // animación
+    // el centrado va en GSAP (xPercent/yPercent): si se deja en el CSS, GSAP lo lee como px fijos al animar "y" y el
+    // bloque baja media altura (así se salían de la zona segura las últimas líneas)
+    gsap.set(el, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
     tl.set(el, { autoAlpha: 0 }, 0);
     tl.fromTo(el, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.12, ease: "power2.out" }, b.t0);
     const base = (b.modo ?? "aparecer") === "tenue" ? 0.35 : 0;
@@ -70,6 +79,7 @@
       ins.style.top = (n.y != null ? n.y * H : (r.bottom - cr.top + 110)) + "px";
       ins.innerHTML = (ICONOS[n.icono] || n.icono) + (n.burbuja ? `<span class="burbuja">${esc(n.burbuja)}</span>` : "");
       cont.appendChild(ins);
+      gsap.set(ins, { xPercent: -50, yPercent: -50, x: 0, y: 0 });
       tl.set(ins, { autoAlpha: 0, scale: 0 }, 0);
       tl.to(ins, { autoAlpha: 1, scale: 1, duration: 0.28, ease: "back.out(2.4)" }, n.t ?? b.t0);
       // crece: { t, s, dy } — la insignia se queda sola y crece cuando el texto se va
@@ -82,7 +92,9 @@
   // Zona segura de Reels / TikTok / Shorts en un cuadro de 1080×1920. Fuera de aquí la tapan:
   //   arriba (0–250): encabezado "Reels", cámara, pestañas · abajo (1440–1920): usuario, descripción, música
   //   derecha (940–1080): me gusta, comentarios, compartir, audio · izquierda: 64 px de margen
-  const ZONA = { izq: 64, der: 940, arriba: 250, abajo: 1440 };
+  // (medidas de reel-studio, scenes/safe-zones.json: TikTok abajo 1440 · Reels 1250 y Shorts 1248 son las de anuncios,
+  //  donde además aparece un botón; en publicaciones normales la descripción cerrada ocupa desde ~1440)
+  const ZONA = { izq: 64, der: 940, arriba: 270, abajo: 1440 };
 
   /** Si el subtítulo se sale de la zona segura, primero se achica (si es más ancho que la zona) y después se mueve
    *  hacia adentro. Se mide con todas las palabras puestas, antes de animar. */
