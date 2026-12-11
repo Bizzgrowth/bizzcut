@@ -17,3 +17,4 @@ proyectos/*/bloques_borrador.js
 # material en crudo (muchas tomas, pesado): se inventaría con inventario.py, no va al repo
 material/*
 !material/LEEME.md
+proyectos/*/salida/_broll/

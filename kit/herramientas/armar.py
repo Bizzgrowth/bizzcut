@@ -222,6 +222,22 @@ def expandir_frases(m, base):
     return tomas, []
 
 
+def proxy(video, desde, dur, filtro, carpeta):
+    """El pedazo [desde, desde+dur] de video, ya encuadrado, en H.264 casi sin pérdida. Se reutiliza si no cambió nada."""
+    import hashlib
+    st = pathlib.Path(video).stat()
+    clave = hashlib.sha1(f"{video}|{st.st_size}|{st.st_mtime}|{desde:.3f}|{dur:.3f}|{filtro}".encode()).hexdigest()[:16]
+    carpeta.mkdir(parents=True, exist_ok=True)
+    out = carpeta / f"{pathlib.Path(video).stem}_{desde:.2f}_{clave}.mp4"
+    if not out.exists():
+        tmp = out.with_suffix(".tmp.mp4")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-y", "-ss", f"{desde:.3f}", "-t", f"{dur + 0.25:.3f}", "-i", str(video),
+                        "-map", "0:v:0", "-vf", filtro, "-an", "-c:v", "libx264", "-preset", "veryfast", "-crf", "12",
+                        "-pix_fmt", "yuv420p", "-map_metadata", "-1", str(tmp)], check=True)
+        tmp.rename(out)
+    return str(out)
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("montaje")
@@ -297,10 +313,14 @@ def main():
             idx = sum(1 for x in entradas if x == "-i")
             desde = e.get("desde", 0.0)
             dur = e.get("dur") or (duracion(ruta(e["video"])) - desde)
-            entradas += ["-ss", str(desde), "-t", f"{dur:.3f}", "-i", ruta(e["video"])]
             fin = e["inicio"] + dur
             z = e.get("zoom", 1.0)
             zoom = f",scale=trunc(iw*{z}/2)*2:trunc(ih*{z}/2)*2,crop={W}:{H},setsar=1" if z != 1.0 else ""
+            # proxy: cada pedazo de B-roll se corta antes a 1080×1920 H.264 y se guarda en salida/_broll/. Abrir a la vez
+            # una docena de 4K HEVC del iPhone agota la memoria y ffmpeg muere sin decir nada; con proxies el armado
+            # final solo decodifica videos chicos (y volver a armar es más rápido, porque los proxies se reutilizan).
+            entradas += ["-i", proxy(ruta(e["video"]), desde, dur, LLENAR + zoom, pathlib.Path(ruta(m.get("salida", "salida/final.mp4"))).parent / "_broll")]
+            zoom = ""
             # tpad: sostiene el último cuadro. Al pasar de 60 a 30 fps el clip puede quedar un cuadro corto, y en ese hueco
             # se vería la toma de abajo (la pared de una voz en off). La ventana 'enable' sigue mandando dónde termina.
             filtros.append(f"[{idx}:v]{LLENAR}{zoom},trim=duration={dur:.3f},setpts=PTS-STARTPTS,"

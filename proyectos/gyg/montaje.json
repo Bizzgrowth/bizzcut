@@ -33,7 +33,39 @@
           "dur": 1.3
         },
         {
-          "video": "salida/escena_crm_v2.mp4"
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 0.2,
+          "dur": 0.98,
+          "_": "todos tus leads: tablero de leads (grabación real del ARM)"
+        },
+        {
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 5.9,
+          "dur": 1.04,
+          "_": "sus conversaciones: chat de Danna"
+        },
+        {
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 10.8,
+          "dur": 1.28,
+          "_": "qué propiedades les interesan: propiedades vistas"
+        },
+        {
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 25.0,
+          "dur": 2.48,
+          "_": "en qué etapa: lista de cerca con los filtros Nuevo / Calificado / Contactado"
+        },
+        {
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 21.0,
+          "dur": 2.74,
+          "_": "a quién contactar: el lápiz señala los leads"
+        },
+        {
+          "video": "../../material/gyg/tomas/IMG_3999.MOV",
+          "desde": 33.8,
+          "_": "cuándo hacer seguimiento: Astrid, 'último contacto hace 5 días'"
         }
       ]
     },
@@ -120,6 +152,6 @@
     "lufs": -14,
     "pico": -1.5
   },
-  "salida": "salida/v5.mp4",
+  "salida": "salida/v6.mp4",
   "capa": "salida/capa_subs.mov"
 }
