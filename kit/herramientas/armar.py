@@ -337,7 +337,7 @@ def main():
     pathlib.Path(salida).parent.mkdir(parents=True, exist_ok=True)
     calidad = ["-preset", "ultrafast", "-crf", "26"] if a.rapido else ["-preset", "medium", "-crf", "17"]
     cmd = ["ffmpeg", "-nostdin", "-v", "error", "-stats", "-y", *entradas, "-filter_complex", ";\n".join(filtros),
-           "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-r", str(FPS), *H264, *calidad, "-c:a", "aac", "-b:a", "192k", salida]
+           "-map", "[v]", "-map", "[a]", "-t", f"{total:.3f}", "-r", str(FPS), *H264, *calidad, "-c:a", "aac", "-b:a", "192k", "-map_metadata", "-1", "-write_tmcd", "0", salida]
     print(f"{len(m['tomas'])} tomas · {total:.2f} s → {salida}")
     subprocess.run(cmd, check=True)
     print(f"listo: {salida} ({total:.2f} s)")
