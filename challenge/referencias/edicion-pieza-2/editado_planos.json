@@ -1,0 +1,1173 @@
+{
+ "archivo": "editado.mp4",
+ "fps": 29.97003,
+ "resolucion": "576x1024",
+ "duracion_s": 47.848,
+ "frames": 1434,
+ "resumen": {
+  "planos": 15,
+  "duracion_media_plano_s": 3.01,
+  "cortes_totales": 15,
+  "cortes_por_minuto": 19.6,
+  "gancho": "0-2,07 s: push-in rápido sobre la presentadora inclinándose a cámara + pregunta-afirmación polémica ('Most contractors think more estimating capacity means hiring another estimator… and it doesn't'); primera palabra clave a 1,37 s; primer flash a 3,67 s"
+ },
+ "planos": [
+  {
+   "id": 1,
+   "frame_in": 0,
+   "frame_out": 61,
+   "t_in": 0.0,
+   "t_out": 2.069,
+   "duracion_s": 2.069,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: presentadora (camiseta blanca, casco) inclinada sobre una mesa con planos; oficina de ladrillo",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "corte seco",
+   "escala_relativa_medida": {
+    "min": 1.0,
+    "max": 1.622,
+    "final": 1.612,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 2,
+   "frame_in": 62,
+   "frame_out": 109,
+   "t_in": 2.069,
+   "t_out": 3.67,
+   "duracion_s": 1.602,
+   "tipo": "b-roll",
+   "descripcion": "B-roll cenital: manos con portátil y planos, marcador rojo",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "corte seco",
+   "escala_relativa_medida": {
+    "min": 0.871,
+    "max": 1.031,
+    "final": 0.871,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 3,
+   "frame_in": 112,
+   "frame_out": 160,
+   "t_in": 3.737,
+   "t_out": 5.372,
+   "duracion_s": 1.635,
+   "tipo": "b-roll",
+   "descripcion": "B-roll: mujer de espaldas frente a un portátil (estimadora)",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.929,
+    "max": 1.0,
+    "final": 0.931,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 4,
+   "frame_in": 163,
+   "frame_out": 191,
+   "t_in": 5.439,
+   "t_out": 6.406,
+   "duracion_s": 0.968,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: presentadora de pie, inclinada, plano medio",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.953,
+    "max": 1.0,
+    "final": 0.958,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 5,
+   "frame_in": 196,
+   "frame_out": 261,
+   "t_in": 6.54,
+   "t_out": 8.742,
+   "duracion_s": 2.202,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: presentadora sentada tras la mesa de planos, plano medio-largo",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 4 f",
+   "escala_relativa_medida": {
+    "min": 0.75,
+    "max": 1.0,
+    "final": 0.75,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 6,
+   "frame_in": 264,
+   "frame_out": 458,
+   "t_in": 8.809,
+   "t_out": 15.315,
+   "duracion_s": 6.506,
+   "tipo": "pantalla",
+   "descripcion": "Motion design de UI (fondo #d9dfe9 aprox.): bandeja de entrada, adjuntos, descarga, carpetas, app; cursor animado y paneles que entran con desenfoque de movimiento",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.765,
+    "max": 1.456,
+    "final": 1.456,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 7,
+   "frame_in": 461,
+   "frame_out": 542,
+   "t_in": 15.382,
+   "t_out": 18.118,
+   "duracion_s": 2.736,
+   "tipo": "b-roll",
+   "descripcion": "B-roll: misma mujer de espaldas frente al portátil (otro tramo)",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.949,
+    "max": 1.0,
+    "final": 0.959,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 8,
+   "frame_in": 545,
+   "frame_out": 608,
+   "t_in": 18.185,
+   "t_out": 20.32,
+   "duracion_s": 2.135,
+   "tipo": "b-roll",
+   "descripcion": "B-roll: presentadora con casco usando el ratón (manos en primer plano); tarjeta-logo BidFlow aparece en 19,69 s",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.952,
+    "max": 1.0,
+    "final": 0.958,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 9,
+   "frame_in": 611,
+   "frame_out": 752,
+   "t_in": 20.387,
+   "t_out": 25.125,
+   "duracion_s": 4.738,
+   "tipo": "pantalla",
+   "descripcion": "Demo del producto en horizontal (16:9) dentro de una banda central sobre fondo oscuro desenfocado; subtítulo debajo",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.926,
+    "max": 1.002,
+    "final": 0.958,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 10,
+   "frame_in": 755,
+   "frame_out": 963,
+   "t_in": 25.192,
+   "t_out": 32.165,
+   "duracion_s": 6.974,
+   "tipo": "grafico",
+   "descripcion": "Motion graphic: tarjetas blancas (Your Inbox -> BidFlow -> Estimator) sobre fondo oscuro desenfocado; cambios de tarjeta con desenfoque en 27,26 y 29,96 s",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.761,
+    "max": 1.0,
+    "final": 0.761,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 11,
+   "frame_in": 966,
+   "frame_out": 1024,
+   "t_in": 32.232,
+   "t_out": 34.201,
+   "duracion_s": 1.969,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: presentadora sentada, manos sobre los planos",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.916,
+    "max": 1.0,
+    "final": 0.919,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 12,
+   "frame_in": 1025,
+   "frame_out": 1072,
+   "t_in": 34.201,
+   "t_out": 35.802,
+   "duracion_s": 1.602,
+   "tipo": "b-roll",
+   "descripcion": "B-roll: mujer con chaleco amarillo hojeando planos en una mesa de obra (techo de vigas, pared morada: mismo lugar que el bruto)",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "corte seco",
+   "escala_relativa_medida": {
+    "min": 0.911,
+    "max": 1.0,
+    "final": 0.947,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 13,
+   "frame_in": 1073,
+   "frame_out": 1108,
+   "t_in": 35.802,
+   "t_out": 37.004,
+   "duracion_s": 1.201,
+   "tipo": "b-roll",
+   "descripcion": "B-roll: misma escena en plano más abierto",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "corte seco",
+   "escala_relativa_medida": {
+    "min": 0.997,
+    "max": 1.014,
+    "final": 0.998,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 14,
+   "frame_in": 1111,
+   "frame_out": 1160,
+   "t_in": 37.07,
+   "t_out": 38.739,
+   "duracion_s": 1.668,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: primer plano de la presentadora con bolígrafo (\"Apply below\")",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "flash blanco 2 f",
+   "escala_relativa_medida": {
+    "min": 0.807,
+    "max": 1.0,
+    "final": 0.809,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  },
+  {
+   "id": 15,
+   "frame_in": 1161,
+   "frame_out": 1375,
+   "t_in": 38.739,
+   "t_out": 45.913,
+   "duracion_s": 7.174,
+   "tipo": "presentadora",
+   "descripcion": "A-roll: presentadora plano medio, ventana y ladrillo, planos en primer término (CTA final)",
+   "origen": "material externo al bruto (otra presentadora/otra grabación)",
+   "transicion_entrada": "corte seco (jump cut entre tomas)",
+   "escala_relativa_medida": {
+    "min": 1.0,
+    "max": 1.093,
+    "final": 1.039,
+    "nota": "escala del contenido respecto al primer fotograma del plano (ORB+RANSAC sobre fotogramas 288x512); <1 = el encuadre se abre (zoom out)"
+   }
+  }
+ ],
+ "transiciones": [
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 110,
+   "frame_out": 111,
+   "t": 3.67,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 161,
+   "frame_out": 162,
+   "t": 5.372,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 192,
+   "frame_out": 195,
+   "t": 6.406,
+   "duracion_frames": 4,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 262,
+   "frame_out": 263,
+   "t": 8.742,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 459,
+   "frame_out": 460,
+   "t": 15.315,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 543,
+   "frame_out": 544,
+   "t": 18.118,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 609,
+   "frame_out": 610,
+   "t": 20.32,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 753,
+   "frame_out": 754,
+   "t": 25.125,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 964,
+   "frame_out": 965,
+   "t": 32.165,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "flash_blanco",
+   "frame_in": 1109,
+   "frame_out": 1110,
+   "t": 37.004,
+   "duracion_frames": 2,
+   "color": "#FFFFFF",
+   "curva": "corte seco a blanco y corte seco al plano siguiente (sin fundido)",
+   "plano_siguiente_arranca_con": "zoom de asentamiento (ver zooms)"
+  },
+  {
+   "tipo": "corte_seco",
+   "t": 2.069,
+   "frame": 62
+  },
+  {
+   "tipo": "corte_seco",
+   "t": 34.201,
+   "frame": 1025
+  },
+  {
+   "tipo": "corte_seco",
+   "t": 35.802,
+   "frame": 1073
+  },
+  {
+   "tipo": "jump_cut",
+   "t": 38.739,
+   "frame": 1161,
+   "nota": "misma presentadora, de primer plano a plano medio: cambio de toma"
+  },
+  {
+   "tipo": "corte_a_negro",
+   "t": 45.913,
+   "frame": 1376,
+   "duracion_negro_s": 1.935,
+   "nota": "la imagen corta a negro; el audio (cola de ruido grave ~45 Hz) sigue hasta 47,65 s"
+  },
+  {
+   "tipo": "transicion_interna_grafico",
+   "t": 27.26,
+   "frame": 817,
+   "duracion_frames": 3,
+   "nota": "cambio de tarjeta con desenfoque/escala (parte del motion graphic)"
+  },
+  {
+   "tipo": "transicion_interna_grafico",
+   "t": 29.963,
+   "frame": 898,
+   "duracion_frames": 3,
+   "nota": "cambio de tarjeta con desenfoque"
+  },
+  {
+   "tipo": "transicion_interna_ui",
+   "t": [
+    9.743,
+    10.21,
+    10.444,
+    12.279,
+    13.247,
+    14.114
+   ],
+   "nota": "paneles de UI que entran deslizando con desenfoque de movimiento (parte del motion design)"
+  }
+ ],
+ "zooms": [
+  {
+   "plano": 1,
+   "t_in": 0.0,
+   "t_out": 0.6,
+   "tipo": "push-in de apertura",
+   "escala": "1.00 -> 1.46",
+   "curva": "ease-out, con desenfoque de movimiento",
+   "palabra": "(antes de hablar; gancho visual)",
+   "confianza": 0.6,
+   "nota": "puede ser movimiento de cámara real o zoom digital; no se distingue con certeza"
+  },
+  {
+   "plano": 1,
+   "t_in": 1.3,
+   "t_out": 1.8,
+   "tipo": "push-in",
+   "escala": "1.36 -> 1.62",
+   "curva": "ease-out",
+   "palabra": "Most contractors",
+   "confianza": 0.5
+  },
+  {
+   "plano": 2,
+   "t_in": 2.636,
+   "t_out": 2.7,
+   "tipo": "pulso de zoom out",
+   "escala": "-8 % en 2 f",
+   "palabra": "estimating (aparece la palabra clave)",
+   "confianza": 0.7
+  },
+  {
+   "plano": 3,
+   "t_in": 3.737,
+   "t_out": 4.25,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.035 -> 1.00",
+   "curva": "ease-out",
+   "confianza": 0.8
+  },
+  {
+   "plano": 4,
+   "t_in": 5.439,
+   "t_out": 5.74,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.047 -> 1.00",
+   "curva": "ease-out (9 f)",
+   "confianza": 0.8
+  },
+  {
+   "plano": 5,
+   "t_in": 7.54,
+   "t_out": 7.94,
+   "tipo": "zoom out de énfasis",
+   "escala": "1.33 -> 1.00",
+   "curva": "ease-in-out (~12 f)",
+   "palabra": "slowing",
+   "confianza": 0.9
+  },
+  {
+   "plano": 7,
+   "t_in": 15.382,
+   "t_out": 16.0,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.04 -> 1.00",
+   "curva": "ease-out",
+   "confianza": 0.8
+  },
+  {
+   "plano": 8,
+   "t_in": 18.185,
+   "t_out": 18.6,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.05 -> 1.00",
+   "curva": "ease-out (~12 f)",
+   "confianza": 0.8
+  },
+  {
+   "plano": 9,
+   "t_in": 20.387,
+   "t_out": 21.0,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.065 -> 1.00",
+   "curva": "ease-out (~20 f)",
+   "confianza": 0.8
+  },
+  {
+   "plano": 10,
+   "t_in": 25.192,
+   "t_out": 25.6,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.06 -> 1.00",
+   "curva": "ease-out (12 f)",
+   "confianza": 0.8
+  },
+  {
+   "plano": 11,
+   "t_in": 32.232,
+   "t_out": 32.6,
+   "tipo": "asentamiento tras flash",
+   "escala": "1.08 -> 1.00",
+   "curva": "ease-out (9-12 f)",
+   "confianza": 0.8
+  },
+  {
+   "plano": 12,
+   "t_in": 34.201,
+   "t_out": 35.5,
+   "tipo": "deriva lenta (Ken Burns out)",
+   "escala": "1.09 -> 1.00",
+   "curva": "lineal/ease-out",
+   "confianza": 0.6
+  },
+  {
+   "plano": 14,
+   "t_in": 37.07,
+   "t_out": 38.0,
+   "tipo": "asentamiento tras flash (fuerte)",
+   "escala": "1.22 -> 1.00 (el 70 % en 9 f)",
+   "curva": "ease-out exponencial",
+   "palabra": "Apply below",
+   "confianza": 0.85
+  },
+  {
+   "plano": 15,
+   "t_in": 38.74,
+   "t_out": 40.45,
+   "tipo": "push-in lento (Ken Burns)",
+   "escala": "1.00 -> 1.08",
+   "curva": "casi lineal",
+   "confianza": 0.8
+  },
+  {
+   "plano": 15,
+   "t_in": 40.74,
+   "t_out": 40.94,
+   "tipo": "pulso de zoom out",
+   "escala": "-3.5 % en ~6 f",
+   "palabra": "workflow (aparece la palabra clave)",
+   "confianza": 0.7
+  },
+  {
+   "plano": 15,
+   "t_in": 41.0,
+   "t_out": 43.0,
+   "tipo": "push-in lento",
+   "escala": "+5 %",
+   "curva": "casi lineal",
+   "confianza": 0.7
+  },
+  {
+   "plano": 15,
+   "t_in": 43.94,
+   "t_out": 44.24,
+   "tipo": "pulso de zoom out",
+   "escala": "-6.5 % en ~9 f",
+   "palabra": "your spot (aparece la palabra clave)",
+   "confianza": 0.7
+  },
+  {
+   "plano": 15,
+   "t_in": 44.3,
+   "t_out": 45.9,
+   "tipo": "push-in lento",
+   "escala": "+2 %",
+   "confianza": 0.6
+  }
+ ],
+ "estilo_texto": {
+  "familia_probable": "sans geométrica de remate redondo (tipo Gilroy ExtraBold/Heavy, Futura PT Heavy o Montserrat ExtraBold como alternativa libre); a de un solo piso, o circular, tracking ligeramente negativo. ESTIMADO, no verificable.",
+  "palabra_clave": {
+   "peso": "ExtraBold/Black",
+   "altura_x_aprox_px_de_1024": 36,
+   "altura_relativa": "≈3,5 % del alto (x-height); ancho hasta 75-80 % del ancho",
+   "color": "degradado vertical #FED174 (arriba) -> #EFB31B/#F8AF11 (abajo)",
+   "sombra": "drop shadow negra 50-60 %, desplazamiento 2-3 px abajo, blur 6-8 px; sin contorno"
+  },
+  "palabras_pequenas": {
+   "peso": "Medium/SemiBold",
+   "tamano": "≈45-50 % de la palabra clave",
+   "color": "#FFFFFF con sombra suave; en la sección de UI clara el subtítulo va en negro/gris oscuro",
+   "posicion": "apiladas encima (izq. o dcha.) o debajo de la palabra clave, formando un bloque compacto"
+  },
+  "posicion": "centrado horizontal; bloque en el 55-70 % del alto en planos de presentadora (debajo de la cara, sobre el pecho/manos); en UI/tarjetas, subtítulo pequeño en el 88-90 % del alto, debajo del gráfico. Respeta la zona segura inferior de redes (deja ≈10 % libre).",
+  "placa_oscura": "en B-roll cargado (2,07-3,67 s) la palabra va sobre una píldora redondeada negra ~60 % con desenfoque de fondo; en la demo oscura (20,4-25,1 s) la palabra va sobre una placa negra con resplandor naranja inferior",
+  "revelado": "palabra por palabra: cada palabra entra cuando se dice (mediana ≈ -80 ms respecto al inicio CTC de la palabra, es decir 0-3 f antes); los grupos son de 1-4 palabras y se reemplazan enteros",
+  "cobertura": "100 % de lo dicho aparece en pantalla; 23 palabras clave amarillas en 45 s (≈1 cada 2 s) fuera de las secciones de UI/tarjetas"
+ },
+ "textos_palabra_clave": [
+  {
+   "tipo": "palabra_clave",
+   "texto": "contractors",
+   "t_in": 1.368,
+   "t_out": 2.069,
+   "frame_in": 41,
+   "frame_out": 62,
+   "duracion_s": 0.701,
+   "palabras_pequenas_arriba": "Most",
+   "palabras_pequenas_abajo": "think",
+   "inicio_palabra_audio": 1.36,
+   "desfase_ms_texto_menos_voz": 8,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "Estimating",
+   "t_in": 2.703,
+   "t_out": 3.67,
+   "frame_in": 81,
+   "frame_out": 110,
+   "duracion_s": 0.967,
+   "palabras_pequenas_arriba": "more",
+   "palabras_pequenas_abajo": "capacity means",
+   "inicio_palabra_audio": 2.5,
+   "desfase_ms_texto_menos_voz": 203,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "Estimator",
+   "t_in": 4.504,
+   "t_out": 5.372,
+   "frame_in": 135,
+   "frame_out": 161,
+   "duracion_s": 0.868,
+   "palabras_pequenas_arriba": "another",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 4.601,
+   "desfase_ms_texto_menos_voz": -97,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "doesn't",
+   "t_in": 5.772,
+   "t_out": 6.406,
+   "frame_in": 173,
+   "frame_out": 192,
+   "duracion_s": 0.634,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 5.681,
+   "desfase_ms_texto_menos_voz": 91,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "slowing",
+   "t_in": 7.741,
+   "t_out": 8.308,
+   "frame_in": 232,
+   "frame_out": 249,
+   "duracion_s": 0.567,
+   "palabras_pequenas_arriba": "actually",
+   "palabras_pequenas_abajo": "your team",
+   "inicio_palabra_audio": 7.601,
+   "desfase_ms_texto_menos_voz": 140,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "down",
+   "t_in": 8.308,
+   "t_out": 8.742,
+   "frame_in": 249,
+   "frame_out": 262,
+   "duracion_s": 0.434,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 8.321,
+   "desfase_ms_texto_menos_voz": -13,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "Instead",
+   "t_in": 15.382,
+   "t_out": 16.149,
+   "frame_in": 461,
+   "frame_out": 484,
+   "duracion_s": 0.767,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "of adding",
+   "inicio_palabra_audio": 15.343,
+   "desfase_ms_texto_menos_voz": 39,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "slow hire",
+   "t_in": 16.583,
+   "t_out": 17.184,
+   "frame_in": 497,
+   "frame_out": 515,
+   "duracion_s": 0.601,
+   "palabras_pequenas_arriba": "another",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 16.503,
+   "desfase_ms_texto_menos_voz": 80,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "process",
+   "t_in": 17.384,
+   "t_out": 18.118,
+   "frame_in": 521,
+   "frame_out": 543,
+   "duracion_s": 0.734,
+   "palabras_pequenas_arriba": "to that",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 17.563,
+   "desfase_ms_texto_menos_voz": -179,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "we install",
+   "t_in": 18.185,
+   "t_out": 19.686,
+   "frame_in": 545,
+   "frame_out": 590,
+   "duracion_s": 1.501,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "and customize",
+   "inicio_palabra_audio": 18.203,
+   "desfase_ms_texto_menos_voz": -18,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "AI estimated",
+   "t_in": 20.687,
+   "t_out": 22.356,
+   "frame_in": 620,
+   "frame_out": 670,
+   "duracion_s": 1.669,
+   "palabras_pequenas_arriba": "an",
+   "palabras_pequenas_abajo": "agent system",
+   "inicio_palabra_audio": 20.764,
+   "desfase_ms_texto_menos_voz": -77,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "your inbox",
+   "t_in": 22.823,
+   "t_out": 23.357,
+   "frame_in": 684,
+   "frame_out": 700,
+   "duracion_s": 0.534,
+   "palabras_pequenas_arriba": "around",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 22.684,
+   "desfase_ms_texto_menos_voz": 139,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "your team",
+   "t_in": 23.59,
+   "t_out": 24.324,
+   "frame_in": 707,
+   "frame_out": 729,
+   "duracion_s": 0.734,
+   "palabras_pequenas_arriba": "and how",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 23.824,
+   "desfase_ms_texto_menos_voz": -234,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "works",
+   "t_in": 24.691,
+   "t_out": 25.125,
+   "frame_in": 740,
+   "frame_out": 753,
+   "duracion_s": 0.434,
+   "palabras_pequenas_arriba": "already",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 24.624,
+   "desfase_ms_texto_menos_voz": 67,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "estimator",
+   "t_in": 32.633,
+   "t_out": 33.2,
+   "frame_in": 978,
+   "frame_out": 995,
+   "duracion_s": 0.567,
+   "palabras_pequenas_arriba": "Your",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 32.726,
+   "desfase_ms_texto_menos_voz": -93,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "control",
+   "t_in": 33.6,
+   "t_out": 34.201,
+   "frame_in": 1007,
+   "frame_out": 1025,
+   "duracion_s": 0.601,
+   "palabras_pequenas_arriba": "stays in",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 33.686,
+   "desfase_ms_texto_menos_voz": -86,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "coming",
+   "t_in": 36.336,
+   "t_out": 37.004,
+   "frame_in": 1089,
+   "frame_out": 1109,
+   "duracion_s": 0.668,
+   "palabras_pequenas_arriba": "that are already",
+   "palabras_pequenas_abajo": "in",
+   "inicio_palabra_audio": 36.486,
+   "desfase_ms_texto_menos_voz": -150,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "Apply below",
+   "t_in": 37.104,
+   "t_out": 37.771,
+   "frame_in": 1112,
+   "frame_out": 1132,
+   "duracion_s": 0.667,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "(flecha amarilla animada debajo)",
+   "inicio_palabra_audio": 37.207,
+   "desfase_ms_texto_menos_voz": -103,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "Every system",
+   "t_in": 38.772,
+   "t_out": 39.506,
+   "frame_in": 1162,
+   "frame_out": 1184,
+   "duracion_s": 0.734,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 39.027,
+   "desfase_ms_texto_menos_voz": -255,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "workflow",
+   "t_in": 40.807,
+   "t_out": 41.241,
+   "frame_in": 1223,
+   "frame_out": 1236,
+   "duracion_s": 0.434,
+   "palabras_pequenas_arriba": "to your",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 40.867,
+   "desfase_ms_texto_menos_voz": -60,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "only take",
+   "t_in": 41.475,
+   "t_out": 42.209,
+   "frame_in": 1243,
+   "frame_out": 1265,
+   "duracion_s": 0.734,
+   "palabras_pequenas_arriba": "so we",
+   "palabras_pequenas_abajo": "",
+   "inicio_palabra_audio": 41.827,
+   "desfase_ms_texto_menos_voz": -352,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "5 clients",
+   "t_in": 42.242,
+   "t_out": 43.644,
+   "frame_in": 1266,
+   "frame_out": 1308,
+   "duracion_s": 1.402,
+   "palabras_pequenas_arriba": "",
+   "palabras_pequenas_abajo": "at a time",
+   "inicio_palabra_audio": 42.387,
+   "desfase_ms_texto_menos_voz": -145,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  },
+  {
+   "tipo": "palabra_clave",
+   "texto": "your spot",
+   "t_in": 44.044,
+   "t_out": 45.913,
+   "frame_in": 1320,
+   "frame_out": 1376,
+   "duracion_s": 1.869,
+   "palabras_pequenas_arriba": "Secure",
+   "palabras_pequenas_abajo": "here below (+ flecha amarilla)",
+   "inicio_palabra_audio": 44.228,
+   "desfase_ms_texto_menos_voz": -184,
+   "estilo": "amarillo degradado vertical #FED174 -> #F0B21A, sans geométrica extra-negrita, sombra paralela oscura suave, sin contorno",
+   "animacion_entrada": "pop con desenfoque: aparece en 1-2 f con blur que se resuelve y ligera escala",
+   "animacion_salida": "corte (desaparece en el corte de plano o al entrar el siguiente grupo); a veces cae unos px y se desvanece (\"down\" en 8,7 s)"
+  }
+ ],
+ "graficos": [
+  {
+   "t_in": 19.686,
+   "t_out": 20.32,
+   "tipo": "sticker_logo",
+   "descripcion": "tarjeta blanca redondeada con logo BidFlow (icono de edificio azul + wordmark) a la derecha del encuadre, entra con pop al decir 'BidFlow'",
+   "sfx": "pop tonal ~500 Hz en 19,75 s"
+  },
+  {
+   "t_in": 37.07,
+   "t_out": 38.739,
+   "tipo": "flecha",
+   "descripcion": "flecha amarilla hacia abajo, animada (rebote vertical), bajo 'Apply below / to book / a demo'"
+  },
+  {
+   "t_in": 43.74,
+   "t_out": 45.913,
+   "tipo": "flecha",
+   "descripcion": "flecha amarilla hacia abajo animada bajo 'Secure your spot here below'"
+  },
+  {
+   "t_in": 8.809,
+   "t_out": 15.315,
+   "tipo": "motion_design_ui",
+   "descripcion": "pantallas de producto recreadas (no captura real de un SO): bandeja, adjuntos, descarga, carpetas organizadas, app BidFlow; cursor animado; fondo gris azulado claro"
+  },
+  {
+   "t_in": 20.387,
+   "t_out": 25.125,
+   "tipo": "demo_letterbox",
+   "descripcion": "vídeo horizontal de la app (planos de planta con contador) en una banda central sobre fondo oscuro desenfocado (texto 'with dozens of drawings' borroso detrás)"
+  },
+  {
+   "t_in": 25.192,
+   "t_out": 32.165,
+   "tipo": "tarjetas",
+   "descripcion": "tarjetas blancas con iconos azules: 'Your Inbox · Bid emails & attachments', 'BidFlow · Plans organized / Document's checked / Missing items flagged / Ready for estimating' (los checks se animan uno a uno), 'Estimator · Focus on what matters'; fondo oscuro desenfocado, en 30-32 s fondo B/N de manos"
+  }
+ ],
+ "sfx": [
+  {
+   "t": 0.0,
+   "tipo": "ruido/whoosh de apertura (o papel de los planos)",
+   "evento": "inicio con push-in",
+   "desfase_ms": 0,
+   "confianza": 0.4
+  },
+  {
+   "t": [
+    5.372,
+    6.406,
+    8.742,
+    18.118,
+    32.165,
+    37.004
+   ],
+   "tipo": "transitorio corto de banda ancha (hit/clic de flash)",
+   "evento": "flash blanco",
+   "desfase_ms": "0 a -20",
+   "confianza": 0.55,
+   "nota": "pico de agudos justo en el corte en 7 de 10 flashes; nivel bajo, del orden de las consonantes"
+  },
+  {
+   "t": 8.0,
+   "t_fin": 8.74,
+   "tipo": "riser tonal ascendente (~800->1000 Hz)",
+   "evento": "entra en el flash de 8,742",
+   "desfase_ms": "termina en el corte",
+   "confianza": 0.5
+  },
+  {
+   "t": 10.15,
+   "tipo": "blip/clic tonal ~500 Hz",
+   "evento": "clic del cursor en la UI ('can price')",
+   "desfase_ms": "≈-60",
+   "confianza": 0.5
+  },
+  {
+   "t": 12.25,
+   "tipo": "pop tonal 500-650 Hz (~300 ms)",
+   "evento": "entra el panel 'Downloading attachments' (12,279)",
+   "desfase_ms": "≈-30",
+   "confianza": 0.6
+  },
+  {
+   "t": 14.05,
+   "tipo": "ding doble 2,1/2,4 kHz",
+   "evento": "entra la app BidFlow (14,114)",
+   "desfase_ms": "≈-60",
+   "confianza": 0.6
+  },
+  {
+   "t": 14.4,
+   "t_fin": 15.2,
+   "tipo": "barrido descendente 800->100 Hz (whoosh down)",
+   "evento": "lleva al flash de 15,315",
+   "desfase_ms": "termina ~100 ms antes del corte",
+   "confianza": 0.55
+  },
+  {
+   "t": 19.75,
+   "tipo": "pop tonal ~500 Hz",
+   "evento": "aparece la tarjeta-logo BidFlow (19,686)",
+   "desfase_ms": "≈+60",
+   "confianza": 0.6
+  },
+  {
+   "t": 25.15,
+   "tipo": "pop tonal 500-650 Hz",
+   "evento": "aparece la tarjeta Your Inbox (25,192)",
+   "desfase_ms": "≈-40",
+   "confianza": 0.6
+  },
+  {
+   "t": 27.3,
+   "tipo": "chime armónico 1,2-2,4 kHz",
+   "evento": "cambio a tarjeta BidFlow (27,26)",
+   "desfase_ms": "≈+40",
+   "confianza": 0.6
+  },
+  {
+   "t": [
+    29.6,
+    31.3
+   ],
+   "tipo": "ticks agudos ~2 kHz",
+   "evento": "checks que se marcan en las tarjetas",
+   "confianza": 0.4
+  },
+  {
+   "t": 38.75,
+   "tipo": "tono ~600 Hz",
+   "evento": "jump cut + entra 'Every system'",
+   "confianza": 0.35
+  }
+ ],
+ "musica": {
+  "presente": true,
+  "confianza": 0.7,
+  "bpm": 109.0,
+  "periodo_s": 0.5504,
+  "descripcion": "cama rítmica tipo hip-hop/trap suave (kick/808 grave con caída de tono + hi-hat/snare); pulso claro y regular entre ~4,9 s y ~34 s; al principio y en el CTA final es menos percusiva (más tonal/pad)",
+  "nivel": "stem sin voz ≈ -25 LUFS integrado frente a voz ≈ -15,5 LUFS -> la música va ≈10 LU por debajo (incluye restos de voz en el stem, así que la música real está probablemente 12-15 LU por debajo)",
+  "ducking": "no se aprecia ducking: el nivel de los stems no vocales es casi igual con voz (mediana -49 dB 'other') que en huecos (-48 dB)",
+  "entrada": "desde el inicio (sin intro audible clara)",
+  "salida": "cola grave sostenida ~42-50 Hz a -31 dBFS durante el negro final 45,9-47,65 s, corte seco",
+  "sincronia_cortes": "parcial: 18,118 y 20,320 caen a <10 ms de un pulso; 8,742 a -28 ms; 29,963 y 32,165 en contratiempo exacto (-0,5 periodo); el resto no está en rejilla -> los cortes los manda la voz, no la música"
+ },
+ "audio": {
+  "editado": {
+   "lufs_integrado": -15.0,
+   "true_peak_dbtp": 0.9,
+   "lra_lu": 4.0,
+   "voz_stem_lufs": -15.5,
+   "musica_sfx_stem_lufs": -25.1,
+   "limpieza": "huecos entre palabras: mediana 80 ms, p90 220 ms, máximo 520 ms; solo 7 huecos >300 ms (todos en fin de frase). Respiraciones casi eliminadas (en huecos la voz baja a -45/-68 dBFS). No hay filtro paso-alto: se oye ruido grave 40-60 Hz de los clips.",
+   "velocidad_habla_ppm": 189,
+   "nota_true_peak": "+0,9 dBTP: hay picos por encima de 0, probablemente del limitador + recompresión de WhatsApp"
+  },
+  "bruto": {
+   "lufs_integrado": -27.4,
+   "true_peak_dbtp": -8.0,
+   "lra_lu": 8.8,
+   "velocidad_habla_ppm": 139
+  }
+ },
+ "color": {
+  "editado": {
+   "look": "SDR BT.709, saturación contenida (S media 55-66/255 en planos de presentadora), balance neutro-frío (R-B ≈ +9), contraste suave con negros apenas levantados (p1 ≈ 24-27) y altas sin quemar (p99 216-237)",
+   "bruto_para_comparar": "el bruto (HLG) convertido con tonemapping hable queda mucho más cálido y saturado (S 85-100, R-B +30/+48). Si el motor aplica el look del editado al bruto: -30 % de saturación, enfriar balance ≈ -35 en R-B, curva suave."
+  },
+  "nota": "las imágenes del editado NO proceden del bruto, así que no es una corrección 'antes/después' del mismo material sino una referencia de look"
+ }
+}

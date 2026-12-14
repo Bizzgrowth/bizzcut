@@ -1,0 +1,56 @@
+{
+ "t0": 6.266666666666667,
+ "dur": 14.2,
+ "sfx": [
+  {
+   "t": 1.115,
+   "f": "bank:tick_3",
+   "db": -22
+  },
+  {
+   "t": 0.207,
+   "f": "ui:minimal/notification",
+   "db": -26
+  },
+  {
+   "t": 2.476,
+   "f": "bank:whoosh_2",
+   "db": -30
+  },
+  {
+   "t": 8.733,
+   "f": "bank:paper_2",
+   "db": -26
+  },
+  {
+   "t": 8.99,
+   "f": "ui:minimal/check",
+   "db": -24
+  },
+  {
+   "t": 10.29,
+   "f": "ui:minimal/check",
+   "db": -24
+  },
+  {
+   "t": 11.252,
+   "f": "ui:minimal/check",
+   "db": -24
+  },
+  {
+   "t": 12.517,
+   "f": "bank:bubble_2",
+   "db": -27
+  },
+  {
+   "t": 12.617,
+   "f": "ui:minimal/badge",
+   "db": -24
+  },
+  {
+   "t": 13.517,
+   "f": "bank:drip_1",
+   "db": -26
+  }
+ ]
+}

@@ -1,0 +1,13 @@
+== a02 (42.0 → 77.07, dur 35.07)
+[  0.11] Bienvenido al día número 3 ya tienes tu stack
+[  3.17] de herramientas ayer conectamos nuestra inteligencia artificial con
+[  6.19] herramientas de trabajo como correo el calendario las herramientas que
+[  9.25] usamos en el día a día vamos a dar un
+[ 11.19] paso más vamos a construir un pequeño equipo de trabajo
+[ 14.03] con inteligencia artificial hacerlo vamos a crear un sistema que
+[ 17.26] genere facturas automáticamente y tengo un agente
+[ 20.45] auditor que revise que toda la información esté correcta
+[ 23.91] y bien antes de y mientras la hacemos vamos
+[ 26.97] a entender cómo puedes aplicar esto a prácticamente
+[ 30.21] cualquier proceso de tu empresa de tu negocio o para
+[ 33.23] que lo vendas a otros negocios

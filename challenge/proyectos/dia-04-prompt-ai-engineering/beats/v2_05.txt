@@ -1,0 +1,25 @@
+# v2_05_cocina · montaje 96.87–159.47 (62.60 s). Tiempos relativos al inicio de la escena.
+[  0.01] ¿qué es el Prompt Engineering? Imagínate que tú entras a
+[  2.72] un restaurante y tú le dices al chef, prepáramelo algo
+[  4.88] rico, ¿Qué es lo que va a hacer? Probablemente
+[  7.95] va a preparar lo que él considera que está bien,
+[ 10.73] ¿sí? Pero qué pasa si eres alérgico a algún ingrediente
+[ 13.34] o no comes pescado, no te gusta el pescado, el
+[ 16.53] chef no tiene cómo saberlo. Entonces, ahora imagínate que tú
+[ 18.97] le das instrucciones completas.
+[ 22.09] imagínate que tú vas a entrar a un restaurante y
+[ 24.35] le dices al chef, así literal, como prepáramelo algo rico.
+[ 27.16] ¿Qué es lo que el chef va a hacer? Probablemente
+[ 28.82] te va a preparar algo que él considere que está
+[ 31.16] bien o que sea rico, pero el chef no tiene
+[ 33.20] realmente cómo saber es rico para es lo que él
+[ 35.79] va a hacer? Probablemente va a preparar algo que él
+[ 37.95] considere que es rico, el chef
+[ 41.16] tiene una manera de saber qué, si tú eres alérgico
+[ 43.24] a algún ingrediente o si comes pescado, si te gusta
+[ 45.98] el pescado, el chef no tiene cómo saberlo. Pero ahora
+[ 48.38] qué pasa si nosotros le damos instrucciones, qué quiero comer,
+[ 51.43] para cuántas personas, qué ingredientes, cómo quiero que me
+[ 54.53] lo prepare, es muy diferente y esto cambia totalmente
+[ 57.62] el resultado que nos vaya a entregar el chef. Con
+[ 59.91] la Inteligencia Artificial pasa exactamente lo mismo,

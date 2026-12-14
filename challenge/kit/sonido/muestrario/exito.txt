@@ -1,0 +1,6 @@
+Muestrario «exito» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  exito_1           Puzzle_Game_Affirmation_Positive_UI_Button_1.wav · variación 1
+   2    1.35 s  exito_2           Puzzle_Game_Affirmation_Dry_Metal_UI_Button_1.wav · variación 1

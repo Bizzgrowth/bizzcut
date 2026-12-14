@@ -1,0 +1,11 @@
+# v2_04_bienvenida · montaje 64.47–96.87 (32.40 s). Tiempos relativos al inicio de la escena.
+[  0.00] Bienvenidos al día número 4 del AI Challenge.
+[  3.43] Ayer aprendimos a crear skills que nuestra IA pudiera ejecutar
+[  6.91] tareas específicas y hasta revisar su propio trabajo que creamos
+[ 10.03] el auditor. Hoy vamos a trabajar en algo fundamental y
+[ 13.24] es cómo comunicarnos con nuestra Inteligencia Artificial para conseguir resultados
+[ 16.72] mucho mejor. Porque hay una diferencia entre simplemente
+[ 19.84] pedirle una cosa a la Inteligencia Artificial enseñarle cómo
+[ 22.94] funciona tu negocio o cómo se ve tu día
+[ 26.02] a ¡Qué El
+[ 29.32] primero es Prompt Engineering en AI Engineering.

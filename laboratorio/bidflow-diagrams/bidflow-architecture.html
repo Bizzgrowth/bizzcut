@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BidFlow · Architecture</title>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700&family=Hanken+Grotesk:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper:   #f7f6f3;
+      --color-ink:     #15181c;
+      --color-muted:   #4b5058;
+      --color-accent:  #1b4d8f;
+      --font-sans:     'Hanken Grotesk', system-ui, sans-serif;
+      --font-display:  'Archivo', system-ui, sans-serif;
+      --font-mono:     'JetBrains Mono', ui-monospace, monospace;
+    }
+
+    body {
+      font-family: var(--font-sans);
+      background: var(--color-paper);
+      color: var(--color-ink);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3rem 2rem;
+    }
+
+    .frame { max-width: 1280px; width: 100%; }
+
+    .eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--color-muted);
+      margin-bottom: 0.5rem;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.5rem, 2.4vw + 0.75rem, 2rem);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: var(--color-ink);
+      margin-bottom: 1.5rem;
+    }
+
+    .scroll { overflow-x: auto; }
+    svg { width: 100%; min-width: 1060px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">Architecture · BidFlow</p>
+    <h1>BidFlow as it runs today</h1>
+
+    <div class="scroll">
+    <svg viewBox="0 0 1060 548" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="bidflow-architecture-title bidflow-architecture-desc">
+      <title id="bidflow-architecture-title">BidFlow as it runs today</title>
+      <desc id="bidflow-architecture-desc">An estimator reaches the Next.js dashboard and the FastAPI service through one Caddy edge; a background intake pipeline pulls requests from Gmail, reads the drawings with Gemini, and both services keep their state in Postgres and shared file volumes.</desc>
+      <defs>
+        <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4b5058"/></marker>
+        <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#1b4d8f"/></marker>
+        <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#8a5a0b"/></marker>
+      </defs>
+
+      <rect width="100%" height="100%" fill="#f7f6f3"/>
+
+      <!-- Zone: state (drawn before arrows and nodes) -->
+      <rect x="404" y="360" width="416" height="112" rx="8" fill="rgba(21,24,28,0.02)" stroke="rgba(21,24,28,0.10)" stroke-width="0.8"/>
+      <rect x="606" y="364" width="44" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="628" y="373" fill="#6f747c" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.14em">STATE</text>
+
+      <!-- Arrows first (behind boxes) -->
+      <!-- Estimator → Edge -->
+      <line x1="168" y1="260" x2="212" y2="260" stroke="#8a5a0b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <!-- Edge → Web dashboard -->
+      <path d="M 348,248 H 376 Q 384,248 384,240 V 144 Q 384,136 392,136 H 420" fill="none" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Edge → API -->
+      <line x1="348" y1="272" x2="420" y2="272" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- API → Postgres -->
+      <line x1="468" y1="292" x2="468" y2="392" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Intake pipeline → Postgres -->
+      <path d="M 708,292 V 304 Q 708,312 700,312 H 564 Q 556,312 556,320 V 392" fill="none" stroke="#1b4d8f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <!-- API → File volumes (hops over the pipeline's write to Postgres) -->
+      <path d="M 524,292 V 328 Q 524,336 532,336 H 548 a 8,8 0 0,1 16,0 H 692 Q 700,336 700,344 V 392" fill="none" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Intake pipeline → File volumes -->
+      <line x1="756" y1="292" x2="756" y2="392" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <!-- Intake pipeline → Gemini -->
+      <line x1="756" y1="228" x2="756" y2="168" stroke="#8a5a0b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <!-- API → Gemini (Bizz assistant) -->
+      <path d="M 540,228 V 204 Q 540,196 548,196 H 692 Q 700,196 700,188 V 168" fill="none" stroke="#8a5a0b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <!-- Intake pipeline → Google Workspace -->
+      <line x1="804" y1="260" x2="884" y2="260" stroke="#8a5a0b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+
+      <!-- Arrow labels -->
+      <rect x="172" y="242" width="36" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="190" y="251" fill="#8a5a0b" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">HTTPS</text>
+
+      <rect x="340" y="186" width="36" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="358" y="195" fill="#4b5058" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">PAGES</text>
+
+      <rect x="360" y="280" width="48" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="384" y="289" fill="#4b5058" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">/API/*</text>
+
+      <rect x="432" y="336" width="28" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="446" y="345" fill="#4b5058" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">SQL</text>
+
+      <rect x="764" y="336" width="40" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="784" y="345" fill="#4b5058" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">FILES</text>
+
+      <rect x="588" y="178" width="64" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="620" y="187" fill="#8a5a0b" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">ASSISTANT</text>
+
+      <rect x="764" y="192" width="64" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="796" y="201" fill="#8a5a0b" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DRAWINGS</text>
+
+      <rect x="816" y="242" width="56" height="12" rx="2" fill="#f7f6f3"/>
+      <text x="844" y="251" fill="#8a5a0b" font-size="8" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">GMAIL API</text>
+
+      <!-- Node: Estimator (input) -->
+      <rect x="40" y="228" width="128" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="40" y="228" width="128" height="64" rx="6" fill="rgba(75,80,88,0.10)" stroke="#6f747c" stroke-width="1"/>
+      <rect x="48" y="236" width="32" height="12" rx="2" fill="transparent" stroke="rgba(111,116,124,0.50)" stroke-width="0.8"/>
+      <text x="64" y="245" fill="#4b5058" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">USER</text>
+      <text x="104" y="264" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Estimator</text>
+      <text x="104" y="280" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">browser</text>
+
+      <!-- Node: Edge proxy -->
+      <rect x="212" y="228" width="136" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="212" y="228" width="136" height="64" rx="6" fill="#ffffff" stroke="#15181c" stroke-width="1"/>
+      <rect x="220" y="236" width="32" height="12" rx="2" fill="transparent" stroke="rgba(21,24,28,0.40)" stroke-width="0.8"/>
+      <text x="236" y="245" fill="#15181c" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EDGE</text>
+      <text x="280" y="264" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Reverse proxy</text>
+      <text x="280" y="280" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">Caddy · :443</text>
+
+      <!-- Node: Web dashboard -->
+      <rect x="420" y="104" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="420" y="104" width="144" height="64" rx="6" fill="#ffffff" stroke="#15181c" stroke-width="1"/>
+      <rect x="428" y="112" width="28" height="12" rx="2" fill="transparent" stroke="rgba(21,24,28,0.40)" stroke-width="0.8"/>
+      <text x="442" y="121" fill="#15181c" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">WEB</text>
+      <text x="492" y="140" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Dashboard</text>
+      <text x="492" y="156" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">Next.js 15 · :3010</text>
+
+      <!-- Node: API -->
+      <rect x="420" y="228" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="420" y="228" width="144" height="64" rx="6" fill="#ffffff" stroke="#15181c" stroke-width="1"/>
+      <rect x="428" y="236" width="28" height="12" rx="2" fill="transparent" stroke="rgba(21,24,28,0.40)" stroke-width="0.8"/>
+      <text x="442" y="245" fill="#15181c" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">API</text>
+      <text x="492" y="264" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">API + Bizz</text>
+      <text x="492" y="280" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">FastAPI · /api/v1</text>
+
+      <!-- Node: Intake pipeline (focal) -->
+      <rect x="660" y="228" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="660" y="228" width="144" height="64" rx="6" fill="#e6edf7" stroke="#1b4d8f" stroke-width="1"/>
+      <rect x="668" y="236" width="28" height="12" rx="2" fill="transparent" stroke="rgba(27,77,143,0.50)" stroke-width="0.8"/>
+      <text x="682" y="245" fill="#1b4d8f" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">JOB</text>
+      <text x="732" y="264" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Intake pipeline</text>
+      <text x="732" y="280" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">poller · SOW build</text>
+
+      <!-- Node: Gemini (external) -->
+      <rect x="660" y="104" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="660" y="104" width="144" height="64" rx="6" fill="rgba(21,24,28,0.03)" stroke="rgba(21,24,28,0.30)" stroke-width="1"/>
+      <rect x="668" y="112" width="28" height="12" rx="2" fill="transparent" stroke="rgba(21,24,28,0.22)" stroke-width="0.8"/>
+      <text x="682" y="121" fill="#4b5058" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">LLM</text>
+      <text x="732" y="140" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Gemini</text>
+      <text x="732" y="156" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">google-genai</text>
+
+      <!-- Node: Google Workspace (external) -->
+      <rect x="884" y="228" width="136" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="884" y="228" width="136" height="64" rx="6" fill="rgba(21,24,28,0.03)" stroke="rgba(21,24,28,0.30)" stroke-width="1"/>
+      <rect x="892" y="236" width="28" height="12" rx="2" fill="transparent" stroke="rgba(21,24,28,0.22)" stroke-width="0.8"/>
+      <text x="906" y="245" fill="#4b5058" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">EXT</text>
+      <text x="952" y="264" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Google Workspace</text>
+      <text x="952" y="280" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">Gmail · Drive · Sheets</text>
+
+      <!-- Node: Postgres (store) -->
+      <rect x="420" y="392" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="420" y="392" width="144" height="64" rx="6" fill="rgba(21,24,28,0.05)" stroke="#4b5058" stroke-width="1"/>
+      <rect x="428" y="400" width="24" height="12" rx="2" fill="transparent" stroke="rgba(75,80,88,0.50)" stroke-width="0.8"/>
+      <text x="440" y="409" fill="#4b5058" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">DB</text>
+      <text x="492" y="428" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">Postgres 16</text>
+      <text x="492" y="444" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">SQLAlchemy · Alembic</text>
+
+      <!-- Node: File volumes (store) -->
+      <rect x="660" y="392" width="144" height="64" rx="6" fill="#f7f6f3"/>
+      <rect x="660" y="392" width="144" height="64" rx="6" fill="rgba(21,24,28,0.05)" stroke="#4b5058" stroke-width="1"/>
+      <rect x="668" y="400" width="28" height="12" rx="2" fill="transparent" stroke="rgba(75,80,88,0.50)" stroke-width="0.8"/>
+      <text x="682" y="409" fill="#4b5058" font-size="7" font-family="'JetBrains Mono', monospace" text-anchor="middle" letter-spacing="0.08em">VOL</text>
+      <text x="732" y="428" fill="#15181c" font-size="12" font-weight="600" font-family="'Hanken Grotesk', sans-serif" text-anchor="middle">File volumes</text>
+      <text x="732" y="444" fill="#4b5058" font-size="9" font-family="'JetBrains Mono', monospace" text-anchor="middle">uploads · page cache</text>
+
+      <!-- Legend strip -->
+      <line x1="40" y1="492" x2="1020" y2="492" stroke="rgba(21,24,28,0.10)" stroke-width="0.8"/>
+      <text x="40" y="508" fill="#4b5058" font-size="8" font-family="'JetBrains Mono', monospace" letter-spacing="0.18em">LEGEND</text>
+
+      <rect x="40" y="520" width="14" height="10" rx="2" fill="#e6edf7" stroke="#1b4d8f" stroke-width="1"/>
+      <text x="60" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Where the Scope of Work is built</text>
+
+      <rect x="240" y="520" width="14" height="10" rx="2" fill="#ffffff" stroke="#15181c" stroke-width="1"/>
+      <text x="260" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Service</text>
+
+      <rect x="328" y="520" width="14" height="10" rx="2" fill="rgba(21,24,28,0.05)" stroke="#4b5058" stroke-width="1"/>
+      <text x="348" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Store</text>
+
+      <rect x="408" y="520" width="14" height="10" rx="2" fill="rgba(21,24,28,0.03)" stroke="rgba(21,24,28,0.30)" stroke-width="1"/>
+      <text x="428" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">External service</text>
+
+      <rect x="532" y="520" width="14" height="10" rx="2" fill="rgba(75,80,88,0.10)" stroke="#6f747c" stroke-width="1"/>
+      <text x="552" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Person</text>
+
+      <line x1="624" y1="526" x2="652" y2="526" stroke="#8a5a0b" stroke-width="1.2" marker-end="url(#arrow-link)"/>
+      <text x="660" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">HTTPS / external call</text>
+
+      <line x1="784" y1="526" x2="812" y2="526" stroke="#4b5058" stroke-width="1.2" marker-end="url(#arrow)"/>
+      <text x="820" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Internal</text>
+
+      <line x1="888" y1="526" x2="916" y2="526" stroke="#1b4d8f" stroke-width="1.4" marker-end="url(#arrow-accent)"/>
+      <text x="924" y="528" fill="#4b5058" font-size="8.5" font-family="'Hanken Grotesk', sans-serif">Scope of Work written</text>
+    </svg>
+    </div>
+  </div>
+</body>
+</html>

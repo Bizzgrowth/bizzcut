@@ -1,0 +1,10 @@
+numero,fecha,nit_cliente,cliente,concepto,subtotal,iva,retencion,total_a_pagar,vencimiento,estado
+FE-0136,2026-09-01,830054291,Ferretería El Tornillo Ltda.,Mantenimiento mensual del sitio web · septiembre 2026,1200000,228000,0,1428000,2026-09-16,pagada
+FE-0137,2026-09-30,900123456,Clínica Sonríe S.A.S.,Gestión de redes sociales · septiembre 2026,1800000,342000,72000,2070000,2026-10-30,pendiente
+FE-0138,2026-09-30,901287645,Café Origen S.A.S.,Diseño de landing page,2500000,475000,100000,2875000,2026-10-30,pendiente
+FE-0139,2026-10-01,900765310,Transportes Rápido Andino S.A.S.,Soporte técnico · 6 horas,570000,108300,0,678300,2026-10-01,pagada
+FE-0140,2026-10-01,901287645,Café Origen S.A.S.,Hosting y dominio · oct 2026 a sep 2027,650000,123500,26000,747500,2026-10-31,pagada
+FE-0141,2026-10-01,830054291,Ferretería El Tornillo Ltda.,Mantenimiento mensual del sitio web · octubre 2026,1200000,228000,0,1428000,2026-10-16,pagada
+FE-0142,2026-10-20,800197268,Óptica Visión Clara S.A.S.,Diseño de landing page,2500000,475000,100000,2875000,2026-11-19,pendiente
+FE-0143,2026-10-28,900123456,Clínica Sonríe S.A.S.,Gestión de redes sociales · octubre 2026 + Soporte técnico · 3 horas,2085000,396150,83400,2397750,2026-11-27,pendiente
+FE-0144,2026-10-28,830054291,Ferretería El Tornillo Ltda.,Hosting y dominio · oct 2026 a sep 2027,650000,123500,0,773500,2026-11-12,pendiente

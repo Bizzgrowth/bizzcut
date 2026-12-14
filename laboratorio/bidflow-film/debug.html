@@ -1,0 +1,27 @@
+<!doctype html><html><body style="margin:0">
+<canvas id="out" width="1920" height="1080"></canvas>
+<script type="importmap">{ "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }</script>
+<script type="module">
+// debug overlay: real ID-103 + traced rooms + product geometry. ?sheet=ID-103&x=&y=&w=
+import { loadFonts, C } from './lib/brand.js';
+import { loadReal, sheet, place, drawReal } from './lib/real.js';
+import { ROOMS, MILLWORK, WINDOWS } from './lib/data.js';
+const q = new URLSearchParams(location.search), ctx = document.getElementById('out').getContext('2d');
+window.DURATION = 1;
+window.READY = Promise.all([loadFonts(), loadReal()]);
+window.frameAt = async () => {
+  const s = sheet(q.get('sheet') ?? 'ID-103'), w = +(q.get('w') ?? 1900), P = place(s, +(q.get('x') ?? 10), +(q.get('y') ?? 0), w);
+  ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, 1920, 1080); drawReal(ctx, s, P.x, P.y, w);
+  const G = s.geom;
+  if (G) {
+    ctx.fillStyle = 'rgba(213,94,0,.55)'; G.walls.forEach(w => { ctx.beginPath(); w.forEach(([a, b], i) => ctx[i ? 'lineTo' : 'moveTo'](...P.p(a, b))); ctx.fill(); });
+    ctx.strokeStyle = C.door; ctx.lineWidth = 2; G.doors.forEach(d => { ctx.beginPath(); ctx.moveTo(...P.p(...d.hinge)); ctx.lineTo(...P.p(...d.open)); ctx.stroke(); });
+  }
+  if (s.no === 'ID-103') {
+    ROOMS.forEach(r => { ctx.beginPath(); r.pts.forEach(([a, b], i) => ctx[i ? 'lineTo' : 'moveTo'](...P.p(a, b))); ctx.closePath(); ctx.fillStyle = 'rgba(0,158,115,.18)'; ctx.fill(); ctx.strokeStyle = C.room; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = C.room; ctx.font = '600 13px sans-serif'; ctx.textAlign = 'center'; ctx.fillText(`${r.name} ${r.sf} SF`, ...P.p(...r.c)); });
+    MILLWORK.forEach(m => { ctx.strokeStyle = C.mill; ctx.lineWidth = m.d * P.k; ctx.beginPath(); ctx.moveTo(...P.p(...m.pts[0])); ctx.lineTo(...P.p(...m.pts[1])); ctx.stroke(); });
+    WINDOWS.forEach(([a, b, c, d]) => { ctx.strokeStyle = C.win; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(...P.p(a, b)); ctx.lineTo(...P.p(c, d)); ctx.stroke(); });
+  }
+};
+</script></body></html>

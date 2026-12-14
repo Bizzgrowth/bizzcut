@@ -1,0 +1,40 @@
+Muestrario «eventos» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  clic              clic_1
+   2    1.35 s  clic_derecho      clic_1
+   3    2.35 s  doble_clic        clic_1 + clic_1
+   4    3.35 s  hover             silencio por diseño
+   5    4.35 s  mano              silencio por diseño
+   6    5.35 s  escribir          cama de tecleo
+   7    6.35 s  enter             tecla_1
+   8    7.35 s  atajo             tecla_1 + tecla_1
+   9    8.35 s  menu              silencio por diseño
+  10    9.35 s  menu_item         silencio por diseño
+  11   10.35 s  seleccion         silencio por diseño
+  12   11.35 s  dialogo           ventana_1
+  13   12.35 s  ventana           ventana_1
+  14   13.35 s  cerrar            silencio por diseño
+  15   14.35 s  linea             linea_1
+  16   15.35 s  spinner           silencio por diseño
+  17   16.35 s  permiso           aceptar_1
+  18   17.35 s  archivo           archivo_1
+  19   18.35 s  respuesta         pop_1
+  20   19.35 s  cambiar_app       whip_1
+  21   20.35 s  carga             silencio por diseño
+  22   21.35 s  descarga          silencio por diseño
+  23   22.35 s  descarga_lista    listo_1
+  24   23.35 s  zoom              whip_1
+  25   24.35 s  zoom_suave        silencio por diseño
+  26   25.35 s  agarrar           agarrar_1
+  27   26.35 s  arrastre          silencio por diseño
+  28   27.35 s  soltar            soltar_1
+  29   28.35 s  contador          tic_1
+  30   29.35 s  clawd_aterriza    pose_1
+  31   30.35 s  clawd_salta       salto_1
+  32   31.35 s  clawd_apoya       pose_1
+  33   32.35 s  clawd_camina      silencio por diseño
+  34   33.35 s  clawd_parpadea    silencio por diseño
+  35   34.35 s  clawd_flota       silencio por diseño
+  36   35.35 s  clawd_piensa      silencio por diseño

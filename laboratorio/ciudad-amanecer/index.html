@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Ciudad al amanecer</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #city { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #title { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; padding-bottom: 190px; color: #fff; text-align: center; }
+      #title h1 { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 96px; letter-spacing: -0.02em; line-height: 1.05; text-shadow: 0 2px 40px rgba(0, 0, 0, 0.55); }
+      #title p { margin-top: 26px; font-family: "JetBrains Mono", monospace; font-weight: 500; font-size: 24px; letter-spacing: 0.3em; color: #ffe2bd; text-shadow: 0 1px 18px rgba(0, 0, 0, 0.7); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="24" data-width="1920" data-height="1080">
+      <canvas id="city" width="1920" height="1080"></canvas>
+      <section id="title" class="clip" data-start="19.4" data-duration="4.6" data-track-index="1">
+        <h1 id="title-line">Todo lo que acabas de ver es código.</h1>
+        <p id="title-sub">SIN CÁMARAS · SIN MODELOS · UN ARCHIVO HTML</p>
+      </section>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { UnrealBloomPass } from "three/addons/postprocessing/UnrealBloomPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+
+      const W = 1920, H = 1080, DURATION = 24;
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const smooth = (u) => u * u * (3 - 2 * u);
+      const mix = (a, b, u) => a + (b - a) * u;
+      // every "random" choice comes from this hash, so each frame is the same on every render
+      const hash = (a, b = 0, c = 0) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
+
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("city"), antialias: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+
+      const scene = new THREE.Scene();
+      scene.fog = new THREE.FogExp2(0x0a1020, 0.0032);
+      const camera = new THREE.PerspectiveCamera(60, W / H, 0.3, 3000);
+
+      // ── sky: night with stars turning into dawn, with the sun's glow on the horizon ──
+      const SUN_AZIMUTH = new THREE.Vector3(-0.55, 0, 0.83).normalize();
+      const skyUniforms = { uDay: { value: 0 }, uSun: { value: new THREE.Vector3(0, -0.2, 1) }, uHorizon: { value: new THREE.Color(0x0a1020) } };
+      const skyMaterial = new THREE.ShaderMaterial({
+        side: THREE.BackSide, depthWrite: false, fog: false, uniforms: skyUniforms,
+        vertexShader: `varying vec3 vDir; void main(){ vDir = normalize(position); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          varying vec3 vDir; uniform float uDay; uniform vec3 uSun; uniform vec3 uHorizon;
+          float h31(vec3 p){ return fract(sin(dot(p, vec3(127.1, 311.7, 74.7))) * 43758.5453); }
+          void main(){
+            vec3 d = normalize(vDir);
+            float up = clamp(d.y, -0.2, 1.0);
+            vec3 night = mix(vec3(0.020, 0.032, 0.070), vec3(0.002, 0.004, 0.014), smoothstep(0.0, 0.7, up));
+            vec3 dawnLow = vec3(1.15, 0.62, 0.34), dawnMid = vec3(0.62, 0.55, 0.72), dawnHigh = vec3(0.19, 0.33, 0.62);
+            vec3 dawn = mix(dawnLow, dawnMid, smoothstep(-0.03, 0.10, up));
+            dawn = mix(dawn, dawnHigh, smoothstep(0.10, 0.62, up));
+            float toSun = max(dot(d, normalize(uSun)), 0.0);
+            // away from the sun the dawn sky stays cooler and darker
+            dawn = mix(dawn * vec3(0.42, 0.50, 0.74), dawn, 0.35 + 0.65 * pow(toSun * 0.5 + 0.5, 2.0));
+            vec3 col = mix(night, dawn, uDay);
+            // the air at the horizon is the same haze the city fades into, so the ground has no hard edge
+            col = mix(uHorizon, col, smoothstep(-0.01, 0.13, d.y));
+            col += vec3(1.6, 0.85, 0.42) * pow(toSun, 9.0) * uDay * 0.55;
+            col += vec3(3.0, 2.3, 1.5) * pow(toSun, 220.0) * uDay * 2.4;
+            vec3 cell = floor(d * 190.0);
+            float star = step(0.9972, h31(cell)) * smoothstep(0.02, 0.3, d.y);
+            col += vec3(0.9, 0.95, 1.0) * star * (0.5 + h31(cell + 7.0)) * (1.0 - uDay) * 1.3;
+            gl_FragColor = vec4(col, 1.0);
+          }`,
+      });
+      const sky = new THREE.Mesh(new THREE.SphereGeometry(1400, 48, 24), skyMaterial);
+      scene.add(sky);
+
+      // glass and wet asphalt reflect a dawn sky; its strength follows the day
+      {
+        const envScene = new THREE.Scene();
+        const envSky = new THREE.Mesh(sky.geometry, skyMaterial.clone());
+        envSky.material.uniforms = { uDay: { value: 1 }, uSun: { value: new THREE.Vector3(-0.5, 0.3, 0.8).normalize() }, uHorizon: { value: new THREE.Color(0x9a8fa6) } };
+        envScene.add(envSky);
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        scene.environment = pmrem.fromScene(envScene, 0, 1, 2000).texture;
+        pmrem.dispose();
+      }
+
+      // ── lights ──
+      const sun = new THREE.DirectionalLight(0xffd2a0, 0);
+      sun.castShadow = true;
+      sun.shadow.mapSize.set(4096, 4096);
+      Object.assign(sun.shadow.camera, { left: -230, right: 230, top: 230, bottom: -230, near: 50, far: 1200 });
+      sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.6;
+      scene.add(sun, sun.target);
+      const moon = new THREE.DirectionalLight(0x6f8fd8, 0.5);
+      moon.position.set(120, 260, -160);
+      scene.add(moon);
+      const hemi = new THREE.HemisphereLight(0x2a3a6a, 0x0a0a10, 0.5);
+      scene.add(hemi);
+
+      // ── the city ──
+      const PITCH = 14, BLOCK = 10, RANGE = 13, CITY_R = 172;
+      const blockX = (i) => i * PITCH + (i >= 1 ? 6 : -6);     // a wide boulevard runs along x = 7
+      const blockZ = (j) => j * PITCH;
+      const buildings = [], slabs = [], roofs = [];
+      const START = new THREE.Vector2(7, -100);
+      for (let i = -RANGE; i <= RANGE; i++) for (let j = -RANGE; j <= RANGE; j++) {
+        const cx = blockX(i), cz = blockZ(j), d = Math.hypot(cx, cz);
+        if (d > CITY_R) continue;
+        const park = hash(i, j, 3) < 0.055 && d > 38;
+        slabs.push({ x: cx, z: cz, park });
+        if (park) continue;
+        const kind = hash(i, j, 1);
+        const lots = kind < 0.34 ? [[0, 0, 8.6, 8.6]] : kind < 0.62 ? [[-2.35, 0, 4.1, 8.6], [2.35, 0, 4.1, 8.6]] : kind < 0.8 ? [[0, -2.35, 8.6, 4.1], [0, 2.35, 8.6, 4.1]] : [[-2.35, -2.35, 4.1, 4.1], [2.35, -2.35, 4.1, 4.1], [-2.35, 2.35, 4.1, 4.1], [2.35, 2.35, 4.1, 4.1]];
+        lots.forEach(([ox, oz, w, dp], n) => {
+          const r1 = hash(i * 3 + n, j * 5 + n, 11), r2 = hash(i + n * 7, j - n * 3, 23);
+          let h = 4.5 + 9 * r1 + 52 * Math.exp(-((d / 62) ** 2)) * (0.3 + 0.7 * r2);
+          h = Math.min(h, 57);
+          const x = cx + ox, z = cz + oz, seed = hash(i, j, n + 40);
+          const rise = Math.min(Math.hypot(x - START.x, z - START.y) / 22 - 0.7, 5.0 + seed * 1.1);
+          const tone = 0.42 + 0.34 * hash(i, j, n + 60), warm = hash(i, j, n + 80);
+          const color = new THREE.Color(tone * (0.92 + 0.14 * warm), tone * 0.95, tone * (1.04 - 0.12 * warm));
+          if (h > 27) {
+            buildings.push({ x, z, w, d: dp, y0: 0, h: h * 0.74, seed, rise, color });
+            buildings.push({ x, z, w: w * 0.66, d: dp * 0.66, y0: h * 0.74, h: h * 0.26, seed: seed + 0.31, rise, color, top: true });
+            if (r1 > 0.55) roofs.push({ x, z, w: 0.28, d: 0.28, y0: h, h: 3 + 3.5 * r2, rise });
+          } else {
+            buildings.push({ x, z, w, d: dp, y0: 0, h, seed, rise, color });
+            if (hash(i, j, n + 90) < 0.5) roofs.push({ x: x + (r1 - 0.5) * w * 0.4, z: z + (r2 - 0.5) * dp * 0.4, w: w * 0.3, d: dp * 0.28, y0: h, h: 1.1, rise });
+          }
+        });
+      }
+
+      const unitBox = new THREE.BoxGeometry(1, 1, 1).translate(0, 0.5, 0);
+      const seeds = new Float32Array(buildings.length);
+      buildings.forEach((b, n) => { seeds[n] = b.seed; });
+      const towerGeometry = unitBox.clone();
+      towerGeometry.setAttribute("aSeed", new THREE.InstancedBufferAttribute(seeds, 1));
+      const cityUniforms = { uLights: { value: 1 } };
+      const towerMaterial = new THREE.MeshStandardMaterial({ roughness: 0.82, metalness: 0.05 });
+      towerMaterial.onBeforeCompile = (shader) => {
+        shader.uniforms.uLights = cityUniforms.uLights;
+        shader.vertexShader = shader.vertexShader
+          .replace("#include <common>", "#include <common>\nattribute float aSeed;\nvarying vec3 vWPos;\nvarying vec3 vObjN;\nvarying float vSeed;")
+          .replace("#include <begin_vertex>", "#include <begin_vertex>\nvWPos = (modelMatrix * instanceMatrix * vec4(transformed, 1.0)).xyz;\nvObjN = normal;\nvSeed = aSeed;");
+        shader.fragmentShader = shader.fragmentShader
+          .replace("#include <common>", "#include <common>\nuniform float uLights;\nvarying vec3 vWPos;\nvarying vec3 vObjN;\nvarying float vSeed;\nfloat cityHash(vec2 p){ return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453); }")
+          .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+            {
+              vec3 an = abs(vObjN);
+              if (an.y < 0.5) {
+                float u = an.x > 0.5 ? vWPos.z : vWPos.x;
+                vec2 g = vec2(u / 1.15, vWPos.y / 1.45);
+                vec2 cell = floor(g), f = fract(g);
+                float lod = smoothstep(0.45, 1.0, max(fwidth(g.x), fwidth(g.y)));
+                float win = smoothstep(0.12, 0.2, f.x) * smoothstep(0.88, 0.8, f.x) * smoothstep(0.2, 0.3, f.y) * smoothstep(0.86, 0.78, f.y);
+                float r = cityHash(cell + vSeed * 91.7), r2 = cityHash(cell.yx + vSeed * 13.1);
+                float share = 0.4 * uLights;
+                float on = step(1.0 - share, r);
+                vec3 tint = mix(vec3(1.0, 0.70, 0.36), vec3(0.72, 0.86, 1.0), step(0.74, r2));
+                vec3 glow = win * on * tint * (0.55 + 1.5 * r2 * r2);
+                vec3 far = vec3(0.92, 0.74, 0.5) * 0.42 * share * 0.95;
+                totalEmissiveRadiance += mix(glow, far, lod);
+                float glass = mix(win, 0.42, lod);
+                diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.035, 0.05, 0.075), glass * 0.9);
+                roughnessFactor = mix(roughnessFactor, 0.14, glass);
+              }
+            }`);
+      };
+      const towers = new THREE.InstancedMesh(towerGeometry, towerMaterial, buildings.length);
+      towers.castShadow = towers.receiveShadow = true;
+      towers.frustumCulled = false;
+      buildings.forEach((b, n) => towers.setColorAt(n, b.color));
+      scene.add(towers);
+
+      const roofMesh = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ color: 0x5b5e66, roughness: 0.7 }), roofs.length);
+      roofMesh.castShadow = true; roofMesh.frustumCulled = false;
+      scene.add(roofMesh);
+
+      const slabMesh = new THREE.InstancedMesh(unitBox, new THREE.MeshStandardMaterial({ roughness: 0.9 }), slabs.length);
+      slabMesh.receiveShadow = true;
+      const m4 = new THREE.Matrix4(), q0 = new THREE.Quaternion(), v3 = new THREE.Vector3(), s3 = new THREE.Vector3();
+      slabs.forEach((s, n) => {
+        slabMesh.setMatrixAt(n, m4.compose(v3.set(s.x, 0, s.z), q0, s3.set(BLOCK + 0.6, 0.22, BLOCK + 0.6)));
+        slabMesh.setColorAt(n, s.park ? new THREE.Color(0.10, 0.22, 0.10) : new THREE.Color(0.3, 0.3, 0.32));
+      });
+      scene.add(slabMesh);
+
+      const ground = new THREE.Mesh(new THREE.PlaneGeometry(4000, 4000), new THREE.MeshStandardMaterial({ color: 0x15171c, roughness: 0.42, metalness: 0.1 }));
+      ground.rotation.x = -Math.PI / 2; ground.receiveShadow = true;
+      scene.add(ground);
+
+      // ── traffic: head and tail lights running along the streets ──
+      const lanes = [];
+      for (let i = -RANGE; i < RANGE; i++) {
+        const x = i === 0 ? 7 : blockX(i) + 7;
+        if (Math.abs(x) < CITY_R - 20) lanes.push({ axis: "z", at: x, half: Math.sqrt(CITY_R * CITY_R - x * x), wide: i === 0 });
+        const z = blockZ(i) + 7;
+        if (Math.abs(z) < CITY_R - 20) lanes.push({ axis: "x", at: z, half: Math.sqrt(CITY_R * CITY_R - z * z) });
+      }
+      const cars = [];
+      lanes.forEach((lane, n) => {
+        const count = Math.round(lane.half / 9);
+        for (let c = 0; c < count * 2; c++) {
+          const dir = c % 2 ? 1 : -1;
+          cars.push({ lane, dir, side: (lane.wide ? 5 : 0.95) * dir, offset: hash(n, c, 5) * lane.half * 2, speed: 9 + 9 * hash(n, c, 9) });
+        }
+      });
+      const carMaterial = new THREE.MeshBasicMaterial({ fog: true });
+      const carMesh = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), carMaterial, cars.length);
+      carMesh.frustumCulled = false;
+      const HEAD = new THREE.Color(2.6, 2.4, 2.0), TAIL = new THREE.Color(3.0, 0.2, 0.12);
+      cars.forEach((car, n) => carMesh.setColorAt(n, car.dir > 0 ? HEAD : TAIL));
+      scene.add(carMesh);
+
+      // ── street lamps: one warm point at each corner ──
+      const lampPositions = [];
+      slabs.forEach((s) => { for (const [ax, az] of [[-1, -1], [1, 1]]) lampPositions.push(s.x + ax * (BLOCK / 2 + 0.9), 2.4, s.z + az * (BLOCK / 2 + 0.9)); });
+      const lampGeometry = new THREE.BufferGeometry();
+      lampGeometry.setAttribute("position", new THREE.Float32BufferAttribute(lampPositions, 3));
+      const dot = document.createElement("canvas"); dot.width = dot.height = 64;
+      const dctx = dot.getContext("2d"), grad = dctx.createRadialGradient(32, 32, 0, 32, 32, 32);
+      grad.addColorStop(0, "rgba(255,255,255,1)"); grad.addColorStop(0.35, "rgba(255,255,255,0.55)"); grad.addColorStop(1, "rgba(255,255,255,0)");
+      dctx.fillStyle = grad; dctx.fillRect(0, 0, 64, 64);
+      const lampMaterial = new THREE.PointsMaterial({ size: 1.1, map: new THREE.CanvasTexture(dot), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, color: new THREE.Color(1.5, 0.95, 0.42) });
+      const lamps = new THREE.Points(lampGeometry, lampMaterial);
+      lamps.frustumCulled = false;
+      scene.add(lamps);
+
+      // ── post: bloom, then a lens (tilt-shift, slight colour fringing, vignette, grain, scope bars) ──
+      const target = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+      const composer = new EffectComposer(renderer, target);
+      composer.setPixelRatio(1); composer.setSize(W, H);
+      composer.addPass(new RenderPass(scene, camera));
+      const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.3, 0.5, 1.0);
+      composer.addPass(bloom);
+      composer.addPass(new OutputPass());
+      const lens = new ShaderPass({
+        uniforms: { tDiffuse: { value: null }, uFrame: { value: 0 }, uTilt: { value: 0 }, uFocus: { value: 0.5 }, uFade: { value: 1 } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uFrame, uTilt, uFocus, uFade;
+          float h21(vec2 p){ return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
+          void main(){
+            vec2 px = 1.0 / vec2(${W}.0, ${H}.0);
+            float blur = uTilt * smoothstep(0.16, 0.5, abs(vUv.y - uFocus)) * 6.0;
+            vec2 fromCentre = vUv - 0.5;
+            vec3 col = vec3(0.0);
+            for (int i = 0; i < 16; i++) {
+              float a = float(i) * 2.39996, r = sqrt((float(i) + 0.5) / 16.0);
+              vec2 o = vec2(cos(a), sin(a)) * r * blur * px;
+              vec2 fr = fromCentre * dot(fromCentre, fromCentre) * 0.012;
+              col.r += texture2D(tDiffuse, vUv + o + fr).r;
+              col.g += texture2D(tDiffuse, vUv + o).g;
+              col.b += texture2D(tDiffuse, vUv + o - fr).b;
+            }
+            col /= 16.0;
+            col *= mix(1.0, 0.42, smoothstep(0.35, 0.95, length(fromCentre * vec2(1.0, 0.82)) * 1.25));
+            col += (h21(vUv * vec2(${W}.0, ${H}.0) + uFrame * 17.31) - 0.5) * 0.026;
+            col *= step(0.094, vUv.y) * step(vUv.y, 0.906);
+            gl_FragColor = vec4(col * uFade, 1.0);
+          }`,
+      });
+      composer.addPass(lens);
+
+      // ── camera: one continuous take, keyed by time ──
+      //        t     position            looks at          fov  roll
+      const KEYS = [
+        [0.0,  [7, 1.3, -100],   [7, 6, -62],      64,   0.00],
+        [2.6,  [7, 1.6, -56],    [7, 11, -12],     64,   0.00],
+        [4.8,  [7, 5.5, -19],    [7, 27, 18],      60,   0.00],
+        [6.6,  [7, 34, 13],      [7, 40, 56],      56,  -0.04],
+        [8.3,  [7, 67, 40],      [8, 12, 100],     50,  -0.10],
+        [10.6, [72, 76, 96],     [0, 22, 0],       42,  -0.20],
+        [13.6, [138, 60, 8],     [0, 20, 0],       35,  -0.10],
+        [17.0, [98, 62, -112],   [0, 18, 0],       31,  -0.04],
+        [20.5, [46, 72, -204],   [0, 22, 0],       30,   0.00],
+        [24.0, [22, 84, -292],   [0, 30, 0],       28,   0.00],
+      ];
+      const flat = KEYS.map(([t, p, l, fov, roll]) => ({ t, v: [...p, ...l, fov, roll] }));
+      function cameraAt(t) {
+        let i = 0;
+        while (i < flat.length - 2 && t >= flat[i + 1].t) i++;
+        const a = flat[i], b = flat[i + 1], dt = b.t - a.t, s = clamp((t - a.t) / dt);
+        const slope = (k) => { const p = flat[Math.max(0, k - 1)], n = flat[Math.min(flat.length - 1, k + 1)]; return p.v.map((value, c) => (n.v[c] - value) / (n.t - p.t)); };
+        const ma = slope(i), mb = slope(i + 1), s2 = s * s, s3c = s2 * s;
+        const h00 = 2 * s3c - 3 * s2 + 1, h10 = s3c - 2 * s2 + s, h01 = -2 * s3c + 3 * s2, h11 = s3c - s2;
+        return a.v.map((value, c) => h00 * value + h10 * dt * ma[c] + h01 * b.v[c] + h11 * dt * mb[c]);
+      }
+
+      const back = (u) => { const c = 1.6; return 1 + (c + 1) * (u - 1) ** 3 + c * (u - 1) ** 2; };
+      const fogNight = new THREE.Color(0x0a1020), fogDawn = new THREE.Color(0x9a8fa6), fogNow = new THREE.Color();
+
+      function renderAt(time) {
+        const t = clamp(time, 0, DURATION);
+        const day = smooth(prog(t, 10.2, 18.5));
+        const elevation = mix(-9, 21, smooth(prog(t, 9.6, 21))) * Math.PI / 180;
+
+        // sky, sun and air
+        const sunDir = v3.set(SUN_AZIMUTH.x * Math.cos(elevation), Math.sin(elevation), SUN_AZIMUTH.z * Math.cos(elevation)).normalize();
+        skyUniforms.uSun.value.copy(sunDir);
+        skyUniforms.uDay.value = day;
+        sun.position.copy(sunDir).multiplyScalar(600);
+        sun.intensity = 6.8 * smooth(prog(Math.sin(elevation), -0.02, 0.22));
+        sun.color.setRGB(1.0, mix(0.52, 0.86, day), mix(0.26, 0.68, day));
+        moon.intensity = mix(0.55, 0.0, day);
+        hemi.intensity = mix(0.45, 0.6, day);
+        hemi.color.setRGB(mix(0.16, 0.50, day), mix(0.23, 0.60, day), mix(0.42, 0.86, day));
+        hemi.groundColor.setRGB(mix(0.04, 0.30, day), mix(0.04, 0.24, day), mix(0.06, 0.22, day));
+        scene.fog.color.copy(fogNow.copy(fogNight).lerp(fogDawn, day * 0.75));
+        skyUniforms.uHorizon.value.copy(scene.fog.color);
+        scene.fog.density = mix(0.0030, 0.0014, day);
+        scene.environmentIntensity = mix(0.05, 0.45, day);
+        renderer.toneMappingExposure = mix(1.15, 0.82, day);
+        cityUniforms.uLights.value = mix(1.0, 0.1, smooth(prog(t, 12.5, 19.5)));
+        lampMaterial.opacity = 1 - smooth(prog(t, 14, 18.5));
+        carMaterial.color.setScalar(mix(1, 0.3, day));
+        bloom.strength = mix(0.34, 0.16, day);
+
+        // the city builds itself in a wave that runs ahead of the camera
+        buildings.forEach((b, n) => {
+          const g = back(prog(t, b.rise, b.rise + 1.15));
+          const base = buildings[b.top ? n - 1 : n];
+          const lift = b.top ? base.h * back(prog(t, base.rise, base.rise + 1.15)) : 0;
+          towers.setMatrixAt(n, m4.compose(v3.set(b.x, b.top ? lift : 0, b.z), q0, s3.set(b.w, Math.max(0.001, b.h * g), b.d)));
+        });
+        towers.instanceMatrix.needsUpdate = true;
+        roofs.forEach((r, n) => {
+          const g = back(prog(t, r.rise, r.rise + 1.15));
+          roofMesh.setMatrixAt(n, m4.compose(v3.set(r.x, r.y0 * g, r.z), q0, s3.set(r.w, Math.max(0.001, r.h * prog(t, r.rise + 0.9, r.rise + 1.4)), r.d)));
+        });
+        roofMesh.instanceMatrix.needsUpdate = true;
+
+        cars.forEach((car, n) => {
+          const span = car.lane.half * 2;
+          const along = ((((car.offset + car.dir * car.speed * t) % span) + span) % span) - car.lane.half;
+          const show = prog(t, 1.2 + (n % 7) * 0.25, 2.2 + (n % 7) * 0.25);
+          if (car.lane.axis === "z") m4.compose(v3.set(car.lane.at + car.side, 0.42, along), q0, s3.set(0.5 * show, 0.26 * show, 1.5));
+          else m4.compose(v3.set(along, 0.42, car.lane.at + car.side), q0, s3.set(1.5, 0.26 * show, 0.5 * show));
+          carMesh.setMatrixAt(n, m4);
+        });
+        carMesh.instanceMatrix.needsUpdate = true;
+
+        // camera
+        const k = cameraAt(t);
+        const sway = Math.sin(t * 1.7) * 0.25 * prog(t, 0, 0.5) * (1 - prog(t, 5, 7));
+        camera.position.set(k[0] + sway, k[1] + Math.sin(t * 2.3) * 0.06, k[2]);
+        camera.up.set(0, 1, 0);
+        camera.lookAt(k[3], k[4], k[5]);
+        camera.rotateZ(k[7]);
+        camera.fov = k[6];
+        camera.updateProjectionMatrix();
+        sky.position.copy(camera.position);
+
+        lens.uniforms.uFrame.value = Math.round(t * 30);
+        lens.uniforms.uTilt.value = smooth(prog(t, 9.5, 13));
+        lens.uniforms.uFocus.value = 0.47;
+        lens.uniforms.uFade.value = smooth(prog(t, 0, 0.9)) * (1 - smooth(prog(t, 23.3, 24)));
+        composer.render();
+      }
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: DURATION, duration: DURATION, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      tl.fromTo("#title-line", { y: 46, opacity: 0, scale: 1.04 }, { y: 0, opacity: 1, scale: 1, duration: 1.3, ease: "power3.out" }, 19.8);
+      tl.fromTo("#title-sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.9, ease: "power2.out" }, 20.7);
+      tl.to("#title-line, #title-sub", { opacity: 0, duration: 0.6, ease: "power1.in" }, 23.3);
+      renderAt(window.__hfThreeTime || 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+    </script>
+  </body>
+</html>

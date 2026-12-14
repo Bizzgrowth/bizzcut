@@ -1,0 +1,6 @@
+== a15 (852.07 → 865.63, dur 13.56)
+[  0.12] eso es lo que yo quiero que tú entiendas, que
+[  2.06] no estamos utilizando la inteligencia artificial solamente para generar
+[  5.08] texto, sino para llegar a ser mucho optimizables,
+[  8.82] automatizados los procesos que están dentro de un negocio que
+[ 11.40] son repetibles, que nos repetimos mucho,

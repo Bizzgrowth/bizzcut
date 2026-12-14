@@ -1,0 +1,13 @@
+== a04 (134.6 → 166.13, dur 31.53)
+[  0.00] Para que me entiendas cómo funciona, vamos a construir un
+[  2.32] sistema de facturación para una agencia digital de marketing
+[  5.49] vamos a darle un nombre muy ficticio como un nodo,
+[  8.21] nodo digital, así se va a llamar nuestra agencia de
+[ 10.79] marketing del día de hoy. Esta agencia tiene clientes a
+[ 13.40] los cuales les cobra mensualmente por diferentes servicios, sea por
+[ 16.55] mantenimiento de páginas web, gestión de redes sociales, soporte
+[ 19.85] técnico, hosting y dominios, y el problema es que
+[ 22.89] cada mes tienen que buscar la base de datos de
+[ 24.90] los clientes, verificar la tarifa que le cobran, calcular el
+[ 27.48] impuesto y preparar factura montón de tiempo queremos automatizar
+[ 30.74] todo ese proceso

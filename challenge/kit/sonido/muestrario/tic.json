@@ -1,0 +1,23 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "tic_1",
+  "tipo": "tic",
+  "origen": "Puzzle_Game_Button_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "tic_2",
+  "tipo": "tic",
+  "origen": "Puzzle_Game_Button_02.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "tic_3",
+  "tipo": "tic",
+  "origen": "Builder_Game_Item_Click_1.wav · variación 1"
+ }
+]

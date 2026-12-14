@@ -1,0 +1,17 @@
+== a10 (661.0 → 701.5, dur 40.5)
+[  0.07] Y acá, básicamente, muchachos, lo que yo voy a hacer
+[  2.57] ya es enviarle todos los programs que tengo ya, todos
+[  4.89] estos programs para que empiece con fase 3 y fase
+[  7.03] 4. Ya básicamente tiene el contexto, ya hice el research,
+[  9.66] ya lo que me falta es darle las instrucciones. Lo
+[ 11.49] que quiero que haga aquí es cómo va a empezar
+[ 13.49] a organizar el proyecto por módulos y carpetas, cómo va
+[ 16.01] a empezar a hacer los análisis y la documentación, qué
+[ 18.99] planifique y orquesta el proyecto. Cuando yo digo orquestar,
+[ 22.15] es que básicamente yo a Cloud lo quiero sacando subagentes
+[ 25.01] para que trabajen en a Lelo desarrollando diferentes tareas según
+[ 28.25] corresponde proyecto. Y aquí, por último, es desarrollo end
+[ 31.69] -to -end. Básicamente le estoy diciendo que trabaje de extremo
+[ 34.81] a Entonces, ya voy a copiar esto se lo voy
+[ 37.68] a enviar. Y ahora vamos a esperar que Cloud termine
+[ 40.01] de trabajar.

@@ -1,0 +1,16 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "aterriza_1",
+  "tipo": "aterriza",
+  "origen": "Puzzle_Game_Menu_Impact_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "aterriza_2",
+  "tipo": "aterriza",
+  "origen": "Puzzle_Game_Menu_Impact_02.wav · variación 1"
+ }
+]

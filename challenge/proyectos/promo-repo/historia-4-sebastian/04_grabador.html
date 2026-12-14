@@ -1,0 +1,1459 @@
+<!doctype html>
+<html lang="es" data-resolution="portrait">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920" />
+<title>escena</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Kit de videos de soporte · AI Challenge — estilos base (macOS, VS Code Light Modern, Safari 18, Finder, Claude Code, escenas gráficas) */
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "SF"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "SF"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "SF"; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "SF"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; }
+/* monoespaciada de las apps (terminal, código): JetBrains Mono (OFL), avance 0,6 em como la del Mac. La negrita usa la 600. */
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jbmono-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/jbmono-600.woff2") format("woff2"); font-weight: 600 700; }
+@font-face { font-family: "codicon"; src: url("fonts/codicon.ttf") format("truetype"); }
+@font-face { font-family: "Serif"; src: url("fonts/serif-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JBMono"; src: url("fonts/jbmono-600.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --ground: #f6f3ec; --ink: #1e2229; --muted: #6b7078; --line: #e4ded2;
+  --accent: #d9653b; --accent-soft: #f8e3d8; --green: #3f8f6b; --sun: #e2a535; --cc: #d77757;
+  --font: "Jakarta", sans-serif; --ui: "SF", sans-serif; --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: var(--ground); }
+.paperbg { position: absolute; inset: 0; background: var(--ground); }
+.layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.big { font-size: 120px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-align: center; }
+.h2 { font-size: 64px; font-weight: 800; letter-spacing: -.03em; text-align: center; }
+.sub { font-size: 50px; font-weight: 600; color: var(--ink); text-align: center; }
+.accent { color: var(--accent); }
+.kicker { display: inline-block; padding: 11px 26px; border-radius: 999px; background: var(--accent-soft); color: #a8451f; font-size: 26px; font-weight: 800; letter-spacing: .12em; }
+.ghostk { background: #fff; color: #5b6068; border: 2px solid var(--line); }
+.ci { font-family: "codicon"; font-style: normal; font-size: 16px; line-height: 1; display: inline-block; }
+.tw .c { display: none; }
+
+/* ============ cámara + pantalla macOS (1536x864 lógicos → x1.25) ============ */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.screen { position: absolute; left: 0; top: 0; width: 1536px; height: 864px; transform: scale(1.25); transform-origin: 0 0; overflow: hidden; font-family: var(--ui); color: #1d1d1f; }
+.wall { position: absolute; inset: 0; background: linear-gradient(160deg, #e9dccb, #d8e3dc); }
+.menubar { position: absolute; left: 0; right: 0; top: 0; height: 24px; background: rgba(246, 243, 240, .78); backdrop-filter: blur(24px) saturate(170%); display: flex; align-items: center; padding: 0 10px; font-size: 13px; z-index: 30; }
+.mi { padding: 1px 10px; border-radius: 4px; line-height: 20px; }
+.mi.apple { padding: 0 12px 0 8px; display: flex; }
+.mi.b { font-weight: 700; }
+.mi.act { background: rgba(0, 0, 0, .1); }
+.mb-r { margin-left: auto; display: flex; align-items: center; gap: 16px; padding-right: 6px; }
+.app { position: absolute; left: 0; right: 0; top: 24px; bottom: 0; }
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .18); }
+.lights .r { background: #ff5f57; } .lights .y { background: #febc2e; } .lights .g { background: #28c840; }
+.cursor { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 90; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.cursor svg { display: block; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .12); z-index: 40; }
+.macmenu { position: absolute; top: 23px; min-width: 250px; padding: 5px; background: rgba(246, 246, 246, .98); border-radius: 7px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 10px 30px rgba(0, 0, 0, .22); font-size: 13px; z-index: 60; }
+.mm-i { display: flex; justify-content: space-between; padding: 3px 10px; border-radius: 4px; line-height: 16px; }
+.mm-i .k { color: #8a8a8a; }
+.macmenu hr { border: 0; border-top: 1px solid rgba(0, 0, 0, .1); margin: 5px 10px; }
+.mbtn { padding: 3px 14px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 1px 1px rgba(0, 0, 0, .06); font-size: 13px; line-height: 16px; }
+.mbtn.pri { background: #0a7aff; color: #fff; box-shadow: none; }
+
+/* ============ VS Code (Light Modern) ============ */
+.vscode { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; font-size: 13px; color: #3b3b3b; }
+.v-title { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; padding: 0 12px; position: relative; }
+.v-nav { margin-left: 70px; display: flex; gap: 14px; color: #8a8a8a; }
+.v-cc { position: absolute; left: 50%; top: 6px; width: 520px; margin-left: -260px; height: 23px; border: 1px solid #e5e5e5; border-radius: 6px; background: #f2f2f2;
+  display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #616161; }
+.v-cc .ci { font-size: 13px; }
+.v-lay { margin-left: auto; display: flex; gap: 12px; color: #616161; }
+.v-body { flex: 1; display: flex; min-height: 0; }
+.v-act { width: 48px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; align-items: center; padding-top: 4px; color: #616161; }
+.v-act > .ci, .v-act > span { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-act > span.on { color: #1f1f1f; box-shadow: inset 2px 0 0 #005fb8; }
+.v-act > span .ci { font-size: 24px; }
+.v-act-b { margin-top: auto; display: flex; flex-direction: column; }
+.v-act-b .ci { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-side { width: 262px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; font-size: 13px; }
+.ex-h { height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; font-size: 11px; color: #616161; }
+.ex-sec { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 2px; font-size: 11px; color: #3b3b3b; }
+.ex-sec b { font-weight: 700; }
+.ex-sec.on { border-top: 1px solid transparent; }
+.ex-act { margin-left: auto; display: flex; gap: 6px; padding-right: 8px; color: #616161; }
+.ex-empty { padding: 4px 20px 10px; font-size: 13px; line-height: 1.45; color: #3b3b3b; }
+.ex-empty p { margin: 6px 0 10px; }
+.vbtn { background: #005fb8; color: #fff; border-radius: 2px; text-align: center; padding: 4px 0; font-size: 13px; line-height: 18px; margin: 4px 0 8px; }
+.ex-bottom { margin-top: auto; border-top: 1px solid #e5e5e5; }
+.ex-bottom .ex-sec { border-bottom: 1px solid #e5e5e5; }
+.ex-files { padding-top: 0; }
+.ex-f { height: 22px; display: flex; align-items: center; gap: 6px; padding-left: 22px; font-size: 13px; color: #3b3b3b; }
+.ex-f.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ic-html { color: #e37933; font-size: 15px; }
+.v-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.v-ed { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.v-tabs { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; }
+.v-tab { display: flex; align-items: center; gap: 7px; padding: 0 10px 0 12px; font-size: 13px; color: #3b3b3b; border-right: 1px solid #e5e5e5; }
+.v-tab.on { background: #fff; box-shadow: inset 0 1px 0 #005fb8; height: 36px; }
+.v-tab .ci { font-size: 14px; } .v-tab > .ci:last-child { color: #616161; margin-left: 10px; font-size: 14px; }
+.code-ico { width: 15px; height: 15px; }
+.v-edc { flex: 1; position: relative; overflow: hidden; background: #fff; }
+.welcome { display: flex; gap: 60px; padding: 70px 0 0 13%; }
+.wl { width: 380px; } .wr { width: 360px; padding-top: 104px; }
+.w-t { font-size: 34px; font-weight: 400; color: #1f1f1f; letter-spacing: -.01em; }
+.w-s { font-size: 21px; color: #6e6e6e; margin-top: 2px; }
+.w-h { font-size: 17px; margin: 34px 0 10px; color: #1f1f1f; }
+.w-l { display: flex; align-items: center; gap: 8px; color: #005fb8; font-size: 13px; margin: 7px 0; }
+.w-l .ci { font-size: 16px; }
+.w-p { font-size: 13px; color: #6e6e6e; }
+.lnk { color: #005fb8; }
+.w-card { border: 1px solid #e5e5e5; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; background: #fbfbfb; }
+.w-card b { font-weight: 600; color: #1f1f1f; } .w-card span { color: #6e6e6e; font-size: 12px; }
+.ed-stack { position: absolute; inset: 0; }
+.ed-stack > div { position: absolute; inset: 0; }
+.wm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.wm img { width: 150px; height: 150px; filter: grayscale(1); opacity: .09; }
+.wm-k { display: grid; grid-template-columns: auto auto; gap: 9px 14px; font-size: 13px; color: #8a8a8a; }
+.wm-k span { text-align: right; } .wm-k b { font-weight: 400; letter-spacing: .15em; }
+.code { padding-top: 4px; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.cl { display: flex; white-space: pre; }
+.ln { width: 52px; flex: none; text-align: right; padding-right: 22px; color: #6e7681; }
+.code .k { color: #800000; } .code .a { color: #e50000; } .code .s { color: #0451a5; }
+.v-panel { flex: none; border-top: 1px solid #e5e5e5; background: #f8f8f8; display: flex; flex-direction: column; min-height: 0; }
+.p-h { height: 35px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px; font-size: 11px; color: #616161; letter-spacing: .02em; }
+.p-h .on { color: #3b3b3b; box-shadow: 0 1px 0 #005fb8; padding: 4px 0; }
+.p-r { margin-left: auto; display: flex; align-items: center; gap: 10px; color: #616161; letter-spacing: 0; }
+.p-r em { font-style: normal; font-size: 12px; margin: 0 6px 0 -4px; }
+.p-r .ci { font-size: 15px; } .p-r .sm { font-size: 11px; margin-left: -8px; }
+.term { flex: 1; position: relative; padding: 4px 20px; font-family: var(--mono); font-size: 12px; line-height: 15px; color: #3b3b3b; overflow: hidden; display: flex; flex-direction: column; }
+.tr { white-space: pre; min-height: 15px; }
+.h { display: none; }
+.zp { color: #3b3b3b; }
+.caret { display: inline-block; width: 7px; height: 14px; background: #3b3b3b; vertical-align: -2px; margin-left: 1px; }
+.scr { flex-direction: column; }
+.scr.full { flex: 1; }
+.cc-in { margin-top: 2px; }
+.umsg { background: #ececec; padding: 1px 0; }
+.spin { display: inline-flex; align-items: center; gap: 6px; color: #d77757; }
+.sgw { position: relative; width: 9px; height: 15px; display: inline-block; }
+.sg { position: absolute; left: 0; top: 0; font-weight: 400; opacity: 0; }
+.v-status { height: 22px; flex: none; background: #f8f8f8; border-top: 1px solid #e5e5e5; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #3b3b3b; padding-right: 10px; }
+.v-status .ci { font-size: 14px; vertical-align: -2px; }
+.st-remote { width: 34px; height: 22px; background: #005fb8; color: #fff; display: grid; place-items: center; }
+.st-r { margin-left: auto; }
+.vdlg { position: absolute; left: 50%; top: 150px; width: 520px; margin-left: -260px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #e5e5e5, 0 10px 34px rgba(0, 0, 0, .2);
+  padding: 22px 22px 18px; display: flex; gap: 16px; z-index: 50; font-size: 13px; color: #3b3b3b; }
+.vd-ic .ci { font-size: 36px; color: #005fb8; }
+.vd-c b { display: block; font-size: 14px; color: #1f1f1f; margin-bottom: 10px; }
+.vd-c p { margin-bottom: 8px; line-height: 1.45; }
+.vd-c label { display: flex; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.cb { width: 16px; height: 16px; border: 1px solid #cecece; border-radius: 3px; background: #fff; }
+.vd-b { display: flex; flex-direction: column; gap: 8px; }
+.vbtn.big { display: flex; flex-direction: column; padding: 7px 0; border-radius: 3px; }
+.vbtn.big span { font-size: 12px; opacity: .85; }
+.vbtn.sec { background: #f2f2f2; color: #3b3b3b; box-shadow: inset 0 0 0 1px #e5e5e5; }
+
+/* ============ Safari ============ */
+.safari { position: absolute; inset: 0; background: #fff; }
+.sf-bar { height: 52px; background: #f6f6f6; border-bottom: 1px solid #dcdcdc; display: flex; align-items: center; padding: 0 16px; gap: 18px; position: relative; }
+.sf-ic { margin-left: 18px; display: flex; } .sf-nav { display: flex; gap: 20px; }
+.sf-addr { position: absolute; left: 50%; top: 11px; width: 600px; margin-left: -300px; height: 30px; border-radius: 8px; background: #e9e9e9;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #1d1d1f; }
+.sf-addr > svg { position: absolute; right: 10px; }
+.sf-r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.sf-dl { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+.sf-dl .ring { position: absolute; inset: 0; width: 22px; height: 22px; }
+.sf-page { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.shot { width: 1536px; height: 788px; display: block; }
+.hot { position: absolute; border-radius: 8px; }
+.dlpop { position: absolute; right: 74px; top: 74px; width: 330px; padding: 12px; background: rgba(250, 250, 250, .98); border-radius: 10px; z-index: 50;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 12px 32px rgba(0, 0, 0, .2); font-size: 12px; }
+.dl-r { display: flex; gap: 10px; align-items: center; }
+.dl-t { flex: 1; } .dl-t b { font-weight: 600; font-size: 12px; }
+.dl-bar { height: 4px; border-radius: 2px; background: #e2e2e2; margin: 6px 0 4px; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; background: #0a7aff; transform-origin: left center; }
+.dl-t span { color: #8a8a8a; font-size: 11px; }
+.appico { position: relative; border-radius: 22.5%; display: grid; place-items: center; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .12); overflow: hidden; flex: none; }
+.appico.sm { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12); }
+
+/* ============ Finder / diálogos macOS ============ */
+.finder { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; }
+.fd-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #e3e3e3; background: #fbfbfb; font-size: 15px; }
+.fd-nav { display: flex; gap: 18px; margin-left: 200px; }
+.fd-r { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+.fd-body { flex: 1; display: flex; min-height: 0; }
+.fs { width: 190px; flex: none; background: #efeff0; padding: 10px 10px; font-size: 13px; }
+.fs-h { font-size: 11px; font-weight: 600; color: #8c8c8c; padding: 6px 8px 4px; }
+.fs-i { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; line-height: 16px; }
+.fs-i svg { width: 16px; height: 16px; flex: none; }
+.fs-i.on { background: rgba(0, 0, 0, .08); }
+.fs-i.drop { background: #0a7aff; color: #fff; }
+.fd-main { flex: 1; padding: 26px 30px; }
+.fd-item { width: 110px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; text-align: center; }
+.fd-item span { padding: 1px 5px; border-radius: 4px; }
+.fd-item.sel span { background: #0a7aff; color: #fff; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 80; opacity: 0; }
+.mdlg { position: absolute; background: #f6f6f6; border-radius: 12px; z-index: 50; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+.openp { left: 50%; top: 110px; width: 800px; height: 470px; margin-left: -400px; display: flex; flex-direction: column; font-size: 13px; }
+.op-bar { height: 50px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #e0e0e0; }
+.op-bar .fd-nav { margin-left: 4px; }
+.op-path { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-left: 200px; }
+.op-path .ci { font-size: 11px; color: #8a8a8a; }
+.op-search { margin-left: auto; width: 170px; height: 24px; border-radius: 6px; background: #e6e6e6; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #8a8a8a; }
+.op-body { flex: 1; display: flex; min-height: 0; }
+.op-body .fs { background: #ececed; }
+.op-list { flex: 1; background: #fff; }
+.op-hd { display: flex; justify-content: space-between; padding: 6px 16px; font-size: 11px; color: #8a8a8a; border-bottom: 1px solid #ededed; }
+.op-hd span:last-child { width: 200px; }
+.op-r { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 26px; font-size: 13px; }
+.op-r:nth-child(odd) { background: #f5f5f7; }
+.op-r span { flex: 1; } .op-r em { width: 200px; font-style: normal; color: #8a8a8a; font-size: 12px; }
+.op-r.sel { background: #0a7aff; color: #fff; } .op-r.sel em { color: #e6f0ff; }
+.op-foot { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #e0e0e0; }
+.newf { left: 50%; top: 210px; width: 330px; margin-left: -165px; padding: 18px 18px 16px; z-index: 55; font-size: 13px; }
+.nf-l { margin-bottom: 8px; }
+.nf-in { position: relative; height: 24px; background: #fff; border-radius: 5px; box-shadow: 0 0 0 3px rgba(10, 122, 255, .35), 0 0 0 1px #0a7aff; display: flex; align-items: center; padding: 0 6px; }
+.nf-ph { background: #b3d7ff; }
+.icaret { display: inline-block; width: 1px; height: 15px; background: #1d1d1f; margin-left: 1px; }
+.nf-b { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* ============ claude.com ============ */
+.cai { position: absolute; inset: 0; background: #faf9f5; display: grid; place-items: center; font-family: var(--ui); }
+.cai-top { position: absolute; left: 32px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.cai-w { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-card { position: absolute; left: 50%; top: 110px; width: 460px; margin-left: -230px; background: #fff; border: 1px solid #e8e5dc; border-radius: 16px; padding: 30px 32px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .04); }
+.cai-card h1 { font-family: "Serif"; font-weight: 500; font-size: 24px; line-height: 1.25; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-logos { display: flex; align-items: center; gap: 12px; }
+.cai-lg { width: 46px; height: 46px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.cai-lg.term { background: #1f1e1d; color: #fff; font: 600 16px var(--mono); }
+.cai-dots { color: #b5b0a5; letter-spacing: 2px; }
+.cai-acc { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #f5f3ee; width: 100%; text-align: left; }
+.cai-acc div { display: flex; flex-direction: column; font-size: 13px; } .cai-acc span { color: #73726c; font-size: 12px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.cai-l { width: 100%; text-align: left; font-size: 13px; color: #3d3d3a; display: flex; flex-direction: column; gap: 6px; }
+.cai-l p:first-child { color: #73726c; } .cai-l .ci { color: #2c7a39; font-size: 14px; vertical-align: -2px; margin-right: 4px; }
+.cai-btn { position: relative; width: 100%; height: 38px; line-height: 38px; border-radius: 9px; background: #1f1e1d; color: #fff; font-size: 14px; font-weight: 600; }
+.cai-btn span { position: absolute; left: 0; right: 0; top: 0; }
+.cai-btn .ci { font-size: 14px; vertical-align: -2px; }
+.cai-btn2 { font-size: 13px; color: #73726c; }
+.cai-p { font-size: 13px; color: #73726c; }
+.cai-code { width: 100%; padding: 12px; border-radius: 9px; background: #f5f3ee; border: 1px solid #e8e5dc; font-family: var(--mono); font-size: 12px; word-break: break-all; color: #1f1e1d; text-align: left; }
+
+/* ============ sitio de la demo ============ */
+.site { position: absolute; left: 0; top: 0; width: 100%; background: #fff8f1; font-family: var(--ui); color: #3b2a20; }
+.s-nav { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 7%; font-size: 14px; color: #6b5245; }
+.s-nav b { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #5b3a29; margin-right: auto; }
+.s-cta { padding: 8px 16px; border-radius: 999px; background: #5b3a29; color: #fff; }
+.s-hero { display: flex; align-items: center; gap: 50px; padding: 40px 7% 56px; }
+.s-hl { flex: 1; }
+.s-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #b4673f; }
+.s-hero h1 { font-family: "Serif"; font-weight: 500; font-size: 58px; line-height: 1.05; letter-spacing: -.02em; color: #3b2a20; margin: 14px 0 16px; }
+.s-hero p { font-size: 17px; line-height: 1.5; color: #6b5245; max-width: 470px; }
+.s-wa { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; background: #25d366; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 18px rgba(37, 211, 102, .3); }
+.s-img { position: relative; width: 470px; height: 340px; border-radius: 28px; background: linear-gradient(150deg, #fbe2d2, #f7cdb6); overflow: hidden; }
+.s-plate { position: absolute; left: 90px; right: 90px; bottom: 50px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(91, 58, 41, .15); }
+.s-cake { position: absolute; left: 140px; right: 140px; bottom: 64px; display: flex; flex-direction: column-reverse; align-items: center; }
+.s-cake i { display: block; height: 56px; border-radius: 8px 8px 4px 4px; }
+.s-cake i:nth-child(1) { width: 190px; background: #fff3e8; box-shadow: inset 0 -14px 0 #f1c3a8; }
+.s-cake i:nth-child(2) { width: 150px; background: #fff3e8; box-shadow: inset 0 -12px 0 #e9a98a; }
+.s-cake i:nth-child(3) { width: 30px; height: 30px; border-radius: 50%; background: #c84b3a; margin-bottom: -4px; }
+.s-sec { padding: 10px 7% 40px; }
+.s-sec h2 { font-family: "Serif"; font-weight: 500; font-size: 30px; margin-bottom: 18px; }
+.s-cards { display: flex; gap: 18px; }
+.s-cards div { flex: 1; background: #fff; border: 1px solid #f0e2d6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.s-cards b { font-size: 16px; } .s-cards p { font-size: 13px; color: #8a7062; }
+.s-dot { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 6px; }
+
+/* ============ 01 · hook ============ */
+.hookA, .hookB { position: absolute; top: 0; bottom: 0; }
+.hookA { left: 0; width: 1920px; transform-origin: 960px 540px; }
+.hookB { left: 960px; width: 960px; }
+.chat { position: absolute; left: 430px; top: 80px; width: 1060px; display: flex; flex-direction: column; gap: 22px; font-family: var(--ui); }
+.hq { align-self: flex-end; max-width: 720px; padding: 16px 24px; border-radius: 20px; background: #ece5d8; font-size: 32px; color: #2a2a28; }
+.hans { display: flex; gap: 18px; font-size: 32px; line-height: 1.5; color: #2a2a28; }
+.a-ic { padding-top: 6px; }
+.composer { position: relative; height: 100px; border-radius: 22px; background: #fff; border: 1.5px solid #e2dccf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+  display: flex; align-items: center; padding: 0 90px 0 30px; font-size: 32px; color: #2a2a28; margin-top: 10px; }
+.composer .ph { position: absolute; left: 30px; color: #a5a198; }
+.send { position: absolute; right: 18px; width: 44px; height: 44px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.pileA { position: absolute; left: 960px; top: 720px; width: 1px; height: 1px; }
+.pileB { position: absolute; left: 480px; top: 420px; width: 1px; height: 1px; }
+.doc { position: absolute; width: 64px; height: 78px; }
+.doc b { position: absolute; left: 8px; bottom: 12px; padding: 2px 7px; border-radius: 4px; color: #fff; font: 800 13px var(--ui); letter-spacing: .04em; }
+.slow-f { position: absolute; left: 330px; top: 70px; }
+.pileA .cursor { width: 26px; height: 38px; }
+.pileA .cursor svg { width: 26px; height: 38px; }
+.folders { position: absolute; left: 120px; right: 120px; top: 660px; display: flex; justify-content: space-between; }
+.bfold { position: relative; width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 24px var(--font); }
+.bfold em { position: absolute; top: 46px; font-style: normal; font: 800 34px var(--font); color: #fff; }
+.clawd-wrap { position: absolute; left: 359px; top: 230px; }
+.spin { font-family: var(--mono); }
+#h-spin { position: absolute; left: 0; right: 0; top: 140px; justify-content: center; font-size: 34px; }
+#h-spin .sgw { width: 24px; height: 40px; }
+.hlabel { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 48px; font-weight: 800; color: #9a958b; }
+.hlabel.acc { color: var(--accent); }
+#h-lA { left: 0; width: 1920px; font-size: 76px; }
+
+/* ============ 02 / 03 / 06 / 09 / promo ============ */
+.days-wrap { position: relative; margin-top: 40px; }
+.days { display: grid; grid-template-columns: repeat(15, 72px); gap: 12px; }
+.day { height: 72px; border-radius: 16px; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #b9b2a5; }
+.clawd-day { position: absolute; left: -130px; top: -10px; }
+.st-row { display: flex; gap: 40px; align-items: flex-end; }
+.st { width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.st-ic { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+.st-t { font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.st-s { font-size: 24px; color: var(--muted); font-weight: 600; }
+.st-a { margin-top: 10px; font-size: 30px; font-weight: 800; color: var(--accent); }
+.chef { padding-bottom: 6px; }
+.st-groups { display: flex; gap: 40px; width: 1480px; margin-top: 20px; }
+.grp { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; }
+.grp i { display: block; height: 10px; width: 100%; border: 3px solid currentColor; border-top: 0; border-radius: 0 0 10px 10px; }
+.g-on { width: 720px; color: var(--accent); } .g-off { width: 340px; color: #9a958b; } .g-none { width: 340px; }
+.os-col { display: flex; flex-direction: column; gap: 22px; }
+.os { width: 1360px; padding: 24px 30px; border-radius: 24px; background: #fff; border: 2px solid var(--line); display: flex; align-items: center; gap: 30px; }
+.os.on { border-color: var(--accent); }
+.os-l { width: 260px; display: flex; flex-direction: column; gap: 4px; }
+.os-l b { font-size: 38px; } .os-l span { font-size: 22px; color: var(--muted); font-weight: 600; }
+.os code { flex: 1; padding: 18px 24px; border-radius: 14px; background: #1e2229; color: #fff; font: 600 26px "JBMono", monospace; white-space: nowrap; }
+.todo-wrap { position: relative; }
+.todo { display: flex; flex-direction: column; gap: 24px; }
+.todo-row { display: flex; align-items: center; gap: 26px; width: 880px; padding: 26px 34px; border-radius: 22px; background: #fff; border: 2px solid var(--line); font-size: 40px; font-weight: 800; }
+.box { width: 54px; height: 54px; border-radius: 14px; border: 3px solid var(--line); position: relative; flex: none; }
+.box .fill { position: absolute; inset: -3px; border-radius: 14px; background: var(--green); display: grid; place-items: center; color: #fff; }
+.box .ci { font-size: 34px; }
+.todo-cl { position: absolute; right: -200px; top: 0; }
+.promo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 170px; }
+.pr-l { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.pr-d { font-size: 200px; line-height: .95; text-align: left; } .pr-t { font-size: 104px; text-align: left; }
+
+.s-foot { margin-top: 20px; padding: 40px 7% 200px; background: #5b3a29; color: #f6e7dc; display: flex; justify-content: space-between; font-size: 14px; line-height: 1.7; }
+.s-foot b { font-family: "Serif"; font-weight: 500; font-size: 24px; color: #fff; }
+
+/* ---- piezas del hook y de la instalación (Día 1) ---- */
+
+/* ============ HOOK v4 ============ */
+.cw { position: absolute; left: 410px; top: 110px; width: 1100px; height: 740px; background: #fff; border-radius: 18px; border: 1px solid #e6e0d4;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .07); overflow: hidden; font-family: var(--ui); transform-origin: 50% 50%; }
+.cw-h { height: 56px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #efebe3; background: #fbfaf7; position: relative; }
+.cw-t { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: #3d3d3a; pointer-events: none; }
+.cw-b { padding: 40px 60px; display: flex; flex-direction: column; gap: 26px; }
+.a-tx p { margin-bottom: 4px; }
+.copy { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 10px; border: 1px solid #e6e0d4; font-size: 20px; color: #6b6a66; background: #fff; }
+#h-comp { position: absolute; left: 60px; right: 60px; bottom: 34px; margin: 0; }
+.mw { position: absolute; left: 1010px; top: 170px; width: 780px; height: 620px; background: #fff; border-radius: 14px; border: 1px solid #e3ddd1;
+  box-shadow: 0 16px 50px rgba(60, 45, 30, .12); overflow: hidden; font-family: var(--ui); }
+#mail1 { left: 1026px; top: 186px; } #mail2 { left: 1042px; top: 202px; }
+.mw-h { height: 52px; display: flex; align-items: center; padding: 0 18px; background: #f6f5f3; border-bottom: 1px solid #e6e3dd; position: relative; }
+.mw-h b { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 600; color: #555; }
+.mw-f { padding: 16px 26px; border-bottom: 1px solid #efefef; font-size: 22px; color: #2a2a28; }
+.mw-f span { color: #8a8a8a; margin-right: 6px; }
+.mw-body { padding: 24px 26px; font-size: 24px; line-height: 1.55; color: #2a2a28; position: relative; }
+.icaret.big { position: absolute; left: 26px; top: 28px; width: 2px; height: 30px; background: #2a2a28; }
+.gh { position: absolute; left: 520px; top: 300px; width: 420px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 2px solid #f1c9b6;
+  box-shadow: 0 10px 26px rgba(217, 101, 59, .18); display: flex; flex-direction: column; gap: 12px; z-index: 20; opacity: 0; }
+.gh i { display: block; height: 12px; border-radius: 6px; background: #ece5d8; }
+.gh i:nth-child(2) { width: 85%; } .gh i:nth-child(3) { width: 60%; }
+.cnt { position: absolute; left: 50%; top: 34px; width: 280px; margin-left: -140px; padding: 14px 24px 18px; border-radius: 26px; background: #b94f2a; color: #fff;
+  text-align: center; z-index: 30; box-shadow: 0 14px 36px rgba(185, 79, 42, .3); }
+.cnt-n { position: relative; height: 96px; }
+.cnt .n { position: absolute; left: 0; right: 0; top: 0; font-size: 92px; font-weight: 800; line-height: 1; opacity: 0; }
+.cnt-l { font-size: 26px; font-weight: 800; }
+.search { position: absolute; left: 50%; top: 470px; width: 1100px; height: 124px; margin-left: -550px; border-radius: 62px; background: #fff; border: 2px solid #e2dccf;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .08); display: flex; align-items: center; gap: 24px; padding: 0 34px 0 44px; font-family: var(--ui); font-size: 38px; color: #2a2a28; }
+.s-bolt { margin-left: auto; display: flex; }
+#h-lA { left: 0; right: auto; width: 960px; font-size: 48px; }
+.stackrow { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; gap: 70px; }
+.stackt { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 72px; font-weight: 800; letter-spacing: -.03em; }
+.hcur { position: absolute; left: 0; top: 0; z-index: 90; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+
+/* ============ INSTALAR VS CODE ============ */
+.fv { position: absolute; inset: 0; }
+.ls-hd, .ls-r { display: grid; grid-template-columns: 1fr 190px 100px 110px; align-items: center; padding: 0 18px; font-size: 13px; }
+.ls-hd { height: 28px; color: #8a8a8a; font-size: 11px; border-bottom: 1px solid #ededed; }
+.ls-r { height: 26px; color: #1d1d1f; }
+.ls-r:nth-of-type(odd) { background: #f5f5f7; }
+.ls-r span:not(.ls-n) { color: #8a8a8a; font-size: 12px; }
+.ls-n { display: flex; align-items: center; gap: 8px; }
+.mini-ic { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .2); display: inline-block; }
+.ls-r.sel { background: #0a7aff !important; color: #fff; }
+.ls-r.sel span:not(.ls-n) { color: #e6f0ff; }
+.pop-find { width: 24px; height: 24px; border-radius: 50%; background: rgba(10, 122, 255, .1); display: grid; place-items: center; flex: none; }
+.gk { position: absolute; left: 50%; top: 190px; width: 280px; margin-left: -140px; padding: 20px 18px 16px; background: rgba(246, 246, 246, .98); border-radius: 14px; z-index: 60;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.gk b { font-size: 13px; line-height: 1.35; }
+.gk p { font-size: 11px; line-height: 1.4; color: #555; }
+.gk-b { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+.gk-b .mbtn { flex: 1; text-align: center; }
+
+/* ---- Safari mejorado (kit) ---- */
+.sf-pm { position: absolute; left: 10px; top: 8px; display: flex; }
+.sf-fav { display: flex; align-items: center; }
+.sf-fav img, .sf-fav svg { width: 14px; height: 14px; border-radius: 3px; }
+.sf-load { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; border-radius: 2px; background: #0a7aff; opacity: 0; transform-origin: left center; }
+.sf-addr { overflow: hidden; }
+/* cursor: flecha por defecto, mano sobre enlaces (M.mano) */
+.cursor .c-arrow { display: block; }
+.cursor .c-hand { position: absolute; left: -6px; top: -1px; display: none; }
+
+/* ================= componentes web (claude.ai · Google · Calendar · Gmail) ================= */
+.mk { display: inline-block; flex: none; vertical-align: middle; }
+.mk-claude { border-radius: 22%; background: #d97757; display: inline-grid; place-items: center; }
+/* claude.ai */
+.cwa { position: absolute; inset: 0; display: flex; background: #faf9f5; font-family: var(--ui); color: #1f1e1d; }
+.cw-side { width: 272px; flex: none; background: #f5f4ee; border-right: 1px solid #e8e5dc; display: flex; flex-direction: column; padding: 14px 12px; font-size: 13.5px; }
+.cw-logo { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; }
+.cw-logo span { font-family: "Serif"; font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.cw-new { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; color: #c96442; font-weight: 600; }
+.cw-plus { width: 22px; height: 22px; border-radius: 50%; background: #c96442; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.cw-nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 14px; } .cw-nav span { padding: 7px 8px; border-radius: 7px; color: #3d3d3a; }
+.cw-rh { font-size: 12px; color: #8a877e; padding: 6px 8px; }
+.cw-rec { padding: 6px 8px; color: #3d3d3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 7px; }
+.cw-user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid #e8e5dc; }
+.cw-user div { display: flex; flex-direction: column; } .cw-user em { font-style: normal; font-size: 12px; color: #8a877e; }
+.cw-av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.cw-main { flex: 1; position: relative; min-width: 0; }
+.cw-chat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.cw-title { align-self: stretch; padding: 14px 24px; font-size: 14px; color: #3d3d3a; }
+.cw-msgs { width: 720px; flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 30px; overflow: hidden; }
+.cw-u { display: flex; justify-content: flex-end; } .cw-ub { max-width: 560px; background: #f0eee6; border-radius: 16px; padding: 11px 15px; font-size: 15px; line-height: 1.5; }
+.cw-a { font-family: "Serif"; font-size: 16.5px; line-height: 1.6; color: #1f1e1d; } .cw-a p { margin-bottom: 10px; }
+.cw-tool { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 12px; border: 1px solid #e8e5dc; border-radius: 10px; background: #fff; font-size: 13.5px; color: #5e5d59; }
+.cw-chev { margin-left: 6px; color: #a3a097; font-size: 13px; }
+.cw-perm { border: 1px solid #e3dfd3; border-radius: 14px; background: #fff; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); font-size: 14px; }
+.cw-ph1 { display: flex; align-items: center; gap: 10px; } .cw-ph1 code { font-family: var(--mono); font-size: 13px; background: #f3f1ea; padding: 1px 5px; border-radius: 5px; }
+.cw-pdet { margin: 10px 0 12px 30px; font-size: 13px; color: #6b6a64; font-family: var(--mono); }
+.cw-pbtn { display: flex; justify-content: flex-end; gap: 8px; }
+.cw-b1, .cw-b2 { padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; } .cw-b1 { background: #1f1e1d; color: #fff; } .cw-b2 { border: 1px solid #dedad0; color: #3d3d3a; }
+.cw-composer { width: 720px; margin: 10px 0 26px; background: #fff; border: 1px solid #e3dfd3; border-radius: 22px; padding: 14px 16px 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .05); }
+.cw-input { position: relative; min-height: 44px; font-size: 15.5px; line-height: 1.5; color: #1f1e1d; }
+.cw-ph { position: absolute; left: 0; top: 0; color: #9b988f; }
+.cw-tools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cw-tb { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #e8e5dc; display: grid; place-items: center; color: #6b6a64; font-size: 16px; } .cw-tb .ci { font-size: 15px; }
+.cw-model { margin-left: auto; font-size: 13px; color: #6b6a64; } .cw-model .ci { font-size: 11px; }
+.cw-send { width: 32px; height: 32px; border-radius: 9px; background: #c96442; display: grid; place-items: center; }
+/* claude.ai · Settings */
+.cs { position: absolute; inset: 0; padding: 34px 60px; }
+.cs-head { font-family: "Serif"; font-size: 30px; font-weight: 500; margin-bottom: 26px; }
+.cs-body { display: flex; gap: 46px; } .cs-nav { width: 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.cs-n { padding: 8px 12px; border-radius: 8px; color: #3d3d3a; } .cs-n.on { background: #ece9e1; font-weight: 600; color: #1f1e1d; }
+.cs-main { flex: 1; max-width: 760px; } .cs-h { font-size: 18px; font-weight: 600; } .cs-sub { font-size: 14px; color: #6b6a64; margin: 6px 0 18px; }
+.cs-list { border: 1px solid #e8e5dc; border-radius: 14px; background: #fff; }
+.cs-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f0ede6; } .cs-row:last-child { border-bottom: 0; }
+.cs-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; } .cs-t span { font-size: 13px; color: #6b6a64; }
+.cs-btn { padding: 7px 16px; border-radius: 9px; border: 1px solid #dedad0; font-size: 13px; font-weight: 600; color: #1f1e1d; background: #fff; }
+.cs-ok { font-size: 13px; font-weight: 600; color: #2c7a39; } .cs-ok .ci { font-size: 14px; vertical-align: -2px; }
+.cs-browse { margin-top: 16px; font-size: 13.5px; font-weight: 600; color: #c96442; }
+/* Google */
+.gg { position: absolute; inset: 0; background: #f0f4f9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--ui); color: #1f1f1f; }
+.gg-card { width: 1000px; min-height: 380px; background: #fff; border-radius: 28px; padding: 40px 42px; display: flex; gap: 40px; }
+.gg-l { width: 420px; } .gg-r { flex: 1; padding-top: 70px; }
+.gg-logo { font-size: 26px; font-weight: 500; letter-spacing: -.5px; } .gg-logo b { font-weight: 500; }
+.gg-l h1 { font-size: 34px; font-weight: 400; line-height: 1.2; margin: 26px 0 12px; letter-spacing: -.01em; } .gg-l p { font-size: 16px; } .gg-app { color: #0b57d0; font-weight: 500; }
+.gg-acc { display: flex; align-items: center; gap: 14px; padding: 14px 10px; border-bottom: 1px solid #e3e3e3; } .gg-acc div { display: flex; flex-direction: column; font-size: 14px; } .gg-acc span { font-size: 13px; color: #5f6368; }
+.gg-av { width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.gg-av2 { background: #fff; color: #5f6368; border: 1px solid #dadce0; } .gg-sm { width: 22px; height: 22px; font-size: 11px; }
+.gg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gg-w { font-size: 15px; margin-bottom: 14px; } .gg-pi { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.45; }
+.gg-small { font-size: 12.5px; color: #5f6368; margin: 14px 0 22px; line-height: 1.5; }
+.gg-btns { display: flex; justify-content: flex-end; gap: 10px; } .gg-cancel { padding: 10px 22px; border-radius: 999px; color: #0b57d0; font-weight: 600; font-size: 14px; }
+.gg-ok { padding: 10px 24px; border-radius: 999px; background: #0b57d0; color: #fff; font-weight: 600; font-size: 14px; }
+.gg-foot { width: 1000px; display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-top: 14px; padding: 0 20px; }
+/* Google Calendar */
+.gc { position: absolute; inset: 0; background: #fff; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gc-top { height: 62px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid #e0e0e0; }
+.gc-name { font-size: 21px; color: #3c4043; } .gc-today { margin-left: 50px; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-arr { font-size: 22px; color: #5f6368; letter-spacing: 8px; } .gc-mes { font-size: 21px; color: #3c4043; } .gc-week { margin-left: auto; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-body { flex: 1; display: flex; min-height: 0; } .gc-left { width: 230px; flex: none; padding: 16px; }
+.gc-create { display: inline-block; padding: 14px 22px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-size: 14px; font-weight: 500; }
+.gc-grid { flex: 1; display: flex; flex-direction: column; --col: calc((100% - 0px) / var(--n)); }
+.gc-dhs { display: flex; margin-left: 60px; border-bottom: 1px solid #e0e0e0; }
+.gc-dh { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; font-size: 11px; color: #70757a; } .gc-dh b { font-size: 24px; font-weight: 400; color: #3c4043; }
+.gc-dh.hoy span { color: #1a73e8; } .gc-dh.hoy b { background: #1a73e8; color: #fff; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+.gc-cols { display: flex; } .gc-hrs { width: 60px; flex: none; } .gc-hr { height: 52px; font-size: 10px; color: #70757a; text-align: right; padding-right: 8px; transform: translateY(-6px); }
+.gc-area { position: relative; flex: 1; --col: calc(100% / var(--n)); background: repeating-linear-gradient(#fff 0 51px, #e8eaed 51px 52px); }
+.gc-area > i { position: absolute; top: 0; bottom: 0; width: 1px; background: #e8eaed; }
+.gc-ev { position: absolute; width: calc(var(--col) - 8px); border-radius: 6px; color: #fff; padding: 4px 8px; font-size: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.gc-ev b { font-weight: 600; } .gc-ev span { opacity: .9; font-size: 11px; }
+/* Gmail */
+.gm { position: absolute; inset: 0; background: #f6f8fc; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gm-top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; } .gm-name { font-size: 22px; color: #5f6368; width: 150px; }
+.gm-search { flex: 1; max-width: 720px; height: 46px; border-radius: 999px; background: #e9eef6; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 15px; color: #5f6368; }
+.gm-av { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.gm-body { flex: 1; display: flex; min-height: 0; } .gm-left { width: 250px; flex: none; padding: 8px 12px; }
+.gm-compose { display: inline-block; padding: 18px 26px; border-radius: 16px; background: #c2e7ff; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.gm-n { display: flex; justify-content: space-between; padding: 6px 14px 6px 24px; border-radius: 0 999px 999px 0; font-size: 14px; margin-left: -12px; } .gm-n.on { background: #d3e3fd; font-weight: 700; } .gm-n em { font-style: normal; font-size: 12px; }
+.gm-list { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 16px 0; overflow: hidden; } .gm-tb { padding: 14px 18px; font-size: 14px; color: #5f6368; border-bottom: 1px solid #f1f1f1; }
+.gm-row { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid #f1f1f1; font-size: 14px; background: #fff; }
+.gm-cb { width: 16px; height: 16px; border: 2px solid #c4c7c5; border-radius: 3px; flex: none; }
+.gm-de { width: 200px; flex: none; font-weight: 700; } .gm-de em { font-style: normal; color: #d93025; font-weight: 500; margin-right: 6px; }
+.gm-txt { flex: 1; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gm-txt b { color: #1f1f1f; }
+.gm-h { font-size: 12px; font-weight: 700; color: #1f1f1f; }
+
+/* ================= realismo de pantalla (terminal viva, navegador, ventanas, formularios) ================= */
+/* ventana flotante de macOS: borde fino de 0,5 px + sombra en dos capas; en oscuro, aro interior blanco */
+.ventana { position: absolute; border-radius: 10px; overflow: hidden; background: #fff; z-index: 20;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .3), 0 24px 70px rgba(0, 0, 0, .32), 0 6px 18px rgba(0, 0, 0, .12); }
+.ventana.dk { background: #1e1e1f; color: #ececee; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .8), inset 0 0 0 .5px rgba(255, 255, 255, .16), 0 24px 70px rgba(0, 0, 0, .55); }
+.ventana > .vscode, .ventana > .safari, .ventana > .navegador, .ventana > .finder { position: absolute; inset: 0; }
+.menubar.dk { background: rgba(28, 26, 36, .62); color: #f4f4f6; }
+.menubar.dk svg { filter: invert(.95); }
+
+/* ---- Terminal de macOS (ventana) ---- */
+.mterm { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; }
+.mterm.dk { background: #1c1c1e; }
+.mt-bar { position: relative; height: 28px; flex: none; display: flex; align-items: center; padding: 0 9px; background: #f2f1f1; border-bottom: .5px solid #d6d5d5; }
+.mterm.dk .mt-bar { background: #2b2b2d; border-bottom-color: #121212; }
+.mt-title { position: absolute; left: 80px; right: 80px; text-align: center; font-size: 13px; font-weight: 600; color: #4b4b4d; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mterm.dk .mt-title { color: #b9b9bc; }
+.mterm > .tm { position: relative; flex: 1; }
+
+/* ---- terminal viva (M.terminal): rejilla monoespaciada, filas enteras, caret de bloque ---- */
+.tm { position: relative; overflow: hidden; font-family: var(--mono); font-variant-ligatures: none; letter-spacing: 0; }
+.term > .tm { position: absolute; inset: 0; }
+.tm-sc { position: absolute; left: 0; right: 0; top: 0; }
+.tm-r { white-space: pre; overflow: hidden; position: relative; }
+.tm .c { display: none; }
+.tm .caret { width: .6em; height: 1.2em; margin-left: 0; vertical-align: -.25em; background: currentColor; opacity: 0; }
+.tm-hl { position: absolute; left: 0; right: 0; transform-origin: 0 50%; }
+.tm.mac { background: #fff; color: #1d1d1f; } .tm.mac.dk { background: #1c1c1e; color: #e6e6e6; }
+.tm.vs { background: #f8f8f8; color: #3b3b3b; } .tm.vs.dk { background: #181818; color: #cccccc; }
+.tm .t-ok { color: #1f8f3f; } .tm .t-warn { color: #a8710a; } .tm .t-err { color: #c9302c; } .tm .t-dim { color: #8e8e93; } .tm .t-acc { color: #1060c0; }
+.tm.dk .t-ok { color: #3fc56b; } .tm.dk .t-warn { color: #e5b13a; } .tm.dk .t-err { color: #ff6b62; } .tm.dk .t-dim { color: #8e8e93; } .tm.dk .t-acc { color: #6cb6ff; }
+.tm .t-b { font-weight: 700; }
+
+/* ---- campo de texto con caret: el final del texto queda a la vista (como un campo real) ---- */
+.fld { display: flex; justify-content: flex-end; overflow: hidden; white-space: nowrap; min-width: 0; }
+.fi { flex: none; min-width: 100%; display: flex; align-items: center; justify-content: flex-start; }
+.fi .tw, .fi .tx { white-space: pre; }
+.fi .icaret { flex: none; opacity: 0; }
+.sel-old { background: #b3d7ff; }
+
+/* ---- barra de direcciones enfocada (Safari y navegador genérico) ---- */
+.a-in { position: absolute; inset: 0; display: flex; align-items: center; padding: 0 30px 0 12px; background: #fff; border-radius: 8px; visibility: hidden; font-size: 13px; color: #1d1d1f;
+  box-shadow: 0 0 0 3.5px rgba(10, 122, 255, .42), inset 0 0 0 .5px #0a7aff; z-index: 2; }
+.a-in .fld { flex: 1; }
+.a-dom2 { display: none; }
+
+/* ---- navegador genérico (estilo Chrome, sin marcas): pestañas, barra con candado, perfil ---- */
+.navegador { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; font-family: var(--ui); }
+.nv-top { height: 38px; flex: none; background: #e9ebf2; display: flex; align-items: flex-end; padding: 0 8px 0 80px; gap: 2px; position: relative; }
+.nv-top .lights { position: absolute; left: 13px; top: 13px; }
+.nv-tab { position: relative; width: 228px; height: 31px; display: flex; align-items: center; gap: 8px; padding: 0 10px 0 12px; font-size: 12px; color: #474747; border-radius: 9px 9px 0 0; }
+.nv-tab + .nv-tab::before { content: ""; position: absolute; left: -1px; top: 9px; height: 15px; width: 1px; background: #b9bcc6; }
+.nv-tab.on { background: #fff; color: #1f1f1f; }
+.nv-tab.on::before, .nv-tab.on + .nv-tab::before { display: none; }
+.nv-tab.on::after { content: ""; position: absolute; bottom: 0; left: -9px; right: -9px; height: 9px; pointer-events: none;
+  background: radial-gradient(circle at 0 0, transparent 8.5px, #fff 9px) left bottom / 9px 9px no-repeat, radial-gradient(circle at 100% 0, transparent 8.5px, #fff 9px) right bottom / 9px 9px no-repeat; }
+.nv-fav { width: 16px; height: 16px; flex: none; display: grid; place-items: center; }
+.nv-fav > * { max-width: 16px; max-height: 16px; }
+.nv-tt { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nv-x { flex: none; display: flex; opacity: .8; }
+.nv-plus { width: 28px; height: 28px; margin: 0 0 2px 6px; display: grid; place-items: center; border-radius: 50%; }
+.nv-bar { height: 40px; flex: none; display: flex; align-items: center; gap: 6px; padding: 0 10px; background: #fff; border-bottom: 1px solid #e3e4e8; position: relative; }
+.nv-btn { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; flex: none; }
+.nv-url { position: relative; flex: 1; height: 32px; margin: 0 6px; border-radius: 16px; background: #eef0f6; display: flex; align-items: center; gap: 9px; padding: 0 12px 0 14px; font-size: 13.5px; color: #1f1f1f; }
+.nv-url .a-in { border-radius: 16px; padding: 0 14px 0 39px; background: #fff; font-size: 13.5px; color: #1f1f1f; box-shadow: 0 0 0 2px #0b57d0; }
+.nv-url .nv-dom { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; }
+.nv-url .nv-path { color: #6b6e76; }
+.nv-lock { display: flex; flex: none; position: relative; z-index: 3; }
+.nv-ic { display: flex; } .nv-ic[hidden] { display: none; }
+.nv-star { display: flex; flex: none; margin-left: auto; }
+.nv-av { width: 26px; height: 26px; border-radius: 50%; color: #fff; font-size: 12px; font-weight: 600; display: grid; place-items: center; flex: none; margin: 0 4px; }
+.nv-load { position: absolute; left: 0; bottom: -1px; width: 100%; height: 2.5px; background: #0a7aff; opacity: 0; transform-origin: left center; z-index: 3; }
+.nv-page { flex: 1; position: relative; overflow: hidden; background: #fff; }
+.nv-inicio { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; padding-top: 150px; gap: 26px; background: #fff; }
+.nv-busca { width: 560px; height: 46px; border-radius: 23px; background: #f1f3f8; display: flex; align-items: center; gap: 12px; padding: 0 20px; font-size: 15px; color: #6b6e76; }
+.nv-atajos { display: flex; gap: 22px; }
+.nv-atajo { width: 84px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; color: #3c4043; }
+.nv-atajo b { width: 48px; height: 48px; border-radius: 50%; background: #f1f3f8; display: grid; place-items: center; font-size: 18px; font-weight: 600; color: #fff; }
+
+/* ---- formulario web realista (anillo de foco, botón ocupado con spinner, estado de éxito) ---- */
+.wf { position: relative; width: 460px; background: #fff; border-radius: 16px; padding: 30px 32px 28px; box-shadow: 0 0 0 1px #ebe8f1, 0 12px 34px rgba(30, 20, 60, .08); font-family: var(--ui); color: #1b1a22; }
+.wf h3 { font-size: 22px; font-weight: 700; letter-spacing: -.01em; }
+.wf-sub { font-size: 13.5px; color: #6b6878; margin: 6px 0 20px; line-height: 1.45; }
+.wf-l { display: block; font-size: 12.5px; font-weight: 600; color: #3d3a48; margin: 14px 0 6px; }
+.wf-in { position: relative; height: 40px; border-radius: 9px; background: #fff; box-shadow: inset 0 0 0 1px #d6d3df; display: flex; align-items: center; padding: 0 12px; font-size: 14.5px; }
+.wf-in .fld { flex: 1; }
+.wf-ph { position: absolute; left: 12px; top: 0; line-height: 40px; color: #a3a0ad; }
+.wf-ring { position: absolute; inset: 0; border-radius: 9px; box-shadow: 0 0 0 3.5px rgba(var(--wf-ac, 91, 63, 217), .25), inset 0 0 0 1.5px rgb(var(--wf-ac, 91, 63, 217)); opacity: 0; pointer-events: none; }
+.wf-btn { position: relative; margin-top: 22px; height: 42px; border-radius: 10px; background: rgb(var(--wf-ac, 91, 63, 217)); color: #fff; font-size: 14.5px; font-weight: 600; display: grid; place-items: center; }
+.wf-btn > span { grid-area: 1 / 1; display: flex; align-items: center; gap: 9px; }
+.wf-spin { width: 16px; height: 16px; border-radius: 50%; border: 2px solid rgba(255, 255, 255, .35); border-top-color: #fff; display: inline-block; }
+.wf-busy { visibility: hidden; }
+.wf-ok { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 10px; text-align: center; padding: 0 30px; background: #fff; border-radius: 16px; }
+.wf-ok i { width: 54px; height: 54px; border-radius: 50%; background: #1f9d55; display: grid; place-items: center; }
+.wf-ok b { font-size: 20px; font-weight: 700; } .wf-ok span { font-size: 13.5px; color: #6b6878; line-height: 1.45; }
+
+/* ---- VS Code Dark Modern (vscode(..., oscuro=True)) ---- */
+.vscode.dk { background: #1f1f1f; color: #cccccc; }
+.vscode.dk .v-title { background: #181818; border-bottom-color: #2b2b2b; }
+.vscode.dk .v-cc { background: #262626; border-color: #3c3c3c; color: #cccccc; }
+.vscode.dk .v-nav, .vscode.dk .v-lay { color: #9d9d9d; }
+.vscode.dk .v-act { background: #181818; border-right-color: #2b2b2b; color: #868686; }
+.vscode.dk .v-act > span.on { color: #d7d7d7; box-shadow: inset 2px 0 0 #0078d4; }
+.vscode.dk .v-side { background: #181818; border-right-color: #2b2b2b; color: #cccccc; }
+.vscode.dk .ex-h, .vscode.dk .ex-act { color: #9d9d9d; } .vscode.dk .ex-sec, .vscode.dk .ex-f { color: #cccccc; }
+.vscode.dk .ex-f.sel { background: #04395e; box-shadow: inset 0 0 0 1px #0078d4; }
+.vscode.dk .ex-bottom, .vscode.dk .ex-bottom .ex-sec { border-color: #2b2b2b; }
+.vscode.dk .v-tabs { background: #181818; border-bottom-color: #2b2b2b; }
+.vscode.dk .v-tab { color: #9d9d9d; border-right-color: #2b2b2b; background: #181818; }
+.vscode.dk .v-tab.on { background: #1f1f1f; color: #ffffff; box-shadow: inset 0 1px 0 #0078d4; }
+.vscode.dk .v-edc { background: #1f1f1f; }
+.vscode.dk .code { color: #cccccc; } .vscode.dk .ln { color: #6e7681; }
+.vscode.dk .code .k { color: #569cd6; } .vscode.dk .code .a { color: #9cdcfe; } .vscode.dk .code .s { color: #ce9178; }
+.vscode.dk .v-panel { background: #181818; border-top-color: #2b2b2b; }
+.vscode.dk .p-h { color: #9d9d9d; } .vscode.dk .p-h .on { color: #e7e7e7; box-shadow: 0 1px 0 #0078d4; } .vscode.dk .p-r { color: #9d9d9d; }
+.vscode.dk .term { color: #cccccc; background: #181818; }
+.vscode.dk .v-status { background: #181818; border-top-color: #2b2b2b; color: #9d9d9d; }
+.vscode.dk .st-remote { background: #0078d4; }
+.tx .c { display: none; }
+.nv-spin { display: none; width: 14px; height: 14px; border-radius: 50%; border: 2px solid rgba(11, 87, 208, .2); border-top-color: #0b57d0; }
+.nv-fav2 { place-items: center; }
+
+html, body { width: 1080px; height: 1920px; }
+
+html, body { background: #13293d; }
+.mundo, .lapf { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: hidden; transform-origin: 540px 900px; }
+.sala, .capa-ciudad { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 700px; }
+.subs { position: absolute; left: 72px; width: 828px; height: 250px; z-index: 200; pointer-events: none; }
+.sbt { position: absolute; left: 0; right: 0; bottom: 0; display: flex; justify-content: center; opacity: 0; }
+.sbp { max-width: 820px; padding: 12px 26px 16px; border-radius: 28px; background: rgba(255, 248, 236, .96);
+  box-shadow: 0 10px 30px rgba(10, 26, 38, .30), 0 0 0 2px rgba(19, 41, 61, .06);
+  font: 800 58px/1.16 Jakarta, sans-serif; color: #13293d; text-align: center; letter-spacing: -.01em; }
+.sb-mic { display: inline-grid; place-items: center; width: 50px; height: 50px; border-radius: 50%; background: #0f978f; vertical-align: 4px; margin-right: 12px; }
+.sw { display: inline-block; padding: 0 8px; margin: 0 -4px; border-radius: 14px; }
+.txt { font-family: Jakarta, sans-serif; }
+.ob { display: inline-block; border-radius: 3px; flex: none; }
+.chip { position: absolute; display: flex; align-items: center; gap: 14px; padding: 14px 24px; border-radius: 22px; background: #fff7ec;
+  box-shadow: 0 12px 30px rgba(10, 26, 38, .25); font: 800 36px Jakarta; color: #13293d; white-space: nowrap; }
+
+.gr { position:absolute; left:110px; top:62px; width:420px; height:264px; border-radius:12px; background:#f6f6f7; overflow:hidden;
+  box-shadow:0 0 0 .5px rgba(0,0,0,.25), 0 20px 50px rgba(0,0,0,.35); }
+.gr-tb { height:34px; display:flex; align-items:center; position:relative; padding:0 12px; background:#ececee; border-bottom:1px solid #dcdce0; }
+.gr-tt { position:absolute; left:0; right:0; text-align:center; font:600 14px var(--ui); color:#3a3a3c; }
+.gr-nr { opacity:0; background:#ececee; }
+.gr-body { padding:16px 22px; }
+.gr-opts { display:flex; gap:8px; }
+.gr-op { padding:7px 14px; border-radius:8px; background:#e4e4e8; font:600 14px var(--ui); color:#3a3a3c; }
+.gr-op.on { background:#0a7aff; color:#fff; }
+.gr-row { display:flex; align-items:center; gap:22px; margin:22px 0 14px; }
+.gr-rec { width:86px; height:86px; border-radius:50%; background:#fff; box-shadow:0 0 0 3px #d4d4d8, 0 4px 10px rgba(0,0,0,.12); display:grid; place-items:center; }
+.gr-rec i { width:60px; height:60px; border-radius:50%; background:#ff3b30; display:block; }
+.gr-time { font:600 46px var(--mono); color:#1d1d1f; letter-spacing:.02em; }
+.gr-mic { font:500 14px var(--ui); color:#6e6e73; }
+.gr-veil { position:absolute; inset:34px 0 0 0; background:rgba(255,255,255,.55); opacity:0; }
+.bball { position:absolute; left:-4px; top:-4px; opacity:0; }
+.al { position:absolute; left:170px; top:150px; width:330px; padding:20px 22px 16px; border-radius:16px; background:rgba(246,246,248,.98);
+  box-shadow:0 0 0 .5px rgba(0,0,0,.25), 0 24px 60px rgba(0,0,0,.4); display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; opacity:0; z-index:60; font-family:var(--ui); }
+.al b { font:700 21px var(--ui); color:#1d1d1f; }
+.al span { font:500 14px var(--ui); color:#3a3a3c; }
+.al-bt { display:flex; gap:10px; width:100%; margin-top:10px; }
+.al-bt i { flex:1; font-style:normal; padding:9px 0; border-radius:9px; background:#e4e4e8; font:600 15px var(--ui); color:#1d1d1f; }
+.al-bt i.pri { background:#0a7aff; color:#fff; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="escena" data-start="0" data-duration="3.1666666666666665" data-width="1080" data-height="1920">
+<section id="s" class="clip scene" data-start="0" data-duration="3.1666666666666665" data-track-index="0"><div class="lapf" id="lp">
+ <div style="position:absolute;inset:0;background:linear-gradient(180deg,#bcd6d6 0%,#a8c8c9 60%,#9cbfc0 100%)"></div>
+ <div style="position:absolute;left:-100px;top:150px;width:1280px;height:900px;background:radial-gradient(closest-side, rgba(220,245,255,.55), rgba(220,245,255,0))"></div>
+ <svg viewBox="0 0 1080 1920" width="1080" height="1920" style="position:absolute;left:0;top:0">
+  <defs><linearGradient id="lp-dk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f1d2a8"/><stop offset="1" stop-color="#d6a672"/></linearGradient>
+  <linearGradient id="lp-deck" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dfe4ea"/><stop offset="1" stop-color="#b9c0c9"/></linearGradient>
+  <linearGradient id="lp-fr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a5a70"/><stop offset="1" stop-color="#1c4255"/></linearGradient></defs>
+  <rect x="0" y="1040" width="1080" height="160" fill="url(#lp-dk)"/>
+  <rect x="0" y="1040" width="1080" height="6" fill="#fbe6c6"/>
+  <rect x="0" y="1200" width="1080" height="16" fill="#c99a68"/>
+  <rect x="0" y="1216" width="1080" height="720" fill="url(#lp-fr)"/>
+  <rect x="0" y="1216" width="1080" height="24" fill="#0f2c3a" opacity=".35"/>
+  <ellipse cx="540" cy="1086" rx="560" ry="26" fill="#0a1a26" opacity=".28"/>
+  <path d="M86 900 L994 900 L1060 1072 L20 1072 Z" fill="url(#lp-deck)"/>
+  <path d="M20 1072 L1060 1072 L1054 1086 L26 1086 Z" fill="#8f97a2"/>
+  <path d="M470 1086 L610 1086 L606 1080 L474 1080Z" fill="#7b838e"/>
+  <path d="M165.9 930 L211.3 930 L200.6 951 L153.7 951Z" fill="#26272c"/><path d="M220.0 930 L265.4 930 L256.4 951 L209.6 951Z" fill="#26272c"/><path d="M274.0 930 L319.4 930 L312.3 951 L265.4 951Z" fill="#26272c"/><path d="M328.1 930 L373.5 930 L368.1 951 L321.2 951Z" fill="#26272c"/><path d="M382.2 930 L427.6 930 L423.9 951 L377.0 951Z" fill="#26272c"/><path d="M436.2 930 L481.6 930 L479.7 951 L432.8 951Z" fill="#26272c"/><path d="M490.3 930 L535.7 930 L535.5 951 L488.6 951Z" fill="#26272c"/><path d="M544.3 930 L589.7 930 L591.4 951 L544.5 951Z" fill="#26272c"/><path d="M598.4 930 L643.8 930 L647.2 951 L600.3 951Z" fill="#26272c"/><path d="M652.4 930 L697.8 930 L703.0 951 L656.1 951Z" fill="#26272c"/><path d="M706.5 930 L751.9 930 L758.8 951 L711.9 951Z" fill="#26272c"/><path d="M760.6 930 L806.0 930 L814.6 951 L767.7 951Z" fill="#26272c"/><path d="M814.6 930 L860.0 930 L870.4 951 L823.6 951Z" fill="#26272c"/><path d="M868.7 930 L914.1 930 L926.3 951 L879.4 951Z" fill="#26272c"/><path d="M150.7 956 L198.0 956 L187.3 977 L138.5 977Z" fill="#26272c"/><path d="M207.0 956 L254.2 956 L245.3 977 L196.5 977Z" fill="#26272c"/><path d="M263.2 956 L310.5 956 L303.3 977 L254.6 977Z" fill="#26272c"/><path d="M319.5 956 L366.7 956 L361.3 977 L312.6 977Z" fill="#26272c"/><path d="M375.7 956 L423.0 956 L419.3 977 L370.6 977Z" fill="#26272c"/><path d="M432.0 956 L479.2 956 L477.3 977 L428.6 977Z" fill="#26272c"/><path d="M488.2 956 L535.5 956 L535.4 977 L486.6 977Z" fill="#26272c"/><path d="M544.5 956 L591.8 956 L593.4 977 L544.6 977Z" fill="#26272c"/><path d="M600.8 956 L648.0 956 L651.4 977 L602.7 977Z" fill="#26272c"/><path d="M657.0 956 L704.3 956 L709.4 977 L660.7 977Z" fill="#26272c"/><path d="M713.3 956 L760.5 956 L767.4 977 L718.7 977Z" fill="#26272c"/><path d="M769.5 956 L816.8 956 L825.4 977 L776.7 977Z" fill="#26272c"/><path d="M825.8 956 L873.0 956 L883.5 977 L834.7 977Z" fill="#26272c"/><path d="M882.0 956 L929.3 956 L941.5 977 L892.7 977Z" fill="#26272c"/><path d="M135.5 982 L184.6 982 L173.9 1003 L123.3 1003Z" fill="#26272c"/><path d="M193.9 982 L243.0 982 L234.1 1003 L183.5 1003Z" fill="#26272c"/><path d="M252.4 982 L301.5 982 L294.3 1003 L243.7 1003Z" fill="#26272c"/><path d="M310.8 982 L360.0 982 L354.5 1003 L303.9 1003Z" fill="#26272c"/><path d="M369.3 982 L418.4 982 L414.7 1003 L364.2 1003Z" fill="#26272c"/><path d="M427.8 982 L476.9 982 L475.0 1003 L424.4 1003Z" fill="#26272c"/><path d="M486.2 982 L535.3 982 L535.2 1003 L484.6 1003Z" fill="#26272c"/><path d="M544.7 982 L593.8 982 L595.4 1003 L544.8 1003Z" fill="#26272c"/><path d="M603.1 982 L652.2 982 L655.6 1003 L605.0 1003Z" fill="#26272c"/><path d="M661.6 982 L710.7 982 L715.8 1003 L665.3 1003Z" fill="#26272c"/><path d="M720.0 982 L769.2 982 L776.1 1003 L725.5 1003Z" fill="#26272c"/><path d="M778.5 982 L827.6 982 L836.3 1003 L785.7 1003Z" fill="#26272c"/><path d="M837.0 982 L886.1 982 L896.5 1003 L845.9 1003Z" fill="#26272c"/><path d="M895.4 982 L944.5 982 L956.7 1003 L906.1 1003Z" fill="#26272c"/><path d="M120.3 1008 L171.2 1008 L160.5 1029 L108.1 1029Z" fill="#26272c"/><path d="M180.9 1008 L231.9 1008 L222.9 1029 L170.5 1029Z" fill="#26272c"/><path d="M241.6 1008 L292.5 1008 L285.3 1029 L232.9 1029Z" fill="#26272c"/><path d="M302.2 1008 L353.2 1008 L347.8 1029 L295.3 1029Z" fill="#26272c"/><path d="M362.9 1008 L413.8 1008 L410.2 1029 L357.7 1029Z" fill="#26272c"/><path d="M423.5 1008 L474.5 1008 L472.6 1029 L420.2 1029Z" fill="#26272c"/><path d="M484.2 1008 L535.1 1008 L535.0 1029 L482.6 1029Z" fill="#26272c"/><path d="M544.9 1008 L595.8 1008 L597.4 1029 L545.0 1029Z" fill="#26272c"/><path d="M605.5 1008 L656.5 1008 L659.8 1029 L607.4 1029Z" fill="#26272c"/><path d="M666.2 1008 L717.1 1008 L722.3 1029 L669.8 1029Z" fill="#26272c"/><path d="M726.8 1008 L777.8 1008 L784.7 1029 L732.2 1029Z" fill="#26272c"/><path d="M787.5 1008 L838.4 1008 L847.1 1029 L794.7 1029Z" fill="#26272c"/><path d="M848.1 1008 L899.1 1008 L909.5 1029 L857.1 1029Z" fill="#26272c"/><path d="M908.8 1008 L959.7 1008 L971.9 1029 L919.5 1029Z" fill="#26272c"/><path d="M105.0 1034 L157.8 1034 L147.1 1055 L92.8 1055Z" fill="#26272c"/><path d="M167.9 1034 L220.7 1034 L211.7 1055 L157.5 1055Z" fill="#26272c"/><path d="M230.7 1034 L283.5 1034 L276.4 1055 L222.1 1055Z" fill="#26272c"/><path d="M293.6 1034 L346.4 1034 L341.0 1055 L286.7 1055Z" fill="#26272c"/><path d="M356.5 1034 L723.5 1034 L728.7 1055 L351.3 1055Z" fill="#26272c"/><path d="M733.6 1034 L786.4 1034 L793.3 1055 L739.0 1055Z" fill="#26272c"/><path d="M796.5 1034 L849.3 1034 L857.9 1055 L803.6 1055Z" fill="#26272c"/><path d="M859.3 1034 L912.1 1034 L922.5 1055 L868.3 1055Z" fill="#26272c"/><path d="M922.2 1034 L975.0 1034 L987.2 1055 L932.9 1055Z" fill="#26272c"/>
+  <path d="M390 1068 L690 1068 L680 1040 L400 1040Z" fill="#aeb6c0" opacity="0"/>
+  <path d="M398 1060 L682 1060 L676 1072 L404 1072Z" fill="#c9d0d8"/>
+  <rect x="14" y="226" width="1052" height="684" rx="26" fill="#121317"/>
+  <rect x="14" y="226" width="1052" height="684" rx="26" fill="none" stroke="#9aa3ad" stroke-width="3"/>
+  <circle cx="540" cy="238" r="4.5" fill="#2a2c33"/><circle cx="540" cy="238" r="1.8" fill="#4a5a70"/>
+  <path d="M14 910 L1066 910 L1084 924 L-4 924Z" fill="#3a3d45"/>
+  <rect x="396" y="888" width="288" height="14" rx="7" fill="#1e2026"/>
+  
+ </svg>
+ <div class="pscr" id="lp-p" style="position:absolute;left:36px;top:250px;width:1008px;height:630px;overflow:hidden;border-radius:6px;background:#000">
+  <div class="lscr" id="lp-scr" style="position:absolute;left:0;top:0;width:680px;height:425px;transform:scale(1.482353);transform-origin:0 0;overflow:hidden;font-family:var(--ui);color:#1d1d1f"><div style="position:absolute;inset:0;background:radial-gradient(120% 90% at 20% 10%, #9fd3e0 0%, #5fa3c9 40%, #2f5f98 75%, #1f3f6e 100%)"></div><div style="position:absolute;inset:0;background:radial-gradient(60% 50% at 80% 95%, rgba(255,190,140,.55), rgba(255,190,140,0))"></div><div style="position:absolute;left:0;right:0;top:0;height:22px;display:flex;align-items:center;gap:14px;padding:0 12px;background:rgba(246,246,248,.7);backdrop-filter:blur(20px);font:500 12px var(--ui);color:#1d1d1f;z-index:40;white-space:nowrap"><span style="display:flex"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><b style="font-weight:700">Grabador</b><span>Archivo</span><span>Edición</span><span>Ventana</span><span>Ayuda</span><span style="margin-left:auto;display:flex;gap:10px;align-items:center"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 13 nov  6:07</span></span></div><div class="gr" id="gr"><div class="gr-tb"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="gr-tt" id="gr-tt">Grabador de pantalla</span><span class="gr-tt gr-nr" id="gr-nr">Grabador de pantalla (No responde)</span></div><div class="gr-body"><div class="gr-opts"><span class="gr-op on">Pantalla completa</span><span class="gr-op">Ventana</span></div><div class="gr-row"><div class="gr-rec" id="gr-rec"><i></i></div><div class="gr-time" id="gr-time">00:00</div></div><div class="gr-mic">Micrófono: integrado</div></div><div class="gr-veil" id="gr-veil"></div></div><div class="al" id="al"><div class="al-ic"><svg width="44" height="44" viewBox="0 0 24 24"><path d="M12 2L1 21h22z" fill="#ffcc00"/><path d="M12 9v5" stroke="#1d1d1f" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="17.5" r="1.4" fill="#1d1d1f"/></svg></div><b>«Grabador» no responde</b><span>¿Quieres esperar o forzar la salida?</span><div class="al-bt"><i>Esperar</i><i class="pri">Forzar salida</i></div></div><div id="curw" style="position:absolute;left:0;top:0;z-index:80"><div class="cursor" id="cu"><svg class="c-arrow" id="cu-a" viewBox="0 0 17 25" width="17" height="25"><path d="M1.5 1.5v19.2l4.6-4.4 3 6.8 3.1-1.3-3-6.7h6.3z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><svg class="c-hand" id="cu-h" viewBox="0 0 22 23" width="22" height="23"><path d="M8.6 1.2c-1 0-1.8.8-1.8 1.8v8.3l-1.3-1.4c-.7-.8-1.9-.8-2.6-.1-.7.7-.7 1.8-.1 2.5l4.4 5.6c1 1.3 2.6 2.1 4.3 2.1h2.3c3 0 5.4-2.4 5.4-5.4v-4.7c0-1-.8-1.7-1.7-1.7-.4 0-.8.1-1.1.4-.2-.8-.9-1.4-1.7-1.4-.5 0-.9.2-1.2.5-.3-.7-.9-1.1-1.7-1.1-.4 0-.7.1-1 .3V3c0-1-.8-1.8-1.8-1.8z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 12.6v3.6M13.2 12.6v3.6M16 12.6v3.6" stroke="#000" stroke-width=".9" stroke-linecap="round"/></svg></div><div class="bball" id="bball"><svg viewBox="0 0 40 40" width="26" height="26"><defs><clipPath id="bbc"><circle cx="20" cy="20" r="18"/></clipPath></defs><g clip-path="url(#bbc)"><path d="M20 20 L50.0 20.0 A30 30 0 0 1 35.0 46.0Z" fill="#ff3b30"/><path d="M20 20 L35.0 46.0 A30 30 0 0 1 5.0 46.0Z" fill="#ff9500"/><path d="M20 20 L5.0 46.0 A30 30 0 0 1 -10.0 20.0Z" fill="#ffcc00"/><path d="M20 20 L-10.0 20.0 A30 30 0 0 1 5.0 -6.0Z" fill="#34c759"/><path d="M20 20 L5.0 -6.0 A30 30 0 0 1 35.0 -6.0Z" fill="#007aff"/><path d="M20 20 L35.0 -6.0 A30 30 0 0 1 50.0 20.0Z" fill="#af52de"/></g><circle cx="20" cy="20" r="18" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.5"/><circle cx="14" cy="13" r="7" fill="#fff" opacity=".35"/></svg></div></div></div>
+  <div style="position:absolute;inset:0;background:linear-gradient(125deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,0) 38%);pointer-events:none"></div>
+ </div>
+</div><div class="subs" style="top:1150px"><div class="sbt" id="sb0"><div class="sbp vN"><span class="sw" id="sb0-0">Y</span> <span class="sw" id="sb0-1">su</span> <span class="sw" id="sb0-2">grabador</span></div></div><div class="sbt" id="sb1"><div class="sbp vN"><span class="sw" id="sb1-0">de</span> <span class="sw" id="sb1-1">pantalla…</span></div></div><div class="sbt" id="sb2"><div class="sbp vN"><span class="sw" id="sb2-0">se</span> <span class="sw" id="sb2-1">traba.</span></div></div></div></section>
+</div>
+<script>
+/* Motor de animación del kit (GSAP 3, determinista, compatible con HyperFrames y con render.js).
+ *
+ * Uso en el timeline.js de un día:
+ *   Motor.iniciar("main", (M) => {
+ *     const pt = M.medir({ boton: "#vss-btn", term: ["#v6-term", 0.3, 0.2] });   // mide ANTES de animar
+ *     M.curIn("cur4", 35.2, { x: 1100, y: 640 });
+ *     M.cam("cam4", 35.4, 1.5, pt.boton);            // zoom suave a un punto
+ *     M.curTo("cur4", 35.8, pt.boton); M.clic("cur4", 36.9);
+ *   });
+ *
+ * Realismo (ver kit/README.md): M.type escribe con ritmo humano y esconde el puntero mientras tanto; M.terminal(id)
+ * da una terminal viva (prompt, comando, salida, scroll por filas, resultado resaltado); M.navegar(sid, t, url)
+ * escribe una dirección y carga; M.campo / M.enviar animan formularios web.
+ *
+ * Coordenadas: dentro de una .screen (apps de Mac) son lógicas (1536x864); en escenas gráficas, píxeles de 1920x1080.
+ * Tiempos: siempre absolutos (segundos desde el inicio de la composición).
+ */
+const Motor = (() => {
+  const SC = 1.25;
+
+  function partirTexto() {
+    document.querySelectorAll(".tw").forEach((el) => {
+      const txt = el.textContent;
+      el.textContent = "";
+      for (const ch of txt) {
+        const s = document.createElement("span");
+        s.className = "c";
+        s.textContent = ch;
+        el.appendChild(s);
+      }
+    });
+  }
+
+  function crear(opciones = {}) {
+    const tl = gsap.timeline({ paused: true });
+    const E = "power3.out";
+    // ---------- sonido: cada acción deja su EVENTO con el tiempo exacto (render.js --audio los mezcla) ----------
+    // Los helpers emiten eventos SEMÁNTICOS ("clic", "dialogo", "linea", "clawd_salta"…), también los que van en silencio
+    // ("menu", "spinner", "arrastre"): qué suena en cada uno lo decide PRESETS en kit/sonido/motor_sonido.py, así se
+    // cambia un sonido para todos los videos sin tocar escenas. Tabla: motor_sonido.py eventos.
+    const sonidos = [];
+    const auto = opciones.sonido !== false;
+    const silenciar = new Set(opciones.silenciar || []);   // p. ej. { silenciar: ["zoom", "linea"] } en una escena
+    /** Evento manual: M.sonido(t, "pop", { db: -3, tono: 2, pan: 0.3 }). Sirve un evento semántico o un tipo del banco:
+     *  clic tecla linea tic pop ventana icono archivo envio copiar aceptar listo exito error zap agarrar soltar
+     *  whip (movimiento corto) whoosh (transición grande) salto pose aterriza · teclado (con { dur }: tramo de tecleo real).
+     *  Una serie diseñada (cascada, contador) lleva { serie: true } para que el raleo no la toque. */
+    const sonido = (t, tipo, extra = {}) => { sonidos.push({ t: +t.toFixed(4), tipo, ...extra }); };
+    const sAuto = (t, tipo, extra) => { if (auto && !silenciar.has(tipo)) sonido(t, tipo, extra); };
+    const escalaCam = {};
+    const root = document.querySelector("[data-composition-id]");
+    const DUR = +(root && root.dataset.duration) || 60;
+    const finales = [];   // se resuelve al terminar de construir: carets que siguen parpadeando, puntero que reaparece
+    const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+    const nodo = (tag, cls, html, padre) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; if (padre) padre.appendChild(e); return e; };
+    /** Letras ocultas (span.c) dentro de un nodo, para escribirlas con sets. */
+    const letras = (padre, chars) => chars.map((ch) => nodo("span", "c", esc(ch), padre));
+    /** Tiempos de cada tecla: paso × (0,72 + 0,56·|sen(i·2,17 + n·0,7)|), +50 % después de un espacio. Sin paso, por largo. */
+    const tiemposTecleo = (chars, t, paso) => {
+      const n = chars.length;
+      const v = paso ?? (n > 28 ? 0.034 : n > 12 ? 0.05 : 0.075);
+      let tt = t;
+      return chars.map((c, i) => {
+        if (i) tt += v * (0.72 + 0.56 * Math.abs(Math.sin(i * 2.17 + n * 0.7))) + (chars[i - 1] === " " ? v * 0.5 : 0);
+        return tt;
+      });
+    };
+    const rgba = (hex, a) => { const n = parseInt(String(hex).replace("#", ""), 16); return `rgba(${(n >> 16) & 255},${(n >> 8) & 255},${n & 255},${a})`; };
+
+    // ---------- medición ----------
+    const P = (sel, ax = 0.5, ay = 0.5) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error("Motor.P: no existe " + sel);
+      const r = el.getBoundingClientRect();
+      const scr = el.closest(".screen");
+      if (scr) {
+        const s = scr.getBoundingClientRect();
+        return { x: (r.left - s.left + r.width * ax) / SC, y: (r.top - s.top + r.height * ay) / SC };
+      }
+      const R = root.getBoundingClientRect();
+      return { x: r.left - R.left + r.width * ax, y: r.top - R.top + r.height * ay };
+    };
+    /** Mide varios puntos con todas las escenas visibles. mapa: {nombre: "#sel" | ["#sel", ax, ay]}.
+     *  opciones.mostrar: selectores ocultos (.h) que deben mostrarse un instante para medirlos.
+     *  opciones.antes: función que acomoda layout (p. ej. posicionarJunto) antes de medir. */
+    const conVisibles = (fn, mostrar = []) => {
+      const scenes = [...document.querySelectorAll(".scene")];
+      const saved = scenes.map((s) => s.getAttribute("style"));
+      scenes.forEach((s) => { s.style.display = "block"; s.style.visibility = "visible"; s.style.opacity = "1"; });
+      const mostrados = (mostrar || []).map((sel) => { const el = document.querySelector(sel); const prev = el.style.display; el.style.display = "block"; return [el, prev]; });
+      const out = fn();
+      mostrados.forEach(([el, prev]) => { el.style.display = prev; });
+      scenes.forEach((s, i) => (saved[i] === null ? s.removeAttribute("style") : s.setAttribute("style", saved[i])));
+      return out;
+    };
+    const medir = (mapa, opciones = {}) => conVisibles(() => {
+      if (opciones.antes) opciones.antes(P);
+      const out = {};
+      for (const [k, v] of Object.entries(mapa)) {
+        const [sel, ax = 0.5, ay = 0.5] = Array.isArray(v) ? v : [v];
+        out[k] = P(sel, ax, ay);
+      }
+      return out;
+    }, opciones.mostrar);
+    /** Ubica un elemento absoluto (menú contextual, popover) junto a otro, en coordenadas lógicas. Usar dentro de medir({...}, {antes}). */
+    const posicionarJunto = (sel, objetivo, dx = 60, dy = 14) => {
+      const el = document.querySelector(sel), t = document.querySelector(objetivo);
+      const scr = t.closest(".screen").getBoundingClientRect(), r = t.getBoundingClientRect();
+      el.style.left = (r.left - scr.left) / SC + dx + "px";
+      el.style.top = (r.top - scr.top) / SC + dy + "px";
+    };
+
+    // ---------- aparición ----------
+    const fin = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+    const fout = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, t);
+    const up = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E, ...extra }, t);
+    const pop = (sel, t, d = 0.35) => { sAuto(t + 0.03, "pop"); return tl.fromTo(sel, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: d, ease: E }, t); };
+    const ocultar = (sels, t) => tl.set(sels, { opacity: 0 }, t);          // estado inicial oculto (por opacidad)
+    const on = (sel, t, disp = "block") => tl.set(sel, { display: disp }, t);   // mostrar algo con clase .h
+    const off = (sel, t) => tl.set(sel, { display: "none" }, t);
+    const clase = (sel, t, cls) => tl.set(sel, { attr: { class: cls } }, t);   // GSAP 3 no tiene className
+    /** Escribe un texto .tw letra por letra con ritmo humano determinista (cada tecla 0,72–1,28 × el paso, un poco
+     *  más después de un espacio). type(sel, t) elige el paso por el largo del texto; type(sel, t, paso) conserva la
+     *  duración total de antes (las escenas viejas no se corren). Opciones (4.º argumento u objeto en lugar del paso):
+     *  { pegar: true } aparece entero (⌘V) · { uniforme: true } el tecleo parejo de antes · { cursor: false } no
+     *  esconde el puntero (macOS lo esconde mientras se escribe y vuelve con el siguiente movimiento o clic).
+     *  Devuelve el tiempo en que termina. */
+    const type = (sel, t, step, op = {}) => {
+      if (step && typeof step === "object") { op = step; step = undefined; }
+      const cs = [...document.querySelectorAll(sel + " .c")];
+      if (!cs.length) return t;
+      if (op.cursor !== false) ocultarPuntero(t, op.cursor);
+      if (op.pegar) { sAuto(t, "atajo"); cs.forEach((c) => tl.set(c, { display: "inline" }, t)); return t + 0.04; }
+      if (op.uniforme) {
+        const s = step ?? 0.045;
+        cs.forEach((c, i) => tl.set(c, { display: "inline" }, t + i * s + ((i * 7) % 5) * 0.006));
+        sAuto(t, "escribir", { dur: cs.length * s + 0.08 });
+        return t + cs.length * s;
+      }
+      const n = cs.length;
+      let ts = tiemposTecleo(cs.map((c) => c.textContent), t, step);
+      if (step != null && n > 1) { const k = ((n - 1) * step) / Math.max(1e-6, ts[n - 1] - t); ts = ts.map((x) => t + (x - t) * k); }
+      cs.forEach((c, i) => tl.set(c, { display: "inline" }, ts[i]));
+      const fin = step != null ? t + n * step : ts[n - 1];
+      sAuto(t, "escribir", { dur: fin - t + 0.08 });   // tecleo real continuo durante todo el tramo
+      return fin;
+    };
+    /** Pegado instantáneo (⌘V): el elemento empieza con display:none y aparece entero. Suenan ⌘ y V (dos teclas reales). */
+    const pegar = (sel, t, disp = "inline") => { sAuto(t, "atajo"); return on(sel, t, disp); };
+    /** Caret que parpadea (0,53 s) de t0 a t1 (null: hasta el final de la escena) y queda en `queda` (0 oculto, 1 fijo). */
+    const parpadeo = (sel, t0, t1 = null, queda = 0, periodo = 0.53) => {
+      const fin = t1 == null ? DUR : t1;
+      let vis = true;
+      for (let t = t0; t < fin - 0.01; t += periodo, vis = !vis) tl.set(sel, { opacity: vis ? 1 : 0 }, t);
+      if (t1 != null) tl.set(sel, { opacity: queda }, t1);
+    };
+    /** Enter (ejecutar un comando, mandar un prompt): una tecla real algo más presente. Solo sonido. */
+    const enter = (t) => sAuto(t, "enter");
+
+    // ---------- cursor ----------
+    // Cada acción del cursor queda anotada: al escribir, macOS esconde el puntero y vuelve con el siguiente movimiento
+    // o clic. Se resuelve al final de construir (finales), así no importa en qué orden se llamen los helpers.
+    const curs = {};
+    const marca = (c, t) => { const k = curs[c] || (curs[c] = { entra: Infinity, ev: [] }); k.ev.push(t); return k; };
+    const ocultos = [];
+    const ocultarPuntero = (t, c) => { ocultos.push({ t, c: typeof c === "string" ? c : null }); };
+    finales.push(() => {
+      const porCursor = {};
+      for (const o of ocultos) {
+        let c = o.c;
+        if (!c) {   // el que estaba en pantalla: el último que se movió antes de escribir
+          let mejor = -Infinity;
+          for (const [id, k] of Object.entries(curs)) {
+            if (k.entra > o.t) continue;
+            const u = Math.max(...k.ev.filter((x) => x <= o.t + 1e-6));
+            if (u > mejor) { mejor = u; c = id; }
+          }
+        }
+        if (!c || !curs[c] || curs[c].entra > o.t) continue;
+        (porCursor[c] = porCursor[c] || []).push(o.t);
+      }
+      for (const [c, ts] of Object.entries(porCursor)) {
+        const ev = curs[c].ev.slice().sort((a, b) => a - b);
+        let vuelve = -Infinity;
+        for (const t of ts.sort((a, b) => a - b)) {
+          if (t < vuelve) continue;   // ya está oculto
+          tl.to(`#${c}`, { opacity: 0, duration: 0.12 }, t);
+          const sig = ev.find((x) => x > t + 0.02);
+          vuelve = sig == null ? Infinity : sig;
+          if (sig != null) tl.to(`#${c}`, { opacity: 1, duration: 0.12 }, sig);
+        }
+      }
+    });
+    const curIn = (c, t, p) => { marca(c, t).entra = Math.min(curs[c].entra, t); return tl.fromTo(`#${c}`, { x: p.x, y: p.y, opacity: 0 }, { x: p.x, y: p.y, opacity: 1, duration: 0.2 }, t); };
+    const curTo = (c, t, p, d = 0.7) => { marca(c, t); return tl.to(`#${c}`, { x: p.x, y: p.y, duration: d, ease: "power2.inOut" }, t); };
+    const presion = (c, t) => { marca(c, t); return tl.to(`#${c}`, { scale: 0.86, transformOrigin: "0 0", duration: 0.07, yoyo: true, repeat: 1 }, t); };
+    const clic = (c, t) => { sAuto(t, "clic"); return presion(c, t); };
+    const dobleClic = (c, t) => { sAuto(t, "doble_clic"); presion(c, t); presion(c, t + 0.2); };   // el segundo clic suena 2 dB más bajo
+    /** Clic derecho (abre un menú contextual): mismo gesto, clic apenas más suave. */
+    const clicDerecho = (c, t) => { sAuto(t, "clic_derecho"); return presion(c, t); };
+    /** Flecha ↔ mano (sobre enlaces y botones de páginas web). */
+    const mano = (c, t, siMano = true) => {
+      sAuto(t, "mano"); marca(c, t);
+      tl.set(`#${c}-a`, { display: siMano ? "none" : "block" }, t);
+      tl.set(`#${c}-h`, { display: siMano ? "block" : "none" }, t);
+    };
+    /** Arrastra un "fantasma" (copia del ícono) junto con el cursor. */
+    const arrastrar = (ghost, c, desde, hasta, t, d = 1.0, off = { x: -36, y: -52 }) => {
+      tl.fromTo(ghost, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0 }, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0.75, duration: 0.1 }, t);
+      tl.to(ghost, { x: hasta.x + off.x, y: hasta.y - 40, duration: d, ease: "power2.inOut" }, t + 0.1);
+      sAuto(t + 0.05, "agarrar");                       // se toma el ícono
+      sAuto(t + 0.1, "arrastre", { dur: d });           // el trayecto va en silencio (un whoosh sonaba a arrastre)
+      sAuto(t + 0.1 + d, "soltar");                     // llega a su destino
+      curTo(c, t + 0.1, hasta, d);
+    };
+
+    // ---------- cámara (zoom tipo ScreenFlow) ----------
+    const encuadre = (s, fx, fy) => {
+      let x = 960 - fx * SC * s, y = 540 - fy * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      return { x, y };
+    };
+    /** Zoom centrado en un punto lógico. Escalas recomendadas: 1.3 (contexto) · 1.5 (botón/diálogo) · 1.7 (menú, texto pequeño). */
+    const zoomSonido = (id, t, s, d) => {
+      const a = escalaCam[id] || 1;
+      sAuto(t + d * 0.5, Math.abs(s - a) >= 0.3 ? "zoom" : "zoom_suave", { tono: s > a ? 0.5 : -0.5 });   // solo los grandes suenan
+      escalaCam[id] = s;
+    };
+    const cam = (id, t, s, p, d = 0.9) => { zoomSonido(id, t, s, d); return tl.to(`#${id}`, { scale: s, ...encuadre(s, p.x, p.y), duration: d, ease: "power2.inOut" }, t); };
+    /** Zoom que deja el borde izquierdo de un bloque a la vista (terminal, código): left lógico, yc centro vertical. */
+    const camL = (id, t, s, left, yc, d = 0.9) => {
+      let x = 36 - left * SC * s, y = 540 - yc * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      zoomSonido(id, t, s, d);
+      tl.to(`#${id}`, { scale: s, x, y, duration: d, ease: "power2.inOut" }, t);
+    };
+    const camReset = (id, t, d = 0.8) => { zoomSonido(id, t, 1, d); return tl.to(`#${id}`, { scale: 1, x: 0, y: 0, duration: d, ease: "power2.inOut" }, t); };
+
+    // ---------- apps ----------
+    /** Cambia de app: oculta menubar/app de salida y muestra los de entrada (como ⌘Tab o abrir una app). */
+    const cambiarApp = (t, sale, entra, d = 0.3) => {
+      sAuto(t + d * 0.5, "cambiar_app");
+      (sale.menubar ? [sale.menubar] : []).forEach((m) => tl.set(m, { opacity: 0 }, t));
+      (entra.menubar ? [entra.menubar] : []).forEach((m) => tl.set(m, { opacity: 1 }, t));
+      if (sale.app) tl.to(sale.app, { opacity: 0, duration: d }, t);
+      if (entra.app) tl.fromTo(entra.app, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: d, ease: E }, t);
+    };
+    /** Barra de carga azul de Safari (#<sid>-load) al navegar. */
+    const cargar = (sid, t, d = 0.8) => {
+      sAuto(t, "carga", { dur: d });   // silencio: el clic en el enlace ya sonó
+      tl.fromTo(`#${sid}-load`, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: d, ease: "power1.inOut" }, t);
+      tl.to(`#${sid}-load`, { opacity: 0, duration: 0.2 }, t + d);
+    };
+    /** Anillo de progreso del botón de descargas de Safari. */
+    const descarga = (sid, t, d = 2.4) => {
+      sAuto(t, "descarga"); sAuto(t + 0.1 + d, "descarga_lista");   // empieza en silencio, suena al completarse
+      fin(`#${sid}-dl`, t, 0.2);
+      tl.fromTo(`#${sid}-ring`, { attr: { "stroke-dashoffset": 59.7 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power1.inOut" }, t + 0.1);
+    };
+
+    // ---------- terminal viva (terminal() / terminal_vivo() del kit) ----------
+    const claseLinea = (s) => {
+      const t = String(s ?? "").trim();
+      if (/^(✓|✔|√|ok\b|OK\b|PASS|Success|Done|added|\+)/.test(t)) return "ok";
+      if (/^(⚠|warn|WARN|!)/.test(t)) return "warn";
+      if (/^(✗|✘|×|x |error|Error|ERR|FAIL)/.test(t)) return "err";
+      if (/^(\$|#|>|\.\.\.)/.test(t)) return "dim";
+      return "";
+    };
+    /** Terminal viva sobre un .tm vacío (terminal() → "<sid>-tm", o terminal_vivo(id) en el panel de VS Code).
+     *  Rejilla real: alto de línea 1,32 × fs, columnas por el ancho (avance 0,602 em), corte duro en la columna, las
+     *  filas aparecen de golpe (sets) y la pantalla sube por FILAS ENTERAS al llegar abajo. Arranca con "Last login"
+     *  (si el HTML lo trae) y un prompt con el caret de bloque parpadeando.
+     *  op: { fs, padX, padY, usuario, host, carpeta, promptTexto, inicio (s del primer prompt; null = sin prompt), mostrar }
+     *  Devuelve T:
+     *    T.prompt(t)                         prompt nuevo con caret parpadeando
+     *    T.escribir(cmd, t, {velocidad, pegar, pausa, cursor}) → t del Enter   (más de 46 caracteres: se pega de una)
+     *    T.imprimir(lineas, t, {gap}) → {fin, filas}   líneas "texto" o {texto, cls: "ok warn err dim acc b", pausa, html}
+     *                                        (el color sale del inicio: ✓/ok verde, warn ámbar, error rojo, $/# gris)
+     *    T.linea(texto, t, cls)              una línea suelta
+     *    T.resaltar(fila, t, color)          barra de acento que crece detrás de la fila de resultado (y la pone en negrita)
+     *    T.ejecutar(cmd, salida, t, {espera, gap, resaltar, prompt, promptTras, …}) → {enter, fin, filas, resultado}
+     *    T.carpeta(dir)                      el prompt sigue a un cd (o { carpeta } en T.ejecutar)
+     *    T.punto(fila, ax, ay)               punto lógico de una fila (para M.cam / M.camL), con el scroll de ese momento */
+    const terminal = (id, op = {}) => {
+      const host = document.getElementById(id);
+      if (!host) throw new Error("M.terminal: no existe #" + id);
+      const ds = host.dataset;
+      const fs = +(op.fs ?? ds.fs ?? 13), lh = Math.round(fs * 1.32 * 10) / 10;
+      const padX = +(op.padX ?? ds.padx ?? 8), padY = +(op.padY ?? ds.pady ?? 6);
+      Object.assign(host.style, { fontSize: fs + "px", lineHeight: lh + "px" });
+      const caja = conVisibles(() => ({ w: host.clientWidth, h: host.clientHeight, o: P("#" + id, 0, 0) }), op.mostrar);
+      const sc = nodo("div", "tm-sc", null, host);
+      sc.style.padding = `${padY}px ${padX}px`;
+      const cols = Math.max(12, Math.floor((caja.w - padX * 2) / (fs * 0.602)));
+      const cap = Math.max(2, Math.floor((caja.h - padY * 2) / lh));
+      const capTras = Math.max(2, Math.floor((caja.h - padY) / lh));   // después del primer scroll el relleno de arriba ya se fue
+      const user = op.usuario ?? ds.user ?? "dayanne", maq = op.host ?? ds.host ?? "MacBook-Pro", dir = op.carpeta ?? ds.dir ?? "~";
+      // prompt de zsh; si deja menos de un tercio de la fila para el comando, se acorta como un prompt con tema
+      const armarPrompt = (dir) => {
+        const p = `${user}@${maq} ${dir} % `;
+        if (p.length <= cols * 0.66) return p;
+        const d = String(dir).replace(/\/+$/, "").split("/").pop() || "~";
+        const intentos = [`${user}@${maq} ${d} % `, `${user} ${d} % `, `${d} % `, "% "];
+        return intentos.find((x) => x.length <= cols * 0.66) || intentos[intentos.length - 1];
+      };
+      let pr = op.promptTexto ?? armarPrompt(dir);
+      if (ds.titulo) { const tt = document.getElementById(ds.titulo); if (tt) tt.textContent = `${user} — -zsh — ${cols}×${cap}`; }
+      const dk = host.classList.contains("dk");
+      let n = 0, subidas = 0, scrollY = 0;
+      const T = { id, el: host, cols, cap, lh, fs, textoPrompt: pr, fila: null, caret: null };
+      const fila = (html, t, cls = "") => {
+        const r = nodo("div", "tm-r" + (cls ? " " + cls : ""), html || "&nbsp;", sc);
+        r.style.height = lh + "px";
+        r.__i = n++; r.__t = t;
+        if (t > 0) { r.style.visibility = "hidden"; tl.set(r, { visibility: "visible" }, t); }
+        if (n - subidas > (subidas ? capTras : cap)) {
+          subidas = n - capTras;
+          scrollY = subidas * lh + padY;   // filas enteras, sin media fila cortada bajo el borde
+          tl.set(sc, { y: -scrollY }, Math.max(0, t));
+        }
+        r.__y = scrollY;
+        return r;
+      };
+      const partir = (s) => {
+        const ch = Array.from(String(s ?? ""));
+        if (!ch.length) return [""];
+        const out = [];
+        for (let i = 0; i < ch.length; i += cols) out.push(ch.slice(i, i + cols).join(""));
+        return out;
+      };
+      const clases = (cls) => String(cls || "").split(/\s+/).filter(Boolean).map((c) => "t-" + c).join(" ");
+      let pend = null;   // caret del último prompt: parpadea hasta la siguiente acción
+      const asentar = (t, queda = 0) => { if (pend) parpadeo(pend.caret, pend.desde, t, queda); pend = null; };
+      finales.push(() => asentar(null));
+      T.prompt = (t) => {
+        asentar(t);
+        const r = fila(`<span class="t-pr">${esc(pr)}</span><span class="t-tx"></span><span class="caret"></span>`, t);
+        T.fila = r; T.caret = r.querySelector(".caret");
+        pend = { caret: T.caret, desde: t };
+        return r;
+      };
+      T.escribir = (cmd, t, g = {}) => {
+        if (!T.fila) T.prompt(t - 0.4);
+        const caret = T.caret;
+        asentar(t, 1);   // fijo mientras escribe
+        const tx = T.fila.querySelector(".t-tx");
+        const ch = Array.from(String(cmd));
+        const cabe = Math.max(4, cols - pr.length);
+        const cab = ch.slice(0, cabe), resto = ch.slice(cabe);
+        const spans = letras(tx, cab);
+        const pega = g.pegar ?? ch.length > 46;
+        let fin;
+        if (pega) { spans.forEach((s) => tl.set(s, { display: "inline" }, t)); sAuto(t, "atajo"); fin = t + 0.05; }
+        else {
+          const ts = tiemposTecleo(cab, t, g.velocidad);
+          spans.forEach((s, i) => tl.set(s, { display: "inline" }, ts[i]));
+          fin = ts.length ? ts[ts.length - 1] : t;
+          sAuto(t, "escribir", { dur: Math.max(0.12, fin - t + 0.06) });
+        }
+        for (let i = 0; i < resto.length; i += cols) fila(esc(resto.slice(i, i + cols).join("")), fin);
+        if (g.cursor !== false) ocultarPuntero(t, g.cursor);
+        const enter = fin + (g.pausa ?? 0.28);
+        sAuto(enter, "enter");
+        tl.set(caret, { opacity: 0 }, enter);
+        T.fila = null; T.caret = null;
+        return enter;
+      };
+      T.imprimir = (lineas, t, g = {}) => {
+        const gap = g.gap ?? 0.06;
+        let tt = t;
+        const hechas = [];
+        (lineas || []).forEach((ln, i) => {
+          const o = ln && typeof ln === "object" ? ln : { texto: ln };
+          if (o.pausa) { tt += o.pausa; if (g.sonido !== false) sAuto(tt, "linea"); }
+          if (o.html != null) hechas.push(fila(o.html, tt, clases(o.cls)));
+          else {
+            const cls = clases(o.cls ?? claseLinea(o.texto));
+            for (const parte of partir(o.texto)) hechas.push(fila(esc(parte), tt, cls));
+          }
+          if (i < lineas.length - 1) tt += gap;
+        });
+        if (hechas.length && g.sonido !== false) sAuto(t, "linea");
+        return { fin: tt, filas: hechas };
+      };
+      T.linea = (texto, t, cls) => T.imprimir([{ texto, cls }], t, { sonido: false }).filas;
+      T.resaltar = (r, t, color) => {
+        if (!r) return;
+        const col = color || (dk ? "#3fc56b" : "#1f9d55");
+        const b = nodo("i", "tm-hl", null, null);
+        sc.insertBefore(b, sc.firstChild);
+        Object.assign(b.style, { top: `${padY + r.__i * lh}px`, height: `${lh}px`, background: rgba(col, 0.16), boxShadow: `inset 3px 0 0 ${col}`, opacity: 0 });
+        tl.fromTo(b, { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 0.35, ease: "power3.out", immediateRender: false }, t);
+        tl.set(r, { fontWeight: 700 }, t);
+      };
+      T.ejecutar = (cmd, salida, t, g = {}) => {
+        const enter = T.escribir(cmd, t, g);
+        if (g.carpeta) T.carpeta(g.carpeta);
+        const out = T.imprimir(salida, enter + (g.espera ?? 0.25), g);
+        let res = null;
+        if (g.resaltar !== false && out.filas.length) {
+          res = typeof g.resaltar === "number" ? out.filas[g.resaltar < 0 ? out.filas.length + g.resaltar : g.resaltar]
+            : [...out.filas].reverse().find((r) => r.classList.contains("t-ok"));
+          if (res) T.resaltar(res, res.__t + 0.12, g.color);
+        }
+        if (g.prompt !== false) T.prompt(out.fin + (g.promptTras ?? 0.35));
+        return { enter, fin: out.fin, filas: out.filas, resultado: res };
+      };
+      /** Cambia la carpeta del prompt (después de un cd); vale para los prompts siguientes. */
+      T.carpeta = (d) => { pr = armarPrompt(d); T.textoPrompt = pr; };
+      T.punto = (r, ax = 0, ay = 0.5) => ({ x: caja.o.x + padX + ax * cols * fs * 0.602, y: caja.o.y + padY + r.__i * lh + lh * ay - r.__y });
+      if (ds.login) T.linea(ds.login, 0);
+      const ini = op.inicio === undefined ? 0 : op.inicio;
+      if (ini !== null) T.prompt(ini);
+      return T;
+    };
+
+    // ---------- barra de direcciones (safari() y navegador()) ----------
+    /** Escribe una dirección y carga la página, como en el Mac: al hacer clic (t) la URL vieja queda seleccionada con
+     *  el anillo de foco; la primera tecla la reemplaza; el texto mantiene su final a la vista; Enter ~0,22 s después
+     *  de la última tecla; barra azul de 2,5 px (~0,9 s) y la página cambia de golpe.
+     *  g: { sale: "#pag1", entra: "#pag2", display, titulo (pestaña), favicon (html), dominio (texto final),
+     *       anterior (texto seleccionado), espera (clic → 1.ª tecla, 0,35), velocidad, pegar, pausa, carga (0,9), cambio (0,6), cursor }
+     *  El clic en la barra lo pone la escena (M.clic). Devuelve { enter, cargada, cambio }. */
+    const navegar = (sid, t, url, g = {}) => {
+      const $ = (s) => document.querySelector(s);
+      const inp = $(`#${sid}-in`), load = $(`#${sid}-load`);
+      if (!inp) throw new Error(`M.navegar: ${sid} no tiene campo de dirección (#${sid}-in)`);
+      const tx = inp.querySelector(".tx"), car = inp.querySelector(".icaret");
+      const vieja = g.anterior ?? inp.dataset.url ?? "";
+      const capa = nodo("span", "a-k", null, tx);   // una capa por navegación (se puede navegar varias veces)
+      capa.style.display = "none";
+      const sel = vieja ? nodo("span", "sel-old", esc(vieja), capa) : null;
+      const chars = Array.from(String(url));
+      const spans = letras(capa, chars);
+      const t1 = t + (g.espera ?? 0.35);
+      tl.set(inp, { visibility: "visible" }, t);
+      tl.set(capa, { display: "inline" }, t);
+      if (sel) { tl.set(car, { opacity: 0 }, t); tl.set(sel, { display: "none" }, t1); tl.set(car, { opacity: 1 }, t1); }   // con selección no hay caret
+      else parpadeo(car, t, t1, 1);
+      let fin;
+      if (g.pegar) { spans.forEach((s) => tl.set(s, { display: "inline" }, t1)); sAuto(t1, "atajo"); fin = t1 + 0.04; }
+      else {
+        const ts = tiemposTecleo(chars, t1, g.velocidad);
+        spans.forEach((s, i) => tl.set(s, { display: "inline" }, ts[i]));
+        fin = ts.length ? ts[ts.length - 1] : t1;
+        sAuto(t1, "escribir", { dur: fin - t1 + 0.08 });
+      }
+      if (g.cursor !== false) ocultarPuntero(t1, g.cursor);
+      const enter = fin + (g.pausa ?? 0.22);
+      sAuto(enter, "enter");
+      const tE = enter + 0.04;
+      tl.set(inp, { visibility: "hidden" }, tE);
+      tl.set(capa, { display: "none" }, tE);
+      // el texto sin foco: Safari muestra solo el dominio; el navegador, dominio y ruta en gris
+      const limpia = String(g.dominio ?? url).replace(/^https?:\/\//, "");
+      const dom = inp.__dom || $(`#${sid}-dom`);
+      const esNav = !!dom.closest(".nv-url");
+      const [d0, ...ruta] = limpia.split("/");
+      const html = esNav ? esc(d0) + (ruta.length && ruta.join("/") ? `<span class="nv-path">/${esc(ruta.join("/"))}</span>` : "") : esc(g.dominio ?? d0);
+      const nuevo = nodo("span", dom.className.replace(/\ba-dom2\b/, "").trim() + " a-dom2", html, null);
+      dom.parentNode.insertBefore(nuevo, dom.nextSibling);
+      tl.set(dom, { display: "none" }, tE);
+      tl.set(nuevo, { display: "block" }, tE);
+      inp.__dom = nuevo;
+      const ics = document.querySelectorAll(`#${sid}-lock .nv-ic`);   // navegador: la lupa de la pestaña nueva pasa a candado
+      if (ics.length === 2) { tl.set(ics[0], { display: "flex" }, tE); tl.set(ics[1], { display: "none" }, tE); }
+      inp.dataset.url = "https://" + limpia;
+      // carga
+      const ld = g.carga ?? 0.9, t0 = enter + 0.06;
+      sAuto(t0, "carga", { dur: ld });
+      tl.fromTo(load, { opacity: 1, scaleX: 0.04 }, { scaleX: 1, duration: ld, ease: "power1.inOut", immediateRender: false }, t0);
+      tl.to(load, { opacity: 0, duration: 0.18 }, t0 + ld);
+      const tC = t0 + ld * (g.cambio ?? 0.6);
+      if (g.sale) tl.set(g.sale, { display: "none" }, tC);
+      if (g.entra) tl.set(g.entra, { display: g.display ?? "block" }, tC);
+      // pestaña: spinner en lugar del favicon mientras carga, después título y favicon nuevos
+      const fav = $(`#${sid}-fav`), tt = $(`#${sid}-tt`);
+      if (fav) {
+        const sp = nodo("i", "nv-spin", null, fav);
+        const viejo = [...fav.children].filter((c) => c !== sp);
+        tl.set(viejo, { display: "none" }, t0);
+        tl.set(sp, { display: "block" }, t0);
+        tl.fromTo(sp, { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(ld / 0.6)), duration: ld, ease: "none", immediateRender: false }, t0);
+        tl.set(sp, { display: "none" }, tC);
+        if (g.favicon) { const nf = nodo("span", "nv-fav2", g.favicon, fav); nf.style.display = "none"; tl.set(nf, { display: "grid" }, tC); }
+        else tl.set(viejo, { display: "" }, tC);
+      }
+      if (tt && g.titulo) {
+        const cur = tt.__actual || tt;
+        const nt = nodo("span", "nv-tt", esc(g.titulo), null);
+        nt.style.display = "none";
+        cur.parentNode.insertBefore(nt, cur.nextSibling);
+        tl.set(cur, { display: "none" }, tC);
+        tl.set(nt, { display: "block" }, tC);
+        tt.__actual = nt;
+      }
+      return { enter, cargada: t0 + ld, cambio: tC };
+    };
+
+    // ---------- formularios web (formulario_web() del kit, o cualquier campo con .tw + .icaret) ----------
+    /** Enfoca un campo (anillo de foco), esconde el placeholder con la primera tecla y escribe su .tw con ritmo humano.
+     *  El caret parpadea antes y después, fijo mientras escribe; el siguiente M.campo (o M.desenfocar(t)) le quita el foco.
+     *  g: { espera (0,35), paso, pegar, hasta (desenfoque explícito), cursor }.
+     *  Devuelve el tiempo de la última tecla. */
+    let campoAbierto = null;   // el campo con foco: lo desenfoca el siguiente M.campo (o M.desenfocar, o el final)
+    const desenfocar = (t) => {
+      if (!campoAbierto) return;
+      const { car, ring, desde } = campoAbierto;
+      if (car) parpadeo(car, desde, t, 0);
+      if (ring && t != null) tl.set(ring, { opacity: 0 }, t);
+      campoAbierto = null;
+    };
+    finales.push(() => desenfocar(null));
+    const campo = (sel, t, g = {}) => {
+      desenfocar(t);
+      const el = document.querySelector(sel);
+      if (!el) throw new Error("M.campo: no existe " + sel);
+      const ring = el.querySelector(".wf-ring"), ph = el.querySelector(".wf-ph"), car = el.querySelector(".icaret"), tw = el.querySelector(".tw");
+      if (!tw.id) tw.id = (el.id || "campo") + "-tx";
+      const t1 = t + (g.espera ?? 0.35);
+      if (ring) tl.set(ring, { opacity: 1 }, t);
+      if (car) parpadeo(car, t, t1, 1);
+      if (ph) tl.set(ph, { display: "none" }, t1);
+      const fin = type("#" + tw.id, t1, g.paso, { pegar: g.pegar, cursor: g.cursor });
+      campoAbierto = { car, ring, desde: fin + 0.3 };
+      if (g.hasta != null) desenfocar(g.hasta);
+      return fin;
+    };
+    /** Envía un formulario_web: el botón se hunde, muestra un spinner girando (tween) y después el estado de éxito.
+     *  g: { espera (1,1 s ocupado) }. El clic lo pone la escena. Devuelve el tiempo en que aparece el éxito. */
+    const enviar = (fid, t, g = {}) => {
+      const espera = g.espera ?? 1.1, t0 = t + 0.06;
+      tl.to(`#${fid}-btn`, { scale: 0.97, duration: 0.07, yoyo: true, repeat: 1 }, t);
+      tl.set(`#${fid}-lbl`, { visibility: "hidden" }, t0);
+      tl.set(`#${fid}-busy`, { visibility: "visible" }, t0);
+      tl.fromTo(`#${fid}-spin`, { rotation: 0 }, { rotation: 360 * Math.max(1, Math.round(espera / 0.7)), duration: espera, ease: "none", immediateRender: false }, t0);
+      const tOk = t0 + espera;
+      tl.set(`#${fid}-ok`, { display: "flex" }, tOk);
+      tl.fromTo(`#${fid}-ok`, { opacity: 0 }, { opacity: 1, duration: 0.25, immediateRender: false }, tOk);
+      tl.fromTo(`#${fid}-check`, { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)", immediateRender: false }, tOk + 0.05);
+      sAuto(tOk + 0.05, "respuesta");
+      return tOk;
+    };
+
+    // ---------- Claude Code ----------
+    /** Spinner real (· ✢ ✳ ✶ ✻ ✽) del componente spinner(sid, texto). */
+    const spin = (sid, t0, t1) => {
+      sAuto(t0, "spinner", { dur: t1 - t0 });   // pensando: silencio; suena lo que llega después
+      let k = 0;
+      for (let t = t0; t < t1 - 0.01; t += 0.12, k++) {
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 1 }, t);
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 0 }, t + 0.12);
+      }
+    };
+
+    // ---------- Clawd ----------
+    const blink = (id, t) => (sAuto(t, "clawd_parpadea"), tl).to(`#${id}-e`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const walk = (id, t0, t1, step = 0.14) => {
+      sAuto(t0, "clawd_camina", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}-la`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0);
+      tl.to(`#${id}-lb`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0 + step);
+    };
+    const bob = (id, t0, t1, amp = -5, step = 0.32) => {
+      sAuto(t0, "clawd_flota", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}`, { y: amp, duration: step, yoyo: true, repeat: n % 2 ? n : n - 1, ease: "sine.inOut" }, t0);
+    };
+    const aterriza = (wrap, svg, t, alto = -560) => {
+      sAuto(t + 0.55, "clawd_aterriza");   // cae en silencio y se apoya (un whoosh en la caída sonaba a raspado)
+      tl.fromTo(wrap, { y: alto }, { y: 0, duration: 0.55, ease: "power2.in" }, t);
+      tl.to(svg, { scaleY: 0.82, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, t + 0.55);
+    };
+    const salta = (wrap, t, alto = -70) => { sAuto(t, "clawd_salta"); sAuto(t + 0.5, "clawd_apoya"); return tl.to(wrap, { y: alto, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, t); };
+
+    /** Contador que acelera (1 → n): elementos #<prefijo>1..n apilados. Devuelve el tiempo final. */
+    const contador = (prefijo, n, t0, gap = 0.36, factor = 0.86, min = 0.075) => {
+      let t = t0;
+      for (let k = 1; k <= n; k++) {
+        tl.set(`#${prefijo}${k}`, { opacity: 1 }, t);
+        sAuto(t, "contador", { tono: (k / n) * 4 });   // serie: el raleo la respeta
+        if (k > 1) tl.set(`#${prefijo}${k - 1}`, { opacity: 0 }, t);
+        t += gap; gap = Math.max(min, gap * factor);
+      }
+      return t;
+    };
+
+    // ---------- interfaz con su sonido (menús, diálogos, terminal, Claude Code, resultados) ----------
+    /** Abre un menú (de la barra o contextual), ya posicionado y oculto por opacidad. Silencio: lo carga el clic. */
+    const menu = (sel, t) => { sAuto(t, "menu"); return tl.set(sel, { opacity: 1 }, t); };
+    /** Resalta un ítem de menú en azul de macOS (hover). Silencio por diseño. */
+    const resaltar = (sel, t) => { sAuto(t, "menu_item"); return tl.set(sel, { backgroundColor: "#0a7aff", color: "#ffffff" }, t); };
+    /** Selecciona una fila o un ícono cambiando su clase (p. ej. "fd-item sel"). Silencio: lo carga el clic. */
+    const seleccionar = (sel, t, cls) => { sAuto(t, "seleccion"); return clase(sel, t, cls); };
+    /** Aparece un diálogo u hoja de macOS/VS Code (baja 12 px y aparece). Suena la "ventana" suave, sin whoosh. */
+    const dialogo = (sel, t, d = 0.3) => { sAuto(t + 0.03, "dialogo"); return tl.fromTo(sel, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: d, ease: E }, t); };
+    /** Cierra un diálogo, menú o popover. Silencio: lo carga el clic del botón. */
+    const cerrar = (sel, t, d = 0.15) => { sAuto(t, "cerrar"); return d ? fout(sel, t, d) : tl.set(sel, { opacity: 0 }, t); };
+    /** Salida de terminal por líneas: lineas(["#o0", "#o1"], t0, gap) o lineas([["#o0", 72.1], ["#o1", 72.6]]).
+     *  Cada línea deja un tic muy bajo; el raleo evita la ametralladora. Devuelve el tiempo de la última línea. */
+    const lineas = (sels, t0 = 0, gap = 0.5, disp = "block") => {
+      let t = t0;
+      sels.forEach((x, i) => {
+        const [s, tt] = Array.isArray(x) ? x : [x, t0 + i * gap];
+        on(s, tt, disp); sAuto(tt, "linea"); t = tt;
+      });
+      return t;
+    };
+    /** Acepta un permiso de Claude Code (Enter sobre "Yes"): oculta el cuadro y suena la confirmación. */
+    const permiso = (sel, t) => { sAuto(t, "permiso"); if (sel) off(sel, t); };
+    /** Aparece un archivo nuevo (explorador de VS Code, Finder). */
+    const archivo = (sel, t, d = 0.2) => { sAuto(t, "archivo"); return fin(sel, t, d); };
+    /** Llega la respuesta de Claude (bloque de texto que aparece). */
+    const respuesta = (sel, t, disp = "block") => { sAuto(t, "respuesta"); return on(sel, t, disp); };
+    /** Resultado: logro grande o algo que salió mal (solo sonido; la animación va aparte). */
+    const exito = (t) => sAuto(t, "exito");
+    const error = (t) => sAuto(t, "error");
+
+    return { tl, E, SC, P, medir, posicionarJunto, fin, fout, up, pop, ocultar, on, off, clase, type, pegar, enter, parpadeo,
+      terminal, navegar, campo, desenfocar, enviar, tiemposTecleo, finales,
+      curIn, curTo, clic, dobleClic, clicDerecho, mano, arrastrar, cam, camL, camReset, cambiarApp, cargar, descarga, spin,
+      menu, resaltar, seleccionar, dialogo, cerrar, lineas, permiso, archivo, respuesta, exito, error,
+      blink, walk, bob, aterriza, salta, contador, sonido, sonidos };
+  }
+
+  /** Arranca la composición: parte textos, espera fuentes, construye y registra el timeline. */
+  /** opciones.sonido = false desactiva los sonidos automáticos (los manuales con M.sonido siguen). */
+  function iniciar(id, construir, opciones = {}) {
+    partirTexto();
+    document.fonts.ready.then(() => {
+      const M = crear(opciones);
+      construir(M);
+      M.finales.splice(0).forEach((f) => f());   // carets que siguen parpadeando, puntero que vuelve tras escribir
+      window.__sonidos = M.sonidos.sort((a, b) => a.t - b.t);
+      window.__timelines[id] = M.tl;
+      M.tl.seek(0);
+    });
+  }
+
+  return { iniciar };
+})();
+
+
+// ---------- ayudas de la historia (tiempos locales) ----------
+function Escena(fn, op = {}) {
+  Motor.iniciar("escena", (M) => { H_.init(M); fn(M); H_.subs(M, SUBS); }, Object.assign({ sonido: false }, op));
+}
+const H_ = {
+  // punto local (px sin escalar) de un elemento dentro de un contenedor escalado
+  LP(sel, cont, ax = 0.5, ay = 0.5) {
+    const c = document.querySelector(cont), e = document.querySelector(sel);
+    if (!c || !e) throw new Error("LP: falta " + (c ? sel : cont));
+    const rc = c.getBoundingClientRect(), re = e.getBoundingClientRect(), k = rc.width / c.offsetWidth;
+    return { x: (re.left - rc.left + re.width * ax) / k, y: (re.top - rc.top + re.height * ay) / k };
+  },
+  respira(M, id, dur, amp = 0.012) {
+    const n = Math.max(1, Math.floor(dur / 1.7));
+    M.tl.fromTo(`#${id}-torso`, { scaleY: 1 }, { scaleY: 1 + amp, transformOrigin: "50% 100%", duration: 1.7, ease: "sine.inOut", yoyo: true, repeat: n }, 0);
+    M.tl.fromTo(`#${id}-cab`, { rotation: -1.2, y: 0 }, { rotation: 1.3, y: 2.5, svgOrigin: "200 300", duration: 2.3, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor(dur / 2.3)) }, 0);
+  },
+  init(M) {
+    document.querySelectorAll(".lid").forEach((l) => M.tl.set(l, { scaleY: +l.dataset.l || 0, transformOrigin: "50% 0%" }, 0));
+  },
+  parpadea(M, id, t, queda = null) {
+    const l = document.querySelector(`#${id}-par .lid`), q = queda ?? (+l.dataset.l || 0);
+    M.tl.to(`#${id}-par .lid`, { scaleY: 1, transformOrigin: "50% 0%", duration: 0.07, ease: "power1.in" }, t);
+    M.tl.to(`#${id}-par .lid`, { scaleY: q, transformOrigin: "50% 0%", duration: 0.09, ease: "power1.out" }, t + 0.1);
+  },
+  parpadeos(M, id, t0, t1, extra = [], queda = null) {
+    for (let t = t0, k = 0; t < t1 - 0.3; k++, t += 2.3 + 1.3 * Math.abs(Math.sin(k * 1.9 + 0.7))) H_.parpadea(M, id, t, queda);
+    extra.forEach((t) => H_.parpadea(M, id, t, queda));
+  },
+  boca(M, id, nombre, t) {
+    ["sonrisa", "feliz", "neutra", "preocupada", "abierta", "o", "mueca", "ladeada"].forEach((b) => M.tl.set(`#${id}-m-${b}`, { opacity: b === nombre ? 1 : 0 }, t));
+  },
+  habla(M, id, t0, t1, queda = "sonrisa") {
+    const seq = ["abierta", "neutra", "o", "abierta", "sonrisa", "abierta", "o", "neutra"];
+    let t = t0, k = 0;
+    while (t < t1 - 0.06) { H_.boca(M, id, seq[k % seq.length], t); t += 0.09 + 0.07 * Math.abs(Math.sin(k * 2.3 + 1.1)); k++; }
+    H_.boca(M, id, queda, t1);
+  },
+  // cejas: "preocupadas" (puntas de adentro arriba), "arriba" (sorpresa), "normal"
+  cejas(M, id, modo, t, d = 0.18) {
+    const v = { normal: [0, 0, 0], preocupadas: [-12, 12, -4], arriba: [0, 0, -12], enojo: [10, -10, 3] }[modo];
+    M.tl.to(`#${id}-cejaL`, { rotation: v[1], y: v[2], svgOrigin: "165 160", duration: d, ease: "power2.out" }, t);
+    M.tl.to(`#${id}-cejaR`, { rotation: v[0], y: v[2], svgOrigin: "235 160", duration: d, ease: "power2.out" }, t);
+  },
+  sudor(M, id, t, dur = 1.6) {
+    M.tl.fromTo(`#${id}-sudor`, { opacity: 0, y: -6 }, { opacity: 1, y: 0, duration: 0.2, ease: "power2.out", immediateRender: false }, t);
+    M.tl.to(`#${id}-sudor`, { y: 26, opacity: 0, duration: 0.5, ease: "power2.in" }, t + dur);
+  },
+  // cámara de la escena: TODO junto (#mundo). La ciudad lejana solo compensa un poco la escala (parallax leve).
+  cam(M, mundo, t, d, s = 1, x = 0, y = 0, ease = "sine.inOut") {
+    M.tl.to(`#${mundo}-mundo`, { scale: s, x, y, duration: d, ease }, t);
+    const cc = document.querySelector(`#${mundo}-mundo > .capa-ciudad`);
+    if (cc) M.tl.to(cc, { scale: (1 + (s - 1) * 0.5) / s, x: -x * 0.35, duration: d, ease }, t);
+  },
+  camSet(M, mundo, s = 1, x = 0, y = 0) {
+    M.tl.set(`#${mundo}-mundo`, { scale: s, x, y }, 0);
+    const cc = document.querySelector(`#${mundo}-mundo > .capa-ciudad`);
+    if (cc) M.tl.set(cc, { scale: (1 + (s - 1) * 0.5) / s, x: -x * 0.35 }, 0);
+  },
+  reloj(M, rid, t, d, deH, aH, ease = "power2.inOut") {
+    M.tl.fromTo(`#${rid}-h`, { rotation: deH * 30 }, { rotation: aH * 30, svgOrigin: "0 0", duration: d, ease, immediateRender: false }, t);
+    M.tl.fromTo(`#${rid}-m`, { rotation: deH * 360 }, { rotation: aH * 360, svgOrigin: "0 0", duration: d, ease, immediateRender: false }, t);
+  },
+  relojFijo(M, rid, h) {
+    M.tl.set(`#${rid}-h`, { rotation: h * 30, svgOrigin: "0 0" }, 0);
+    M.tl.set(`#${rid}-m`, { rotation: h * 360, svgOrigin: "0 0" }, 0);
+  },
+  vapor(M, tid, dur) {
+    M.tl.fromTo(`#${tid}-vap path`, { y: 4, opacity: 0.2 }, { y: -8, opacity: 0.75, duration: 1.4, stagger: 0.5, ease: "sine.inOut", yoyo: true, repeat: Math.max(1, Math.floor(dur / 1.4)) }, 0);
+  },
+  // subtítulos: el trozo entra al decirse su primera palabra; la palabra actual se resalta con el color de quien habla
+  subs(M, datos) {
+    datos.forEach((d, k) => {
+      const el = `#sb${k}`;
+      M.tl.fromTo(el, { opacity: 0, y: 16, scale: 0.97 }, { opacity: 1, y: 0, scale: 1, duration: 0.16, ease: "power3.out", immediateRender: false }, d.i);
+      if (d.pegado) M.tl.set(el, { opacity: 0 }, d.o);
+      else M.tl.to(el, { opacity: 0, duration: 0.14, ease: "power1.in" }, d.o - 0.14);
+      d.w.forEach(([a, b], j) => {
+        const w = `#sb${k}-${j}`;
+        const fin = j + 1 < d.w.length ? d.w[j + 1][0] : d.o;
+        M.tl.set(w, { backgroundColor: d.c, color: "#fff8ee" }, Math.max(d.i, a - 0.02));
+        if (j + 1 < d.w.length) M.tl.set(w, { backgroundColor: "rgba(0,0,0,0)", color: "#13293d" }, fin - 0.02);
+      });
+    });
+  },
+};
+
+const B = {"grabador": 0.393, "pantalla": 1.069, "se": 2.125, "traba": 2.368};
+const SUBS = [{"i": 0.045, "o": 0.874, "c": "#1f4e79", "w": [[0.125, 0.202], [0.215, 0.38], [0.393, 0.942]], "pegado": true}, {"i": 0.874, "o": 2.045, "c": "#1f4e79", "w": [[0.954, 1.056], [1.069, 1.796]], "pegado": true}, {"i": 2.045, "o": 3.1666666666666665, "c": "#1f4e79", "w": [[2.125, 2.355], [2.368, 2.865]], "pegado": true}];
+const DUR = 3.1666666666666665;
+
+Escena((M) => {
+  const S = "#lp-scr";
+  const rec = H_.LP("#gr-rec", S);
+  M.tl.set("#curw", { x: 560, y: 330 }, 0);
+  M.tl.to("#curw", { x: rec.x, y: rec.y, duration: 0.6, ease: "power2.inOut" }, 0.05);
+  // clic en grabar «grabador»: el botón se hunde... y nada
+  M.tl.to("#cu", { scale: 0.86, transformOrigin: "0 0", duration: 0.07, yoyo: true, repeat: 1 }, B.grabador + 0.15);
+  M.tl.to("#gr-rec i", { scale: 0.86, borderRadius: "14px", duration: 0.12, ease: "power2.out" }, B.grabador + 0.2);
+  // la flecha se vuelve la pelota de colores girando
+  const tb = B.pantalla + 0.35;
+  M.tl.set("#cu", { opacity: 0 }, tb);
+  M.tl.set("#bball", { opacity: 1 }, tb);
+  M.tl.fromTo("#bball svg", { rotation: 0 }, { rotation: 360 * Math.ceil((DUR - tb) / 0.6), duration: DUR - tb, ease: "none", immediateRender: false }, tb);
+  M.tl.to("#curw", { x: rec.x + 18, y: rec.y - 8, duration: 0.5, ease: "sine.inOut" }, tb + 0.1);
+  // «se traba»: ventana congelada y aviso
+  M.tl.to("#gr-veil", { opacity: 1, duration: 0.3 }, B.se - 0.1);
+  M.tl.set("#gr-nr", { opacity: 1 }, B.se - 0.1);
+  M.tl.fromTo("#al", { opacity: 0, y: -14, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.3, ease: "power3.out", immediateRender: false }, B.traba);
+});
+
+</script>
+</body>
+</html>

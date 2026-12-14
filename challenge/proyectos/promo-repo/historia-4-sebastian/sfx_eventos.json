@@ -1,0 +1,618 @@
+[
+ {
+  "t": 1.608,
+  "f": "bank:paper_1",
+  "db": -24,
+  "tg": 1.608,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 1.848,
+  "f": "bank:paper_2",
+  "db": -25,
+  "tg": 1.848,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.088,
+  "f": "bank:paper_3",
+  "db": -24,
+  "tg": 2.088,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.088,
+  "f": "ui:minimal/notification",
+  "db": -24,
+  "tg": 3.088,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.897,
+  "f": "ui:minimal/open",
+  "db": -25,
+  "tg": 3.897,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 4.61,
+  "f": "cc0:typing_bed",
+  "db": -27,
+  "dur": 0.9,
+  "tg": 4.61,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 5.299,
+  "f": "ui:minimal/error",
+  "db": -26,
+  "tg": 5.299,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 0.207,
+  "f": "ui:minimal/notification",
+  "db": -26,
+  "tg": 6.4736666666666665,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 1.115,
+  "f": "bank:tick_3",
+  "db": -22,
+  "tg": 7.381666666666667,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 2.476,
+  "f": "bank:whoosh_2",
+  "db": -30,
+  "tg": 8.742666666666667,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 8.733,
+  "f": "bank:paper_2",
+  "db": -26,
+  "tg": 14.999666666666666,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 8.99,
+  "f": "ui:minimal/check",
+  "db": -24,
+  "tg": 15.256666666666668,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 10.29,
+  "f": "ui:minimal/check",
+  "db": -24,
+  "tg": 16.556666666666665,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 11.252,
+  "f": "ui:minimal/check",
+  "db": -24,
+  "tg": 17.518666666666668,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 12.517,
+  "f": "bank:bubble_2",
+  "db": -27,
+  "tg": 18.783666666666665,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 12.617,
+  "f": "ui:minimal/badge",
+  "db": -24,
+  "tg": 18.883666666666667,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 13.517,
+  "f": "bank:drip_1",
+  "db": -26,
+  "tg": 19.783666666666665,
+  "escena": "02_jefa"
+ },
+ {
+  "t": 1.011,
+  "f": "bank:swoosh_down_2",
+  "db": -28,
+  "tg": 21.477666666666664,
+  "escena": "03_panico"
+ },
+ {
+  "t": 1.345,
+  "f": "bank:pop_soft_2",
+  "db": -24,
+  "tg": 21.811666666666664,
+  "escena": "03_panico"
+ },
+ {
+  "t": 2.146,
+  "f": "bank:swoosh_up_2",
+  "db": -29,
+  "tg": 22.612666666666666,
+  "escena": "03_panico"
+ },
+ {
+  "t": 2.708,
+  "f": "bank:pop_soft_3",
+  "db": -24,
+  "tg": 23.174666666666667,
+  "escena": "03_panico"
+ },
+ {
+  "t": 0.543,
+  "f": "ui:minimal/press",
+  "db": -22,
+  "tg": 25.176333333333332,
+  "escena": "04_grabador"
+ },
+ {
+  "t": 2.025,
+  "f": "bank:glitch_2",
+  "db": -30,
+  "tg": 26.65833333333333,
+  "escena": "04_grabador"
+ },
+ {
+  "t": 2.368,
+  "f": "ui:minimal/warning",
+  "db": -24,
+  "tg": 27.00133333333333,
+  "escena": "04_grabador"
+ },
+ {
+  "t": 5.478,
+  "f": "ui:minimal/toggle-on",
+  "db": -24,
+  "tg": 33.278,
+  "escena": "05_bus"
+ },
+ {
+  "t": 6.21,
+  "f": "bank:swish_2",
+  "db": -28,
+  "tg": 34.01,
+  "escena": "05_bus"
+ },
+ {
+  "t": 7.601,
+  "f": "bank:bubble_1",
+  "db": -24,
+  "tg": 35.401,
+  "escena": "05_bus"
+ },
+ {
+  "t": 8.311,
+  "f": "bank:bubble_2",
+  "db": -24,
+  "tg": 36.111000000000004,
+  "escena": "05_bus"
+ },
+ {
+  "t": 9.288,
+  "f": "bank:bubble_3",
+  "db": -24,
+  "tg": 37.088,
+  "escena": "05_bus"
+ },
+ {
+  "t": 0.0,
+  "f": "ui:minimal/start",
+  "db": -26,
+  "tg": 38.96666666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 2.757,
+  "f": "ui:minimal/stop",
+  "db": -24,
+  "tg": 41.72366666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 3.016,
+  "f": "bank:pop_soft_1",
+  "db": -25,
+  "tg": 41.98266666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 3.396,
+  "f": "bank:pop_soft_2",
+  "db": -25,
+  "tg": 42.36266666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 3.82,
+  "f": "bank:pop_soft_3",
+  "db": -25,
+  "tg": 42.78666666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 4.687,
+  "f": "ui:minimal/select",
+  "db": -27,
+  "tg": 43.653666666666666,
+  "escena": "06_celular"
+ },
+ {
+  "t": 5.005,
+  "f": "ui:minimal/expand",
+  "db": -27,
+  "tg": 43.97166666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 5.655,
+  "f": "bank:swoosh_down_3",
+  "db": -28,
+  "tg": 44.62166666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 6.005,
+  "f": "ui:minimal/drop",
+  "db": -24,
+  "tg": 44.97166666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 6.923,
+  "f": "ui:minimal/sleep",
+  "db": -26,
+  "tg": 45.88966666666667,
+  "escena": "06_celular"
+ },
+ {
+  "t": 0.246,
+  "f": "ui:minimal/notification",
+  "db": -26,
+  "tg": 47.11266666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 1.0,
+  "f": "ui:minimal/open",
+  "db": -25,
+  "tg": 47.86666666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 1.877,
+  "f": "ui:minimal/select",
+  "db": -27,
+  "tg": 48.74366666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 2.0,
+  "f": "bank:card_1",
+  "db": -25,
+  "tg": 48.86666666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 2.438,
+  "f": "bank:card_2",
+  "db": -25,
+  "tg": 49.30466666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 2.795,
+  "f": "bank:card_3",
+  "db": -25,
+  "tg": 49.66166666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 3.084,
+  "f": "ui:minimal/success",
+  "db": -23,
+  "tg": 49.95066666666667,
+  "escena": "07_lunes"
+ },
+ {
+  "t": 0.357,
+  "f": "ui:minimal/press",
+  "db": -24,
+  "tg": 51.22366666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 0.657,
+  "f": "cc0:typing_bed",
+  "db": -28,
+  "dur": 0.6,
+  "tg": 51.52366666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 1.177,
+  "f": "ui:minimal/press",
+  "db": -25,
+  "tg": 52.04366666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 1.357,
+  "f": "cc0:typing_bed",
+  "db": -29,
+  "dur": 0.3,
+  "desde": 2.0,
+  "tg": 52.22366666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 1.779,
+  "f": "ui:minimal/press",
+  "db": -24,
+  "tg": 52.64566666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 2.079,
+  "f": "ui:minimal/success",
+  "db": -25,
+  "tg": 52.94566666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 2.692,
+  "f": "ui:minimal/press",
+  "db": -23,
+  "tg": 53.55866666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 2.742,
+  "f": "ui:minimal/open",
+  "db": -27,
+  "tg": 53.608666666666664,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 3.622,
+  "f": "ui:minimal/press",
+  "db": -25,
+  "tg": 54.48866666666667,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 4.229,
+  "f": "cc0:typing_bed",
+  "db": -28,
+  "dur": 0.55,
+  "desde": 4.0,
+  "tg": 55.095666666666666,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 4.479,
+  "f": "ui:minimal/select",
+  "db": -27,
+  "tg": 55.345666666666666,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 5.479,
+  "f": "ui:minimal/press",
+  "db": -23,
+  "tg": 56.345666666666666,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 6.592,
+  "f": "bank:riser_1",
+  "db": -32,
+  "dur": 0.6,
+  "tg": 57.458666666666666,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 6.992,
+  "f": "ui:minimal/complete",
+  "db": -26,
+  "tg": 57.858666666666664,
+  "escena": "08_tutorial"
+ },
+ {
+  "t": 0.088,
+  "f": "bank:whoosh_1",
+  "db": -30,
+  "tg": 58.288000000000004,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.43,
+  "f": "bank:tick_1",
+  "db": -28,
+  "tg": 58.63,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.49,
+  "f": "bank:tick_2",
+  "db": -28,
+  "tg": 58.690000000000005,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.55,
+  "f": "bank:tick_3",
+  "db": -28,
+  "tg": 58.75,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.61,
+  "f": "bank:tick_4",
+  "db": -28,
+  "tg": 58.81,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.67,
+  "f": "bank:tick_5",
+  "db": -28,
+  "tg": 58.870000000000005,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.73,
+  "f": "bank:tick_1",
+  "db": -28,
+  "tg": 58.93,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 1.493,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 59.693000000000005,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 1.75,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 59.95,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 2.006,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 60.206,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 2.263,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 60.463,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 2.519,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 60.719,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 2.776,
+  "f": "ui:minimal/snap",
+  "db": -28,
+  "tg": 60.976,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 3.396,
+  "f": "bank:cut_hit_1",
+  "db": -30,
+  "tg": 61.596000000000004,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 3.476,
+  "f": "bank:cut_hit_2",
+  "db": -30,
+  "tg": 61.676,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 3.556,
+  "f": "bank:cut_hit_3",
+  "db": -30,
+  "tg": 61.756,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 3.636,
+  "f": "bank:cut_hit_4",
+  "db": -30,
+  "tg": 61.836000000000006,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 3.716,
+  "f": "bank:cut_hit_5",
+  "db": -30,
+  "tg": 61.916000000000004,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 4.864,
+  "f": "ui:minimal/info",
+  "db": -26,
+  "tg": 63.064,
+  "escena": "09_sincronia"
+ },
+ {
+  "t": 0.842,
+  "f": "ui:minimal/play",
+  "db": -25,
+  "tg": 65.77533333333334,
+  "escena": "10_jefa"
+ },
+ {
+  "t": 1.072,
+  "f": "ui:minimal/redo",
+  "db": -26,
+  "tg": 66.00533333333334,
+  "escena": "10_jefa"
+ },
+ {
+  "t": 2.139,
+  "f": "bank:swish_1",
+  "db": -32,
+  "tg": 67.07233333333333,
+  "escena": "10_jefa"
+ },
+ {
+  "t": 4.669,
+  "f": "bank:bubble_3",
+  "db": -24,
+  "tg": 69.60233333333333,
+  "escena": "10_jefa"
+ },
+ {
+  "t": 0.05,
+  "f": "ui:minimal/start",
+  "db": -26,
+  "tg": 70.45,
+  "escena": "11_tarjeta"
+ },
+ {
+  "t": 0.76,
+  "f": "bank:pop_soft_4",
+  "db": -25,
+  "tg": 71.16000000000001,
+  "escena": "11_tarjeta"
+ },
+ {
+  "t": 3.35,
+  "f": "ui:minimal/send",
+  "db": -22,
+  "tg": 73.75,
+  "escena": "11_tarjeta"
+ },
+ {
+  "t": 4.806,
+  "f": "bank:chime_2",
+  "db": -28,
+  "tg": 75.206,
+  "escena": "11_tarjeta"
+ }
+]

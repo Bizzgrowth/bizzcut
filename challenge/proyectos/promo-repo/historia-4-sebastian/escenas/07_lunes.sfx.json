@@ -1,0 +1,41 @@
+{
+ "t0": 46.86666666666667,
+ "dur": 4.0,
+ "sfx": [
+  {
+   "t": 0.246,
+   "f": "ui:minimal/notification",
+   "db": -26
+  },
+  {
+   "t": 1.0,
+   "f": "ui:minimal/open",
+   "db": -25
+  },
+  {
+   "t": 1.877,
+   "f": "ui:minimal/select",
+   "db": -27
+  },
+  {
+   "t": 2.0,
+   "f": "bank:card_1",
+   "db": -25
+  },
+  {
+   "t": 2.438,
+   "f": "bank:card_2",
+   "db": -25
+  },
+  {
+   "t": 2.795,
+   "f": "bank:card_3",
+   "db": -25
+  },
+  {
+   "t": 3.084,
+   "f": "ui:minimal/success",
+   "db": -23
+  }
+ ]
+}

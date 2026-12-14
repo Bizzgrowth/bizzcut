@@ -1,0 +1,7 @@
+You are a senior music editor reviewing a score for a 85-second product film. Listen to the whole track carefully and answer precisely with timestamps (m:ss.s):
+1. Overall: genre, mood, production quality (1-10), any artifacts, glitches, vocals or anything that sounds cheap/generic.
+2. Tempo (BPM) and whether it is steady. Time of the first downbeat.
+3. A section map: each section's start–end time, instruments/layers present, energy (1-10).
+4. Every notable impact, hit, drop, riser peak or silence, with exact time.
+5. Is the opening motif repeated near the end? Give the time it returns. Could the track loop seamlessly from some point near the end back to the start? Which end time would join best and why?
+Be concise and factual. Use a table for the section map.

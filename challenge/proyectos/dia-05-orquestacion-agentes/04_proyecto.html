@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>escena</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Kit de videos de soporte · AI Challenge — estilos base (macOS, VS Code Light Modern, Safari 18, Finder, Claude Code, escenas gráficas) */
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "SF"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "SF"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "SF"; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "SF"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo-bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "codicon"; src: url("fonts/codicon.ttf") format("truetype"); }
+@font-face { font-family: "Serif"; src: url("fonts/serif-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JBMono"; src: url("fonts/jbmono-600.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --ground: #f6f3ec; --ink: #1e2229; --muted: #6b7078; --line: #e4ded2;
+  --accent: #d9653b; --accent-soft: #f8e3d8; --green: #3f8f6b; --sun: #e2a535; --cc: #d77757;
+  --font: "Jakarta", sans-serif; --ui: "SF", sans-serif; --mono: "Menlo", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: var(--ground); }
+.paperbg { position: absolute; inset: 0; background: var(--ground); }
+.layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.big { font-size: 120px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-align: center; }
+.h2 { font-size: 64px; font-weight: 800; letter-spacing: -.03em; text-align: center; }
+.sub { font-size: 50px; font-weight: 600; color: var(--ink); text-align: center; }
+.accent { color: var(--accent); }
+.kicker { display: inline-block; padding: 11px 26px; border-radius: 999px; background: var(--accent-soft); color: #a8451f; font-size: 26px; font-weight: 800; letter-spacing: .12em; }
+.ghostk { background: #fff; color: #5b6068; border: 2px solid var(--line); }
+.ci { font-family: "codicon"; font-style: normal; font-size: 16px; line-height: 1; display: inline-block; }
+.tw .c { display: none; }
+
+/* ============ cámara + pantalla macOS (1536x864 lógicos → x1.25) ============ */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.screen { position: absolute; left: 0; top: 0; width: 1536px; height: 864px; transform: scale(1.25); transform-origin: 0 0; overflow: hidden; font-family: var(--ui); color: #1d1d1f; }
+.wall { position: absolute; inset: 0; background: linear-gradient(160deg, #e9dccb, #d8e3dc); }
+.menubar { position: absolute; left: 0; right: 0; top: 0; height: 24px; background: rgba(244, 242, 239, .92); display: flex; align-items: center; padding: 0 10px; font-size: 13px; z-index: 30; }
+.mi { padding: 1px 10px; border-radius: 4px; line-height: 20px; }
+.mi.apple { padding: 0 12px 0 8px; display: flex; }
+.mi.b { font-weight: 700; }
+.mi.act { background: rgba(0, 0, 0, .1); }
+.mb-r { margin-left: auto; display: flex; align-items: center; gap: 16px; padding-right: 6px; }
+.app { position: absolute; left: 0; right: 0; top: 24px; bottom: 0; }
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.lights .r { background: #ff5f57; } .lights .y { background: #febc2e; } .lights .g { background: #28c840; }
+.cursor { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 90; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.cursor svg { display: block; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .12); z-index: 40; }
+.macmenu { position: absolute; top: 23px; min-width: 250px; padding: 5px; background: rgba(246, 246, 246, .98); border-radius: 7px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 10px 30px rgba(0, 0, 0, .22); font-size: 13px; z-index: 60; }
+.mm-i { display: flex; justify-content: space-between; padding: 3px 10px; border-radius: 4px; line-height: 16px; }
+.mm-i .k { color: #8a8a8a; }
+.macmenu hr { border: 0; border-top: 1px solid rgba(0, 0, 0, .1); margin: 5px 10px; }
+.mbtn { padding: 3px 14px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 1px 1px rgba(0, 0, 0, .06); font-size: 13px; line-height: 16px; }
+.mbtn.pri { background: #0a7aff; color: #fff; box-shadow: none; }
+
+/* ============ VS Code (Light Modern) ============ */
+.vscode { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; font-size: 13px; color: #3b3b3b; }
+.v-title { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; padding: 0 12px; position: relative; }
+.v-nav { margin-left: 70px; display: flex; gap: 14px; color: #8a8a8a; }
+.v-cc { position: absolute; left: 50%; top: 6px; width: 520px; margin-left: -260px; height: 23px; border: 1px solid #e5e5e5; border-radius: 6px; background: #f2f2f2;
+  display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #616161; }
+.v-cc .ci { font-size: 13px; }
+.v-lay { margin-left: auto; display: flex; gap: 12px; color: #616161; }
+.v-body { flex: 1; display: flex; min-height: 0; }
+.v-act { width: 48px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; align-items: center; padding-top: 4px; color: #616161; }
+.v-act > .ci, .v-act > span { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-act > span.on { color: #1f1f1f; box-shadow: inset 2px 0 0 #005fb8; }
+.v-act > span .ci { font-size: 24px; }
+.v-act-b { margin-top: auto; display: flex; flex-direction: column; }
+.v-act-b .ci { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-side { width: 262px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; font-size: 13px; }
+.ex-h { height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; font-size: 11px; color: #616161; }
+.ex-sec { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 2px; font-size: 11px; color: #3b3b3b; }
+.ex-sec b { font-weight: 700; }
+.ex-sec.on { border-top: 1px solid transparent; }
+.ex-act { margin-left: auto; display: flex; gap: 6px; padding-right: 8px; color: #616161; }
+.ex-empty { padding: 4px 20px 10px; font-size: 13px; line-height: 1.45; color: #3b3b3b; }
+.ex-empty p { margin: 6px 0 10px; }
+.vbtn { background: #005fb8; color: #fff; border-radius: 2px; text-align: center; padding: 4px 0; font-size: 13px; line-height: 18px; margin: 4px 0 8px; }
+.ex-bottom { margin-top: auto; border-top: 1px solid #e5e5e5; }
+.ex-bottom .ex-sec { border-bottom: 1px solid #e5e5e5; }
+.ex-files { padding-top: 0; }
+.ex-f { height: 22px; display: flex; align-items: center; gap: 6px; padding-left: 22px; font-size: 13px; color: #3b3b3b; }
+.ex-f.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ic-html { color: #e37933; font-size: 15px; }
+.v-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.v-ed { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.v-tabs { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; }
+.v-tab { display: flex; align-items: center; gap: 7px; padding: 0 10px 0 12px; font-size: 13px; color: #3b3b3b; border-right: 1px solid #e5e5e5; }
+.v-tab.on { background: #fff; box-shadow: inset 0 1px 0 #005fb8; height: 36px; }
+.v-tab .ci { font-size: 14px; } .v-tab > .ci:last-child { color: #616161; margin-left: 10px; font-size: 14px; }
+.code-ico { width: 15px; height: 15px; }
+.v-edc { flex: 1; position: relative; overflow: hidden; background: #fff; }
+.welcome { display: flex; gap: 60px; padding: 70px 0 0 13%; }
+.wl { width: 380px; } .wr { width: 360px; padding-top: 104px; }
+.w-t { font-size: 34px; font-weight: 400; color: #1f1f1f; letter-spacing: -.01em; }
+.w-s { font-size: 21px; color: #6e6e6e; margin-top: 2px; }
+.w-h { font-size: 17px; margin: 34px 0 10px; color: #1f1f1f; }
+.w-l { display: flex; align-items: center; gap: 8px; color: #005fb8; font-size: 13px; margin: 7px 0; }
+.w-l .ci { font-size: 16px; }
+.w-p { font-size: 13px; color: #6e6e6e; }
+.lnk { color: #005fb8; }
+.w-card { border: 1px solid #e5e5e5; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; background: #fbfbfb; }
+.w-card b { font-weight: 600; color: #1f1f1f; } .w-card span { color: #6e6e6e; font-size: 12px; }
+.ed-stack { position: absolute; inset: 0; }
+.ed-stack > div { position: absolute; inset: 0; }
+.wm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.wm img { width: 150px; height: 150px; filter: grayscale(1); opacity: .09; }
+.wm-k { display: grid; grid-template-columns: auto auto; gap: 9px 14px; font-size: 13px; color: #8a8a8a; }
+.wm-k span { text-align: right; } .wm-k b { font-weight: 400; letter-spacing: .15em; }
+.code { padding-top: 4px; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.cl { display: flex; white-space: pre; }
+.ln { width: 52px; flex: none; text-align: right; padding-right: 22px; color: #6e7681; }
+.code .k { color: #800000; } .code .a { color: #e50000; } .code .s { color: #0451a5; }
+.v-panel { flex: none; border-top: 1px solid #e5e5e5; background: #f8f8f8; display: flex; flex-direction: column; min-height: 0; }
+.p-h { height: 35px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px; font-size: 11px; color: #616161; letter-spacing: .02em; }
+.p-h .on { color: #3b3b3b; box-shadow: 0 1px 0 #005fb8; padding: 4px 0; }
+.p-r { margin-left: auto; display: flex; align-items: center; gap: 10px; color: #616161; letter-spacing: 0; }
+.p-r em { font-style: normal; font-size: 12px; margin: 0 6px 0 -4px; }
+.p-r .ci { font-size: 15px; } .p-r .sm { font-size: 11px; margin-left: -8px; }
+.term { flex: 1; position: relative; padding: 4px 20px; font-family: var(--mono); font-size: 12px; line-height: 15px; color: #3b3b3b; overflow: hidden; display: flex; flex-direction: column; }
+.tr { white-space: pre; min-height: 15px; }
+.h { display: none; }
+.zp { color: #3b3b3b; }
+.caret { display: inline-block; width: 7px; height: 14px; background: #3b3b3b; vertical-align: -2px; margin-left: 1px; }
+.scr { flex-direction: column; }
+.scr.full { flex: 1; }
+.cc-in { margin-top: 2px; }
+.umsg { background: #ececec; padding: 1px 0; }
+.spin { display: inline-flex; align-items: center; gap: 6px; color: #d77757; }
+.sgw { position: relative; width: 9px; height: 15px; display: inline-block; }
+.sg { position: absolute; left: 0; top: 0; font-weight: 400; opacity: 0; }
+.v-status { height: 22px; flex: none; background: #f8f8f8; border-top: 1px solid #e5e5e5; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #3b3b3b; padding-right: 10px; }
+.v-status .ci { font-size: 14px; vertical-align: -2px; }
+.st-remote { width: 34px; height: 22px; background: #005fb8; color: #fff; display: grid; place-items: center; }
+.st-r { margin-left: auto; }
+.vdlg { position: absolute; left: 50%; top: 150px; width: 520px; margin-left: -260px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #e5e5e5, 0 10px 34px rgba(0, 0, 0, .2);
+  padding: 22px 22px 18px; display: flex; gap: 16px; z-index: 50; font-size: 13px; color: #3b3b3b; }
+.vd-ic .ci { font-size: 36px; color: #005fb8; }
+.vd-c b { display: block; font-size: 14px; color: #1f1f1f; margin-bottom: 10px; }
+.vd-c p { margin-bottom: 8px; line-height: 1.45; }
+.vd-c label { display: flex; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.cb { width: 16px; height: 16px; border: 1px solid #cecece; border-radius: 3px; background: #fff; }
+.vd-b { display: flex; flex-direction: column; gap: 8px; }
+.vbtn.big { display: flex; flex-direction: column; padding: 7px 0; border-radius: 3px; }
+.vbtn.big span { font-size: 12px; opacity: .85; }
+.vbtn.sec { background: #f2f2f2; color: #3b3b3b; box-shadow: inset 0 0 0 1px #e5e5e5; }
+
+/* ============ Safari ============ */
+.safari { position: absolute; inset: 0; background: #fff; }
+.sf-bar { height: 52px; background: #f6f6f6; border-bottom: 1px solid #dcdcdc; display: flex; align-items: center; padding: 0 16px; gap: 18px; position: relative; }
+.sf-ic { margin-left: 18px; display: flex; } .sf-nav { display: flex; gap: 20px; }
+.sf-addr { position: absolute; left: 50%; top: 11px; width: 600px; margin-left: -300px; height: 30px; border-radius: 8px; background: #e9e9e9;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #1d1d1f; }
+.sf-addr > svg { position: absolute; right: 10px; }
+.sf-r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.sf-dl { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+.sf-dl .ring { position: absolute; inset: 0; width: 22px; height: 22px; }
+.sf-page { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.shot { width: 1536px; height: 788px; display: block; }
+.hot { position: absolute; border-radius: 8px; }
+.dlpop { position: absolute; right: 74px; top: 74px; width: 330px; padding: 12px; background: rgba(250, 250, 250, .98); border-radius: 10px; z-index: 50;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 12px 32px rgba(0, 0, 0, .2); font-size: 12px; }
+.dl-r { display: flex; gap: 10px; align-items: center; }
+.dl-t { flex: 1; } .dl-t b { font-weight: 600; font-size: 12px; }
+.dl-bar { height: 4px; border-radius: 2px; background: #e2e2e2; margin: 6px 0 4px; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; background: #0a7aff; transform-origin: left center; }
+.dl-t span { color: #8a8a8a; font-size: 11px; }
+.appico { position: relative; border-radius: 22.5%; display: grid; place-items: center; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .12); overflow: hidden; flex: none; }
+.appico.sm { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12); }
+
+/* ============ Finder / diálogos macOS ============ */
+.finder { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; }
+.fd-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #e3e3e3; background: #fbfbfb; font-size: 15px; }
+.fd-nav { display: flex; gap: 18px; margin-left: 200px; }
+.fd-r { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+.fd-body { flex: 1; display: flex; min-height: 0; }
+.fs { width: 190px; flex: none; background: #efeff0; padding: 10px 10px; font-size: 13px; }
+.fs-h { font-size: 11px; font-weight: 600; color: #8c8c8c; padding: 6px 8px 4px; }
+.fs-i { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; line-height: 16px; }
+.fs-i svg { width: 16px; height: 16px; flex: none; }
+.fs-i.on { background: rgba(0, 0, 0, .08); }
+.fs-i.drop { background: #0a7aff; color: #fff; }
+.fd-main { flex: 1; padding: 26px 30px; }
+.fd-item { width: 110px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; text-align: center; }
+.fd-item span { padding: 1px 5px; border-radius: 4px; }
+.fd-item.sel span { background: #0a7aff; color: #fff; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 80; opacity: 0; }
+.mdlg { position: absolute; background: #f6f6f6; border-radius: 12px; z-index: 50; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+.openp { left: 50%; top: 110px; width: 800px; height: 470px; margin-left: -400px; display: flex; flex-direction: column; font-size: 13px; }
+.op-bar { height: 50px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #e0e0e0; }
+.op-bar .fd-nav { margin-left: 4px; }
+.op-path { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-left: 200px; }
+.op-path .ci { font-size: 11px; color: #8a8a8a; }
+.op-search { margin-left: auto; width: 170px; height: 24px; border-radius: 6px; background: #e6e6e6; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #8a8a8a; }
+.op-body { flex: 1; display: flex; min-height: 0; }
+.op-body .fs { background: #ececed; }
+.op-list { flex: 1; background: #fff; }
+.op-hd { display: flex; justify-content: space-between; padding: 6px 16px; font-size: 11px; color: #8a8a8a; border-bottom: 1px solid #ededed; }
+.op-hd span:last-child { width: 200px; }
+.op-r { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 26px; font-size: 13px; }
+.op-r:nth-child(odd) { background: #f5f5f7; }
+.op-r span { flex: 1; } .op-r em { width: 200px; font-style: normal; color: #8a8a8a; font-size: 12px; }
+.op-r.sel { background: #0a7aff; color: #fff; } .op-r.sel em { color: #e6f0ff; }
+.op-foot { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #e0e0e0; }
+.newf { left: 50%; top: 210px; width: 330px; margin-left: -165px; padding: 18px 18px 16px; z-index: 55; font-size: 13px; }
+.nf-l { margin-bottom: 8px; }
+.nf-in { position: relative; height: 24px; background: #fff; border-radius: 5px; box-shadow: 0 0 0 3px rgba(10, 122, 255, .35), 0 0 0 1px #0a7aff; display: flex; align-items: center; padding: 0 6px; }
+.nf-ph { background: #b3d7ff; }
+.icaret { display: inline-block; width: 1px; height: 15px; background: #1d1d1f; margin-left: 1px; }
+.nf-b { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* ============ claude.com ============ */
+.cai { position: absolute; inset: 0; background: #faf9f5; display: grid; place-items: center; font-family: var(--ui); }
+.cai-top { position: absolute; left: 32px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.cai-w { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-card { position: absolute; left: 50%; top: 110px; width: 460px; margin-left: -230px; background: #fff; border: 1px solid #e8e5dc; border-radius: 16px; padding: 30px 32px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .04); }
+.cai-card h1 { font-family: "Serif"; font-weight: 500; font-size: 24px; line-height: 1.25; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-logos { display: flex; align-items: center; gap: 12px; }
+.cai-lg { width: 46px; height: 46px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.cai-lg.term { background: #1f1e1d; color: #fff; font: 600 16px var(--mono); }
+.cai-dots { color: #b5b0a5; letter-spacing: 2px; }
+.cai-acc { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #f5f3ee; width: 100%; text-align: left; }
+.cai-acc div { display: flex; flex-direction: column; font-size: 13px; } .cai-acc span { color: #73726c; font-size: 12px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.cai-l { width: 100%; text-align: left; font-size: 13px; color: #3d3d3a; display: flex; flex-direction: column; gap: 6px; }
+.cai-l p:first-child { color: #73726c; } .cai-l .ci { color: #2c7a39; font-size: 14px; vertical-align: -2px; margin-right: 4px; }
+.cai-btn { position: relative; width: 100%; height: 38px; line-height: 38px; border-radius: 9px; background: #1f1e1d; color: #fff; font-size: 14px; font-weight: 600; }
+.cai-btn span { position: absolute; left: 0; right: 0; top: 0; }
+.cai-btn .ci { font-size: 14px; vertical-align: -2px; }
+.cai-btn2 { font-size: 13px; color: #73726c; }
+.cai-p { font-size: 13px; color: #73726c; }
+.cai-code { width: 100%; padding: 12px; border-radius: 9px; background: #f5f3ee; border: 1px solid #e8e5dc; font-family: var(--mono); font-size: 12px; word-break: break-all; color: #1f1e1d; text-align: left; }
+
+/* ============ sitio de la demo ============ */
+.site { position: absolute; left: 0; top: 0; width: 100%; background: #fff8f1; font-family: var(--ui); color: #3b2a20; }
+.s-nav { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 7%; font-size: 14px; color: #6b5245; }
+.s-nav b { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #5b3a29; margin-right: auto; }
+.s-cta { padding: 8px 16px; border-radius: 999px; background: #5b3a29; color: #fff; }
+.s-hero { display: flex; align-items: center; gap: 50px; padding: 40px 7% 56px; }
+.s-hl { flex: 1; }
+.s-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #b4673f; }
+.s-hero h1 { font-family: "Serif"; font-weight: 500; font-size: 58px; line-height: 1.05; letter-spacing: -.02em; color: #3b2a20; margin: 14px 0 16px; }
+.s-hero p { font-size: 17px; line-height: 1.5; color: #6b5245; max-width: 470px; }
+.s-wa { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; background: #25d366; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 18px rgba(37, 211, 102, .3); }
+.s-img { position: relative; width: 470px; height: 340px; border-radius: 28px; background: linear-gradient(150deg, #fbe2d2, #f7cdb6); overflow: hidden; }
+.s-plate { position: absolute; left: 90px; right: 90px; bottom: 50px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(91, 58, 41, .15); }
+.s-cake { position: absolute; left: 140px; right: 140px; bottom: 64px; display: flex; flex-direction: column-reverse; align-items: center; }
+.s-cake i { display: block; height: 56px; border-radius: 8px 8px 4px 4px; }
+.s-cake i:nth-child(1) { width: 190px; background: #fff3e8; box-shadow: inset 0 -14px 0 #f1c3a8; }
+.s-cake i:nth-child(2) { width: 150px; background: #fff3e8; box-shadow: inset 0 -12px 0 #e9a98a; }
+.s-cake i:nth-child(3) { width: 30px; height: 30px; border-radius: 50%; background: #c84b3a; margin-bottom: -4px; }
+.s-sec { padding: 10px 7% 40px; }
+.s-sec h2 { font-family: "Serif"; font-weight: 500; font-size: 30px; margin-bottom: 18px; }
+.s-cards { display: flex; gap: 18px; }
+.s-cards div { flex: 1; background: #fff; border: 1px solid #f0e2d6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.s-cards b { font-size: 16px; } .s-cards p { font-size: 13px; color: #8a7062; }
+.s-dot { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 6px; }
+
+/* ============ 01 · hook ============ */
+.hookA, .hookB { position: absolute; top: 0; bottom: 0; }
+.hookA { left: 0; width: 1920px; transform-origin: 960px 540px; }
+.hookB { left: 960px; width: 960px; }
+.chat { position: absolute; left: 430px; top: 80px; width: 1060px; display: flex; flex-direction: column; gap: 22px; font-family: var(--ui); }
+.hq { align-self: flex-end; max-width: 720px; padding: 16px 24px; border-radius: 20px; background: #ece5d8; font-size: 32px; color: #2a2a28; }
+.hans { display: flex; gap: 18px; font-size: 32px; line-height: 1.5; color: #2a2a28; }
+.a-ic { padding-top: 6px; }
+.composer { position: relative; height: 100px; border-radius: 22px; background: #fff; border: 1.5px solid #e2dccf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+  display: flex; align-items: center; padding: 0 90px 0 30px; font-size: 32px; color: #2a2a28; margin-top: 10px; }
+.composer .ph { position: absolute; left: 30px; color: #a5a198; }
+.send { position: absolute; right: 18px; width: 44px; height: 44px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.pileA { position: absolute; left: 960px; top: 720px; width: 1px; height: 1px; }
+.pileB { position: absolute; left: 480px; top: 420px; width: 1px; height: 1px; }
+.doc { position: absolute; width: 64px; height: 78px; }
+.doc b { position: absolute; left: 8px; bottom: 12px; padding: 2px 7px; border-radius: 4px; color: #fff; font: 800 13px var(--ui); letter-spacing: .04em; }
+.slow-f { position: absolute; left: 330px; top: 70px; }
+.pileA .cursor { width: 26px; height: 38px; }
+.pileA .cursor svg { width: 26px; height: 38px; }
+.folders { position: absolute; left: 120px; right: 120px; top: 660px; display: flex; justify-content: space-between; }
+.bfold { position: relative; width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 24px var(--font); }
+.bfold em { position: absolute; top: 46px; font-style: normal; font: 800 34px var(--font); color: #fff; }
+.clawd-wrap { position: absolute; left: 359px; top: 230px; }
+.spin { font-family: var(--mono); }
+#h-spin { position: absolute; left: 0; right: 0; top: 140px; justify-content: center; font-size: 34px; }
+#h-spin .sgw { width: 24px; height: 40px; }
+.hlabel { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 48px; font-weight: 800; color: #9a958b; }
+.hlabel.acc { color: var(--accent); }
+#h-lA { left: 0; width: 1920px; font-size: 76px; }
+
+/* ============ 02 / 03 / 06 / 09 / promo ============ */
+.days-wrap { position: relative; margin-top: 40px; }
+.days { display: grid; grid-template-columns: repeat(15, 72px); gap: 12px; }
+.day { height: 72px; border-radius: 16px; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #b9b2a5; }
+.clawd-day { position: absolute; left: -130px; top: -10px; }
+.st-row { display: flex; gap: 40px; align-items: flex-end; }
+.st { width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.st-ic { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+.st-t { font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.st-s { font-size: 24px; color: var(--muted); font-weight: 600; }
+.st-a { margin-top: 10px; font-size: 30px; font-weight: 800; color: var(--accent); }
+.chef { padding-bottom: 6px; }
+.st-groups { display: flex; gap: 40px; width: 1480px; margin-top: 20px; }
+.grp { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; }
+.grp i { display: block; height: 10px; width: 100%; border: 3px solid currentColor; border-top: 0; border-radius: 0 0 10px 10px; }
+.g-on { width: 720px; color: var(--accent); } .g-off { width: 340px; color: #9a958b; } .g-none { width: 340px; }
+.os-col { display: flex; flex-direction: column; gap: 22px; }
+.os { width: 1360px; padding: 24px 30px; border-radius: 24px; background: #fff; border: 2px solid var(--line); display: flex; align-items: center; gap: 30px; }
+.os.on { border-color: var(--accent); }
+.os-l { width: 260px; display: flex; flex-direction: column; gap: 4px; }
+.os-l b { font-size: 38px; } .os-l span { font-size: 22px; color: var(--muted); font-weight: 600; }
+.os code { flex: 1; padding: 18px 24px; border-radius: 14px; background: #1e2229; color: #fff; font: 600 26px "JBMono", monospace; white-space: nowrap; }
+.todo-wrap { position: relative; }
+.todo { display: flex; flex-direction: column; gap: 24px; }
+.todo-row { display: flex; align-items: center; gap: 26px; width: 880px; padding: 26px 34px; border-radius: 22px; background: #fff; border: 2px solid var(--line); font-size: 40px; font-weight: 800; }
+.box { width: 54px; height: 54px; border-radius: 14px; border: 3px solid var(--line); position: relative; flex: none; }
+.box .fill { position: absolute; inset: -3px; border-radius: 14px; background: var(--green); display: grid; place-items: center; color: #fff; }
+.box .ci { font-size: 34px; }
+.todo-cl { position: absolute; right: -200px; top: 0; }
+.promo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 170px; }
+.pr-l { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.pr-d { font-size: 200px; line-height: .95; text-align: left; } .pr-t { font-size: 104px; text-align: left; }
+
+.s-foot { margin-top: 20px; padding: 40px 7% 200px; background: #5b3a29; color: #f6e7dc; display: flex; justify-content: space-between; font-size: 14px; line-height: 1.7; }
+.s-foot b { font-family: "Serif"; font-weight: 500; font-size: 24px; color: #fff; }
+
+/* ---- piezas del hook y de la instalación (Día 1) ---- */
+
+/* ============ HOOK v4 ============ */
+.cw { position: absolute; left: 410px; top: 110px; width: 1100px; height: 740px; background: #fff; border-radius: 18px; border: 1px solid #e6e0d4;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .07); overflow: hidden; font-family: var(--ui); transform-origin: 50% 50%; }
+.cw-h { height: 56px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #efebe3; background: #fbfaf7; position: relative; }
+.cw-t { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: #3d3d3a; pointer-events: none; }
+.cw-b { padding: 40px 60px; display: flex; flex-direction: column; gap: 26px; }
+.a-tx p { margin-bottom: 4px; }
+.copy { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 10px; border: 1px solid #e6e0d4; font-size: 20px; color: #6b6a66; background: #fff; }
+#h-comp { position: absolute; left: 60px; right: 60px; bottom: 34px; margin: 0; }
+.mw { position: absolute; left: 1010px; top: 170px; width: 780px; height: 620px; background: #fff; border-radius: 14px; border: 1px solid #e3ddd1;
+  box-shadow: 0 16px 50px rgba(60, 45, 30, .12); overflow: hidden; font-family: var(--ui); }
+#mail1 { left: 1026px; top: 186px; } #mail2 { left: 1042px; top: 202px; }
+.mw-h { height: 52px; display: flex; align-items: center; padding: 0 18px; background: #f6f5f3; border-bottom: 1px solid #e6e3dd; position: relative; }
+.mw-h b { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 600; color: #555; }
+.mw-f { padding: 16px 26px; border-bottom: 1px solid #efefef; font-size: 22px; color: #2a2a28; }
+.mw-f span { color: #8a8a8a; margin-right: 6px; }
+.mw-body { padding: 24px 26px; font-size: 24px; line-height: 1.55; color: #2a2a28; position: relative; }
+.icaret.big { position: absolute; left: 26px; top: 28px; width: 2px; height: 30px; background: #2a2a28; }
+.gh { position: absolute; left: 520px; top: 300px; width: 420px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 2px solid #f1c9b6;
+  box-shadow: 0 10px 26px rgba(217, 101, 59, .18); display: flex; flex-direction: column; gap: 12px; z-index: 20; opacity: 0; }
+.gh i { display: block; height: 12px; border-radius: 6px; background: #ece5d8; }
+.gh i:nth-child(2) { width: 85%; } .gh i:nth-child(3) { width: 60%; }
+.cnt { position: absolute; left: 50%; top: 34px; width: 280px; margin-left: -140px; padding: 14px 24px 18px; border-radius: 26px; background: #b94f2a; color: #fff;
+  text-align: center; z-index: 30; box-shadow: 0 14px 36px rgba(185, 79, 42, .3); }
+.cnt-n { position: relative; height: 96px; }
+.cnt .n { position: absolute; left: 0; right: 0; top: 0; font-size: 92px; font-weight: 800; line-height: 1; opacity: 0; }
+.cnt-l { font-size: 26px; font-weight: 800; }
+.search { position: absolute; left: 50%; top: 470px; width: 1100px; height: 124px; margin-left: -550px; border-radius: 62px; background: #fff; border: 2px solid #e2dccf;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .08); display: flex; align-items: center; gap: 24px; padding: 0 34px 0 44px; font-family: var(--ui); font-size: 38px; color: #2a2a28; }
+.s-bolt { margin-left: auto; display: flex; }
+#h-lA { left: 0; right: auto; width: 960px; font-size: 48px; }
+.stackrow { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; gap: 70px; }
+.stackt { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 72px; font-weight: 800; letter-spacing: -.03em; }
+.hcur { position: absolute; left: 0; top: 0; z-index: 90; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+
+/* ============ INSTALAR VS CODE ============ */
+.fv { position: absolute; inset: 0; }
+.ls-hd, .ls-r { display: grid; grid-template-columns: 1fr 190px 100px 110px; align-items: center; padding: 0 18px; font-size: 13px; }
+.ls-hd { height: 28px; color: #8a8a8a; font-size: 11px; border-bottom: 1px solid #ededed; }
+.ls-r { height: 26px; color: #1d1d1f; }
+.ls-r:nth-of-type(odd) { background: #f5f5f7; }
+.ls-r span:not(.ls-n) { color: #8a8a8a; font-size: 12px; }
+.ls-n { display: flex; align-items: center; gap: 8px; }
+.mini-ic { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .2); display: inline-block; }
+.ls-r.sel { background: #0a7aff !important; color: #fff; }
+.ls-r.sel span:not(.ls-n) { color: #e6f0ff; }
+.pop-find { width: 24px; height: 24px; border-radius: 50%; background: rgba(10, 122, 255, .1); display: grid; place-items: center; flex: none; }
+.gk { position: absolute; left: 50%; top: 190px; width: 280px; margin-left: -140px; padding: 20px 18px 16px; background: rgba(246, 246, 246, .98); border-radius: 14px; z-index: 60;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.gk b { font-size: 13px; line-height: 1.35; }
+.gk p { font-size: 11px; line-height: 1.4; color: #555; }
+.gk-b { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+.gk-b .mbtn { flex: 1; text-align: center; }
+
+/* ---- Safari mejorado (kit) ---- */
+.sf-pm { position: absolute; left: 10px; top: 8px; display: flex; }
+.sf-fav { display: flex; align-items: center; }
+.sf-fav img, .sf-fav svg { width: 14px; height: 14px; border-radius: 3px; }
+.sf-load { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; border-radius: 2px; background: #0a7aff; opacity: 0; transform-origin: left center; }
+.sf-addr { overflow: hidden; }
+/* cursor: flecha por defecto, mano sobre enlaces (M.mano) */
+.cursor .c-arrow { display: block; }
+.cursor .c-hand { position: absolute; left: -6px; top: -1px; display: none; }
+
+/* ================= componentes web (claude.ai · Google · Calendar · Gmail) ================= */
+.mk { display: inline-block; flex: none; vertical-align: middle; }
+.mk-claude { border-radius: 22%; background: #d97757; display: inline-grid; place-items: center; }
+/* claude.ai */
+.cwa { position: absolute; inset: 0; display: flex; background: #faf9f5; font-family: var(--ui); color: #1f1e1d; }
+.cw-side { width: 272px; flex: none; background: #f5f4ee; border-right: 1px solid #e8e5dc; display: flex; flex-direction: column; padding: 14px 12px; font-size: 13.5px; }
+.cw-logo { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; }
+.cw-logo span { font-family: "Serif"; font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.cw-new { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; color: #c96442; font-weight: 600; }
+.cw-plus { width: 22px; height: 22px; border-radius: 50%; background: #c96442; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.cw-nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 14px; } .cw-nav span { padding: 7px 8px; border-radius: 7px; color: #3d3d3a; }
+.cw-rh { font-size: 12px; color: #8a877e; padding: 6px 8px; }
+.cw-rec { padding: 6px 8px; color: #3d3d3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 7px; }
+.cw-user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid #e8e5dc; }
+.cw-user div { display: flex; flex-direction: column; } .cw-user em { font-style: normal; font-size: 12px; color: #8a877e; }
+.cw-av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.cw-main { flex: 1; position: relative; min-width: 0; }
+.cw-chat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.cw-title { align-self: stretch; padding: 14px 24px; font-size: 14px; color: #3d3d3a; }
+.cw-msgs { width: 720px; flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 30px; overflow: hidden; }
+.cw-u { display: flex; justify-content: flex-end; } .cw-ub { max-width: 560px; background: #f0eee6; border-radius: 16px; padding: 11px 15px; font-size: 15px; line-height: 1.5; }
+.cw-a { font-family: "Serif"; font-size: 16.5px; line-height: 1.6; color: #1f1e1d; } .cw-a p { margin-bottom: 10px; }
+.cw-tool { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 12px; border: 1px solid #e8e5dc; border-radius: 10px; background: #fff; font-size: 13.5px; color: #5e5d59; }
+.cw-chev { margin-left: 6px; color: #a3a097; font-size: 13px; }
+.cw-perm { border: 1px solid #e3dfd3; border-radius: 14px; background: #fff; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); font-size: 14px; }
+.cw-ph1 { display: flex; align-items: center; gap: 10px; } .cw-ph1 code { font-family: var(--mono); font-size: 13px; background: #f3f1ea; padding: 1px 5px; border-radius: 5px; }
+.cw-pdet { margin: 10px 0 12px 30px; font-size: 13px; color: #6b6a64; font-family: var(--mono); }
+.cw-pbtn { display: flex; justify-content: flex-end; gap: 8px; }
+.cw-b1, .cw-b2 { padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; } .cw-b1 { background: #1f1e1d; color: #fff; } .cw-b2 { border: 1px solid #dedad0; color: #3d3d3a; }
+.cw-composer { width: 720px; margin: 10px 0 26px; background: #fff; border: 1px solid #e3dfd3; border-radius: 22px; padding: 14px 16px 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .05); }
+.cw-input { position: relative; min-height: 44px; font-size: 15.5px; line-height: 1.5; color: #1f1e1d; }
+.cw-ph { position: absolute; left: 0; top: 0; color: #9b988f; }
+.cw-tools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cw-tb { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #e8e5dc; display: grid; place-items: center; color: #6b6a64; font-size: 16px; } .cw-tb .ci { font-size: 15px; }
+.cw-model { margin-left: auto; font-size: 13px; color: #6b6a64; } .cw-model .ci { font-size: 11px; }
+.cw-send { width: 32px; height: 32px; border-radius: 9px; background: #c96442; display: grid; place-items: center; }
+/* claude.ai · Settings */
+.cs { position: absolute; inset: 0; padding: 34px 60px; }
+.cs-head { font-family: "Serif"; font-size: 30px; font-weight: 500; margin-bottom: 26px; }
+.cs-body { display: flex; gap: 46px; } .cs-nav { width: 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.cs-n { padding: 8px 12px; border-radius: 8px; color: #3d3d3a; } .cs-n.on { background: #ece9e1; font-weight: 600; color: #1f1e1d; }
+.cs-main { flex: 1; max-width: 760px; } .cs-h { font-size: 18px; font-weight: 600; } .cs-sub { font-size: 14px; color: #6b6a64; margin: 6px 0 18px; }
+.cs-list { border: 1px solid #e8e5dc; border-radius: 14px; background: #fff; }
+.cs-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f0ede6; } .cs-row:last-child { border-bottom: 0; }
+.cs-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; } .cs-t span { font-size: 13px; color: #6b6a64; }
+.cs-btn { padding: 7px 16px; border-radius: 9px; border: 1px solid #dedad0; font-size: 13px; font-weight: 600; color: #1f1e1d; background: #fff; }
+.cs-ok { font-size: 13px; font-weight: 600; color: #2c7a39; } .cs-ok .ci { font-size: 14px; vertical-align: -2px; }
+.cs-browse { margin-top: 16px; font-size: 13.5px; font-weight: 600; color: #c96442; }
+/* Google */
+.gg { position: absolute; inset: 0; background: #f0f4f9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--ui); color: #1f1f1f; }
+.gg-card { width: 1000px; min-height: 380px; background: #fff; border-radius: 28px; padding: 40px 42px; display: flex; gap: 40px; }
+.gg-l { width: 420px; } .gg-r { flex: 1; padding-top: 70px; }
+.gg-logo { font-size: 26px; font-weight: 500; letter-spacing: -.5px; } .gg-logo b { font-weight: 500; }
+.gg-l h1 { font-size: 34px; font-weight: 400; line-height: 1.2; margin: 26px 0 12px; letter-spacing: -.01em; } .gg-l p { font-size: 16px; } .gg-app { color: #0b57d0; font-weight: 500; }
+.gg-acc { display: flex; align-items: center; gap: 14px; padding: 14px 10px; border-bottom: 1px solid #e3e3e3; } .gg-acc div { display: flex; flex-direction: column; font-size: 14px; } .gg-acc span { font-size: 13px; color: #5f6368; }
+.gg-av { width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.gg-av2 { background: #fff; color: #5f6368; border: 1px solid #dadce0; } .gg-sm { width: 22px; height: 22px; font-size: 11px; }
+.gg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gg-w { font-size: 15px; margin-bottom: 14px; } .gg-pi { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.45; }
+.gg-small { font-size: 12.5px; color: #5f6368; margin: 14px 0 22px; line-height: 1.5; }
+.gg-btns { display: flex; justify-content: flex-end; gap: 10px; } .gg-cancel { padding: 10px 22px; border-radius: 999px; color: #0b57d0; font-weight: 600; font-size: 14px; }
+.gg-ok { padding: 10px 24px; border-radius: 999px; background: #0b57d0; color: #fff; font-weight: 600; font-size: 14px; }
+.gg-foot { width: 1000px; display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-top: 14px; padding: 0 20px; }
+/* Google Calendar */
+.gc { position: absolute; inset: 0; background: #fff; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gc-top { height: 62px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid #e0e0e0; }
+.gc-name { font-size: 21px; color: #3c4043; } .gc-today { margin-left: 50px; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-arr { font-size: 22px; color: #5f6368; letter-spacing: 8px; } .gc-mes { font-size: 21px; color: #3c4043; } .gc-week { margin-left: auto; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-body { flex: 1; display: flex; min-height: 0; } .gc-left { width: 230px; flex: none; padding: 16px; }
+.gc-create { display: inline-block; padding: 14px 22px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-size: 14px; font-weight: 500; }
+.gc-grid { flex: 1; display: flex; flex-direction: column; --col: calc((100% - 0px) / var(--n)); }
+.gc-dhs { display: flex; margin-left: 60px; border-bottom: 1px solid #e0e0e0; }
+.gc-dh { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; font-size: 11px; color: #70757a; } .gc-dh b { font-size: 24px; font-weight: 400; color: #3c4043; }
+.gc-dh.hoy span { color: #1a73e8; } .gc-dh.hoy b { background: #1a73e8; color: #fff; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+.gc-cols { display: flex; } .gc-hrs { width: 60px; flex: none; } .gc-hr { height: 52px; font-size: 10px; color: #70757a; text-align: right; padding-right: 8px; transform: translateY(-6px); }
+.gc-area { position: relative; flex: 1; --col: calc(100% / var(--n)); background: repeating-linear-gradient(#fff 0 51px, #e8eaed 51px 52px); }
+.gc-area > i { position: absolute; top: 0; bottom: 0; width: 1px; background: #e8eaed; }
+.gc-ev { position: absolute; width: calc(var(--col) - 8px); border-radius: 6px; color: #fff; padding: 4px 8px; font-size: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.gc-ev b { font-weight: 600; } .gc-ev span { opacity: .9; font-size: 11px; }
+/* Gmail */
+.gm { position: absolute; inset: 0; background: #f6f8fc; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gm-top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; } .gm-name { font-size: 22px; color: #5f6368; width: 150px; }
+.gm-search { flex: 1; max-width: 720px; height: 46px; border-radius: 999px; background: #e9eef6; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 15px; color: #5f6368; }
+.gm-av { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.gm-body { flex: 1; display: flex; min-height: 0; } .gm-left { width: 250px; flex: none; padding: 8px 12px; }
+.gm-compose { display: inline-block; padding: 18px 26px; border-radius: 16px; background: #c2e7ff; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.gm-n { display: flex; justify-content: space-between; padding: 6px 14px 6px 24px; border-radius: 0 999px 999px 0; font-size: 14px; margin-left: -12px; } .gm-n.on { background: #d3e3fd; font-weight: 700; } .gm-n em { font-style: normal; font-size: 12px; }
+.gm-list { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 16px 0; overflow: hidden; } .gm-tb { padding: 14px 18px; font-size: 14px; color: #5f6368; border-bottom: 1px solid #f1f1f1; }
+.gm-row { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid #f1f1f1; font-size: 14px; background: #fff; }
+.gm-cb { width: 16px; height: 16px; border: 2px solid #c4c7c5; border-radius: 3px; flex: none; }
+.gm-de { width: 200px; flex: none; font-weight: 700; } .gm-de em { font-style: normal; color: #d93025; font-weight: 500; margin-right: 6px; }
+.gm-txt { flex: 1; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gm-txt b { color: #1f1f1f; }
+.gm-h { font-size: 12px; font-weight: 700; color: #1f1f1f; }
+
+html, body { width: 1920px; height: 1080px; }
+
+#v .v-side { width: 290px; }
+.ex-tree { padding-top: 0; }
+.ex-r { height: 22px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #3b3b3b; white-space: nowrap; }
+.ex-r.d0 { padding-left: 4px; } .ex-r.d1 { padding-left: 12px; }
+.ex-r.f0 { padding-left: 22px; } .ex-r.f1 { padding-left: 30px; } .ex-r.f2 { padding-left: 38px; }
+.ex-r .ci { font-size: 16px; }
+.ex-r .tws { width: 16px; height: 16px; display: inline-flex; color: #3b3b3b; margin-right: -4px; }
+.ex-r.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ex-r.act { background: #e4e6f1; }
+.ic-md { color: #519aba; font-size: 15px !important; }
+.ic-css { font: 700 14px/16px var(--mono); color: #519aba; width: 16px; text-align: center; font-style: normal; }
+.gr { color: #8a8a8a; }
+.dot.ok { color: #2c7a39; } .dot.run { color: #8a8a8a; }
+.icode { color: #5769f7; }
+.term .w { white-space: pre-wrap; width: 100ch; overflow-wrap: anywhere; }
+.term .um { background: #ececec; }
+#flow { position: relative; }
+#flow .tr { position: relative; z-index: 3; }
+.cl-logo { position: relative; display: inline-block; width: 0; height: 15px; vertical-align: top; }
+.cl-svg { position: absolute; left: 0; top: 0; width: 9ch; height: 45px; }
+.pmx { display: inline-flex; } .pmx.h { display: none; }
+.v-lay .pmx .ci { font-size: inherit; }
+/* editor */
+.v-tab { position: relative; }
+.v-tab.prev span { font-style: italic; }
+.v-tab:not(.on) { background: #f8f8f8; color: #6b6b6b; }
+.v-tab.on { background: #fff; }
+.v-tabs-r { margin-left: auto; display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #616161; }
+.v-tabs-r .ci { font-size: 15px; }
+.ic-pv { color: #519aba; font-size: 15px !important; }
+.ed-stack, .ed-stack > div { position: absolute; inset: 0; }
+.ed2 { position: absolute; inset: 0; background: #fff; }
+.bc { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 18px; font-size: 12px; color: #616161; }
+.bc-f { display: inline-flex; align-items: center; gap: 5px; }
+.bc .ic-md { font-size: 13px !important; }
+.ed-view { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; overflow: hidden; }
+.mdc { position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.ml { display: flex; position: relative; z-index: 2; }
+.ml .n { width: 66px; flex: none; padding-right: 26px; text-align: right; color: #6e7681; }
+.ml.cur .n { color: #171184; }
+.ml .t { width: var(--wch); white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-h { color: #800000; font-weight: 700; } .m-b { color: #000080; font-weight: 700; } .m-raw { color: #800000; }
+.m-h .m-raw { color: #800000; }
+.m-li { color: #0451a5; }
+.mm { position: absolute; right: 14px; top: 0; width: 92px; padding-top: 2px; }
+.mm i { display: block; height: 2px; background: #c9c9c9; opacity: .8; }
+.mm i.m-mh { background: #b46a6a; }
+.st-r { display: flex; gap: 18px; }
+/* foco: recuadro suave (borde 2 px del acento + fondo al 8 %) */
+.fbox { position: absolute; left: 0; top: 0; width: 0; height: 0; opacity: 0; border: 2px solid #d9653b;
+        background: rgba(217,101,59,.08); border-radius: 6px; pointer-events: none; z-index: 1; }
+.fbox.ok { border-color: #3f8f6b; background: rgba(63,143,107,.08); }
+.fbox.am { border-color: #e2a535; background: rgba(226,165,53,.10); }
+/* marcas dentro de una respuesta de Claude: resaltado que se dibuja de izquierda a derecha (--p de 0 a 100) */
+.mk-v, .mk-ok, .mk-am { --p: 0; background-repeat: no-repeat; background-size: calc(var(--p) * 1%) 100%;
+       -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.mk-v, .mk-ok { background-image: linear-gradient(rgba(63,143,107,.22), rgba(63,143,107,.22)); }
+.mk-am { background-image: linear-gradient(rgba(226,165,53,.30), rgba(226,165,53,.30)); }
+#fbox { border-radius: 4px; }
+/* vista previa de Markdown */
+.pv { position: absolute; inset: 0; background: #fff; overflow: hidden; }
+.pv-pg { position: absolute; left: 50%; top: 0; width: 1536px; margin-left: -768px; }
+.pv-pg img { width: 1536px; display: block; }
+.pvbox { position: absolute; border: 2px solid #d9653b; background: rgba(217,101,59,.08); border-radius: 6px; opacity: 0; }
+/* menús, Finder, Safari */
+.macmenu { opacity: 0; background: #f6f6f6; z-index: 20; }
+.fdb { display: inline-flex; align-items: center; gap: 5px; }
+.finder .fd-r { gap: 20px; }
+.finder .fd-item { width: 132px; }
+.finder .fd-item span { word-break: break-all; }
+
+#wm4 { position: absolute; inset: 0; }
+.v-tabs.h { display: none; }
+#st-ed.h { display: none; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="escena" data-start="0" data-duration="41" data-width="1920" data-height="1080">
+<section id="s4" class="clip scene" data-start="0" data-duration="41" data-track-index="0"><div class="cam" id="cam"><div class="screen"><div class="wall"></div><div class="menubar"><span class="mi apple"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><span class="mi b" id="m4-app">Code</span><span class="mi" id="m4-m0">File</span><span class="mi" id="m4-m1">Edit</span><span class="mi" id="m4-m2">Selection</span><span class="mi" id="m4-m3">View</span><span class="mi" id="m4-m4">Go</span><span class="mi" id="m4-m5">Run</span><span class="mi" id="m4-m6">Terminal</span><span class="mi" id="m4-m7">Window</span><span class="mi" id="m4-m8">Help</span><span class="mb-r"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 30 oct&nbsp;&nbsp;11:40</span></span></div><div class="app"><div class="vscode" id="v"><div class="v-title"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="v-nav"><i class="ci ">&#xea9b;</i><i class="ci ">&#xea9c;</i></span><div class="v-cc"><i class="ci ">&#xea6d;</i><span>ai-challenge</span></div><span class="v-lay"><i class="ci ">&#xec1e;</i><i class="ci ">&#xebf3;</i><span id="tg-on" class="pmx h"><i class="ci ">&#xebf2;</i></span><span id="tg-off" class="pmx"><i class="ci ">&#xec01;</i></span><i class="ci ">&#xebf4;</i></span></div><div class="v-body"><div class="v-act"><span class="on"><i class="ci ">&#xeaf0;</i></span><i class="ci ">&#xea6d;</i><i class="ci ">&#xea68;</i><i class="ci ">&#xeb91;</i><i class="ci ">&#xeae6;</i><div class="v-act-b"><i class="ci ">&#xeb99;</i><i class="ci ">&#xeb51;</i></div></div><div class="v-side"><div class="ex-h"><span>EXPLORER</span><i class="ci ">&#xea7c;</i></div><div class="ex-sec on"><i class="ci ">&#xeab4;</i><b>AI-CHALLENGE</b><span class="ex-act"><i class="ci ">&#xea7f;</i><i class="ci ">&#xea80;</i><i class="ci ">&#xeb37;</i><i class="ci ">&#xeac5;</i></span></div><div class="ex-tree"><div class="ex-r d0" id="x-en"><span class="tws" id="x-en-cr"><i class="ci ">&#xeab6;</i></span><span class="tws" id="x-en-cd" style=display:none><i class="ci ">&#xeab4;</i></span><span class="ex-n">entrega</span></div><div class="ex-r d1" id="x-ig" style="display:none"><span class="tws" id="x-ig-cr" style=display:none><i class="ci ">&#xeab6;</i></span><span class="tws" id="x-ig-cd"><i class="ci ">&#xeab4;</i></span><span class="ex-n">instagram</span></div><div class="ex-r f2" id="x-cal" style="display:none"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">calendario_diciembre.md</span></div><div class="ex-r d1" id="x-wb" style="display:none"><span class="tws" id="x-wb-cr" style=display:none><i class="ci ">&#xeab6;</i></span><span class="tws" id="x-wb-cd"><i class="ci ">&#xeab4;</i></span><span class="ex-n">web</span></div><div class="ex-r f2" id="x-idx" style="display:none"><i class="ci ic-html">&#xeae9;</i><span class="ex-n">index.html</span></div><div class="ex-r f2" id="x-css" style="display:none"><i class="ic-css">#</i><span class="ex-n">styles.css</span></div><div class="ex-r d1" id="x-wa" style="display:none"><span class="tws" id="x-wa-cr" style=display:none><i class="ci ">&#xeab6;</i></span><span class="tws" id="x-wa-cd"><i class="ci ">&#xeab4;</i></span><span class="ex-n">whatsapp</span></div><div class="ex-r f2" id="x-gu" style="display:none"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">guia_respuestas_recepcion.md</span></div><div class="ex-r f0" id="x-br"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">brief_hotel.md</span></div><div class="ex-r f0" id="x-pr"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">propuesta_aprobada.md</span></div></div><div class="ex-bottom"><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>OUTLINE</b></div><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>TIMELINE</b></div></div></div><div class="v-main"><div class="v-ed" style=""><div class="v-tabs h" id="tabs4"><div class="v-tab on prev" id="tb-br" style="display:none"><i class="ci ic-md">&#xeb1d;</i><span>brief_hotel.md</span><i class="ci tx">&#xea76;</i></div><div class="v-tab on prev" id="tb-pr" style="display:none"><i class="ci ic-md">&#xeb1d;</i><span>propuesta_aprobada.md</span><i class="ci tx">&#xea76;</i></div><span class="v-tabs-r"><i class="ci ">&#xeb56;</i><i class="ci ">&#xea7c;</i></span></div><div class="v-edc"><div id="wm4"><div class="wm"><img src="assets/code-icon.png" alt=""/><div class="wm-k"><span>Show All Commands</span><b>⇧ ⌘ P</b><span>Go to File</span><b>⌘ P</b><span>Find in Files</span><b>⇧ ⌘ F</b><span>Toggle Terminal</span><b>⌃ `</b></div></div></div><div class="ed-stack"><div class="h" id="w-br"><div class="ed2" id="br"><div class="bc"><span class="bc-f"><i class="ci ic-md">&#xeb1d;</i>brief_hotel.md</span></div><div class="ed-view"><div class="mdc" id="br-code" style="--wch:80ch"><div class="fbox" id="br-box"></div><div class="ml cur" id="br-l1"><span class="n">1</span><span class="t"><span class="m-h"># Aldaba Hotel Boutique · Brief para la entrega</span></span></div><div class="ml" id="br-l2"><span class="n">2</span><span class="t"> </span></div><div class="ml" id="br-l3"><span class="n">3</span><span class="t"><span class="m-h">## El hotel</span></span></div><div class="ml" id="br-l4"><span class="n">4</span><span class="t"><span class="m-li">- </span>Hotel boutique de 14 habitaciones en la Calle de la Media Luna # 10-45, Getsemaní, Cartagena.</span></div><div class="ml" id="br-l5"><span class="n">5</span><span class="t"><span class="m-li">- </span>Contacto: Valentina Ríos, gerente general.</span></div><div class="ml" id="br-l6"><span class="n">6</span><span class="t"><span class="m-li">- </span>WhatsApp de recepción: +57 300 555 0142 · Instagram: @aldaba.ctg</span></div><div class="ml" id="br-l7"><span class="n">7</span><span class="t"> </span></div><div class="ml" id="br-l8"><span class="n">8</span><span class="t"><span class="m-h">## Habitaciones y tarifas por noche (temporada alta: 15 dic – 15 ene)</span></span></div><div class="ml" id="br-l9"><span class="n">9</span><span class="t"><span class="m-li">|</span> Habitación <span class="m-li">|</span> Cantidad <span class="m-li">|</span> Para <span class="m-li">|</span> Precio por noche <span class="m-li">|</span></span></div><div class="ml" id="br-l10"><span class="n">10</span><span class="t"><span class="m-li">|</span>---<span class="m-li">|</span>---<span class="m-li">|</span>---<span class="m-li">|</span>---<span class="m-li">|</span></span></div><div class="ml" id="br-l11"><span class="n">11</span><span class="t"><span class="m-li">|</span> Estándar <span class="m-li">|</span> 6 <span class="m-li">|</span> 2 personas <span class="m-li">|</span> $480.000 <span class="m-li">|</span></span></div><div class="ml" id="br-l12"><span class="n">12</span><span class="t"><span class="m-li">|</span> Superior con balcón <span class="m-li">|</span> 6 <span class="m-li">|</span> 2 personas <span class="m-li">|</span> $620.000 <span class="m-li">|</span></span></div><div class="ml" id="br-l13"><span class="n">13</span><span class="t"><span class="m-li">|</span> Suite con terraza <span class="m-li">|</span> 2 <span class="m-li">|</span> 2 adultos + 1 niño <span class="m-li">|</span> $890.000 <span class="m-li">|</span></span></div><div class="ml" id="br-l14"><span class="n">14</span><span class="t"><span class="m-li">- </span>Incluye desayuno típico y wifi. Piscina en la terraza.</span></div><div class="ml" id="br-l15"><span class="n">15</span><span class="t"> </span></div><div class="ml" id="br-l16"><span class="n">16</span><span class="t"><span class="m-h">## Políticas</span></span></div><div class="ml" id="br-l17"><span class="n">17</span><span class="t"><span class="m-li">- </span>Cancelación gratis hasta 7 días antes de la llegada.</span></div><div class="ml" id="br-l18"><span class="n">18</span><span class="t"><span class="m-li">- </span>Se reciben niños mayores de 12 años.</span></div><div class="ml" id="br-l19"><span class="n">19</span><span class="t"><span class="m-li">- </span>No se admiten mascotas.</span></div><div class="ml" id="br-l20"><span class="n">20</span><span class="t"> </span></div><div class="ml" id="br-l21"><span class="n">21</span><span class="t"><span class="m-h">## Tono de la marca</span></span></div><div class="ml" id="br-l22"><span class="n">22</span><span class="t"><span class="m-li">- </span>Cálido, cercano y caribeño, sin exagerar. De tú.</span></div><div class="ml" id="br-l23"><span class="n">23</span><span class="t"><span class="m-li">- </span>Colores: azul petróleo y arena.</span></div></div><div class="mm"><i class="m-mh" style="margin-left:0.0px;width:28.2px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:6.6px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:9.0px"></i><i class="" style="margin-left:0.0px;width:26.4px"></i><i class="" style="margin-left:0.0px;width:39.6px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:41.4px"></i><i class="" style="margin-left:0.0px;width:30.6px"></i><i class="" style="margin-left:0.0px;width:10.2px"></i><i class="" style="margin-left:0.0px;width:24.0px"></i><i class="" style="margin-left:0.0px;width:30.6px"></i><i class="" style="margin-left:0.0px;width:34.2px"></i><i class="" style="margin-left:0.0px;width:33.6px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:7.2px"></i><i class="" style="margin-left:0.0px;width:32.4px"></i><i class="" style="margin-left:0.0px;width:22.8px"></i><i class="" style="margin-left:0.0px;width:15.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:11.4px"></i><i class="" style="margin-left:0.0px;width:30.0px"></i><i class="" style="margin-left:0.0px;width:19.8px"></i></div></div></div></div><div class="h" id="w-pr"><div class="ed2" id="pr"><div class="bc"><span class="bc-f"><i class="ci ic-md">&#xeb1d;</i>propuesta_aprobada.md</span></div><div class="ed-view"><div class="mdc" id="pr-code" style="--wch:80ch"><div class="fbox" id="pr-box"></div><div class="ml cur" id="pr-l1"><span class="n">1</span><span class="t"><span class="m-h"># Propuesta comercial · Aldaba Hotel Boutique</span></span></div><div class="ml" id="pr-l2"><span class="n">2</span><span class="t"> </span></div><div class="ml" id="pr-l3"><span class="n">3</span><span class="t"><span class="m-b">**Para:**</span> Valentina Ríos, gerente general · <span class="m-b">**De:**</span> Nodo Digital S.A.S. · <span class="m-b">**Fecha:**</span> 30 de octubre de 2026</span></div><div class="ml" id="pr-l4"><span class="n">4</span><span class="t"><span class="m-b">**Estado:**</span> aprobada por Valentina Ríos y su socio. Al aprobarla pidieron sumar una guía de respuestas de WhatsApp para recepción, sin costo adicional.</span></div><div class="ml" id="pr-l5"><span class="n">5</span><span class="t"> </span></div><div class="ml" id="pr-l6"><span class="n">6</span><span class="t"><span class="m-h">## 1. Resumen</span></span></div><div class="ml" id="pr-l7"><span class="n">7</span><span class="t">Una web nueva para Aldaba, rápida en celular, con un botón para reservar directo con el hotel y otro para escribir por WhatsApp. Lista antes del 15 de diciembre, cuando empieza la temporada alta. Después del lanzamiento nos encargamos del mantenimiento mensual de la web y de manejar su Instagram.</span></div><div class="ml" id="pr-l8"><span class="n">8</span><span class="t"> </span></div><div class="ml" id="pr-l9"><span class="n">9</span><span class="t"><span class="m-h">## 2. Diagnóstico</span></span></div><div class="ml" id="pr-l10"><span class="n">10</span><span class="t"><span class="m-li">- </span>La web actual tiene unos 6 años: carga lento en celular y se ve mal en pantallas pequeñas.</span></div><div class="ml" id="pr-l11"><span class="n">11</span><span class="t"><span class="m-li">- </span>No hay reservas directas: el botón "Reservar" lleva a Booking.</span></div><div class="ml" id="pr-l12"><span class="n">12</span><span class="t"><span class="m-li">- </span>Cerca del 70 % de las reservas llegan por Booking, con una comisión de alrededor del 18 %.</span></div><div class="ml" id="pr-l13"><span class="n">13</span><span class="t"><span class="m-li">- </span>Muchos huéspedes preguntan precios por WhatsApp, y eso lo atiende recepción.</span></div><div class="ml" id="pr-l14"><span class="n">14</span><span class="t"><span class="m-li">- </span>El Instagram tiene 3.200 seguidores, pero lleva dos meses sin publicaciones.</span></div><div class="ml" id="pr-l15"><span class="n">15</span><span class="t"> </span></div><div class="ml" id="pr-l16"><span class="n">16</span><span class="t"><span class="m-h">## 3. Alcance</span></span></div><div class="ml" id="pr-l17"><span class="n">17</span><span class="t"><span class="m-b">**Incluye**</span></span></div><div class="ml" id="pr-l18"><span class="n">18</span><span class="t"><span class="m-li">- </span>Web nueva (landing page): hasta 5 secciones, pensada primero para celular y para cargar rápido.</span></div><div class="ml" id="pr-l19"><span class="n">19</span><span class="t"><span class="m-li">- </span>Botón "Reservar" enlazado al motor de reservas directas que el hotel contrate.</span></div><div class="ml" id="pr-l20"><span class="n">20</span><span class="t"><span class="m-li">- </span>Botón de WhatsApp para que los huéspedes escriban directo a recepción.</span></div><div class="ml" id="pr-l21"><span class="n">21</span><span class="t"><span class="m-li">- </span>Mantenimiento mensual de la web desde el lanzamiento.</span></div><div class="ml" id="pr-l22"><span class="n">22</span><span class="t"><span class="m-li">- </span>Gestión de Instagram desde el lanzamiento.</span></div><div class="ml" id="pr-l23"><span class="n">23</span><span class="t"><span class="m-li">- </span>Guía de respuestas de WhatsApp para recepción (agregada al aprobar).</span></div><div class="ml" id="pr-l24"><span class="n">24</span><span class="t"> </span></div><div class="ml" id="pr-l25"><span class="n">25</span><span class="t"><span class="m-b">**No incluye**</span></span></div><div class="ml" id="pr-l26"><span class="n">26</span><span class="t"><span class="m-li">- </span>El motor de reservas: lo contrata el hotel. Nosotros conectamos el botón.</span></div><div class="ml" id="pr-l27"><span class="n">27</span><span class="t"><span class="m-li">- </span>Fotografía profesional, versión en otros idiomas y publicidad pagada.</span></div><div class="ml" id="pr-l28"><span class="n">28</span><span class="t"> </span></div><div class="ml" id="pr-l29"><span class="n">29</span><span class="t"><span class="m-h">## 4. Cronograma</span></span></div><div class="ml" id="pr-l30"><span class="n">30</span><span class="t"><span class="m-li">- </span>Semana 1: arranque, estructura de la página y definición del motor de reservas.</span></div><div class="ml" id="pr-l31"><span class="n">31</span><span class="t"><span class="m-li">- </span>Semana 2: diseño y primera revisión.</span></div><div class="ml" id="pr-l32"><span class="n">32</span><span class="t"><span class="m-li">- </span>Semana 3: ajustes, conexión de los botones, pruebas y publicación.</span></div><div class="ml" id="pr-l33"><span class="n">33</span><span class="t"><span class="m-li">- </span>Instagram: calendario de diciembre listo antes del lanzamiento.</span></div><div class="ml" id="pr-l34"><span class="n">34</span><span class="t"> </span></div><div class="ml" id="pr-l35"><span class="n">35</span><span class="t"><span class="m-h">## 5. Inversión</span></span></div><div class="ml" id="pr-l36"><span class="n">36</span><span class="t"><span class="m-li">- </span>Pago único · diseño de landing page: $2.500.000 + IVA ($2.975.000).</span></div><div class="ml" id="pr-l37"><span class="n">37</span><span class="t"><span class="m-li">- </span>Mensualidad desde el lanzamiento · mantenimiento + Instagram: $3.000.000 + IVA ($3.570.000).</span></div><div class="ml" id="pr-l38"><span class="n">38</span><span class="t"><span class="m-li">- </span>Opcional · hosting y dominio: $650.000 + IVA al año.</span></div><div class="ml" id="pr-l39"><span class="n">39</span><span class="t"> </span></div><div class="ml" id="pr-l40"><span class="n">40</span><span class="t"><span class="m-h">## 6. Siguientes pasos</span></span></div><div class="ml" id="pr-l41"><span class="n">41</span><span class="t"><span class="m-li">1. </span>Reunión de arranque.</span></div><div class="ml" id="pr-l42"><span class="n">42</span><span class="t"><span class="m-li">2. </span>Primera revisión del diseño en la semana 2.</span></div><div class="ml" id="pr-l43"><span class="n">43</span><span class="t"><span class="m-li">3. </span>Publicación antes del 15 de diciembre.</span></div></div><div class="mm"><i class="m-mh" style="margin-left:0.0px;width:27.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:15.6px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:42.6px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:7.8px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:34.2px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:10.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:7.2px"></i><i class="" style="margin-left:0.0px;width:38.4px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:7.2px"></i><i class="" style="margin-left:0.0px;width:46.8px"></i><i class="" style="margin-left:0.0px;width:46.8px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:7.8px"></i><i class="" style="margin-left:0.0px;width:6.6px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:10.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:43.2px"></i><i class="" style="margin-left:0.0px;width:33.0px"></i><i class="" style="margin-left:0.0px;width:26.4px"></i><i class="" style="margin-left:0.0px;width:42.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="" style="margin-left:0.0px;width:8.4px"></i><i class="" style="margin-left:0.0px;width:45.0px"></i><i class="" style="margin-left:0.0px;width:42.6px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:9.6px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:0.6px"></i><i class="" style="margin-left:0.0px;width:22.8px"></i><i class="" style="margin-left:0.0px;width:40.8px"></i><i class="" style="margin-left:0.0px;width:39.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:9.0px"></i><i class="" style="margin-left:0.0px;width:41.4px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:8.4px"></i><i class="" style="margin-left:0.0px;width:32.4px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:13.2px"></i><i class="" style="margin-left:0.0px;width:13.8px"></i><i class="" style="margin-left:0.0px;width:27.6px"></i><i class="" style="margin-left:0.0px;width:24.6px"></i></div></div></div></div></div></div></div></div></div><div class="v-status"><span class="st-remote"><i class="ci ">&#xeb3a;</i></span><span><i class="ci ">&#xea87;</i> 0 <i class="ci ">&#xea6c;</i> 0</span><span class="st-r" id="v-str"><span id="st-ed" class="h">Ln 1, Col 1&nbsp;&nbsp;&nbsp;Spaces: 2&nbsp;&nbsp;&nbsp;UTF-8&nbsp;&nbsp;&nbsp;LF&nbsp;&nbsp;&nbsp;{ } Markdown</span></span><i class="ci ">&#xeaa2;</i></div></div></div><div class="cursor" id="cur"><svg class="c-arrow" id="cur-a" viewBox="0 0 17 25" width="17" height="25"><path d="M1.5 1.5v19.2l4.6-4.4 3 6.8 3.1-1.3-3-6.7h6.3z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><svg class="c-hand" id="cur-h" viewBox="0 0 22 23" width="22" height="23"><path d="M8.6 1.2c-1 0-1.8.8-1.8 1.8v8.3l-1.3-1.4c-.7-.8-1.9-.8-2.6-.1-.7.7-.7 1.8-.1 2.5l4.4 5.6c1 1.3 2.6 2.1 4.3 2.1h2.3c3 0 5.4-2.4 5.4-5.4v-4.7c0-1-.8-1.7-1.7-1.7-.4 0-.8.1-1.1.4-.2-.8-.9-1.4-1.7-1.4-.5 0-.9.2-1.2.5-.3-.7-.9-1.1-1.7-1.1-.4 0-.7.1-1 .3V3c0-1-.8-1.8-1.8-1.8z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 12.6v3.6M13.2 12.6v3.6M16 12.6v3.6" stroke="#000" stroke-width=".9" stroke-linecap="round"/></svg></div></div></div></section>
+</div>
+<script>
+/* Motor de animación del kit (GSAP 3, determinista, compatible con HyperFrames y con render.js).
+ *
+ * Uso en el timeline.js de un día:
+ *   Motor.iniciar("main", (M) => {
+ *     const pt = M.medir({ boton: "#vss-btn", term: ["#v6-term", 0.3, 0.2] });   // mide ANTES de animar
+ *     M.curIn("cur4", 35.2, { x: 1100, y: 640 });
+ *     M.cam("cam4", 35.4, 1.5, pt.boton);            // zoom suave a un punto
+ *     M.curTo("cur4", 35.8, pt.boton); M.clic("cur4", 36.9);
+ *   });
+ *
+ * Coordenadas: dentro de una .screen (apps de Mac) son lógicas (1536x864); en escenas gráficas, píxeles de 1920x1080.
+ * Tiempos: siempre absolutos (segundos desde el inicio de la composición).
+ */
+const Motor = (() => {
+  const SC = 1.25;
+
+  function partirTexto() {
+    document.querySelectorAll(".tw").forEach((el) => {
+      const txt = el.textContent;
+      el.textContent = "";
+      for (const ch of txt) {
+        const s = document.createElement("span");
+        s.className = "c";
+        s.textContent = ch;
+        el.appendChild(s);
+      }
+    });
+  }
+
+  function crear(opciones = {}) {
+    const tl = gsap.timeline({ paused: true });
+    const E = "power3.out";
+    // ---------- sonido: cada acción deja su EVENTO con el tiempo exacto (render.js --audio los mezcla) ----------
+    // Los helpers emiten eventos SEMÁNTICOS ("clic", "dialogo", "linea", "clawd_salta"…), también los que van en silencio
+    // ("menu", "spinner", "arrastre"): qué suena en cada uno lo decide PRESETS en kit/sonido/motor_sonido.py, así se
+    // cambia un sonido para todos los videos sin tocar escenas. Tabla: motor_sonido.py eventos.
+    const sonidos = [];
+    const auto = opciones.sonido !== false;
+    const silenciar = new Set(opciones.silenciar || []);   // p. ej. { silenciar: ["zoom", "linea"] } en una escena
+    /** Evento manual: M.sonido(t, "pop", { db: -3, tono: 2, pan: 0.3 }). Sirve un evento semántico o un tipo del banco:
+     *  clic tecla linea tic pop ventana icono archivo envio copiar aceptar listo exito error zap agarrar soltar
+     *  whip (movimiento corto) whoosh (transición grande) salto pose aterriza · teclado (con { dur }: tramo de tecleo real).
+     *  Una serie diseñada (cascada, contador) lleva { serie: true } para que el raleo no la toque. */
+    const sonido = (t, tipo, extra = {}) => { sonidos.push({ t: +t.toFixed(4), tipo, ...extra }); };
+    const sAuto = (t, tipo, extra) => { if (auto && !silenciar.has(tipo)) sonido(t, tipo, extra); };
+    const escalaCam = {};
+    const root = document.querySelector("[data-composition-id]");
+
+    // ---------- medición ----------
+    const P = (sel, ax = 0.5, ay = 0.5) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error("Motor.P: no existe " + sel);
+      const r = el.getBoundingClientRect();
+      const scr = el.closest(".screen");
+      if (scr) {
+        const s = scr.getBoundingClientRect();
+        return { x: (r.left - s.left + r.width * ax) / SC, y: (r.top - s.top + r.height * ay) / SC };
+      }
+      const R = root.getBoundingClientRect();
+      return { x: r.left - R.left + r.width * ax, y: r.top - R.top + r.height * ay };
+    };
+    /** Mide varios puntos con todas las escenas visibles. mapa: {nombre: "#sel" | ["#sel", ax, ay]}.
+     *  opciones.mostrar: selectores ocultos (.h) que deben mostrarse un instante para medirlos.
+     *  opciones.antes: función que acomoda layout (p. ej. posicionarJunto) antes de medir. */
+    const medir = (mapa, opciones = {}) => {
+      const scenes = [...document.querySelectorAll(".scene")];
+      const saved = scenes.map((s) => s.getAttribute("style"));
+      scenes.forEach((s) => { s.style.display = "block"; s.style.visibility = "visible"; s.style.opacity = "1"; });
+      const mostrados = (opciones.mostrar || []).map((sel) => { const el = document.querySelector(sel); const prev = el.style.display; el.style.display = "block"; return [el, prev]; });
+      if (opciones.antes) opciones.antes(P);
+      const out = {};
+      for (const [k, v] of Object.entries(mapa)) {
+        const [sel, ax = 0.5, ay = 0.5] = Array.isArray(v) ? v : [v];
+        out[k] = P(sel, ax, ay);
+      }
+      mostrados.forEach(([el, prev]) => { el.style.display = prev; });
+      scenes.forEach((s, i) => (saved[i] === null ? s.removeAttribute("style") : s.setAttribute("style", saved[i])));
+      return out;
+    };
+    /** Ubica un elemento absoluto (menú contextual, popover) junto a otro, en coordenadas lógicas. Usar dentro de medir({...}, {antes}). */
+    const posicionarJunto = (sel, objetivo, dx = 60, dy = 14) => {
+      const el = document.querySelector(sel), t = document.querySelector(objetivo);
+      const scr = t.closest(".screen").getBoundingClientRect(), r = t.getBoundingClientRect();
+      el.style.left = (r.left - scr.left) / SC + dx + "px";
+      el.style.top = (r.top - scr.top) / SC + dy + "px";
+    };
+
+    // ---------- aparición ----------
+    const fin = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+    const fout = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, t);
+    const up = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E, ...extra }, t);
+    const pop = (sel, t, d = 0.35) => { sAuto(t + 0.03, "pop"); return tl.fromTo(sel, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: d, ease: E }, t); };
+    const ocultar = (sels, t) => tl.set(sels, { opacity: 0 }, t);          // estado inicial oculto (por opacidad)
+    const on = (sel, t, disp = "block") => tl.set(sel, { display: disp }, t);   // mostrar algo con clase .h
+    const off = (sel, t) => tl.set(sel, { display: "none" }, t);
+    const clase = (sel, t, cls) => tl.set(sel, { attr: { class: cls } }, t);   // GSAP 3 no tiene className
+    /** Escribe un texto .tw letra por letra (ritmo humano). Devuelve el tiempo en que termina. */
+    const type = (sel, t, step = 0.045) => {
+      const cs = document.querySelectorAll(sel + " .c");
+      cs.forEach((c, i) => tl.set(c, { display: "inline" }, t + i * step + ((i * 7) % 5) * 0.006));
+      if (cs.length) sAuto(t, "escribir", { dur: cs.length * step + 0.08 });   // tecleo real continuo durante todo el tramo
+      return t + cs.length * step;
+    };
+    /** Pegado instantáneo (⌘V): el elemento empieza con display:none y aparece entero. Suenan ⌘ y V (dos teclas reales). */
+    const pegar = (sel, t, disp = "inline") => { sAuto(t, "atajo"); return on(sel, t, disp); };
+    /** Enter (ejecutar un comando, mandar un prompt): una tecla real algo más presente. Solo sonido. */
+    const enter = (t) => sAuto(t, "enter");
+
+    // ---------- cursor ----------
+    const curIn = (c, t, p) => tl.fromTo(`#${c}`, { x: p.x, y: p.y, opacity: 0 }, { x: p.x, y: p.y, opacity: 1, duration: 0.2 }, t);
+    const curTo = (c, t, p, d = 0.7) => tl.to(`#${c}`, { x: p.x, y: p.y, duration: d, ease: "power2.inOut" }, t);
+    const presion = (c, t) => tl.to(`#${c}`, { scale: 0.86, transformOrigin: "0 0", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const clic = (c, t) => { sAuto(t, "clic"); return presion(c, t); };
+    const dobleClic = (c, t) => { sAuto(t, "doble_clic"); presion(c, t); presion(c, t + 0.2); };   // el segundo clic suena 2 dB más bajo
+    /** Clic derecho (abre un menú contextual): mismo gesto, clic apenas más suave. */
+    const clicDerecho = (c, t) => { sAuto(t, "clic_derecho"); return presion(c, t); };
+    /** Flecha ↔ mano (sobre enlaces y botones de páginas web). */
+    const mano = (c, t, siMano = true) => {
+      sAuto(t, "mano");
+      tl.set(`#${c}-a`, { display: siMano ? "none" : "block" }, t);
+      tl.set(`#${c}-h`, { display: siMano ? "block" : "none" }, t);
+    };
+    /** Arrastra un "fantasma" (copia del ícono) junto con el cursor. */
+    const arrastrar = (ghost, c, desde, hasta, t, d = 1.0, off = { x: -36, y: -52 }) => {
+      tl.fromTo(ghost, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0 }, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0.75, duration: 0.1 }, t);
+      tl.to(ghost, { x: hasta.x + off.x, y: hasta.y - 40, duration: d, ease: "power2.inOut" }, t + 0.1);
+      sAuto(t + 0.05, "agarrar");                       // se toma el ícono
+      sAuto(t + 0.1, "arrastre", { dur: d });           // el trayecto va en silencio (un whoosh sonaba a arrastre)
+      sAuto(t + 0.1 + d, "soltar");                     // llega a su destino
+      curTo(c, t + 0.1, hasta, d);
+    };
+
+    // ---------- cámara (zoom tipo ScreenFlow) ----------
+    const encuadre = (s, fx, fy) => {
+      let x = 960 - fx * SC * s, y = 540 - fy * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      return { x, y };
+    };
+    /** Zoom centrado en un punto lógico. Escalas recomendadas: 1.3 (contexto) · 1.5 (botón/diálogo) · 1.7 (menú, texto pequeño). */
+    const zoomSonido = (id, t, s, d) => {
+      const a = escalaCam[id] || 1;
+      sAuto(t + d * 0.5, Math.abs(s - a) >= 0.3 ? "zoom" : "zoom_suave", { tono: s > a ? 0.5 : -0.5 });   // solo los grandes suenan
+      escalaCam[id] = s;
+    };
+    const cam = (id, t, s, p, d = 0.9) => { zoomSonido(id, t, s, d); return tl.to(`#${id}`, { scale: s, ...encuadre(s, p.x, p.y), duration: d, ease: "power2.inOut" }, t); };
+    /** Zoom que deja el borde izquierdo de un bloque a la vista (terminal, código): left lógico, yc centro vertical. */
+    const camL = (id, t, s, left, yc, d = 0.9) => {
+      let x = 36 - left * SC * s, y = 540 - yc * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      zoomSonido(id, t, s, d);
+      tl.to(`#${id}`, { scale: s, x, y, duration: d, ease: "power2.inOut" }, t);
+    };
+    const camReset = (id, t, d = 0.8) => { zoomSonido(id, t, 1, d); return tl.to(`#${id}`, { scale: 1, x: 0, y: 0, duration: d, ease: "power2.inOut" }, t); };
+
+    // ---------- apps ----------
+    /** Cambia de app: oculta menubar/app de salida y muestra los de entrada (como ⌘Tab o abrir una app). */
+    const cambiarApp = (t, sale, entra, d = 0.3) => {
+      sAuto(t + d * 0.5, "cambiar_app");
+      (sale.menubar ? [sale.menubar] : []).forEach((m) => tl.set(m, { opacity: 0 }, t));
+      (entra.menubar ? [entra.menubar] : []).forEach((m) => tl.set(m, { opacity: 1 }, t));
+      if (sale.app) tl.to(sale.app, { opacity: 0, duration: d }, t);
+      if (entra.app) tl.fromTo(entra.app, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: d, ease: E }, t);
+    };
+    /** Barra de carga azul de Safari (#<sid>-load) al navegar. */
+    const cargar = (sid, t, d = 0.8) => {
+      sAuto(t, "carga", { dur: d });   // silencio: el clic en el enlace ya sonó
+      tl.fromTo(`#${sid}-load`, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: d, ease: "power1.inOut" }, t);
+      tl.to(`#${sid}-load`, { opacity: 0, duration: 0.2 }, t + d);
+    };
+    /** Anillo de progreso del botón de descargas de Safari. */
+    const descarga = (sid, t, d = 2.4) => {
+      sAuto(t, "descarga"); sAuto(t + 0.1 + d, "descarga_lista");   // empieza en silencio, suena al completarse
+      fin(`#${sid}-dl`, t, 0.2);
+      tl.fromTo(`#${sid}-ring`, { attr: { "stroke-dashoffset": 59.7 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power1.inOut" }, t + 0.1);
+    };
+
+    // ---------- Claude Code ----------
+    /** Spinner real (· ✢ ✳ ✶ ✻ ✽) del componente spinner(sid, texto). */
+    const spin = (sid, t0, t1) => {
+      sAuto(t0, "spinner", { dur: t1 - t0 });   // pensando: silencio; suena lo que llega después
+      let k = 0;
+      for (let t = t0; t < t1 - 0.01; t += 0.12, k++) {
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 1 }, t);
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 0 }, t + 0.12);
+      }
+    };
+
+    // ---------- Clawd ----------
+    const blink = (id, t) => (sAuto(t, "clawd_parpadea"), tl).to(`#${id}-e`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const walk = (id, t0, t1, step = 0.14) => {
+      sAuto(t0, "clawd_camina", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}-la`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0);
+      tl.to(`#${id}-lb`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0 + step);
+    };
+    const bob = (id, t0, t1, amp = -5, step = 0.32) => {
+      sAuto(t0, "clawd_flota", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}`, { y: amp, duration: step, yoyo: true, repeat: n % 2 ? n : n - 1, ease: "sine.inOut" }, t0);
+    };
+    const aterriza = (wrap, svg, t, alto = -560) => {
+      sAuto(t + 0.55, "clawd_aterriza");   // cae en silencio y se apoya (un whoosh en la caída sonaba a raspado)
+      tl.fromTo(wrap, { y: alto }, { y: 0, duration: 0.55, ease: "power2.in" }, t);
+      tl.to(svg, { scaleY: 0.82, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, t + 0.55);
+    };
+    const salta = (wrap, t, alto = -70) => { sAuto(t, "clawd_salta"); sAuto(t + 0.5, "clawd_apoya"); return tl.to(wrap, { y: alto, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, t); };
+
+    /** Contador que acelera (1 → n): elementos #<prefijo>1..n apilados. Devuelve el tiempo final. */
+    const contador = (prefijo, n, t0, gap = 0.36, factor = 0.86, min = 0.075) => {
+      let t = t0;
+      for (let k = 1; k <= n; k++) {
+        tl.set(`#${prefijo}${k}`, { opacity: 1 }, t);
+        sAuto(t, "contador", { tono: (k / n) * 4 });   // serie: el raleo la respeta
+        if (k > 1) tl.set(`#${prefijo}${k - 1}`, { opacity: 0 }, t);
+        t += gap; gap = Math.max(min, gap * factor);
+      }
+      return t;
+    };
+
+    // ---------- interfaz con su sonido (menús, diálogos, terminal, Claude Code, resultados) ----------
+    /** Abre un menú (de la barra o contextual), ya posicionado y oculto por opacidad. Silencio: lo carga el clic. */
+    const menu = (sel, t) => { sAuto(t, "menu"); return tl.set(sel, { opacity: 1 }, t); };
+    /** Resalta un ítem de menú en azul de macOS (hover). Silencio por diseño. */
+    const resaltar = (sel, t) => { sAuto(t, "menu_item"); return tl.set(sel, { backgroundColor: "#0a7aff", color: "#ffffff" }, t); };
+    /** Selecciona una fila o un ícono cambiando su clase (p. ej. "fd-item sel"). Silencio: lo carga el clic. */
+    const seleccionar = (sel, t, cls) => { sAuto(t, "seleccion"); return clase(sel, t, cls); };
+    /** Aparece un diálogo u hoja de macOS/VS Code (baja 12 px y aparece). Suena la "ventana" suave, sin whoosh. */
+    const dialogo = (sel, t, d = 0.3) => { sAuto(t + 0.03, "dialogo"); return tl.fromTo(sel, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: d, ease: E }, t); };
+    /** Cierra un diálogo, menú o popover. Silencio: lo carga el clic del botón. */
+    const cerrar = (sel, t, d = 0.15) => { sAuto(t, "cerrar"); return d ? fout(sel, t, d) : tl.set(sel, { opacity: 0 }, t); };
+    /** Salida de terminal por líneas: lineas(["#o0", "#o1"], t0, gap) o lineas([["#o0", 72.1], ["#o1", 72.6]]).
+     *  Cada línea deja un tic muy bajo; el raleo evita la ametralladora. Devuelve el tiempo de la última línea. */
+    const lineas = (sels, t0 = 0, gap = 0.5, disp = "block") => {
+      let t = t0;
+      sels.forEach((x, i) => {
+        const [s, tt] = Array.isArray(x) ? x : [x, t0 + i * gap];
+        on(s, tt, disp); sAuto(tt, "linea"); t = tt;
+      });
+      return t;
+    };
+    /** Acepta un permiso de Claude Code (Enter sobre "Yes"): oculta el cuadro y suena la confirmación. */
+    const permiso = (sel, t) => { sAuto(t, "permiso"); if (sel) off(sel, t); };
+    /** Aparece un archivo nuevo (explorador de VS Code, Finder). */
+    const archivo = (sel, t, d = 0.2) => { sAuto(t, "archivo"); return fin(sel, t, d); };
+    /** Llega la respuesta de Claude (bloque de texto que aparece). */
+    const respuesta = (sel, t, disp = "block") => { sAuto(t, "respuesta"); return on(sel, t, disp); };
+    /** Resultado: logro grande o algo que salió mal (solo sonido; la animación va aparte). */
+    const exito = (t) => sAuto(t, "exito");
+    const error = (t) => sAuto(t, "error");
+
+    return { tl, E, SC, P, medir, posicionarJunto, fin, fout, up, pop, ocultar, on, off, clase, type, pegar, enter,
+      curIn, curTo, clic, dobleClic, clicDerecho, mano, arrastrar, cam, camL, camReset, cambiarApp, cargar, descarga, spin,
+      menu, resaltar, seleccionar, dialogo, cerrar, lineas, permiso, archivo, respuesta, exito, error,
+      blink, walk, bob, aterriza, salta, contador, sonido, sonidos };
+  }
+
+  /** Arranca la composición: parte textos, espera fuentes, construye y registra el timeline. */
+  /** opciones.sonido = false desactiva los sonidos automáticos (los manuales con M.sonido siguen). */
+  function iniciar(id, construir, opciones = {}) {
+    partirTexto();
+    document.fonts.ready.then(() => {
+      const M = crear(opciones);
+      construir(M);
+      window.__sonidos = M.sonidos.sort((a, b) => a.t - b.t);
+      window.__timelines[id] = M.tl;
+      M.tl.seek(0);
+    });
+  }
+
+  return { iniciar };
+})();
+
+// 04 · El proyecto de hoy: brief_hotel.md (tabla · políticas · tono) → propuesta_aprobada.md (Estado · Alcance con la guía
+// "agregada al aprobar") → entrega/ se abre vacía → el brief otra vez, entero, con recuadro suave. Tiempos desde 0.
+// Todo medido con M.medir (filas del explorador, líneas del editor; ancho del texto por caracteres).
+Motor.iniciar("escena", (M) => {
+  const { tl, SC } = M;
+  const CAM = "cam", CUR = "cur";
+  const EDS = ["br", "pr"];
+  const $ = (s) => document.querySelector(s);
+
+  // ---------- medición ----------
+  const nLin = {};
+  EDS.forEach((k) => { nLin[k] = document.querySelectorAll(`#${k}-code .ml`).length; });
+  const mapa = { br: "#x-br .ex-n", pr: "#x-pr .ex-n", en: "#x-en .ex-n", enL: ["#x-en", 0, 0.5], prB: ["#x-pr", 0, 1],
+                 side: [".v-side", 1, 0], tabs: ["#tabs4", 0, 0] };
+  EDS.forEach((k) => {
+    for (let n = 1; n <= nLin[k]; n++) { mapa[`${k}${n}A`] = [`#${k}-l${n}`, 0, 0]; mapa[`${k}${n}B`] = [`#${k}-l${n}`, 0, 1]; }
+    mapa[`${k}T`] = [`#${k}-l1 .t`, 0, 0];
+    mapa[`${k}C`] = [`#${k}-code`, 0, 0];
+  });
+  const p = M.medir(mapa, { mostrar: ["#tabs4", "#w-br", "#w-pr"] });
+
+  // DejaVu/Menlo avanza 0,602 em (7,22 px a 12 px). Se calcula por caracteres (la fuente web aún puede no haber cargado).
+  const CW = 12 * 0.6021, WRAP = 80;
+  const largo = (k, n) => $(`#${k}-l${n} .t`).textContent.replace(/\s+$/, "").length;
+  const anchoL = (k, n) => Math.min(largo(k, n), WRAP) * CW;
+  const GUT = 66;
+  const L = p.br1A.x + 18;                                         // borde izquierdo del encuadre (deja ver los números)
+  const zoomL = (k, a, b, max, anchoMax = 1e9) => {
+    let w = 0;
+    for (let n = a; n <= b; n++) w = Math.max(w, Math.min(anchoMax, anchoL(k, n)));
+    const sw = (1920 - 36 - 70) / ((GUT - 18 + w) * SC);
+    const sh = (1080 - 200) / ((p[`${k}${b}B`].y - p[`${k}${a}A`].y) * SC);
+    return Math.min(max, sw, sh);
+  };
+  /** Encuadre de las líneas a..b sin cortar ninguna línea visible (igual que el Día 4): prueba desplazamientos del editor
+   *  y tres posiciones de cámara; gana el zoom mayor. */
+  const encuadreL = (k, a, b, max) => {
+    const top = p[`${k}1A`].y;
+    const anchoMaxS = (s) => (1920 - 36 - 70) / (s * SC) - (GUT - 18);
+    let mejor = null;
+    for (const modo of ["centro", "abajo", "arriba"]) {
+      for (let f = 1; f <= a; f++) {
+        const dy = p[`${k}${f}A`].y - top;
+        const bA = p[`${k}${a}A`].y - dy, bB = p[`${k}${b}B`].y - dy;
+        const camY = (s) => {
+          const Hh = 1080 / (SC * s) / 2, m = 90 / (SC * s);
+          return modo === "centro" ? (bA + bB) / 2 : modo === "abajo" ? bB + m - Hh : bA - m + Hh;
+        };
+        let s = zoomL(k, a, b, max);
+        for (let it = 0; it < 60; it++) {
+          const oy = Math.min(0, Math.max(1080 - 1080 * s, 540 - camY(s) * SC * s));
+          const v0 = -oy / (SC * s), v1 = (1080 - oy) / (SC * s);
+          let w = 0, dentro = bA >= v0 && bB <= v1;
+          for (let n = f; n <= nLin[k]; n++) {
+            const A = p[`${k}${n}A`].y - dy, B = p[`${k}${n}B`].y - dy;
+            if (B > Math.max(top, v0) + 1 && A < v1 - 1) w = Math.max(w, anchoL(k, n));
+          }
+          // una línea cortada por el borde de arriba o de abajo también obliga a abrir el plano
+          for (let n = f; n <= nLin[k]; n++) {
+            const A = p[`${k}${n}A`].y - dy, B = p[`${k}${n}B`].y - dy;
+            if ((A < v0 - 1 && B > v0 + 1 && A > top) || (A < v1 - 1 && B > v1 + 1)) dentro = dentro && false;
+          }
+          if (dentro && w <= anchoMaxS(s) + 0.5) break;
+          s = Math.min(s - 0.01, (1920 - 36 - 70) / ((GUT - 18 + w) * SC));
+        }
+        if (!mejor || s > mejor.s + 0.01) mejor = { dy, s, ycB: camY(s), modo, f };
+      }
+    }
+    return mejor;
+  };
+  const foco = (k, a, b, t, max, d = 0.9) => {
+    const e = encuadreL(k, a, b, max);
+    tl.to(`#${k}-code`, { y: -e.dy, duration: d, ease: "power2.inOut" }, t);
+    // alto del plano = número entero de filas y borde de arriba justo entre dos filas: ninguna línea cortada a medias
+    const H2 = 18 * Math.ceil(864 / e.s / 18 - 1e-6), s2 = 864 / H2;
+    const base = p[`${k}1A`].y - e.dy;
+    let top = base + 18 * Math.floor((e.ycB - H2 / 2 - base) / 18);
+    while (top + H2 > 864) top -= 18;
+    while (top < 0) top += 18;
+    M.camL(CAM, t, s2, L, top + H2 / 2, d);
+    return e;
+  };
+  const linea = (k, pref) => [...document.querySelectorAll(`#${k}-code .ml .t`)].findIndex((el) => el.textContent.startsWith(pref)) + 1;
+  // recuadro suave alrededor de las líneas a..b del editor k (coordenadas relativas a #k-code)
+  let cajaOn = {};
+  const caja = (k, a, b, t, cls = "fbox") => {
+    const c = { left: p[`${k}T`].x - p[`${k}C`].x - 8, width: WRAP * CW + 16, top: p[`${k}${a}A`].y - p[`${k}C`].y - 3,
+                height: p[`${k}${b}B`].y - p[`${k}${a}A`].y + 6 };
+    M.clase(`#${k}-box`, t, cls);
+    if (!cajaOn[k]) { tl.set(`#${k}-box`, c, t); tl.to(`#${k}-box`, { opacity: 1, duration: 0.35 }, t); }
+    else tl.to(`#${k}-box`, { ...c, opacity: 1, duration: 0.45, ease: "power2.inOut" }, t);
+    cajaOn[k] = true;
+  };
+  const sinCaja = (k, t) => { tl.to(`#${k}-box`, { opacity: 0, duration: 0.3 }, t); cajaOn[k] = false; };
+
+  M.ocultar([`#${CUR}`], 0);
+
+  // ---------- abrir con un clic desde el explorador (pestaña de vista previa: reemplaza a la anterior) ----------
+  let actual = null;
+  const abrir = (k, t) => {
+    if (actual) { M.off(`#w-${actual}`, t); M.off(`#tb-${actual}`, t); M.clase(`#x-${actual}`, t, "ex-r f0"); }
+    else { M.off("#wm4", t); M.on("#tabs4", t, "flex"); M.clase("#st-ed", t, ""); }
+    M.clase("#x-en", t, "ex-r d0");
+    M.seleccionar(`#x-${k}`, t, "ex-r f0 sel");
+    M.on(`#tb-${k}`, t, "flex");
+    M.on(`#w-${k}`, t);
+    actual = k;
+  };
+  const clicFila = (pt, t, accion) => {
+    M.cam(CAM, t, 1.5, { x: pt.x + 230, y: pt.y + 40 }, 0.8);
+    M.curIn(CUR, t + 0.25, { x: pt.x + 330, y: pt.y + 170 });
+    M.curTo(CUR, t + 0.45, pt, 0.7);
+    const tc = t + 1.3;
+    M.clic(CUR, tc);
+    accion(tc + 0.05);
+    M.fout(`#${CUR}`, tc + 0.6, 0.3);
+    return tc;
+  };
+  const clicArchivo = (k, t) => clicFila(p[k], t, (ta) => abrir(k, ta));
+
+  // ---------- 0 · la carpeta del proyecto: plano general → el explorador ----------
+  // plano general quieto (VS Code con la carpeta: entrega/, brief_hotel.md, propuesta_aprobada.md); el zoom llega con el clic
+
+  // ---------- 1 · brief_hotel.md: habitaciones y tarifas · políticas · tono ----------
+  const t1 = clicArchivo("br", 2.6);                               // clic ≈ 3.9
+  M.camL(CAM, t1 + 0.6, zoomL("br", 1, nLin.br, 1.6), L, (p.br1A.y + p[`br${nLin.br}B`].y) / 2, 1.0);   // el brief entero
+  const nTa = linea("br", "## Habitaciones"), nIn = linea("br", "- Incluye");
+  const tTa = t1 + 2.8;                                            // ≈ 6.7
+  foco("br", nTa, nIn, tTa, 2.3);
+  caja("br", nTa + 1, nIn - 1, tTa + 1.0);                         // la tabla: tres habitaciones con su precio por noche
+  const nPo = linea("br", "## Políticas"), nMa = linea("br", "- No se admiten");
+  const tPo = tTa + 4.4;                                           // ≈ 11.1
+  foco("br", nPo, nMa, tPo, 2.3);
+  caja("br", nPo + 1, nMa, tPo + 0.4);
+  const nTo = linea("br", "## Tono"), nCo = linea("br", "- Colores");
+  const tTo = tPo + 3.0;                                           // ≈ 14.1  (mismo plano: el recuadro baja al tono)
+  caja("br", nTo + 1, nCo, tTo);
+  sinCaja("br", tTo + 2.6);
+
+  // ---------- 2 · propuesta_aprobada.md: Estado (aprobada + la guía de WhatsApp) · Alcance ----------
+  const t2 = clicArchivo("pr", tTo + 2.8);                         // clic ≈ 18.2
+  M.camL(CAM, t2 + 0.6, 1.3, L, p.pr1A.y + 1080 / (SC * 1.3) / 2 - 40, 1.0);
+  const nEs = linea("pr", "**Estado:**");
+  const tEs = t2 + 2.0;                                            // ≈ 20.2
+  foco("pr", 1, nEs, tEs, 2.2);
+  caja("pr", nEs, nEs, tEs + 0.7);                                 // aprobada · "sumar una guía de respuestas de WhatsApp"
+  const nAl = linea("pr", "## 3. Alcance"), nNo = linea("pr", "- Fotografía");
+  const nGu = linea("pr", "- Guía de respuestas");
+  const tAl = tEs + 3.8;                                           // ≈ 24.0
+  foco("pr", nAl, nNo, tAl, 2.0);
+  caja("pr", nAl + 2, nGu - 1, tAl + 0.8);                         // lo que prometimos: web, botones, mantenimiento, Instagram
+  caja("pr", nGu, nGu, tAl + 2.8);                                 // + la guía de WhatsApp (agregada al aprobar)
+  sinCaja("pr", tAl + 5.2);
+
+  // plano "explorador + documento": del borde del explorador al final de la columna de 80; abajo, justo entre dos renglones
+  const izqE = (s) => p.enL.x + 36 / (SC * s);                     // la barra de actividad queda fuera, sin franjas
+  const der = p.brT.x + WRAP * CW + 24, arriba = p.tabs.y - 6;
+  const planoED = (k, abajo, t, d = 1.0) => {
+    let s = Math.min((1920 - 40) / ((der - p.enL.x) * SC), 864 / (abajo - arriba));
+    for (let i = 0; i < 3; i++) s = Math.min((1920 - 40) / ((der - izqE(s) + 36 / (SC * s)) * SC), 864 / (abajo - arriba));
+    const R = p[`${k}1A`].y, filas = Math.floor((arriba + 864 / s - R) / 18);    // el borde de abajo cae entre dos renglones
+    const ab = Math.min(arriba + 864 / s, R + 18 * filas);
+    const s2 = 864 / (ab - arriba);
+    M.camL(CAM, t, s2, izqE(s2), (arriba + ab) / 2, d);
+    return s2;
+  };
+
+  // ---------- 3 · entrega/: se abre y está vacía ----------
+  const t3 = clicFila(p.en, tAl + 5.4, (ta) => {                   // clic ≈ 30.7
+    M.off("#x-en-cr", ta); M.on("#x-en-cd", ta, "inline-flex");
+    M.clase(`#x-${actual}`, ta, "ex-r f0");
+    M.seleccionar("#x-en", ta, "ex-r d0 sel");
+  });
+  tl.to("#pr-code", { y: 0, duration: 0.8, ease: "power2.inOut" }, t3 + 0.3);
+  planoED("pr", p[`br${nLin.br}B`].y + 26, t3 + 0.3, 0.8);
+
+  // ---------- 4 · el brief otra vez: lo que leen todos los agentes (explorador + documento entero, recuadro suave) ----------
+  const t4 = t3 + 3.0;                                             // ≈ 33.7
+  M.curIn(CUR, t4, { x: p.br.x + 260, y: p.br.y + 120 });
+  M.curTo(CUR, t4 + 0.2, p.br, 0.6);
+  const tc4 = t4 + 1.0;
+  M.clic(CUR, tc4);
+  abrir("br", tc4 + 0.05);
+  tl.set("#br-code", { y: 0 }, tc4 + 0.05);
+  M.fout(`#${CUR}`, tc4 + 0.5, 0.3);
+  const sF = planoED("br", p[`br${nLin.br}B`].y + 26, tc4 + 0.3, 1.0);
+  caja("br", 1, nLin.br, tc4 + 1.3, "fbox ok");
+  window.__t04 = { t1, tTa, tPo, tTo, t2, tEs, tAl, t3, t4, tc4, sF, fin: tc4 + 1.3 };
+});
+
+</script>
+</body>
+</html>

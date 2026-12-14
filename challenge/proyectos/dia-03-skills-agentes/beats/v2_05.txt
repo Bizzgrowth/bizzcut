@@ -1,0 +1,11 @@
+== a05 (166.13 → 193.3, dur 27.17)
+[  0.09] para eso vamos a organizar en cuatro archivos. La primera
+[  3.16] serían los datos de nuestra empresa, la segunda sería la
+[  5.87] base de datos de los clientes, tercero las tarifas y
+[  8.52] reglas de facturación, hablemos reglas de negocio, aquí vendrían las
+[ 11.68] reglas de facturación, y cuarto el registro histórico de
+[ 14.81] las facturas. Esto es importante, porque una IA necesita
+[ 17.92] contexto para trabajar correctamente. No va a estar con que
+[ 20.92] nosotros le digamos que vamos a crear todo un sistema
+[ 22.56] factura, sino que también tenemos que darle acceso a las
+[ 24.92] reglas la información que necesite, obviamente.

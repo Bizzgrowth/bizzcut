@@ -1,0 +1,12 @@
+Muestrario «whoosh» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  whoosh_1          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 1
+   2    1.35 s  whoosh_2          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 2
+   3    2.35 s  whoosh_3          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 3
+   4    3.35 s  whoosh_4          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 4
+   5    4.35 s  whoosh_5          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 1
+   6    5.35 s  whoosh_6          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 2
+   7    6.35 s  whoosh_7          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 3
+   8    7.35 s  whoosh_8          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 4

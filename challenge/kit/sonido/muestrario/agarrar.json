@@ -1,0 +1,16 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "agarrar_1",
+  "tipo": "agarrar",
+  "origen": "Builder_Game_Item_Pick_Up_Down_Small_1.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "agarrar_2",
+  "tipo": "agarrar",
+  "origen": "Builder_Game_Item_Pick_Up_Down_Small_3.wav · variación 1"
+ }
+]

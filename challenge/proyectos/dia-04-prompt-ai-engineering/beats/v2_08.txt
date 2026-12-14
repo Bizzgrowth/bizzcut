@@ -1,0 +1,13 @@
+# v2_08_prompt · montaje 261.0–297.6 (36.60 s). Tiempos relativos al inicio de la escena.
+[  0.01] ahora le vamos a decir, actúa como el Director Comercial
+[  2.69] de nuestra agencia después le vamos a indicar dónde está
+[  5.91] la información del cliente, lo que necesita y qué es
+[  8.96] queremos conseguir. También vamos a indicarle que utilice
+[ 12.10] nuestra anterior propuesta como referencia, que consulte
+[ 15.63] las tarifas, que genera una propuesta profesional con nuestra marca
+[ 18.90] hay una instrucción que yo quiero que tú le prestes
+[ 21.52] mucha atención y es si te falta información pregúntame
+[ 25.02] antes de Es decir, no te vayas a inventar
+[ 28.11] ningún tipo de información. Pregúntame si te hace falta esa
+[ 30.89] información. ¿Por qué? Porque no queremos que la inteligencia artificial
+[ 33.70] se invente cosas si no tiene suficiente información. Ahora,

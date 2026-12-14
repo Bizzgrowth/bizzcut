@@ -1,0 +1,56 @@
+{
+ "t0": 38.96666666666667,
+ "dur": 7.9,
+ "sfx": [
+  {
+   "t": 0.0,
+   "f": "ui:minimal/start",
+   "db": -26
+  },
+  {
+   "t": 2.757,
+   "f": "ui:minimal/stop",
+   "db": -24
+  },
+  {
+   "t": 3.016,
+   "f": "bank:pop_soft_1",
+   "db": -25
+  },
+  {
+   "t": 3.396,
+   "f": "bank:pop_soft_2",
+   "db": -25
+  },
+  {
+   "t": 3.82,
+   "f": "bank:pop_soft_3",
+   "db": -25
+  },
+  {
+   "t": 4.687,
+   "f": "ui:minimal/select",
+   "db": -27
+  },
+  {
+   "t": 5.005,
+   "f": "ui:minimal/expand",
+   "db": -27
+  },
+  {
+   "t": 5.655,
+   "f": "bank:swoosh_down_3",
+   "db": -28
+  },
+  {
+   "t": 6.005,
+   "f": "ui:minimal/drop",
+   "db": -24
+  },
+  {
+   "t": 6.923,
+   "f": "ui:minimal/sleep",
+   "db": -26
+  }
+ ]
+}

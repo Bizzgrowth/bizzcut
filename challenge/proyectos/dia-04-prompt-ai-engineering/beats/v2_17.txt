@@ -1,0 +1,8 @@
+# v2_17_reto · montaje 486.2–504.2 (18.00 s). Tiempos relativos al inicio de la escena.
+[  0.09] Ahora sí, llegó el momento de ponerlo en práctica. reto
+[  2.95] del día 4 es elegir una tarea que pidas frecuentemente
+[  5.90] a tu inteligencia artificial. Construye un prompt utilizando las cinco
+[  9.12] piezas que aprendimos el día de hoy y crea tu
+[ 11.52] propio archivo CLAUDE.md, con las instrucciones y el
+[ 14.62] contexto de tu negocio. Quiero que compares el antes y
+[ 17.29] el después.

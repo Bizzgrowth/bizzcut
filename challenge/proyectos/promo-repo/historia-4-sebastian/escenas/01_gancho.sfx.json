@@ -1,0 +1,42 @@
+{
+ "t0": 0,
+ "dur": 6.266666666666667,
+ "sfx": [
+  {
+   "t": 1.608,
+   "f": "bank:paper_1",
+   "db": -24
+  },
+  {
+   "t": 1.848,
+   "f": "bank:paper_2",
+   "db": -25
+  },
+  {
+   "t": 2.088,
+   "f": "bank:paper_3",
+   "db": -24
+  },
+  {
+   "t": 3.088,
+   "f": "ui:minimal/notification",
+   "db": -24
+  },
+  {
+   "t": 3.897,
+   "f": "ui:minimal/open",
+   "db": -25
+  },
+  {
+   "t": 4.61,
+   "f": "cc0:typing_bed",
+   "db": -27,
+   "dur": 0.9
+  },
+  {
+   "t": 5.299,
+   "f": "ui:minimal/error",
+   "db": -26
+  }
+ ]
+}

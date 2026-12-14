@@ -1,0 +1,769 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>Segundo cerebro — 4 formas</title>
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; }
+      @font-face { font-family: "Instrument Serif"; src: url("fonts/instrument-serif-italic-latin.woff2") format("woff2"); font-style: italic; font-weight: 400; }
+      @font-face { font-family: "JetBrains Mono"; src: url("fonts/jetbrains-mono-latin.woff2") format("woff2"); font-weight: 100 800; }
+
+      :root {
+        --ink: #0c0d11;
+        --surface: #15171d;
+        --surface-2: #1c1f27;
+        --line: #2b2e39;
+        --fg: #f3efe7;
+        --muted: #a3a6b1;
+        --acc: #ff6b35;
+        --acc-soft: rgba(255, 107, 53, 0.16);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--ink); }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: var(--ink); color: var(--fg); font-family: "Archivo", sans-serif; }
+      .clip { position: absolute; inset: 0; width: 100%; height: 100%; }
+      .serif { font-family: "Instrument Serif", serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; }
+      .mono { font-family: "JetBrains Mono", monospace; }
+      .acc { color: var(--acc); }
+      .w { display: inline-block; }
+
+      /* ── background ── */
+      #bg { overflow: hidden; }
+      #glow { position: absolute; left: -260px; top: -380px; width: 1500px; height: 1500px; border-radius: 50%; background: radial-gradient(circle, rgba(255, 107, 53, 0.22) 0%, rgba(255, 107, 53, 0.07) 38%, rgba(255, 107, 53, 0) 68%); }
+      #glow-2 { position: absolute; left: 280px; top: 1150px; width: 1200px; height: 1200px; border-radius: 50%; background: radial-gradient(circle, rgba(120, 132, 170, 0.14) 0%, rgba(120, 132, 170, 0) 65%); }
+      #dots { position: absolute; left: -120px; top: -120px; width: 1320px; height: 2160px; background-image: radial-gradient(rgba(243, 239, 231, 0.16) 1.6px, transparent 1.8px); background-size: 54px 54px; }
+      #grain { position: absolute; left: -200px; top: -200px; width: 1480px; height: 2320px; opacity: 0.09; mix-blend-mode: overlay; background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.2 0'/></filter><rect width='240' height='240' filter='url(%23n)'/></svg>"); }
+      #vignette { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 45%, rgba(12, 13, 17, 0) 55%, rgba(6, 6, 9, 0.75) 100%); }
+
+      /* ── HUD ── */
+      #hud { pointer-events: none; }
+      #hud-bar { position: absolute; left: 80px; right: 80px; top: 236px; height: 44px; display: flex; align-items: center; justify-content: space-between; }
+      #hud-brand { display: flex; align-items: center; gap: 14px; font-size: 24px; letter-spacing: 0.16em; color: var(--muted); font-weight: 500; }
+      #hud-brand i { display: block; width: 12px; height: 12px; border-radius: 50%; background: var(--acc); }
+      #hud-segs { display: flex; gap: 10px; }
+      .seg { display: flex; align-items: center; justify-content: center; width: 72px; height: 40px; border-radius: 10px; border: 2px solid var(--line); font-size: 22px; font-weight: 700; color: var(--muted); background: rgba(21, 23, 29, 0.6); }
+
+      /* ── scenes ── */
+      .cam { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 50%; }
+      .punch { position: absolute; inset: 0; width: 100%; height: 100%; transform-origin: 50% 18%; }
+      .col { position: absolute; left: 80px; right: 80px; top: 318px; display: flex; flex-direction: column; }
+
+      /* S1 hook */
+      #s1-bubble { position: absolute; left: 80px; top: 360px; width: 760px; padding: 30px 36px; border-radius: 30px 30px 30px 8px; background: var(--surface); border: 2px solid var(--line); }
+      #s1-bubble .who { display: flex; align-items: center; gap: 12px; font-size: 22px; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 14px; }
+      #s1-bubble .who b { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: var(--surface-2); border: 2px solid var(--line); font-size: 16px; color: var(--fg); letter-spacing: 0; }
+      #s1-bubble p { position: relative; font-size: 36px; line-height: 1.32; color: var(--muted); font-weight: 400; }
+      #s1-strike { position: absolute; left: -6px; right: -6px; top: 50%; height: 6px; border-radius: 3px; background: var(--acc); transform-origin: 0 50%; }
+      #s1-head { position: absolute; left: 80px; right: 60px; top: 760px; font-weight: 900; font-size: 172px; line-height: 0.9; letter-spacing: -0.045em; }
+      #s1-sub { position: absolute; left: 80px; right: 80px; top: 1340px; font-size: 54px; line-height: 1.1; font-weight: 300; color: var(--fg); }
+      #s1-sub .serif { font-size: 132px; line-height: 1; display: inline-block; }
+
+      /* S2 promise */
+      #s2-four { position: absolute; left: 40px; top: 300px; font-weight: 900; font-size: 820px; line-height: 0.8; letter-spacing: -0.06em; color: var(--acc); }
+      #s2-copy { position: absolute; left: 80px; right: 80px; top: 1010px; }
+      #s2-l1 { font-size: 62px; font-weight: 300; line-height: 1.1; }
+      #s2-l2 { font-size: 150px; line-height: 0.95; margin-top: 6px; white-space: nowrap; letter-spacing: -0.025em; }
+      #s2-ladder { position: absolute; left: 80px; right: 80px; top: 1340px; height: 170px; }
+      #s2-rail { position: absolute; left: 36px; right: 36px; top: 52px; height: 4px; background: var(--line); }
+      #s2-rail-fill { position: absolute; left: 0; top: 0; width: 100%; height: 100%; background: var(--acc); transform-origin: 0 50%; }
+      .s2-node { position: absolute; top: 18px; width: 72px; height: 72px; margin-left: -36px; border-radius: 50%; background: var(--surface); border: 3px solid var(--line); display: flex; align-items: center; justify-content: center; font-size: 24px; font-weight: 800; color: var(--fg); }
+      .s2-node.last { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+      .s2-end { position: absolute; top: 116px; font-size: 24px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; }
+
+      /* shared option scene parts */
+      .ghost { position: absolute; right: -70px; top: 150px; font-weight: 900; font-size: 640px; line-height: 0.8; letter-spacing: -0.06em; color: #14161c; -webkit-text-stroke: 3px rgba(243, 239, 231, 0.13); }
+      .kicker { display: flex; align-items: center; gap: 14px; font-family: "JetBrains Mono", monospace; font-size: 26px; font-weight: 600; letter-spacing: 0.1em; color: var(--acc); height: 40px; margin-top: 40px; }
+      .kicker i { display: block; width: 26px; height: 4px; background: var(--acc); }
+      .title { margin-top: 18px; font-weight: 900; font-size: 100px; line-height: 0.96; letter-spacing: -0.04em; }
+      .title .serif { font-size: 118px; letter-spacing: -0.015em; }
+      .visual { position: relative; margin-top: 34px; width: 920px; height: 500px; }
+      .pc { margin-top: 34px; width: 860px; display: flex; flex-direction: column; gap: 18px; }
+      .row { display: flex; align-items: flex-start; gap: 22px; }
+      .ico { flex: 0 0 auto; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+      .ico svg { width: 34px; height: 34px; }
+      .pro .ico { background: var(--fg); }
+      .con .ico { background: var(--acc); }
+      .row .txt { display: flex; flex-direction: column; gap: 6px; padding-top: 2px; }
+      .row .lab { font-family: "JetBrains Mono", monospace; font-size: 22px; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; }
+      .row .big { font-size: 48px; font-weight: 800; line-height: 1.05; letter-spacing: -0.02em; }
+      .row .small { font-size: 34px; font-weight: 400; line-height: 1.2; color: var(--muted); }
+      .con .big { color: var(--acc); }
+      .card { position: absolute; background: var(--surface); border: 2px solid var(--line); border-radius: 28px; overflow: hidden; }
+      .card-head { height: 64px; display: flex; align-items: center; gap: 10px; padding: 0 24px; border-bottom: 2px solid var(--line); font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--muted); }
+      .card-head i { width: 14px; height: 14px; border-radius: 50%; background: var(--line); display: block; }
+      .card-head span { margin-left: 10px; }
+
+      /* S3 definition */
+      #s3-head { margin-top: 22px; font-weight: 800; font-size: 92px; line-height: 1; letter-spacing: -0.035em; }
+      #s3-head .serif { font-size: 112px; }
+      #s3-graph { position: absolute; left: 80px; top: 820px; width: 920px; height: 560px; }
+      #s3-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .s3-pill { position: absolute; height: 84px; padding: 0 34px; margin-top: -42px; border-radius: 42px; background: var(--surface); border: 2px solid var(--line); display: flex; align-items: center; font-size: 40px; font-weight: 700; white-space: nowrap; }
+      #s3-core { position: absolute; left: 350px; top: 170px; width: 220px; height: 220px; border-radius: 50%; background: var(--acc); color: var(--ink); display: flex; flex-direction: column; align-items: center; justify-content: center; font-weight: 900; font-size: 56px; letter-spacing: -0.03em; line-height: 0.95; }
+      #s3-core small { font-family: "JetBrains Mono", monospace; font-size: 18px; letter-spacing: 0.16em; font-weight: 700; margin-bottom: 6px; }
+      #s3-ring { position: absolute; left: 320px; top: 140px; width: 280px; height: 280px; border-radius: 50%; border: 3px solid var(--acc); }
+      #s3-foot { position: absolute; left: 80px; right: 80px; top: 1420px; font-size: 54px; font-weight: 300; line-height: 1.1; }
+      #s3-foot .serif { font-size: 76px; }
+
+      /* S4 project */
+      #s4-win { left: 0; top: 0; width: 920px; height: 500px; }
+      #s4-files { position: absolute; left: 24px; top: 88px; width: 330px; display: flex; flex-direction: column; gap: 14px; }
+      .file { height: 74px; border-radius: 16px; background: var(--surface-2); border: 2px solid var(--line); display: flex; align-items: center; gap: 14px; padding: 0 18px; font-family: "JetBrains Mono", monospace; font-size: 23px; color: var(--fg); }
+      .file b { flex: 0 0 auto; width: 40px; height: 48px; border-radius: 6px; background: var(--line); display: flex; align-items: flex-end; justify-content: center; padding-bottom: 6px; font-size: 11px; font-weight: 800; color: var(--fg); letter-spacing: 0.04em; }
+      .file b.o { background: var(--acc); color: var(--ink); }
+      #s4-chat { position: absolute; left: 384px; top: 88px; right: 24px; bottom: 24px; display: flex; flex-direction: column; gap: 16px; }
+      .msg { max-width: 470px; padding: 20px 24px; border-radius: 24px; font-size: 28px; line-height: 1.25; }
+      .msg.me { align-self: flex-end; background: var(--surface-2); border: 2px solid var(--line); border-radius: 24px 24px 6px 24px; }
+      .msg.ai { align-self: flex-start; background: var(--fg); color: var(--ink); border-radius: 24px 24px 24px 6px; font-weight: 600; }
+      .msg.ai small { display: block; font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 700; color: #6a5f55; margin-top: 8px; letter-spacing: 0.04em; }
+      #s4-flash { position: absolute; inset: 0; background: var(--fg); border-radius: 28px; opacity: 0; }
+      #s4-stamp { position: absolute; left: 470px; top: 280px; padding: 16px 28px; border: 6px solid var(--acc); border-radius: 14px; color: var(--acc); font-family: "JetBrains Mono", monospace; font-weight: 800; font-size: 40px; letter-spacing: 0.08em; background: rgba(12, 13, 17, 0.82); }
+      #s4-new { position: absolute; left: 500px; top: 30px; width: 380px; white-space: nowrap; }
+      #s4-new .file { border-color: var(--acc); }
+      #s4-new em { position: absolute; right: -14px; top: -18px; padding: 4px 12px; border-radius: 8px; background: var(--acc); color: var(--ink); font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 800; letter-spacing: 0.08em; }
+
+      /* S5 obsidian */
+      #s5-graph { position: absolute; left: 0; top: 0; width: 920px; height: 500px; transform-origin: 650px 250px; }
+      #s5-graph svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .gn { position: absolute; width: 0; height: 0; }
+      .gn i { position: absolute; left: -14px; top: -14px; width: 28px; height: 28px; border-radius: 50%; background: var(--fg); display: block; }
+      .gn.sm i { left: -9px; top: -9px; width: 18px; height: 18px; background: var(--muted); }
+      .gn.nw i { background: var(--acc); }
+      .gn span { position: absolute; left: 24px; top: -19px; font-size: 30px; font-weight: 700; white-space: nowrap; color: var(--fg); }
+      .gn.nw span { color: var(--acc); }
+      #s5-notion { left: 0; top: 40px; width: 340px; height: 420px; }
+      #s5-notion .card-head { color: var(--fg); font-family: "Archivo", sans-serif; font-weight: 700; font-size: 26px; }
+      #s5-notion .card-head b { width: 34px; height: 34px; border-radius: 8px; background: var(--fg); color: var(--ink); display: flex; align-items: center; justify-content: center; font-family: "Instrument Serif", serif; font-size: 26px; font-weight: 400; }
+      .nrow { position: absolute; left: 24px; height: 56px; display: flex; align-items: center; gap: 14px; font-size: 28px; font-weight: 600; color: var(--fg); white-space: nowrap; }
+      .nrow i { width: 16px; height: 16px; border-radius: 4px; border: 3px solid var(--muted); display: block; }
+      #s5-busy { position: absolute; left: 0; top: 170px; width: 372px; padding: 18px 22px; border-radius: 20px; background: rgba(21, 23, 29, 0.92); border: 2px solid var(--acc); font-family: "JetBrains Mono", monospace; font-size: 24px; line-height: 1.5; color: var(--fg); }
+      #s5-busy b { color: var(--acc); }
+      .chips { display: flex; gap: 14px; flex-wrap: wrap; }
+      .chip { display: flex; align-items: center; gap: 12px; height: 64px; padding: 0 24px 0 10px; border-radius: 32px; background: var(--surface); border: 2px solid var(--line); font-size: 34px; font-weight: 700; }
+      .chip .ico { width: 44px; height: 44px; background: var(--fg); }
+      .chip .ico svg { width: 26px; height: 26px; }
+
+      /* S6 rag */
+      #s6-flow, #s6-frag { position: absolute; inset: 0; }
+      #s6-db { position: absolute; left: 10px; top: 150px; width: 240px; height: 300px; }
+      #s6-db svg { width: 100%; height: 100%; overflow: visible; }
+      #s6-db-label { position: absolute; left: 0; width: 260px; top: 462px; text-align: center; font-family: "JetBrains Mono", monospace; font-size: 22px; color: var(--muted); letter-spacing: 0.06em; }
+      #s6-count { position: absolute; left: 10px; width: 240px; top: 250px; text-align: center; font-weight: 900; font-size: 46px; letter-spacing: -0.03em; color: var(--ink); }
+      #s6-count small { display: block; font-family: "JetBrains Mono", monospace; font-size: 17px; font-weight: 700; letter-spacing: 0.1em; }
+      .doc { position: absolute; left: 92px; top: -40px; width: 76px; height: 96px; border-radius: 10px; background: var(--surface-2); border: 2px solid var(--line); }
+      .doc::before, .doc::after { content: ""; position: absolute; left: 14px; right: 14px; height: 5px; border-radius: 3px; background: var(--line); }
+      .doc::before { top: 26px; }
+      .doc::after { top: 44px; right: 26px; }
+      #s6-agent { position: absolute; left: 350px; top: 180px; width: 200px; height: 200px; border-radius: 50%; background: var(--surface); border: 3px solid var(--fg); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; font-size: 32px; font-weight: 800; }
+      #s6-agent svg { width: 64px; height: 64px; }
+      #s6-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+      .who-b { position: absolute; left: 640px; width: 280px; padding: 18px 22px; border-radius: 22px; background: var(--surface); border: 2px solid var(--line); }
+      .who-b h4 { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.12em; color: var(--acc); font-weight: 700; margin-bottom: 8px; }
+      .who-b p { font-size: 26px; line-height: 1.25; font-weight: 500; }
+      .frag { position: absolute; top: 0; width: 290px; height: 220px; padding: 20px 22px; border-radius: 22px; background: var(--surface); border: 2px solid var(--line); }
+      .frag h5 { font-family: "JetBrains Mono", monospace; font-size: 19px; letter-spacing: 0.1em; color: var(--muted); font-weight: 700; margin-bottom: 12px; }
+      .frag p { font-size: 28px; line-height: 1.25; font-weight: 500; }
+      .frag em { position: absolute; left: 20px; bottom: 16px; font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 18px; font-weight: 800; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; }
+      .frag.hit em { background: var(--fg); color: var(--ink); }
+      .frag.miss em { background: transparent; color: var(--muted); border: 2px dashed var(--muted); }
+      #s6-scan { position: absolute; left: 0; top: -10px; width: 6px; height: 240px; border-radius: 3px; background: var(--acc); box-shadow: 0 0 30px rgba(255, 107, 53, 0.8); }
+      #s6-answer { position: absolute; left: 0; top: 270px; width: 920px; padding: 26px 30px; border-radius: 26px 26px 26px 8px; background: var(--fg); color: var(--ink); }
+      #s6-answer h6 { font-family: "JetBrains Mono", monospace; font-size: 20px; letter-spacing: 0.12em; font-weight: 800; color: #6a5f55; margin-bottom: 10px; }
+      #s6-answer p { font-size: 38px; font-weight: 700; line-height: 1.2; letter-spacing: -0.01em; }
+      #s6-missing { position: absolute; right: 26px; bottom: -30px; padding: 10px 18px; border-radius: 12px; background: var(--acc); color: var(--ink); font-family: "JetBrains Mono", monospace; font-size: 22px; font-weight: 800; letter-spacing: 0.04em; }
+
+      /* S7 folder */
+      #s7-term { left: 0; top: 0; width: 520px; height: 500px; }
+      #s7-prompt { position: absolute; left: 24px; top: 82px; right: 20px; height: 44px; font-family: "JetBrains Mono", monospace; font-size: 24px; color: var(--fg); white-space: nowrap; overflow: hidden; }
+      #s7-prompt b { color: var(--acc); }
+      #s7-type { display: inline-block; overflow: hidden; vertical-align: top; white-space: nowrap; }
+      .tr { position: absolute; left: 16px; right: 16px; height: 50px; border-radius: 10px; display: flex; align-items: center; gap: 12px; font-family: "JetBrains Mono", monospace; font-size: 25px; color: var(--fg); white-space: nowrap; }
+      .tr .hl { position: absolute; inset: 0; border-radius: 10px; background: var(--acc-soft); border: 2px solid var(--acc); opacity: 0; }
+      .tr svg { position: relative; flex: 0 0 auto; width: 30px; height: 30px; }
+      .tr span { position: relative; }
+      .tr .tag { position: absolute; right: 10px; padding: 2px 10px; border-radius: 6px; background: var(--acc); color: var(--ink); font-size: 17px; font-weight: 800; letter-spacing: 0.04em; }
+      .tr.kid { left: 56px; }
+      .tr.kid::before { content: ""; position: absolute; left: -22px; top: 24px; width: 16px; height: 2px; background: var(--line); }
+      #s7-tree-line { position: absolute; left: 50px; top: 190px; width: 2px; height: 270px; background: var(--line); transform-origin: 50% 0; }
+      #s7-doc { left: 560px; top: 0; width: 360px; height: 500px; }
+      .sec { position: absolute; left: 22px; right: 22px; height: 104px; border-radius: 16px; background: var(--surface-2); border: 2px solid var(--line); padding: 16px 18px; }
+      .sec h6 { font-size: 26px; font-weight: 800; margin-bottom: 14px; }
+      .sec i { display: block; height: 8px; border-radius: 4px; background: var(--line); margin-bottom: 10px; }
+      .sec .ok { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--fg); }
+      .sec .ok svg { width: 24px; height: 24px; }
+      .sec .bad { position: absolute; right: 14px; top: 14px; width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--acc); }
+      .sec .bad svg { width: 24px; height: 24px; }
+      .pulse { position: absolute; left: 0; top: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 22px rgba(255, 107, 53, 0.9); opacity: 0; }
+      #s7-where { position: absolute; left: 580px; top: 150px; width: 320px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+      #s7-where div { height: 56px; padding: 0 20px; border-radius: 28px; border: 2px solid var(--line); background: var(--surface); display: flex; align-items: center; font-family: "JetBrains Mono", monospace; font-size: 24px; font-weight: 700; letter-spacing: 0.08em; color: var(--fg); }
+
+      /* S8 recap */
+      #s8-list { position: absolute; left: 80px; right: 80px; top: 400px; display: flex; flex-direction: column; gap: 12px; }
+      .rc { height: 92px; border-radius: 22px; border: 2px solid var(--line); background: var(--surface); display: flex; align-items: center; gap: 26px; padding: 0 28px; font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+      .rc b { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 800; color: var(--muted); width: 50px; }
+      .rc.top { background: var(--acc); border-color: var(--acc); color: var(--ink); }
+      .rc.top b { color: var(--ink); }
+      #s8-save { position: absolute; left: 80px; right: 80px; top: 860px; }
+      #s8-save h2 { font-weight: 900; font-size: 128px; line-height: 0.92; letter-spacing: -0.045em; }
+      #s8-save .serif { display: block; font-size: 96px; line-height: 1.02; margin-top: 12px; }
+      #s8-mark { position: absolute; right: 0; top: -10px; width: 120px; height: 150px; }
+      #s8-ask { position: absolute; left: 80px; right: 160px; top: 1350px; display: flex; align-items: center; gap: 22px; padding: 26px 30px; border-radius: 26px; border: 2px solid var(--acc); background: var(--acc-soft); font-size: 42px; font-weight: 700; line-height: 1.15; }
+      #s8-ask svg { flex: 0 0 auto; width: 56px; height: 56px; }
+
+      /* wipe */
+      #wipe { pointer-events: none; overflow: hidden; }
+      #wipe-panel { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; background: var(--acc); display: flex; align-items: center; justify-content: center; }
+      #wipe-num { font-weight: 900; font-size: 720px; line-height: 0.8; letter-spacing: -0.06em; color: var(--ink); }
+      #wipe-lab { position: absolute; left: 80px; top: 1380px; font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 800; letter-spacing: 0.16em; color: var(--ink); }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-8mmr" id="root" data-composition-id="main" data-start="0" data-duration="72" data-width="1080" data-height="1920">
+      <!-- background: persistent depth for every scene -->
+      <section data-hf-id="hf-n7au" id="bg" class="clip" data-start="0" data-duration="72" data-track-index="0">
+        <div style="color: rgb(255, 255, 255)" data-hf-id="hf-wvbl" id="dots"></div>
+        <div data-hf-id="hf-27c6" id="glow"></div>
+        <div data-hf-id="hf-8ocn" id="glow-2"></div>
+        <div data-hf-id="hf-h7i3" id="vignette"></div>
+      </section>
+
+      <!-- S1 · hook -->
+      <section data-hf-id="hf-ih0l" id="s1" class="clip" data-start="0" data-duration="4" data-track-index="1">
+        <div data-hf-id="hf-q35l" class="cam" id="s1-cam">
+          <div data-hf-id="hf-yusg" id="s1-bubble">
+            <div data-hf-id="hf-94su" class="who"><b data-hf-id="hf-rvne" class="mono">IA</b>RESPUESTA GENÉRICA</div>
+            <p data-hf-id="hf-ubrh">"Como empresa, es importante definir tus objetivos y conocer a tu cliente…"<span data-hf-id="hf-yxrl" id="s1-strike"></span></p>
+          </div>
+          <h1 data-hf-id="hf-zro6" id="s1-head"><span data-hf-id="hf-0pcz" class="w">Tu</span> <span data-hf-id="hf-a3ye" class="w">IA</span> <span data-hf-id="hf-wvsn" class="w">no</span> <span data-hf-id="hf-mewh" class="w">conoce</span> <span data-hf-id="hf-wrcz" class="w">tu</span> <span data-hf-id="hf-3hlp" class="w acc">negocio.</span></h1>
+          <div data-hf-id="hf-v7z0" id="s1-sub"><span data-hf-id="hf-ovb9" class="w">Por</span> <span data-hf-id="hf-ee09" class="w">eso</span> <span data-hf-id="hf-349f" class="w">te</span> <span data-hf-id="hf-zazs" class="w">responde</span> <span data-hf-id="hf-ex5q" class="w">como</span> <span data-hf-id="hf-b7a3" class="w">a</span> <span data-hf-id="hf-exub" class="w serif acc" id="s1-any">cualquiera.</span></div>
+        </div>
+      </section>
+
+      <!-- S2 · promise -->
+      <section data-hf-id="hf-tm5l" id="s2" class="clip" data-start="4" data-duration="4.5" data-track-index="1">
+        <div data-hf-id="hf-uzmy" class="cam" id="s2-cam">
+          <div data-hf-id="hf-cged" id="s2-four" data-layout-allow-overlap="">4</div>
+          <div data-hf-id="hf-1lvw" id="s2-copy">
+            <div data-hf-id="hf-rzsq" id="s2-l1"><span data-hf-id="hf-ekai" class="w">formas</span> <span data-hf-id="hf-99nn" class="w">de</span> <span data-hf-id="hf-pdek" class="w">darle</span> <span data-hf-id="hf-7zyz" class="w">a</span> <span data-hf-id="hf-tf5v" class="w">tu</span> <span data-hf-id="hf-klfu" class="w">IA</span> <span data-hf-id="hf-p6l7" class="w">un</span></div>
+            <div data-hf-id="hf-qbag" id="s2-l2" class="serif acc"><span data-hf-id="hf-6zff" class="w">segundo</span> <span data-hf-id="hf-pbhy" class="w">cerebro</span></div>
+          </div>
+          <div data-hf-id="hf-d3uj" id="s2-ladder">
+            <div data-hf-id="hf-v8wz" id="s2-rail"><div data-hf-id="hf-taef" id="s2-rail-fill"></div></div>
+            <div data-hf-id="hf-6aax" class="s2-node mono" style="left: 36px">04</div>
+            <div data-hf-id="hf-ehjf" class="s2-node mono" style="left: 318px">03</div>
+            <div data-hf-id="hf-mpyw" class="s2-node mono" style="left: 602px">02</div>
+            <div data-hf-id="hf-x9fv" class="s2-node mono last" style="left: 884px">01</div>
+            <div data-hf-id="hf-kdel" class="s2-end mono" id="s2-easy" style="left: 0">MÁS FÁCIL</div>
+            <div data-hf-id="hf-zivy" class="s2-end mono" id="s2-power" style="right: 0; color: var(--acc)">MÁS PODEROSA</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S3 · definition -->
+      <section data-hf-id="hf-fzsp" id="s3" class="clip" data-start="8.2" data-duration="8.4" data-track-index="1">
+        <div data-hf-id="hf-zov7" class="cam" id="s3-cam">
+          <div data-hf-id="hf-7s1i" class="col">
+            <div data-hf-id="hf-hdnn" class="kicker" id="s3-kick"><i data-hf-id="hf-wt6k"></i>¿QUÉ ES UN SEGUNDO CEREBRO?</div>
+            <h2 data-hf-id="hf-uayd" id="s3-head"><span data-hf-id="hf-nwz5" class="w">El</span> <span data-hf-id="hf-m0nr" class="w">lugar</span> <span data-hf-id="hf-62wq" class="w">donde</span> <span data-hf-id="hf-1k3s" class="w">vive</span> <span data-hf-id="hf-2kzk" class="w">todo</span> <span data-hf-id="hf-duzt" class="w">lo</span> <span data-hf-id="hf-4sct" class="w">que</span> <span data-hf-id="hf-t0uu" class="w">tu</span> <span data-hf-id="hf-djpz" class="w">empresa</span> <span data-hf-id="hf-xbbh" class="w serif acc">sabe.</span></h2>
+          </div>
+          <div data-hf-id="hf-115w" id="s3-graph">
+            <svg data-hf-id="hf-x28t" viewBox="0 0 920 560">
+              <path data-hf-id="hf-sh0m" class="s3-line" d="M175 70 L 460 280" stroke="#2b2e39" stroke-width="4" fill="none" />
+              <path data-hf-id="hf-d4lz" class="s3-line" d="M745 70 L 460 280" stroke="#2b2e39" stroke-width="4" fill="none" />
+              <path data-hf-id="hf-5tq8" class="s3-line" d="M175 490 L 460 280" stroke="#2b2e39" stroke-width="4" fill="none" />
+              <path data-hf-id="hf-6bw7" class="s3-line" d="M745 490 L 460 280" stroke="#2b2e39" stroke-width="4" fill="none" />
+              <path data-hf-id="hf-t82j" class="s3-glow" d="M175 70 L 460 280" stroke="#ff6b35" stroke-width="5" fill="none" />
+              <path data-hf-id="hf-2iwe" class="s3-glow" d="M745 70 L 460 280" stroke="#ff6b35" stroke-width="5" fill="none" />
+              <path data-hf-id="hf-kmuz" class="s3-glow" d="M175 490 L 460 280" stroke="#ff6b35" stroke-width="5" fill="none" />
+              <path data-hf-id="hf-5o4k" class="s3-glow" d="M745 490 L 460 280" stroke="#ff6b35" stroke-width="5" fill="none" />
+            </svg>
+            <div data-hf-id="hf-g82m" id="s3-ring"></div>
+            <div data-hf-id="hf-qbo4" id="s3-core"><small data-hf-id="hf-s0qg">CONTEXTO</small>TU IA</div>
+            <div data-hf-id="hf-64h2" class="s3-pill" style="left: 40px; top: 70px">Procesos</div>
+            <div data-hf-id="hf-09x4" class="s3-pill" style="right: 40px; top: 70px">Clientes</div>
+            <div data-hf-id="hf-vtcn" class="s3-pill" style="left: 40px; top: 490px">Precios</div>
+            <div data-hf-id="hf-h33n" class="s3-pill" style="right: 40px; top: 490px">Decisiones</div>
+          </div>
+          <div data-hf-id="hf-u39w" id="s3-foot"><span data-hf-id="hf-61nx" class="w">Trabaja</span> <span data-hf-id="hf-i8r0" class="w">con</span> <span data-hf-id="hf-smjt" class="w">tu</span> <span data-hf-id="hf-r1s0" class="w">contexto,</span> <span data-hf-id="hf-vvvc" class="w serif acc">no adivinando.</span></div>
+        </div>
+      </section>
+
+      <!-- S4 · option 04: project -->
+      <section data-hf-id="hf-kgmz" id="s4" class="clip" data-start="16.6" data-duration="10.8" data-track-index="2">
+        <div data-hf-id="hf-94n8" class="cam" id="s4-cam"><div data-hf-id="hf-jqk0" class="punch" id="s4-punch">
+          <div data-hf-id="hf-kad3" class="ghost" id="s4-ghost" data-layout-allow-overflow="" data-layout-allow-overlap="">04</div>
+          <div data-hf-id="hf-vmze" class="col">
+            <div data-hf-id="hf-0q3x" class="kicker" id="s4-kick"><i data-hf-id="hf-zeb8"></i>OPCIÓN 04 · LA MÁS FÁCIL</div>
+            <h2 data-hf-id="hf-vh59" class="title" id="s4-title"><span data-hf-id="hf-t4l7" class="w">Un</span> <span data-hf-id="hf-8817" class="w">proyecto</span> <span data-hf-id="hf-krl7" class="w">en</span> <span data-hf-id="hf-h1ws" class="w serif acc">Claude o ChatGPT</span></h2>
+            <div data-hf-id="hf-tick" class="visual">
+              <div data-hf-id="hf-q8sw" class="card" id="s4-win">
+                <div data-hf-id="hf-841h" class="card-head"><i data-hf-id="hf-y7e5"></i><i data-hf-id="hf-ylp6"></i><i data-hf-id="hf-0l8b"></i><span data-hf-id="hf-mcvs">Proyecto · Mi Empresa</span></div>
+                <div data-hf-id="hf-hu8i" id="s4-files">
+                  <div data-hf-id="hf-m8qx" class="file"><b data-hf-id="hf-t8k2" class="o">PDF</b>precios.pdf</div>
+                  <div data-hf-id="hf-os06" class="file"><b data-hf-id="hf-71wm">XLS</b>clientes.xlsx</div>
+                  <div data-hf-id="hf-mbdo" class="file"><b data-hf-id="hf-p505">DOC</b>procesos.docx</div>
+                  <div data-hf-id="hf-88dp" class="file"><b data-hf-id="hf-wgqx">DOC</b>servicios.docx</div>
+                </div>
+                <div data-hf-id="hf-heub" id="s4-chat">
+                  <div data-hf-id="hf-m4u8" class="msg me" id="s4-q">¿Cuánto cuesta el plan Pro?</div>
+                  <div data-hf-id="hf-gcez" class="msg ai" id="s4-a">$1.200 al mes, con onboarding incluido.<small data-hf-id="hf-wxnj">FUENTE · PRECIOS.PDF</small></div>
+                </div>
+                <div data-hf-id="hf-dgl1" id="s4-flash"></div>
+              </div>
+              <div data-hf-id="hf-x93c" id="s4-stamp">FOTO FIJA</div>
+              <div data-hf-id="hf-27ox" id="s4-new" data-layout-allow-overlap=""><div data-hf-id="hf-dugc" class="file"><b data-hf-id="hf-7qom" class="o">PDF</b>precios-nuevos.pdf</div><em data-hf-id="hf-brcq">NUEVO</em></div>
+            </div>
+            <div data-hf-id="hf-zgx7" class="pc">
+              <div data-hf-id="hf-6kns" class="row pro" id="s4-pro">
+                <div data-hf-id="hf-5hk7" class="ico"><svg data-hf-id="hf-ulu9" viewBox="0 0 24 24"><path data-hf-id="hf-m1ja" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                <div data-hf-id="hf-kvio" class="txt"><div data-hf-id="hf-xvmv" class="lab">LO BUENO</div><div data-hf-id="hf-6lx0" class="big">Listo en 5 minutos.</div></div>
+              </div>
+              <div data-hf-id="hf-oot8" class="row con" id="s4-con">
+                <div data-hf-id="hf-xvbb" class="ico"><svg data-hf-id="hf-1tol" viewBox="0 0 24 24"><path data-hf-id="hf-pg7q" d="M7 7l10 10M17 7L7 17" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" /></svg></div>
+                <div data-hf-id="hf-gju0" class="txt"><div data-hf-id="hf-wk5f" class="lab">LO MALO</div><div data-hf-id="hf-yy98" class="big">Es una foto fija.</div><div data-hf-id="hf-jgjp" class="small" id="s4-con-sub">Si algo cambia, vuelves a subirlo.</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- S5 · option 03: obsidian + graphify -->
+      <section data-hf-id="hf-kzp1" id="s5" class="clip" data-start="27.4" data-duration="11" data-track-index="2">
+        <div data-hf-id="hf-kq71" class="cam" id="s5-cam"><div data-hf-id="hf-5dgx" class="punch" id="s5-punch">
+          <div data-hf-id="hf-m1kz" class="ghost" id="s5-ghost" data-layout-allow-overflow="" data-layout-allow-overlap="">03</div>
+          <div data-hf-id="hf-w1af" class="col">
+            <div data-hf-id="hf-0w45" class="kicker" id="s5-kick"><i data-hf-id="hf-0zjc"></i>OPCIÓN 03 · TU MAPA DE IDEAS</div>
+            <h2 data-hf-id="hf-e3ro" class="title" id="s5-title"><span data-hf-id="hf-t2z9" class="w">Obsidian</span> <span data-hf-id="hf-sv49" class="w serif acc">+ Graphify</span></h2>
+            <div data-hf-id="hf-g6hr" class="visual" id="s5-visual">
+              <div data-hf-id="hf-07nu" id="s5-graph" data-layout-allow-overlap=""><svg data-hf-id="hf-anqs" id="s5-svg" viewBox="0 0 920 500" /></div>
+              <div data-hf-id="hf-e2uo" class="card" id="s5-notion" data-layout-allow-overlap="">
+                <div data-hf-id="hf-wzhl" class="card-head"><b data-hf-id="hf-9f75">N</b><span data-hf-id="hf-8lyg">Notion</span></div>
+              </div>
+              <div data-hf-id="hf-knfl" id="s5-busy">Organizando notas… <b data-hf-id="hf-tw6l" id="s5-n">0</b><br data-hf-id="hf-x5px">Usadas hoy: <b data-hf-id="hf-sqbz">0</b></div>
+            </div>
+            <div data-hf-id="hf-z3gr" class="pc">
+              <div data-hf-id="hf-vum5" class="chips" id="s5-chips">
+                <div data-hf-id="hf-3aw2" class="chip"><div data-hf-id="hf-xh0a" class="ico"><svg data-hf-id="hf-30lo" viewBox="0 0 24 24"><path data-hf-id="hf-txrc" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>Gratis</div>
+                <div data-hf-id="hf-j9e9" class="chip"><div data-hf-id="hf-x2p9" class="ico"><svg data-hf-id="hf-2man" viewBox="0 0 24 24"><path data-hf-id="hf-6ty8" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>Tus notas son tuyas</div>
+                <div data-hf-id="hf-g8ms" class="chip"><div data-hf-id="hf-zuug" class="ico"><svg data-hf-id="hf-3t7q" viewBox="0 0 24 24"><path data-hf-id="hf-5n15" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>Notion como mapa</div>
+              </div>
+              <div data-hf-id="hf-e1dl" class="row con" id="s5-con">
+                <div data-hf-id="hf-zgjf" class="ico"><svg data-hf-id="hf-3ewp" viewBox="0 0 24 24"><path data-hf-id="hf-5q9m" d="M7 7l10 10M17 7L7 17" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" /></svg></div>
+                <div data-hf-id="hf-fcwx" class="txt"><div data-hf-id="hf-cx37" class="lab">LO MALO</div><div data-hf-id="hf-cssa" class="big">Más tiempo organizando que usando.</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- S6 · option 02: RAG -->
+      <section data-hf-id="hf-wvcv" id="s6" class="clip" data-start="38.4" data-duration="12.2" data-track-index="2">
+        <div data-hf-id="hf-o7se" class="cam" id="s6-cam"><div data-hf-id="hf-kgzi" class="punch" id="s6-punch">
+          <div data-hf-id="hf-z7tv" class="ghost" id="s6-ghost" data-layout-allow-overflow="" data-layout-allow-overlap="">02</div>
+          <div data-hf-id="hf-wflg" class="col">
+            <div data-hf-id="hf-so7d" class="kicker" id="s6-kick"><i data-hf-id="hf-zsm9"></i>OPCIÓN 02 · PARA TUS AGENTES</div>
+            <h2 data-hf-id="hf-hz9j" class="title" id="s6-title"><span data-hf-id="hf-qtml" class="w">Base</span> <span data-hf-id="hf-242r" class="w">de</span> <span data-hf-id="hf-oiot" class="w">conocimiento</span> <span data-hf-id="hf-vu1e" class="w serif acc">con RAG</span></h2>
+            <div data-hf-id="hf-sbfg" class="visual">
+              <div data-hf-id="hf-xg37" id="s6-flow">
+                <svg data-hf-id="hf-c3sr" id="s6-wires" viewBox="0 0 920 500">
+                  <path data-hf-id="hf-1lc1" id="s6-w0" d="M250 300 L 350 280" stroke="#ff6b35" stroke-width="4" fill="none" stroke-dasharray="10 10" />
+                  <path data-hf-id="hf-zgj9" id="s6-w1" d="M540 245 C 590 200, 600 135, 640 125" stroke="#f3efe7" stroke-width="4" fill="none" />
+                  <path data-hf-id="hf-v5kj" id="s6-w2" d="M540 315 C 590 360, 600 395, 640 400" stroke="#f3efe7" stroke-width="4" fill="none" />
+                </svg>
+                <div data-hf-id="hf-4gvg" class="doc" id="s6-d0"></div>
+                <div data-hf-id="hf-58j9" class="doc" id="s6-d1"></div>
+                <div data-hf-id="hf-96na" class="doc" id="s6-d2"></div>
+                <div data-hf-id="hf-d4rb" class="doc" id="s6-d3"></div>
+                <div data-hf-id="hf-3hmd" id="s6-db">
+                  <svg data-hf-id="hf-9oxg" viewBox="0 0 240 300">
+                    <path data-hf-id="hf-l1j6" d="M0 40 L0 260 A120 40 0 0 0 240 260 L240 40" fill="#ff6b35" />
+                    <path data-hf-id="hf-yiz8" d="M0 113 A120 40 0 0 0 240 113 M0 186 A120 40 0 0 0 240 186" stroke="#0c0d11" stroke-width="5" fill="none" opacity="0.35" />
+                    <ellipse data-hf-id="hf-try1" cx="120" cy="40" rx="120" ry="40" fill="#ffa47f" />
+                  </svg>
+                </div>
+                <div data-hf-id="hf-xpw0" id="s6-count"><small data-hf-id="hf-s6vr">DOCUMENTOS</small><span data-hf-id="hf-e0s0" id="s6-n">0</span></div>
+                <div data-hf-id="hf-d47b" id="s6-db-label">ej. SUPABASE</div>
+                <div data-hf-id="hf-kb1u" id="s6-agent">
+                  <svg data-hf-id="hf-l6o9" viewBox="0 0 64 64"><rect data-hf-id="hf-xwx4" x="10" y="18" width="44" height="34" rx="12" fill="none" stroke="#f3efe7" stroke-width="5" /><circle data-hf-id="hf-elgw" cx="24" cy="35" r="4.5" fill="#ff6b35" /><circle data-hf-id="hf-9t9e" cx="40" cy="35" r="4.5" fill="#ff6b35" /><path data-hf-id="hf-aojo" d="M32 18 V8" stroke="#f3efe7" stroke-width="5" stroke-linecap="round" /><circle data-hf-id="hf-aubh" cx="32" cy="7" r="4" fill="#f3efe7" /></svg>
+                  Agente
+                </div>
+                <div data-hf-id="hf-i50l" class="who-b" id="s6-team" style="top: 40px"><h4 data-hf-id="hf-nhvr">TU EQUIPO</h4><p data-hf-id="hf-xofs">"¿Cuál es el proceso de onboarding?"</p></div>
+                <div data-hf-id="hf-rnj0" class="who-b" id="s6-client" style="top: 320px"><h4 data-hf-id="hf-ma3i">TUS CLIENTES</h4><p data-hf-id="hf-ulis">"¿Tienen soporte 24/7?"</p></div>
+              </div>
+              <div data-hf-id="hf-5y43" id="s6-frag">
+                <div data-hf-id="hf-e6s2" class="frag hit" id="s6-f0" style="left: 0"><h5 data-hf-id="hf-23iu">FRAGMENTO 12</h5><p data-hf-id="hf-fnrz">…el plan Pro incluye soporte…</p><em data-hf-id="hf-qqry">LEÍDO</em></div>
+                <div data-hf-id="hf-nad2" class="frag hit" id="s6-f1" style="left: 315px"><h5 data-hf-id="hf-9gz8">FRAGMENTO 87</h5><p data-hf-id="hf-t00p">…atención 24/7 por chat…</p><em data-hf-id="hf-3eoi">LEÍDO</em></div>
+                <div data-hf-id="hf-nha2" class="frag miss" id="s6-f2" style="left: 630px"><h5 data-hf-id="hf-hf76">FRAGMENTO 340</h5><p data-hf-id="hf-17si">…excepto fines de semana.</p><em data-hf-id="hf-visj">NO LEÍDO</em></div>
+                <div data-hf-id="hf-2044" id="s6-scan"></div>
+                <div data-hf-id="hf-to0h" id="s6-answer"><h6 data-hf-id="hf-cah3">AGENTE → CLIENTE</h6><p data-hf-id="hf-7gqz">"Sí, el plan Pro tiene soporte 24/7."</p><div data-hf-id="hf-u68c" id="s6-missing">FALTÓ: EXCEPTO FINES DE SEMANA</div></div>
+              </div>
+            </div>
+            <div data-hf-id="hf-yp5q" class="pc">
+              <div data-hf-id="hf-m9qu" class="row pro" id="s6-pro">
+                <div data-hf-id="hf-z28e" class="ico"><svg data-hf-id="hf-4lts" viewBox="0 0 24 24"><path data-hf-id="hf-h4ju" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                <div data-hf-id="hf-fr7y" class="txt"><div data-hf-id="hf-tn2f" class="lab">LO BUENO</div><div data-hf-id="hf-chnw" class="big">Escala a miles de documentos.</div></div>
+              </div>
+              <div data-hf-id="hf-0tda" class="row con" id="s6-con">
+                <div data-hf-id="hf-ynxd" class="ico"><svg data-hf-id="hf-47ir" viewBox="0 0 24 24"><path data-hf-id="hf-64kn" d="M7 7l10 10M17 7L7 17" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" /></svg></div>
+                <div data-hf-id="hf-ekav" class="txt"><div data-hf-id="hf-cis6" class="lab">LO MALO</div><div data-hf-id="hf-td7p" class="big">Lee por fragmentos.</div><div data-hf-id="hf-o2lc" class="small" id="s6-con-sub">Si la respuesta está repartida, responde a medias.</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- S7 · option 01: folder + claude code -->
+      <section data-hf-id="hf-827b" id="s7" class="clip" data-start="50.6" data-duration="15.2" data-track-index="2">
+        <div data-hf-id="hf-crhj" class="cam" id="s7-cam"><div data-hf-id="hf-bydb" class="punch" id="s7-punch">
+          <div data-hf-id="hf-vo4j" class="ghost" id="s7-ghost" data-layout-allow-overflow="" data-layout-allow-overlap="" style="-webkit-text-stroke-color: rgba(255, 107, 53, 0.3)">01</div>
+          <div data-hf-id="hf-wtwh" class="col">
+            <div data-hf-id="hf-ey1v" class="kicker" id="s7-kick"><i data-hf-id="hf-06xa"></i>OPCIÓN 01 · LA MÁS PODEROSA</div>
+            <h2 data-hf-id="hf-e67a" class="title" id="s7-title"><span data-hf-id="hf-kyy6" class="w">Una</span> <span data-hf-id="hf-8hzq" class="w">carpeta</span> <span data-hf-id="hf-0cuw" class="w serif acc">conectada a tu IA</span></h2>
+            <div data-hf-id="hf-lmqp" class="visual" id="s7-visual">
+              <div data-hf-id="hf-o0ol" class="card" id="s7-term">
+                <div data-hf-id="hf-y6eo" class="card-head"><i data-hf-id="hf-26gf"></i><i data-hf-id="hf-2krg"></i><i data-hf-id="hf-oz7w"></i><span data-hf-id="hf-hlsw">claude code</span></div>
+                <div data-hf-id="hf-xal2" id="s7-prompt"><b data-hf-id="hf-qcht">&gt;</b> <span data-hf-id="hf-h979" id="s7-type">Arma una propuesta para Acme</span></div>
+                <div data-hf-id="hf-wevv" id="s7-tree-line"></div>
+              </div>
+              <div data-hf-id="hf-v9ov" class="card" id="s7-doc">
+                <div data-hf-id="hf-xs3n" class="card-head"><span data-hf-id="hf-bkv7" style="margin-left: 0; color: var(--fg)">Propuesta_Acme.pdf</span></div>
+              </div>
+              <div data-hf-id="hf-60kd" id="s7-where"><div data-hf-id="hf-w5ro" id="s7-w0">TU COMPUTADOR</div><div data-hf-id="hf-h5wn" id="s7-w1">GOOGLE DRIVE</div></div>
+            </div>
+            <div data-hf-id="hf-yaup" class="pc">
+              <div data-hf-id="hf-s647" class="row pro" id="s7-pro">
+                <div data-hf-id="hf-1g2k" class="ico"><svg data-hf-id="hf-z1je" viewBox="0 0 24 24"><path data-hf-id="hf-hiuv" d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" stroke-linejoin="round" /></svg></div>
+                <div data-hf-id="hf-eylw" class="txt"><div data-hf-id="hf-t8re" class="lab">LO BUENO</div><div data-hf-id="hf-rffq" class="big">Control total, con cualquier modelo.</div></div>
+              </div>
+              <div data-hf-id="hf-673f" class="row con" id="s7-con">
+                <div data-hf-id="hf-11rj" class="ico"><svg data-hf-id="hf-yn8d" viewBox="0 0 24 24"><path data-hf-id="hf-6ivo" d="M7 7l10 10M17 7L7 17" stroke="#0c0d11" stroke-width="3.2" fill="none" stroke-linecap="round" /></svg></div>
+                <div data-hf-id="hf-drot" class="txt"><div data-hf-id="hf-c4h5" class="lab">LO MALO</div><div data-hf-id="hf-cb12" class="big">Archivos viejos, respuestas viejas.</div><div data-hf-id="hf-e7sb" class="small" id="s7-con-sub">Tu IA es tan buena como tus archivos.</div></div>
+              </div>
+            </div>
+          </div>
+        </div></div>
+      </section>
+
+      <!-- S8 · recap + CTA -->
+      <section data-hf-id="hf-e2un" id="s8" class="clip" data-start="65.5" data-duration="6.5" data-track-index="1">
+        <div data-hf-id="hf-ln7s" class="cam" id="s8-cam">
+          <div data-hf-id="hf-1wj4" class="col" style="top: 300px"><div data-hf-id="hf-y90j" class="kicker" id="s8-kick"><i data-hf-id="hf-okwv"></i>RESUMEN · DE FÁCIL A PODEROSA</div></div>
+          <div data-hf-id="hf-5i5t" id="s8-list">
+            <div data-hf-id="hf-kv8b" class="rc"><b data-hf-id="hf-3e75">04</b>Proyecto en Claude o ChatGPT</div>
+            <div data-hf-id="hf-4995" class="rc"><b data-hf-id="hf-2zw4">03</b>Obsidian + Graphify</div>
+            <div data-hf-id="hf-eg0y" class="rc"><b data-hf-id="hf-2ll3">02</b>Base de conocimiento con RAG</div>
+            <div data-hf-id="hf-kdyk" class="rc top"><b data-hf-id="hf-27a2">01</b>Carpeta + Claude Code</div>
+          </div>
+          <div data-hf-id="hf-py7m" id="s8-save">
+            <svg data-hf-id="hf-ajg3" id="s8-mark" viewBox="0 0 120 150"><path data-hf-id="hf-3496" id="s8-mark-path" d="M14 10 H106 V140 L60 108 L14 140 Z" fill="none" stroke="#ff6b35" stroke-width="10" stroke-linejoin="round" /></svg>
+            <h2 data-hf-id="hf-2l5r"><span data-hf-id="hf-95tw" class="w">Guarda</span> <span data-hf-id="hf-9uiv" class="w">este</span> <span data-hf-id="hf-zn7v" class="w">video</span></h2>
+            <span data-hf-id="hf-kddj" class="serif acc" id="s8-tail">para cuando armes el tuyo.</span>
+          </div>
+          <div data-hf-id="hf-bu10" id="s8-ask">
+            <svg data-hf-id="hf-tdp7" viewBox="0 0 56 56"><path data-hf-id="hf-hb5o" d="M8 12 H48 V38 H26 L14 48 V38 H8 Z" fill="none" stroke="#ff6b35" stroke-width="5" stroke-linejoin="round" /></svg>
+            <span data-hf-id="hf-g49w">¿Cuál vas a usar? Te leo en comentarios.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- HUD: brand + 04→01 progress rail -->
+      <section data-hf-id="hf-lve6" id="hud" class="clip" data-start="4" data-duration="68" data-track-index="5">
+        <div data-hf-id="hf-6vus" id="hud-bar">
+          <div data-hf-id="hf-p0c3" id="hud-brand" class="mono"><i data-hf-id="hf-o6lu"></i>SEGUNDO CEREBRO</div>
+          <div data-hf-id="hf-9akp" id="hud-segs" class="mono">
+            <div data-hf-id="hf-ekaj" class="seg" id="seg-4">04</div>
+            <div data-hf-id="hf-8uwp" class="seg" id="seg-3">03</div>
+            <div data-hf-id="hf-j8cr" class="seg" id="seg-2">02</div>
+            <div data-hf-id="hf-gqwt" class="seg" id="seg-1">01</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- numeral wipe between options -->
+      <section data-hf-id="hf-6qdc" id="wipe" class="clip" data-start="0" data-duration="72" data-track-index="6">
+        <div data-hf-id="hf-vbq6" id="wipe-panel" data-layout-allow-overflow="" data-layout-allow-occlusion=""><div data-hf-id="hf-x890" id="wipe-num" data-layout-allow-overflow="" data-layout-allow-overlap="">04</div><div data-hf-id="hf-blpo" id="wipe-lab">OPCIÓN</div></div>
+      </section>
+
+      <!-- film grain on top of everything -->
+      <section data-hf-id="hf-9pil" id="fx" class="clip" data-start="0" data-duration="72" data-track-index="7" style="pointer-events: none">
+        <div data-hf-id="hf-f6d6" id="grain"></div>
+      </section>
+    </div>
+
+    <script>
+      (async () => {
+        await Promise.all([
+          document.fonts.load('900 100px "Archivo"'),
+          document.fonts.load('300 50px "Archivo"'),
+          document.fonts.load('italic 400 100px "Instrument Serif"'),
+          document.fonts.load('600 24px "JetBrains Mono"'),
+        ]);
+
+        const $ = (s) => document.querySelector(s);
+        const $$ = (s) => Array.from(document.querySelectorAll(s));
+        const ICON_CHECK = '<svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#0c0d11" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+        const ICON_X = '<svg viewBox="0 0 24 24"><path d="M7 7l10 10M17 7L7 17" stroke="#0c0d11" stroke-width="3.4" fill="none" stroke-linecap="round"/></svg>';
+        const FOLDER = '<svg viewBox="0 0 30 30"><path d="M3 8 H12 L15 11 H27 V25 H3 Z" fill="none" stroke="#a3a6b1" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+        const FILE = '<svg viewBox="0 0 30 30"><path d="M7 3 H18 L24 9 V27 H7 Z" fill="none" stroke="#a3a6b1" stroke-width="2.6" stroke-linejoin="round"/></svg>';
+
+        // ── S5: deterministic vault graph ──
+        const NODES = [
+          [600, 250, "Clientes", ""], [800, 120, "Ventas", ""], [430, 100, "Ideas", ""], [790, 400, "Equipo", ""],
+          [450, 410, "Proyectos", ""], [660, 60, "", "sm"], [880, 260, "", "sm"], [540, 170, "", "sm"],
+          [700, 330, "", "sm"], [370, 260, "", "sm"], [620, 460, "", "sm"], [880, 40, "", "sm"],
+        ];
+        const EDGES = [[0, 1], [0, 2], [0, 3], [0, 4], [1, 5], [1, 6], [2, 7], [0, 7], [3, 8], [0, 8], [4, 9], [2, 9], [4, 10], [3, 10], [1, 11], [5, 2]];
+        const NEW = [[180, 60, "Onboarding"], [140, 200, "CRM"], [190, 340, "Reuniones"], [300, 460, "Precios 2026"]];
+        const NEW_EDGES = [[0, 2], [1, 9], [2, 4], [3, 4], [1, 0], [0, 7]];
+        const svg5 = $("#s5-svg"), graph5 = $("#s5-graph");
+        const ns = "http://www.w3.org/2000/svg";
+        const line = (a, b, cls, color) => { const l = document.createElementNS(ns, "line"); l.setAttribute("x1", a[0]); l.setAttribute("y1", a[1]); l.setAttribute("x2", b[0]); l.setAttribute("y2", b[1]); l.setAttribute("stroke", color); l.setAttribute("stroke-width", "3"); l.setAttribute("class", cls); svg5.appendChild(l); return l; };
+        EDGES.forEach(([a, b]) => line(NODES[a], NODES[b], "e5", "#3a3e4b"));
+        NEW_EDGES.forEach(([a, b]) => line(NEW[a], NODES[b], "e5n", "#ff6b35"));
+        const node = ([x, y, label, cls], extra) => { const d = document.createElement("div"); d.className = `gn ${cls} ${extra}`; d.style.left = x + "px"; d.style.top = y + "px"; d.innerHTML = `<i></i>${label ? `<span>${label}</span>` : ""}`; graph5.appendChild(d); return d; };
+        NODES.forEach((n) => node(n, "n5"));
+        NEW.forEach(([x, y, label]) => node([x, y, label, "nw"], "n5n"));
+        const notion = $("#s5-notion");
+        NEW.forEach(([, , label], i) => { const r = document.createElement("div"); r.className = "nrow"; r.style.top = 90 + i * 76 + "px"; r.innerHTML = `<i></i>${label}`; notion.appendChild(r); });
+
+        // ── S7: file tree + proposal sections ──
+        const TREE = [["mi-empresa/", FOLDER, false], ["procesos/", FOLDER, true], ["clientes/", FOLDER, true], ["casos-de-exito/", FOLDER, true], ["precios.md", FILE, true], ["metodologia.md", FILE, true]];
+        const term = $("#s7-term");
+        TREE.forEach(([name, ico, kid], i) => { const r = document.createElement("div"); r.className = `tr ${kid ? "kid" : ""}`; r.id = `s7-r${i}`; r.style.top = 140 + i * 56 + "px"; r.innerHTML = `<div class="hl"></div>${ico}<span>${name}</span>`; term.appendChild(r); });
+        $("#s7-r4").insertAdjacentHTML("beforeend", '<em class="tag" id="s7-old" style="font-style:normal">v1 · 2023</em>');
+        const doc = $("#s7-doc");
+        ["Casos de éxito", "Precios", "Metodología"].forEach((h, i) => { const s = document.createElement("div"); s.className = "sec"; s.id = `s7-s${i}`; s.style.top = 90 + i * 132 + "px"; s.innerHTML = `<h6>${h}</h6><i style="width:88%"></i><i style="width:62%"></i><div class="ok" id="s7-ok${i}">${ICON_CHECK}</div>${i === 1 ? `<div class="bad" id="s7-bad">${ICON_X}</div>` : ""}`; doc.appendChild(s); });
+        const visual7 = $("#s7-visual");
+        [0, 1, 2].forEach((i) => { const p = document.createElement("div"); p.className = "pulse"; p.id = `s7-p${i}`; visual7.appendChild(p); });
+
+        const tl = gsap.timeline({ paused: true });
+        const words = (sel, t, from, stagger = 0.06, dur = 0.5, ease = "power3.out") => tl.fromTo(sel, from, { opacity: 1, x: 0, y: 0, scale: 1, rotation: 0, filter: "blur(0px)", duration: dur, ease, stagger }, t);
+        const row = (sel, t) => {
+          tl.fromTo(`${sel} .ico`, { scale: 0, rotation: -90 }, { scale: 1, rotation: 0, duration: 0.45, ease: "back.out(2.2)" }, t);
+          tl.fromTo(`${sel} .txt > *`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.45, ease: "expo.out", stagger: 0.12 }, t + 0.08);
+        };
+        const ambient = (cam, start, dur, from = 1, to = 1.045) => tl.fromTo(cam, { scale: from }, { scale: to, duration: dur, ease: "none" }, start);
+        const segOn = (id, t) => tl.to(id, { backgroundColor: "#ff6b35", borderColor: "#ff6b35", color: "#0c0d11", duration: 0.3, ease: "power2.out" }, t);
+        const segDone = (id, t) => tl.to(id, { backgroundColor: "rgba(243,239,231,0.12)", borderColor: "#3a3e4b", color: "#f3efe7", duration: 0.3, ease: "power2.inOut" }, t);
+
+        // ── background ambience ──
+        tl.fromTo("#glow", { x: 0, y: 0, scale: 1 }, { x: 260, y: 520, scale: 1.25, duration: 36, ease: "sine.inOut" }, 0);
+        tl.to("#glow", { x: -40, y: 1050, scale: 0.95, duration: 36, ease: "sine.inOut" }, 36);
+        tl.fromTo("#glow-2", { x: 0, y: 0 }, { x: -380, y: -500, duration: 72, ease: "sine.inOut" }, 0);
+        tl.fromTo("#dots", { x: 0, y: 0 }, { x: -54, y: -108, duration: 72, ease: "none" }, 0);
+        tl.fromTo("#grain", { x: 0, y: 0 }, { x: -180, y: -140, duration: 72, ease: "steps(864)" }, 0);
+
+        // ── S1 · hook (0 – 4) ──
+        tl.fromTo("#s1-bubble", { opacity: 0, y: 40, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "power3.out" }, 0.1);
+        words("#s1-head .w", 0.25, { opacity: 0, scale: 1.5, y: 20, filter: "blur(10px)" }, 0.13, 0.32, "expo.out");
+        tl.fromTo("#s1-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "power4.inOut" }, 1.1);
+        tl.to("#s1-bubble", { opacity: 0.38, duration: 0.4, ease: "power1.out" }, 1.35);
+        words("#s1-sub .w:not(.serif)", 2.0, { opacity: 0, y: 30 }, 0.07, 0.4, "power2.out");
+        tl.fromTo("#s1-any", { opacity: 0, x: 60, rotation: -4 }, { opacity: 1, x: 0, rotation: 0, duration: 0.55, ease: "back.out(1.8)" }, 2.75);
+        ambient("#s1-cam", 0, 3.7, 1, 1.03);
+        tl.to("#s1-cam", { scale: 1.16, duration: 0.3, ease: "power3.in" }, 3.7);
+
+        // ── S2 · promise (4 – 8.5) ──
+        tl.fromTo("#s2-four", { opacity: 0, scale: 0.5, rotation: -8, transformOrigin: "30% 60%" }, { opacity: 1, scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.6)" }, 4.0);
+        words("#s2-l1 .w", 4.35, { opacity: 0, y: 26 }, 0.05, 0.4, "power2.out");
+        words("#s2-l2 .w", 4.85, { opacity: 0, y: 70, rotation: 3 }, 0.14, 0.6, "expo.out");
+        tl.fromTo("#s2-ladder", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 5.9);
+        tl.fromTo("#s2-rail-fill", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power2.inOut" }, 6.1);
+        tl.fromTo(".s2-node", { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2.4)", stagger: 0.36 }, 6.05);
+        tl.fromTo("#s2-easy", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 6.1);
+        tl.fromTo("#s2-power", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.3, ease: "power2.out" }, 7.2);
+        tl.fromTo("#s2-four", { x: 0 }, { x: -30, duration: 3.6, ease: "none", immediateRender: false }, 4.6);
+        // zoom-through into "segundo cerebro"
+        tl.fromTo("#s2-cam", { scale: 1, opacity: 1, filter: "blur(0px)", transformOrigin: "35% 59%" }, { scale: 3.4, opacity: 0, filter: "blur(14px)", duration: 0.55, ease: "power3.in" }, 7.95);
+
+        // ── S3 · definition (8.2 – 16.6) ──
+        tl.fromTo("#s3-cam", { scale: 1.35, opacity: 0, filter: "blur(16px)" }, { scale: 1, opacity: 1, filter: "blur(0px)", duration: 0.65, ease: "expo.out" }, 8.3);
+        tl.fromTo("#s3-kick", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 8.6);
+        words("#s3-head .w", 8.8, { opacity: 0, y: 50 }, 0.09, 0.45, "power3.out");
+        tl.fromTo("#s3-core", { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.6, ease: "back.out(1.7)" }, 10.6);
+        tl.fromTo(".s3-line", { strokeDasharray: 360, strokeDashoffset: 360 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: 0.38 }, 11.3);
+        tl.fromTo(".s3-pill", { opacity: 0, scale: 0.6, y: 20 }, { opacity: 1, scale: 1, y: 0, duration: 0.42, ease: "back.out(2)", stagger: 0.38 }, 11.4);
+        tl.fromTo(".s3-glow", { strokeDasharray: "60 400", strokeDashoffset: 60 }, { strokeDashoffset: -360, duration: 1.1, ease: "power1.in", stagger: 0.12 }, 13.3);
+        tl.fromTo("#s3-ring", { scale: 0.8, opacity: 0.9 }, { scale: 1.6, opacity: 0, duration: 1.1, ease: "power2.out" }, 14.2);
+        tl.to("#s3-core", { scale: 1.12, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1 }, 14.2);
+        words("#s3-foot .w:not(.serif)", 14.4, { opacity: 0, y: 24 }, 0.08, 0.4, "power2.out");
+        tl.fromTo("#s3-foot .serif", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.5, ease: "expo.out" }, 15.1);
+        ambient("#s3-cam", 8.95, 7.3, 1, 1.035);
+
+        // ── wipes: orange panel carries the numeral into each option ──
+        const wipe = (t, num, label) => {
+          tl.set("#wipe-num", { textContent: num }, t - 0.42);
+          tl.set("#wipe-lab", { textContent: label }, t - 0.42);
+          tl.fromTo("#wipe-panel", { yPercent: 100 }, { yPercent: 0, duration: 0.4, ease: "power3.in", immediateRender: false }, t - 0.42);
+          tl.fromTo("#wipe-num", { scale: 0.7, y: 120 }, { scale: 1, y: 0, duration: 0.5, ease: "back.out(1.6)", immediateRender: false }, t - 0.3);
+          tl.to("#wipe-panel", { yPercent: -100, duration: 0.5, ease: "power3.inOut" }, t + 0.32);
+        };
+        tl.set("#wipe-panel", { yPercent: 100 }, 0);
+        wipe(16.6, "04", "OPCIÓN 04 · LA MÁS FÁCIL");
+        wipe(27.4, "03", "OPCIÓN 03");
+        wipe(38.4, "02", "OPCIÓN 02");
+        wipe(50.6, "01", "OPCIÓN 01 · LA MÁS PODEROSA");
+
+        // option scene opener shared by S4–S7
+        const opener = (p, t) => {
+          tl.fromTo(`${p}-ghost`, { opacity: 0, x: 160 }, { opacity: 1, x: 0, duration: 1.0, ease: "expo.out" }, t + 0.45);
+          tl.fromTo(`${p}-kick`, { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out" }, t + 0.55);
+          words(`${p}-title .w`, t + 0.65, { opacity: 0, y: 60, filter: "blur(6px)" }, 0.08, 0.5, "expo.out");
+        };
+
+        // HUD
+        tl.fromTo("#hud-bar", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 6.0);
+        tl.fromTo(".seg", { scale: 0.6, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2)", stagger: 0.36 }, 6.05);
+
+        // ── S4 · project (16.6 – 27.4) ──
+        segOn("#seg-4", 16.8);
+        opener("#s4", 16.6);
+        ambient("#s4-cam", 16.6, 10.8);
+        tl.fromTo("#s4-win", { opacity: 0, y: 60, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "power3.out" }, 17.9);
+        tl.fromTo("#s4-files .file", { opacity: 0, y: -160, rotation: () => -6 }, { opacity: 1, y: 0, rotation: 0, duration: 0.5, ease: "bounce.out", stagger: 0.22 }, 18.9);
+        tl.fromTo("#s4-q", { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 20.2);
+        tl.fromTo("#s4-a", { opacity: 0, y: 30, scale: 0.9, transformOrigin: "0% 100%" }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 20.9);
+        row("#s4-pro", 22.0);
+        row("#s4-con", 23.9);
+        tl.fromTo("#s4-punch", { scale: 1 }, { scale: 1.05, duration: 0.5, ease: "power3.out" }, 23.9);
+        tl.fromTo("#s4-flash", { opacity: 0 }, { opacity: 0.9, duration: 0.06, ease: "none" }, 24.45);
+        tl.to("#s4-flash", { opacity: 0, duration: 0.5, ease: "power2.out" }, 24.51);
+        tl.fromTo("#s4-win", { filter: "grayscale(0) brightness(1)" }, { filter: "grayscale(1) brightness(0.62)", duration: 0.3, ease: "power1.out", immediateRender: false }, 24.5);
+        tl.fromTo("#s4-stamp", { opacity: 0, scale: 2.6, rotation: -2 }, { opacity: 1, scale: 1, rotation: -9, duration: 0.3, ease: "power4.in" }, 24.7);
+        tl.fromTo("#s4-new", { opacity: 0, y: -80, x: 0, rotation: 0 }, { opacity: 1, y: 110, duration: 0.4, ease: "power2.in" }, 25.4);
+        tl.to("#s4-new", { y: 10, x: 150, rotation: 12, duration: 0.55, ease: "power2.out" }, 25.8);
+        tl.to("#s4-new", { opacity: 0.35, duration: 0.6, ease: "power1.out" }, 26.2);
+        tl.to("#s4-cam", { opacity: 0.6, duration: 0.3, ease: "power1.in" }, 26.9);
+
+        // ── S5 · obsidian + graphify (27.4 – 38.4) ──
+        segDone("#seg-4", 27.5);
+        segOn("#seg-3", 27.6);
+        opener("#s5", 27.4);
+        ambient("#s5-cam", 27.4, 11, 1.0, 1.04);
+        tl.set(".n5n, .e5n", { opacity: 0 }, 27.4);
+        tl.set("#s5-notion", { opacity: 0 }, 27.4);
+        tl.set("#s5-busy", { opacity: 0 }, 27.4);
+        tl.fromTo("#s5-graph", { x: -160 }, { x: -160, duration: 0.01 }, 27.4);
+        tl.fromTo(".n5", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.4, ease: "back.out(2.5)", stagger: { each: 0.09, from: "start" } }, 29.0);
+        tl.fromTo(".e5", { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "power1.out", stagger: 0.07 }, 29.2);
+        tl.fromTo("#s5-chips .chip", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(1.8)", stagger: 0.5 }, 31.0);
+        // graphify: Notion rows fly into the graph
+        tl.to("#s5-graph", { x: 0, duration: 0.7, ease: "power3.inOut" }, 32.6);
+        tl.fromTo("#s5-notion", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.5, ease: "power3.out" }, 32.8);
+        $$(".nrow").forEach((r, i) => {
+          const [x, y] = NEW[i];
+          const rowTop = 40 + 90 + i * 76 + 28;
+          tl.to(r, { x: x - 24, y: y - rowTop, scale: 0.55, opacity: 0, duration: 0.55, ease: "power2.in" }, 33.7 + i * 0.16);
+        });
+        tl.to("#s5-notion", { opacity: 0, scale: 0.92, duration: 0.4, ease: "power2.in" }, 34.4);
+        tl.fromTo(".n5n", { opacity: 0, scale: 0 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2.6)", stagger: 0.16 }, 34.1);
+        tl.fromTo(".e5n", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out", stagger: 0.08 }, 34.4);
+        // the con: the graph turns into a loading spinner
+        row("#s5-con", 35.6);
+        tl.fromTo("#s5-punch", { scale: 1 }, { scale: 1.05, duration: 0.5, ease: "power3.out" }, 35.6);
+        tl.fromTo("#s5-graph", { scale: 1 }, { scale: 0.55, duration: 0.45, ease: "power3.out", immediateRender: false }, 35.6);
+        tl.fromTo("#s5-graph", { rotation: 0, filter: "blur(0px)" }, { rotation: 540, filter: "blur(2px)", duration: 2.7, ease: "power2.in", immediateRender: false }, 35.9);
+        tl.fromTo("#s5-busy", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 36.2);
+        const counter5 = { n: 0 };
+        tl.to(counter5, { n: 248, duration: 2.0, ease: "power1.in", onUpdate: () => { $("#s5-n").textContent = Math.round(counter5.n); } }, 36.3);
+        tl.to("#s5-cam", { opacity: 0.6, duration: 0.3, ease: "power1.in" }, 37.9);
+
+        // ── S6 · RAG (38.4 – 50.6) ──
+        segDone("#seg-3", 38.5);
+        segOn("#seg-2", 38.6);
+        opener("#s6", 38.4);
+        ambient("#s6-cam", 38.4, 12.2, 1.0, 1.04);
+        tl.set("#s6-frag", { opacity: 0 }, 38.4);
+        tl.fromTo("#s6-db", { opacity: 0, y: 60 }, { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" }, 39.9);
+        tl.fromTo("#s6-count, #s6-db-label", { opacity: 0 }, { opacity: 1, duration: 0.4, ease: "power1.out" }, 40.3);
+        ["#s6-d0", "#s6-d1", "#s6-d2", "#s6-d3"].forEach((d, i) => {
+          tl.fromTo(d, { opacity: 0, y: -60, rotation: (i % 2 ? 8 : -8) }, { opacity: 1, y: 60, rotation: 0, duration: 0.35, ease: "power2.out" }, 40.3 + i * 0.75);
+          tl.to(d, { y: 190, scale: 0.6, opacity: 0, duration: 0.3, ease: "power2.in" }, 40.65 + i * 0.75);
+        });
+        tl.fromTo("#s6-agent", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 41.4);
+        tl.fromTo("#s6-w0", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 41.9);
+        tl.fromTo("#s6-w0", { strokeDashoffset: 0 }, { strokeDashoffset: -120, duration: 4, ease: "none", immediateRender: false }, 41.9);
+        tl.fromTo("#s6-w1, #s6-w2", { strokeDasharray: 200, strokeDashoffset: 200 }, { strokeDashoffset: 0, duration: 0.5, ease: "power2.out", stagger: 0.6 }, 42.6);
+        tl.fromTo("#s6-team", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 42.9);
+        tl.fromTo("#s6-client", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 43.6);
+        row("#s6-pro", 45.1);
+        const counter6 = { n: 0 };
+        tl.to(counter6, { n: 12480, duration: 1.4, ease: "expo.out", onUpdate: () => { $("#s6-n").textContent = String(Math.round(counter6.n)).replace(/\B(?=(\d{3})+(?!\d))/g, "."); } }, 45.1);
+        tl.fromTo("#s6-db", { scale: 1 }, { scale: 1.08, duration: 0.2, ease: "power2.out", yoyo: true, repeat: 1, transformOrigin: "50% 100%", immediateRender: false }, 45.2);
+        // the con: fragment view
+        row("#s6-con", 46.9);
+        tl.fromTo("#s6-punch", { scale: 1 }, { scale: 1.05, duration: 0.5, ease: "power3.out" }, 46.9);
+        tl.to("#s6-flow", { opacity: 0, scale: 0.94, duration: 0.35, ease: "power2.in" }, 46.95);
+        tl.fromTo("#s6-frag", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 47.2);
+        tl.fromTo(".frag", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", stagger: 0.1 }, 47.2);
+        tl.fromTo("#s6-scan", { x: 0, opacity: 0 }, { x: 600, opacity: 1, duration: 0.9, ease: "power1.inOut" }, 47.7);
+        tl.to("#s6-scan", { opacity: 0, duration: 0.2, ease: "power1.out" }, 48.6);
+        tl.fromTo("#s6-f0, #s6-f1", { borderColor: "#2b2e39" }, { borderColor: "#ff6b35", duration: 0.2, ease: "power1.out", stagger: 0.4 }, 47.8);
+        tl.to("#s6-f2", { opacity: 0.4, duration: 0.3, ease: "power1.out" }, 48.6);
+        tl.fromTo("#s6-answer", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.45, ease: "back.out(1.5)" }, 48.7);
+        tl.fromTo("#s6-missing", { opacity: 0, scale: 1.8, rotation: 4 }, { opacity: 1, scale: 1, rotation: -3, duration: 0.3, ease: "power4.in" }, 49.4);
+        tl.to("#s6-cam", { opacity: 0.6, duration: 0.3, ease: "power1.in" }, 50.1);
+
+        // ── S7 · folder + claude code (50.6 – 65.6) ──
+        segDone("#seg-2", 50.7);
+        segOn("#seg-1", 50.8);
+        opener("#s7", 50.6);
+        ambient("#s7-cam", 50.6, 14.6, 1.0, 1.035);
+        tl.set(".tr .hl", { opacity: 0 }, 50.6);
+        tl.fromTo("#s7-term", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.55, ease: "power3.out" }, 52.0);
+        tl.fromTo("#s7-doc", { opacity: 0, x: 60 }, { opacity: 0.35, x: 0, duration: 0.55, ease: "power3.out" }, 52.2);
+        tl.fromTo("#s7-tree-line", { scaleY: 0 }, { scaleY: 1, duration: 0.6, ease: "power2.out" }, 53.1);
+        tl.fromTo(".tr", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out", stagger: 0.12 }, 53.0);
+        tl.fromTo("#s7-w0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 53.4);
+        tl.fromTo("#s7-w1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.35, ease: "back.out(2)" }, 54.0);
+        tl.fromTo("#s7-type", { width: 0 }, { width: 418, duration: 1.3, ease: "steps(28)" }, 55.0);
+        tl.to("#s7-where", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, 56.2);
+        tl.to("#s7-doc", { opacity: 1, duration: 0.3, ease: "power1.out" }, 56.5);
+        tl.set(".sec", { opacity: 0 }, 50.6);
+        tl.set("#s7-bad", { scale: 0 }, 50.6);
+        const PICK = [[3, 0, 57.0], [4, 1, 57.7], [5, 2, 58.4]];
+        PICK.forEach(([r, s, t], i) => {
+          const ry = 140 + r * 56 + 25, sy = 90 + s * 132 + 52;
+          tl.to(`#s7-r${r} .hl`, { opacity: 1, duration: 0.2, ease: "power1.out" }, t);
+          tl.fromTo(`#s7-p${i}`, { x: 500, y: ry, opacity: 1 }, { x: 580, y: sy, duration: 0.45, ease: "power2.inOut", immediateRender: false }, t + 0.1);
+          tl.to(`#s7-p${i}`, { opacity: 0, duration: 0.15, ease: "power1.out" }, t + 0.55);
+          tl.fromTo(`#s7-s${s}`, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out" }, t + 0.45);
+          tl.fromTo(`#s7-ok${s}`, { scale: 0 }, { scale: 1, duration: 0.35, ease: "back.out(2.6)" }, t + 0.7);
+        });
+        row("#s7-pro", 59.6);
+        tl.to(".tr .hl", { opacity: 0, duration: 0.4, ease: "power1.out" }, 60.2);
+        // the con: an old file poisons the proposal
+        row("#s7-con", 61.8);
+        tl.fromTo("#s7-punch", { scale: 1 }, { scale: 1.05, duration: 0.5, ease: "power3.out" }, 61.8);
+        tl.fromTo("#s7-old", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.4)" }, 62.3);
+        tl.to("#s7-r4 .hl", { opacity: 1, duration: 0.1, ease: "none", yoyo: true, repeat: 4 }, 62.3);
+        tl.to("#s7-ok1", { scale: 0, duration: 0.2, ease: "power2.in" }, 62.9);
+        tl.to("#s7-bad", { scale: 1, duration: 0.35, ease: "back.out(2.6)" }, 63.1);
+        tl.to("#s7-s1", { borderColor: "#ff6b35", backgroundColor: "rgba(255,107,53,0.16)", duration: 0.3, ease: "power1.out" }, 63.1);
+        tl.fromTo("#s7-s1", { x: 0 }, { x: 10, duration: 0.06, ease: "none", yoyo: true, repeat: 5, immediateRender: false }, 63.15);
+        // zoom out to the recap
+        tl.to("#s7-cam", { scale: 0.82, opacity: 0, filter: "blur(10px)", duration: 0.5, ease: "power3.in" }, 65.2);
+
+        // ── S8 · recap + CTA (65.5 – 72) ──
+        $$(".seg").forEach((s) => segDone(`#${s.id}`, 65.6));
+        segOn("#seg-1", 65.9);
+        tl.fromTo("#s8-kick", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 65.6);
+        tl.fromTo(".rc", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.4, ease: "expo.out", stagger: 0.09 }, 65.65);
+        tl.fromTo(".rc.top", { scale: 1 }, { scale: 1.04, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, 66.3);
+        words("#s8-save h2 .w", 66.0, { opacity: 0, y: 70, scale: 1.2 }, 0.1, 0.4, "expo.out");
+        tl.fromTo("#s8-tail", { opacity: 0, x: 50 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 66.6);
+        tl.fromTo("#s8-mark", { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.55, ease: "bounce.out" }, 66.4);
+        tl.to("#s8-mark-path", { fill: "#ff6b35", duration: 0.3, ease: "power2.out" }, 67.3);
+        tl.fromTo("#s8-mark", { scale: 1 }, { scale: 1.15, duration: 0.18, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false }, 67.3);
+        tl.fromTo("#s8-ask", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.5, ease: "back.out(1.6)" }, 68.4);
+        ambient("#s8-cam", 65.5, 6.5, 1.0, 1.03);
+        tl.fromTo("#s8-ask svg", { rotation: 0 }, { rotation: 8, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: 4, transformOrigin: "30% 80%" }, 69.0);
+
+        window.__timelines["main"] = tl;
+        if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+      })();
+    </script>
+  </body>
+</html>

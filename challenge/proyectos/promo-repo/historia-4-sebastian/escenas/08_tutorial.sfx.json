@@ -1,0 +1,82 @@
+{
+ "t0": 50.86666666666667,
+ "dur": 7.333333333333333,
+ "sfx": [
+  {
+   "t": 0.357,
+   "f": "ui:minimal/press",
+   "db": -24
+  },
+  {
+   "t": 0.657,
+   "f": "cc0:typing_bed",
+   "db": -28,
+   "dur": 0.6
+  },
+  {
+   "t": 1.177,
+   "f": "ui:minimal/press",
+   "db": -25
+  },
+  {
+   "t": 1.357,
+   "f": "cc0:typing_bed",
+   "db": -29,
+   "dur": 0.3,
+   "desde": 2.0
+  },
+  {
+   "t": 1.779,
+   "f": "ui:minimal/press",
+   "db": -24
+  },
+  {
+   "t": 2.079,
+   "f": "ui:minimal/success",
+   "db": -25
+  },
+  {
+   "t": 2.692,
+   "f": "ui:minimal/press",
+   "db": -23
+  },
+  {
+   "t": 2.742,
+   "f": "ui:minimal/open",
+   "db": -27
+  },
+  {
+   "t": 3.622,
+   "f": "ui:minimal/press",
+   "db": -25
+  },
+  {
+   "t": 4.229,
+   "f": "cc0:typing_bed",
+   "db": -28,
+   "dur": 0.55,
+   "desde": 4.0
+  },
+  {
+   "t": 4.479,
+   "f": "ui:minimal/select",
+   "db": -27
+  },
+  {
+   "t": 5.479,
+   "f": "ui:minimal/press",
+   "db": -23
+  },
+  {
+   "t": 6.592,
+   "f": "bank:riser_1",
+   "db": -32,
+   "dur": 0.6
+  },
+  {
+   "t": 6.992,
+   "f": "ui:minimal/complete",
+   "db": -26
+  }
+ ]
+}

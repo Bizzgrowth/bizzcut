@@ -1,0 +1,179 @@
+{
+ "fuente": "proyectos/dia-04-prompt-ai-engineering/dia_04_limpio.fcproj",
+ "destino": "Dia_04/dia_04_soporte.fcproj",
+ "apoyos_dir": "Dia_04",
+ "linea": "proyectos/dia-04-prompt-ai-engineering/beats/linea_limpia.json",
+ "camaras": {
+  "900011": 880
+ },
+ "pantallas": {},
+ "apoyos": [
+  {
+   "mp4": "01_pregunta.mp4",
+   "a": 7.27,
+   "b": 17.57,
+   "esq": "BR",
+   "b_fijo": true
+  },
+  {
+   "mp4": "02_rapida.mp4",
+   "a": 17.57,
+   "b": 37.93,
+   "esq": "TR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "03_contexto.mp4",
+   "a": 37.93,
+   "b": 53.5,
+   "esq": "BR",
+   "a_fijo": true
+  },
+  {
+   "mp4": "04_bienvenida.mp4",
+   "a": 64.47,
+   "b": 96.87,
+   "esq": "BR",
+   "b_fijo": true
+  },
+  {
+   "mp4": "05_cocina.mp4",
+   "a": 96.87,
+   "b": 129.003,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "06_cinco_piezas.mp4",
+   "a": 129.003,
+   "b": 180.133,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "07_agencia.mp4",
+   "a": 180.133,
+   "b": 230.533,
+   "tramos": [
+    [
+     180.133,
+     "BR"
+    ],
+    [
+     207.433,
+     "TR"
+    ]
+   ],
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "08_prompt.mp4",
+   "a": 230.533,
+   "b": 267.133,
+   "esq": "TR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "09_piezas_prompt.mp4",
+   "a": 267.133,
+   "b": 284.833,
+   "esq": "TR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "10_preguntas.mp4",
+   "a": 284.833,
+   "b": 295.463,
+   "esq": "TR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "11_propuesta.mp4",
+   "a": 295.463,
+   "b": 320.933,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "12_comparar.mp4",
+   "a": 320.933,
+   "b": 342.163,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "13_ai_engineering.mp4",
+   "a": 342.163,
+   "b": 370.803,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "14_claude_md.mp4",
+   "a": 370.803,
+   "b": 394.963,
+   "tramos": [
+    [
+     370.803,
+     "BR"
+    ],
+    [
+     387.633,
+     "TR"
+    ]
+   ],
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "15_sesion_nueva.mp4",
+   "a": 394.963,
+   "b": 432.533,
+   "tramos": [
+    [
+     394.963,
+     "TR"
+    ],
+    [
+     421.663,
+     "BR"
+    ]
+   ],
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "16_tip.mp4",
+   "a": 432.533,
+   "b": 455.733,
+   "esq": "TR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "17_reto.mp4",
+   "a": 455.733,
+   "b": 473.733,
+   "esq": "BR",
+   "a_fijo": true,
+   "b_fijo": true
+  },
+  {
+   "mp4": "18_dia5.mp4",
+   "a": 473.733,
+   "b": 491.963,
+   "esq": "BR",
+   "a_fijo": true
+  }
+ ]
+}

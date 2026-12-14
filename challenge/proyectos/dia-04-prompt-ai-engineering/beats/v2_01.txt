@@ -1,0 +1,5 @@
+# v2_01_pregunta · montaje 7.27–17.57 (10.30 s). Tiempos relativos al inicio de la escena.
+[  0.34] es ¿Alguna vez le han pedido algo a la inteligencia
+[  3.20] artificial que ustedes utilicen, sea ChatGPT o sea Claude y
+[  6.29] les ha entregado algo completamente diferente a lo que ustedes
+[  9.47] tenían en mente?

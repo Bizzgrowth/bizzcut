@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "aceptar alt 1",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "aceptar alt 2",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "aceptar alt 3",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "aceptar alt 4",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "aceptar alt 5",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "aceptar alt 6",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "aceptar alt 7",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "aceptar alt 8",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "aceptar alt 9",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 10,
+  "segundo": 9.35,
+  "sonido": "aceptar alt 10",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 11,
+  "segundo": 10.35,
+  "sonido": "aceptar alt 11",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 12,
+  "segundo": 11.35,
+  "sonido": "aceptar alt 12",
+  "tipo": "aceptar",
+  "origen": "UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 4"
+ }
+]

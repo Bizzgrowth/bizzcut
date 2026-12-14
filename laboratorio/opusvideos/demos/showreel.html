@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Showreel 15s</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// Prompt: "make a dynamic 15-second motion graphics video that shows what an incredible
+// motion designer you are, like it's your showreel for a résumé. go all out."
+// Todo se dibuja en función del tiempo: renderAt(t) siempre produce el mismo frame.
+// Espacio = pausa · ?t=4.2 en la URL congela ese instante.
+
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080, DUR = 15, TAU = Math.PI * 2;
+const INK = '#0b0b10', PAPER = '#f3f0e8', RED = '#ff3d5a', YEL = '#ffd23f', MINT = '#3df0c2', VIO = '#6c5cff';
+const HEAVY = '"Arial Black", Impact, sans-serif', MONO = 'Consolas, "Courier New", monospace';
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = x => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+
+function rng(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+const bg = c => { ctx.fillStyle = c; ctx.fillRect(0, 0, W, H); };
+const line = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+function text(s, x, y, font, color, align = 'left', spacing = 0) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.letterSpacing = spacing + 'px';
+  ctx.fillText(s, x, y);
+  ctx.letterSpacing = '0px';
+}
+
+// ── 1 · tipografía cinética ────────────────────────────────────────────────
+function sceneType(t) {
+  bg(INK);
+  const g = outExpo(prog(t, 0, 1.2));
+  ctx.strokeStyle = 'rgba(255,255,255,.08)'; ctx.lineWidth = 2;
+  for (let i = 0; i <= 16; i++) line(i * 120, 0, i * 120, H * g);
+  for (let j = 0; j <= 9; j++) line(0, j * 120, W * g, j * 120);
+
+  const word = 'MOTION';
+  ctx.font = `900 300px ${HEAVY}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const widths = [...word].map(ch => ctx.measureText(ch).width);
+  const total = widths.reduce((a, b) => a + b, 0);
+  let x = (W - total) / 2;
+  [...word].forEach((ch, i) => {
+    const p = outBack(prog(t, .25 + i * .09, .85 + i * .09));
+    ctx.save();
+    ctx.translate(x + widths[i] / 2, H / 2 - 40 - (1 - p) * 760);
+    ctx.rotate((1 - p) * .5 * (i % 2 ? 1 : -1));
+    ctx.fillStyle = i === 3 ? RED : PAPER;
+    ctx.fillText(ch, 0, 0);
+    ctx.restore();
+    x += widths[i];
+  });
+
+  ctx.fillStyle = RED;
+  ctx.fillRect((W - total) / 2, H / 2 + 130, total * outExpo(prog(t, 1.2, 2)), 22);
+  ctx.globalAlpha = prog(t, 1.5, 2);
+  text('SHOWREEL — 15 SEGUNDOS', W / 2, H / 2 + 230, `600 44px ${MONO}`, PAPER, 'center', lerp(46, 14, outExpo(prog(t, 1.5, 2.4))));
+  ctx.globalAlpha = 1;
+}
+
+// ── 2 · morphing de formas ─────────────────────────────────────────────────
+const poly = n => { const a = TAU / n; return th => Math.cos(Math.PI / n) / Math.cos(((th % a) + a) % a - Math.PI / n); };
+const SHAPES = [() => .86, poly(4), poly(3), th => .74 + .26 * Math.cos(5 * th)];
+const SHAPE_NAMES = ['CÍRCULO', 'CUADRADO', 'TRIÁNGULO', 'ESTRELLA'];
+
+function shapePath(t, scale) {
+  const i = Math.min(2, Math.floor(t)), f = inOut(clamp((t - i) * 1.8 - .4));
+  const rot = t * 1.2, R = 300 * scale * outBack(prog(t, 0, .5)) * (1 + .05 * Math.sin(t * 7));
+  ctx.beginPath();
+  for (let k = 0; k <= 240; k++) {
+    const th = k / 240 * TAU, r = R * lerp(SHAPES[i](th), SHAPES[i + 1](th), f);
+    ctx.lineTo(W / 2 + Math.cos(th + rot) * r, H / 2 + Math.sin(th + rot) * r);
+  }
+  ctx.closePath();
+}
+
+function sceneMorph(t) {
+  bg(YEL);
+  ctx.lineWidth = 5; ctx.strokeStyle = INK;
+  for (let k = 8; k >= 1; k--) {
+    ctx.globalAlpha = .5 * (1 - k / 9);
+    shapePath(Math.max(0, t - k * .05), 1 + k * .09);
+    ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+  shapePath(t, 1); ctx.fillStyle = INK; ctx.fill();
+
+  [RED, VIO, PAPER].forEach((c, k) => {
+    const a = t * (1.6 + k * .4) + k * 2.1, r = 440 + k * 30;
+    ctx.fillStyle = c; ctx.beginPath();
+    ctx.arc(W / 2 + Math.cos(a) * r, H / 2 + Math.sin(a) * r * .8, 22 - k * 4, 0, TAU); ctx.fill();
+  });
+
+  const idx = clamp(Math.round(t), 0, 3);
+  text(SHAPE_NAMES[idx], 100, H - 120, `900 84px ${HEAVY}`, INK);
+  text(`0${idx + 1} / 04`, W - 100, H - 120, `600 40px ${MONO}`, INK, 'right');
+}
+
+// ── 3 · partículas 3D sin librerías ────────────────────────────────────────
+const N3 = 1400;
+const PTS = Array.from({ length: N3 }, (_, i) => {
+  const y = 1 - 2 * (i + .5) / N3, r = Math.sqrt(1 - y * y), a = i * 2.39996323;
+  const u = i / N3 * TAU * 34, v = i / N3 * TAU;
+  return {
+    s: [Math.cos(a) * r, y, Math.sin(a) * r],
+    d: [(1 + .42 * Math.cos(u)) * Math.cos(v), .42 * Math.sin(u), (1 + .42 * Math.cos(u)) * Math.sin(v)],
+  };
+});
+
+function sceneParticles(t) {
+  const grad = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 1000);
+  grad.addColorStop(0, '#1b1440'); grad.addColorStop(1, INK);
+  bg(grad);
+  const m = inOut(prog(t, 1.2, 2)), S = 340 * outExpo(prog(t, 0, .9));
+  const ay = t * 1.1, ax = .5 + t * .3, cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+  ctx.globalCompositeOperation = 'lighter';
+  PTS.forEach((p, i) => {
+    let x = lerp(p.s[0], p.d[0], m), y = lerp(p.s[1], p.d[1], m), z = lerp(p.s[2], p.d[2], m);
+    [x, z] = [x * cy + z * sy, z * cy - x * sy];
+    [y, z] = [y * cx - z * sx, z * cx + y * sx];
+    const f = 3.2 / (3.2 + z);
+    ctx.fillStyle = `hsl(${250 + i / N3 * 130} 95% ${48 + 22 * f}%)`;
+    ctx.beginPath(); ctx.arc(W / 2 + x * S * f, H / 2 + y * S * f, 1.5 + 3.2 * f * f, 0, TAU); ctx.fill();
+  });
+  ctx.globalCompositeOperation = 'source-over';
+  ctx.globalAlpha = prog(t, .5, 1);
+  text('1.400 PARTÍCULAS · 3D A MANO', 100, H - 110, `600 38px ${MONO}`, PAPER, 'left', 6);
+  ctx.globalAlpha = 1;
+}
+
+// ── 4 · datos del repo ─────────────────────────────────────────────────────
+const CATS = [['MOTION', 317, INK], ['JUEGOS', 70, RED], ['EXPLICA', 67, VIO], ['3D', 59, '#18b894']];
+const BARS = (() => { const r = rng(7); return Array.from({ length: 14 }, (_, i) => 140 + r() * 260 + i * 22); })();
+
+function sceneData(t) {
+  bg(PAPER);
+  text(String(Math.round(513 * outExpo(prog(t, .15, 1.7)))), 100, 330, `900 360px ${HEAVY}`, INK);
+  text('PROMPTS EN EL REPO', 110, 560, `600 44px ${MONO}`, INK, 'left', 8);
+
+  let x = 110;
+  CATS.forEach(([name, n, color], i) => {
+    const w = 780 * n / 513, p = outExpo(prog(t, .6 + i * .15, 1.4 + i * .15));
+    ctx.fillStyle = color; ctx.fillRect(x, 680, w * p - 6, 70);
+    ctx.globalAlpha = prog(t, 1 + i * .15, 1.5 + i * .15);
+    text(name, x, 790, `600 20px ${MONO}`, INK);
+    text(String(n), x, 830, `900 34px ${HEAVY}`, color);
+    ctx.globalAlpha = 1;
+    x += w;
+  });
+
+  const bw = 44, gap = 16, x0 = 1010, base = 900, tops = [];
+  BARS.forEach((h, i) => {
+    const p = outBack(prog(t, .3 + i * .06, .9 + i * .06));
+    ctx.fillStyle = [INK, VIO, RED][i % 3];
+    ctx.fillRect(x0 + i * (bw + gap), base, bw, -h * p);
+    tops.push([x0 + i * (bw + gap) + bw / 2, base - h - 70 - 40 * Math.sin(i * 1.3)]);
+  });
+  const drawn = prog(t, 1.1, 2.2) * (tops.length - 1);
+  ctx.strokeStyle = INK; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath();
+  tops.forEach(([px, py], i) => {
+    if (i > Math.ceil(drawn)) return;
+    if (i > drawn) { const f = drawn - (i - 1), [qx, qy] = tops[i - 1]; px = lerp(qx, px, f); py = lerp(qy, py, f); }
+    ctx.lineTo(px, py);
+    if (i <= drawn) { ctx.save(); ctx.fillStyle = YEL; ctx.fillRect(px - 9, py - 9, 18, 18); ctx.strokeRect(px - 9, py - 9, 18, 18); ctx.restore(); }
+  });
+  ctx.stroke();
+}
+
+// ── 5 · cierre ─────────────────────────────────────────────────────────────
+const BURST = (() => { const r = rng(42); return Array.from({ length: 220 }, () => ({ a: r() * TAU, v: .25 + r() * .9, s: 6 + r() * 18, c: [RED, YEL, MINT, VIO, PAPER][Math.floor(r() * 5)], w: r() * 6 })); })();
+
+function sceneOutro(t) {
+  bg(INK);
+  ctx.lineWidth = 3;
+  for (let i = 0; i < 6; i++) {
+    const p = (t * .45 + i / 6) % 1;
+    ctx.strokeStyle = `rgba(108,92,255,${.7 * (1 - p)})`;
+    ctx.beginPath(); ctx.arc(W / 2, H / 2, p * 1000, 0, TAU); ctx.stroke();
+  }
+  const e = outExpo(prog(t, 0, 1.6));
+  BURST.forEach(b => {
+    const d = b.v * e * 900 + t * 30 * b.v;
+    ctx.save();
+    ctx.translate(W / 2 + Math.cos(b.a) * d, H / 2 + Math.sin(b.a) * d * .62);
+    ctx.rotate(b.w + t * (b.v * 3));
+    ctx.fillStyle = b.c; ctx.fillRect(-b.s / 2, -b.s / 6, b.s, b.s / 3);
+    ctx.restore();
+  });
+  const s = outBack(prog(t, .25, .9));
+  ctx.save(); ctx.translate(W / 2, H / 2 - 30); ctx.scale(s, s);
+  text('HECHO CON CÓDIGO', 0, 0, `900 128px ${HEAVY}`, PAPER, 'center');
+  ctx.restore();
+  ctx.globalAlpha = prog(t, 1, 1.5);
+  text('UN SOLO ARCHIVO HTML · CANVAS 2D · 0 DEPENDENCIAS', W / 2, H / 2 + 100, `600 34px ${MONO}`, MINT, 'center', 5);
+  ctx.globalAlpha = prog(t, 2.55, 3);
+  bg(INK);
+  ctx.globalAlpha = 1;
+}
+
+// ── línea de tiempo ────────────────────────────────────────────────────────
+const SCENES = [[0, sceneType], [3, sceneMorph], [6, sceneParticles], [9, sceneData], [12, sceneOutro]];
+const WIPES = [RED, INK, YEL, VIO];
+
+function renderAt(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  const k = Math.min(SCENES.length - 1, Math.floor(t / 3));
+  ctx.save();
+  SCENES[k][1](t - SCENES[k][0]);
+  ctx.restore();
+
+  // barrido de color en cada corte
+  WIPES.forEach((c, i) => {
+    const p = prog(t, (i + 1) * 3 - .28, (i + 1) * 3 + .28);
+    if (p <= 0 || p >= 1) return;
+    const x = p < .5 ? lerp(-W - 300, 0, outExpo(p * 2)) : lerp(0, W + 300, inOut(p * 2 - 1));
+    ctx.fillStyle = c;
+    ctx.beginPath(); ctx.moveTo(x - 300, 0); ctx.lineTo(x + W + 300, 0); ctx.lineTo(x + W, H); ctx.lineTo(x - 600, H); ctx.fill();
+  });
+
+  ctx.fillStyle = 'rgba(128,128,128,.35)'; ctx.fillRect(0, H - 6, W, 6);
+  ctx.fillStyle = RED; ctx.fillRect(0, H - 6, W * t / DUR, 6);
+}
+window.renderAt = renderAt;
+
+const fixed = new URLSearchParams(location.search).get('t');
+if (fixed !== null) {
+  renderAt(parseFloat(fixed));
+} else {
+  let offset = 0, last = performance.now(), paused = false;
+  addEventListener('keydown', e => { if (e.code === 'Space') paused = !paused; });
+  (function loop(now) {
+    if (!paused) offset += (now - last) / 1000;
+    last = now;
+    renderAt(offset);
+    requestAnimationFrame(loop);
+  })(last);
+}
+</script>
+</body>
+</html>

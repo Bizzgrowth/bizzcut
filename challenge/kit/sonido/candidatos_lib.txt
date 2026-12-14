@@ -1,0 +1,45 @@
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Classic_B00M_CUDS.wav
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Tacky_B00M_CUDS.wav
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Drip_B00M_CUDS.wav
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Tap Tune_B00M_CUDS.wav
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Peep Show_B00M_CUDS.wav
+clic|Sounds/Boom Library - Casual UI/Designed/UIClick_CLICK-Shutter Pop_B00M_CUDS.wav
+clic|Sounds/Epic.Stock.Media.Builder.Game.WAV-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Builder_Game_Item_Click_1.wav
+clic|Sounds/Epic.Stock.Media.Builder.Game.WAV-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Builder_Game_Item_Click_2.wav
+clic|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Button_01.wav
+clic|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Button_02.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Pop_01.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Pop_02.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Pop_03.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Pop_B_01.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Pop_B_02.wav
+pop|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_UI/Puzzle_Game_UI_Bubble_01.wav
+pop|Sounds/Boom Library - Casual UI/Designed/UIMvmt_POP UP-Short Appearance_B00M_CUDS.wav
+pop|Sounds/Boom Library - Casual UI/Designed/UIMvmt_POP UP-Upfront_B00M_CUDS.wav
+pop|Sounds/Boom Library - Casual UI/Designed/UIMvmt_POP UP-Classic Call_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL -Soft Blow_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL-Wind Blow_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL -Speedster_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav
+whoosh|Sounds/Boom Library - Casual UI/Designed/UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Whoosh/Puzzle_Game_Whoosh_01.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Whoosh/Puzzle_Game_Whoosh_02.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Whoosh/Puzzle_Game_Whoosh_03.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Whoosh/Puzzle_Game_Whoosh_04.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Menu_Whoosh_01.wav
+whoosh|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Menu_Whoosh_02.wav
+tic|Sounds/Boom Library - Casual UI/Designed/UIMisc_MATCH-Tiny Tick_B00M_CUDS.wav
+tic|Sounds/Boom Library - Casual UI/Designed/UIMisc_MATCH-Pair Ping_B00M_CUDS.wav
+tic|Sounds/Boom Library - Casual UI/Designed/UIMisc_MATCH-Cute Cut_B00M_CUDS.wav
+tic|Sounds/Boom Library - Casual UI/Designed/UIMisc_MATCH-Bubble Blop_B00M_CUDS.wav
+aterriza|Sounds/Matter [Boom Library]/DSGNImpt_IMPACT SMALL-Diving Thud_B00M_MATTER.wav
+aterriza|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Organic_UI/Puzzle_Game_Organic_Fuzzy_Poof_Perc_UI_Button_1.wav
+aterriza|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Organic_UI/Puzzle_Game_Organic_Hollow_Item_or_Tile_Place_1.wav
+aterriza|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Menu_Impact_01.wav
+aterriza|Sounds/Epic.Stock.Media.Puzzle.Game.(SCENE)-DISCOVER/_(WAVs)_16-Bit/_(WAVs)_Menu/Puzzle_Game_Menu_Impact_02.wav
+exito|Sounds/Boom Library - Casual UI/Designed/UIClick_CONFIRM-Check_B00M_CUDS.wav
+exito|Sounds/Boom Library - Casual UI/Designed/UIClick_CONFIRM-Affirmative_B00M_CUDS.wav
+exito|Sounds/Boom Library - Casual UI/Designed/UIClick_CONFIRM-Ok_B00M_CUDS.wav
+zap|Sounds/Boom Library - Casual UI/Designed/UIMisc_ZAP-Power Up_B00M_CUDS.wav
+zap|Sounds/Boom Library - Casual UI/Designed/UIMisc_ZAP-Use A Bolt_B00M_CUDS.wav

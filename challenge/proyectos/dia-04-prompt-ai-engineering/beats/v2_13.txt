@@ -1,0 +1,11 @@
+# v2_13_ai_engineering · montaje 372.63–401.27 (28.64 s). Tiempos relativos al inicio de la escena.
+[  0.12] ahora vamos con el siguiente concepto que también me parece
+[  2.08] muy importante y es el AI Engineering. Y es enseñarles
+[  5.48] a ¿Qué pasa si mañana llega otro cliente? ¿Teníamos
+[  8.52] que volverle a explicar a Claude quién somos, qué vendemos,
+[ 11.56] cuánto cobramos y cómo hacemos nuestras propuestas?
+[ 14.84] que no. Aquí es donde pasamos del prompt engineering al
+[ 18.03] AI engineering. La idea es dejar de darle las
+[ 21.21] mismas instrucciones una y otra vez y empezar a construir
+[ 24.49] un entorno donde nuestra IA ya tenga las reglas y
+[ 27.27] el contexto de nuestro negocio.

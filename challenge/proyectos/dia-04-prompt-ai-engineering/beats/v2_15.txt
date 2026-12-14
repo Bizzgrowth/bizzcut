@@ -1,0 +1,13 @@
+# v2_15_sesion_nueva · montaje 425.43–463.0 (37.57 s). Tiempos relativos al inicio de la escena.
+[  1.03] Claude puede leerlo automáticamente cuando trabajamos dentro
+[  4.35] de esa carpeta proyecto. Y ahora vamos a hacer una
+[  6.87] prueba. Vamos a cerrar la conversación anterior y vamos a
+[  9.62] abrir una sesión completamente nueva y le vamos a pedir
+[ 12.48] una propuesta para otro cliente en una sola instrucción.
+[ 16.21] ¿Y qué pasó? Mira, ya conoce nuestra empresa,
+[ 19.77] utiliza las tarifas, respeta nuestras reglas, no tuvimos que
+[ 22.91] explicarlo todo nuevamente. El contexto lo construye
+[ 25.99] de una vez y literalmente lo puede aprovechar cada vez
+[ 29.01] que nosotros estemos trabajando sobre esa carpeta o sobre ese
+[ 31.73] proyecto esto es lo que realmente convierte a la Inteligencia
+[ 34.50] artificial y una buena herramienta de trabajo para nuestro negocio.

@@ -1,0 +1,18 @@
+# v2_07_agencia · montaje 210.6–261.0 (50.40 s). Tiempos relativos al inicio de la escena.
+[  0.03] Imagínate que tenemos nuestra agencia de IA, tú y yo,
+[  2.35] yo y tú somos socios y tenemos nuestra agencia de
+[  4.87] automatizaciones e inteligencia artificial. Y nos acaba de llegar un
+[  7.68] cliente nuevo, es un hotel en la Cartagena El hotel
+[ 10.80] tiene un problema y es que su página web es
+[ 12.76] antigua, recibe la mayoría de sus reservas por booking
+[ 15.81] está perdiendo gran parte sus ingresos en comisiones.
+[ 20.10] una página web nueva reservas directas y de
+[ 23.16] pronto un agente de inteligencia artificial que conteste sus
+[ 26.42] redes sociales para empezar a crear nosotros esta propuesta comercial
+[ 29.77] nosotros debemos tener una carpeta con nuestros cuatro documentos
+[ 33.31] esenciales notas de reunión con el cliente tarifas de nuestros
+[ 36.24] servicios información de nuestra empresa una propuesta comercial
+[ 39.58] anterior que ya fue aprobada. ¿Por qué tenemos estos documentos?
+[ 42.50] Porque la IA no debería adivinar cómo funciona nuestro negocio.
+[ 46.07] Debe trabajar con la información nosotros tenemos sea actual, que
+[ 49.11] funcione en nuestro negocio.

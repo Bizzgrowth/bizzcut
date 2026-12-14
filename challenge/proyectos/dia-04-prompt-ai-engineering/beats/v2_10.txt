@@ -1,0 +1,5 @@
+# v2_10_preguntas · montaje 315.3–325.93 (10.63 s). Tiempos relativos al inicio de la escena.
+[  0.15] en lugar de empezar a escribir inmediatamente, Claude empieza a
+[  3.15] hacernos preguntas sobre información que le hace falta. Vamos a
+[  5.94] responderle y ahora sí puede
+[  9.15] empezar a construir nuestra

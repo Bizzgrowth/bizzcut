@@ -1,0 +1,18 @@
+Muestrario «candidatos_listo» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  listo alt 1       UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 1
+   2    1.35 s  listo alt 2       UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 2
+   3    2.35 s  listo alt 3       UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 3
+   4    3.35 s  listo alt 4       UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 4
+   5    4.35 s  listo alt 5       UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 1
+   6    5.35 s  listo alt 6       UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 2
+   7    6.35 s  listo alt 7       UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 3
+   8    7.35 s  listo alt 8       UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 4
+   9    8.35 s  listo alt 9       UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 1
+  10    9.35 s  listo alt 10      UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 2
+  11   10.35 s  listo alt 11      UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 3
+  12   11.35 s  listo alt 12      UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 4
+  13   12.35 s  listo alt 13      Puzzle_Game_Notification_01.wav · variación 1
+  14   13.35 s  listo alt 14      Puzzle_Game_Notification_03.wav · variación 1

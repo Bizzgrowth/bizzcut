@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BidFlow — carousel</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0f11; overflow: hidden; font: 12px/1.4 Consolas, monospace; color: #9aa0a6; }
+  #out { position: absolute; inset: 0 0 34px 0; margin: auto; height: calc(100vh - 34px); aspect-ratio: 9 / 16; }
+  #ctl { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; gap: 12px; align-items: center; padding: 0 12px; }
+  body.capture #ctl { display: none; }
+  body.capture #out { inset: 0; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="out" width="2160" height="3840"></canvas>
+<div id="ctl"><span id="info">← → change slide</span></div>
+<script>if (location.search.includes('capture')) document.body.classList.add('capture');</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

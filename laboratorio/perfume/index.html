@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Solène</title>
+    <script src="vendor/gsap.min.js"></script>
+    <script type="importmap">
+      { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+    </script>
+    <style>
+      @font-face { font-family: "Archivo"; src: url("fonts/archivo-latin.woff2") format("woff2"); font-weight: 100 900; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1920px; height: 1080px; overflow: hidden; background: #f3dccb; }
+      #root { position: relative; width: 100%; height: 100%; overflow: hidden; background: #f3dccb; }
+      #stage { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+      #mark { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; padding-left: 1010px; color: #3a261c; font-family: "Archivo", sans-serif; }
+      #mark-name { font-weight: 300; font-size: 124px; letter-spacing: 0.34em; line-height: 1; }
+      #mark-rule { display: block; width: 96px; height: 2px; margin: 44px 0 30px 6px; background: #b9783f; transform-origin: 0 50%; }
+      #mark-sub { font-weight: 500; font-size: 21px; letter-spacing: 0.52em; margin-left: 6px; color: #7a5540; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="18" data-width="1920" data-height="1080">
+      <canvas id="stage" width="1920" height="1080"></canvas>
+      <section id="mark" class="clip" data-start="13.6" data-duration="4.4" data-track-index="1">
+        <div id="mark-name">SOLÈNE</div>
+        <span id="mark-rule"></span>
+        <div id="mark-sub">EAU DE PARFUM</div>
+      </section>
+    </div>
+
+    <script type="module">
+      import * as THREE from "three";
+      import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+      import { EffectComposer } from "three/addons/postprocessing/EffectComposer.js";
+      import { RenderPass } from "three/addons/postprocessing/RenderPass.js";
+      import { BokehPass } from "three/addons/postprocessing/BokehPass.js";
+      import { OutputPass } from "three/addons/postprocessing/OutputPass.js";
+      import { ShaderPass } from "three/addons/postprocessing/ShaderPass.js";
+
+      const W = 1920, H = 1080, DURATION = 18;
+      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+      const prog = (t, a, b) => clamp((t - a) / (b - a));
+      const smooth = (u) => u * u * (3 - 2 * u);
+      const hash = (a, b = 0) => { const s = Math.sin(a * 127.1 + b * 311.7) * 43758.5453; return s - Math.floor(s); };
+
+      const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("stage"), antialias: false, powerPreference: "high-performance" });
+      renderer.setPixelRatio(1);
+      renderer.setSize(W, H, false);
+      renderer.toneMapping = THREE.NeutralToneMapping;
+      renderer.toneMappingExposure = 1.02;
+      renderer.shadowMap.enabled = true;
+      renderer.shadowMap.type = THREE.VSMShadowMap;
+
+      const BACKDROP = new THREE.Color(0xf3dccb);
+      const scene = new THREE.Scene();
+      scene.background = BACKDROP;
+      scene.fog = new THREE.Fog(BACKDROP, 16, 46);
+      const pmrem = new THREE.PMREMGenerator(renderer);
+      scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+      scene.environmentIntensity = 0.95;
+      const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+
+      // ── studio light: a warm key with a soft shadow, a cool rim from behind ──
+      const key = new THREE.DirectionalLight(0xfff0dc, 2.6);
+      key.position.set(-6, 11, 7);
+      key.castShadow = true;
+      key.shadow.mapSize.set(2048, 2048);
+      Object.assign(key.shadow.camera, { left: -9, right: 9, top: 9, bottom: -9, near: 1, far: 40 });
+      key.shadow.radius = 9; key.shadow.blurSamples = 24; key.shadow.bias = -0.0006;
+      scene.add(key);
+      const rim = new THREE.DirectionalLight(0xffd9c2, 1.5);
+      rim.position.set(7, 6, -8);
+      scene.add(rim);
+      scene.add(new THREE.HemisphereLight(0xfff4ea, 0xe9bfa6, 0.55));
+
+      // ── floor and plinth ──
+      const floor = new THREE.Mesh(new THREE.PlaneGeometry(300, 300), new THREE.MeshStandardMaterial({ color: BACKDROP, roughness: 0.95 }));
+      floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true;
+      scene.add(floor);
+      const lathe = (points, segments = 96) => new THREE.LatheGeometry(points.map(([r, y]) => new THREE.Vector2(r, y)), segments);
+      const arc = (cx, cy, r, from, to, steps = 10) => Array.from({ length: steps + 1 }, (_, i) => { const a = (from + (to - from) * i / steps) * Math.PI / 180; return [cx + r * Math.cos(a), cy + r * Math.sin(a)]; });
+      const plinth = new THREE.Mesh(
+        lathe([[0, 0], [2.5, 0], ...arc(2.42, 0.47, 0.08, 0, 90, 6), [0, 0.55]]),
+        new THREE.MeshStandardMaterial({ color: 0xead2bf, roughness: 0.82 }),
+      );
+      plinth.castShadow = plinth.receiveShadow = true;
+      scene.add(plinth);
+
+      // ── the bottle: heavy clear glass, an amber fill, a gold collar, cap and seal ──
+      const bottle = new THREE.Group();
+      bottle.position.y = 0.55;
+      scene.add(bottle);
+      const glass = new THREE.MeshPhysicalMaterial({ color: 0xffffff, transparent: true, opacity: 0.16, roughness: 0.0, metalness: 0, clearcoat: 1, clearcoatRoughness: 0, envMapIntensity: 2.2, depthWrite: false });
+      const gold = new THREE.MeshPhysicalMaterial({ color: new THREE.Color(1.0, 0.70, 0.30), metalness: 1, roughness: 0.2, envMapIntensity: 1.35 });
+      const facetedGold = gold.clone(); facetedGold.flatShading = true;
+      const body = new THREE.Mesh(
+        lathe([[0, 0], [1.02, 0], ...arc(1.02, 0.16, 0.16, -90, 0, 8), [1.18, 2.1], ...arc(0.88, 2.1, 0.3, 0, 82, 10), [0.4, 2.52], [0.36, 2.6], [0.36, 2.9], [0, 2.9]]),
+        glass,
+      );
+      body.renderOrder = 2;
+      const liquid = new THREE.Mesh(
+        lathe([[0, 0.34], [0.8, 0.34], ...arc(0.8, 0.5, 0.16, -90, 0, 8), [0.96, 2.02], ...arc(0.78, 2.02, 0.18, 0, 90, 8), [0, 2.2]]),
+        new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 1.9, ior: 1.36, roughness: 0.0, attenuationColor: new THREE.Color(0xf2861f), attenuationDistance: 1.25, envMapIntensity: 1.1 }),
+      );
+      const collar = new THREE.Mesh(lathe([[0.37, 2.86], [0.5, 2.86], [0.52, 2.9], [0.52, 3.02], [0.5, 3.06], [0.37, 3.06]], 72), gold);
+      const cap = new THREE.Group();
+      const capBody = new THREE.Mesh(new THREE.CylinderGeometry(0.66, 0.66, 0.84, 30, 1), facetedGold);
+      capBody.position.y = 3.5;
+      const capTop = new THREE.Mesh(lathe([[0, 3.92], [0.6, 3.92], ...arc(0.6, 3.96, 0.04, -90, 0, 4), [0.64, 3.98], [0.6, 4.02], [0, 4.02]], 72), gold);
+      const capFoot = new THREE.Mesh(lathe([[0.5, 3.06], [0.68, 3.06], [0.68, 3.1], [0.5, 3.1]], 72), gold);
+      cap.add(capBody, capTop, capFoot);
+      [capBody, capTop, collar, liquid].forEach((mesh) => { mesh.castShadow = true; });
+      const band = new THREE.Mesh(lathe([[1.181, 0.42], [1.2, 0.44], [1.2, 0.52], [1.181, 0.54]], 96), gold);
+      bottle.add(liquid, collar, cap, band, body);
+
+      // ── a silk ribbon that spirals around the bottle ──
+      const RIBBON_U = 260, RIBBON_V = 14;
+      const ribbonGeometry = new THREE.PlaneGeometry(1, 1, RIBBON_U, RIBBON_V);
+      const ribbon = new THREE.Mesh(ribbonGeometry, new THREE.MeshPhysicalMaterial({ color: 0xff7352, roughness: 0.36, sheen: 1, sheenColor: new THREE.Color(0xffd0bd), sheenRoughness: 0.35, clearcoat: 0.25, side: THREE.DoubleSide }));
+      ribbon.castShadow = true; ribbon.frustumCulled = false;
+      scene.add(ribbon);
+      const centre = new THREE.Vector3(), ahead = new THREE.Vector3(), tangent = new THREE.Vector3(), radial = new THREE.Vector3(), across = new THREE.Vector3(), up = new THREE.Vector3(0, 1, 0);
+      const spine = (u, t, out) => out.set(
+        -7.5 + 15 * u + 0.4 * Math.sin(u * 5 + t * 0.4),
+        1.0 + 3.9 * u + 0.75 * Math.sin(u * 7.5 + t * 0.75),
+        -2.6 - 1.3 * Math.sin(u * 4.2 + t * 0.35) - 1.2 * u,
+      );
+      function shapeRibbon(t) {
+        const position = ribbonGeometry.attributes.position;
+        for (let i = 0; i <= RIBBON_U; i++) {
+          const u = i / RIBBON_U;
+          spine(u, t, centre); spine(u + 0.004, t, ahead);
+          tangent.subVectors(ahead, centre).normalize();
+          radial.set(0.25, 0, 1).normalize();
+          const twist = u * 5.5 + t * 0.6;
+          across.copy(up).multiplyScalar(Math.cos(twist)).addScaledVector(radial, Math.sin(twist));
+          across.addScaledVector(tangent, -across.dot(tangent)).normalize();
+          const width = 0.78 * Math.sin(Math.PI * u) ** 0.6 * smooth(prog(t, 6.6 + u * 3.4, 8.0 + u * 3.4));
+          for (let j = 0; j <= RIBBON_V; j++) {
+            const v = j / RIBBON_V - 0.5, n = j * (RIBBON_U + 1) + i;
+            position.setXYZ(n, centre.x + across.x * v * width, centre.y + across.y * v * width, centre.z + across.z * v * width);
+          }
+        }
+        position.needsUpdate = true;
+        ribbonGeometry.computeVertexNormals();
+      }
+
+      // ── drifting beads: gold, glass and coral ──
+      const beadMaterials = [gold, new THREE.MeshPhysicalMaterial({ color: 0xffffff, transmission: 1, thickness: 0.6, ior: 1.45, roughness: 0.02, attenuationColor: new THREE.Color(0xffc9a2), attenuationDistance: 1.2 }), new THREE.MeshPhysicalMaterial({ color: 0xff8a6a, roughness: 0.25, clearcoat: 1 })];
+      const beadGeometry = new THREE.SphereGeometry(1, 40, 28);
+      const beads = Array.from({ length: 16 }, (_, n) => {
+        const mesh = new THREE.Mesh(beadGeometry, beadMaterials[n % 3]);
+        mesh.castShadow = true;
+        scene.add(mesh);
+        return { mesh, radius: 1.9 + 2.6 * hash(n, 1), height: 1.0 + 4.0 * hash(n, 2), angle: hash(n, 3) * Math.PI * 2, speed: 0.1 + 0.16 * hash(n, 4), size: 0.07 + 0.15 * hash(n, 5), bob: hash(n, 6) * 6 };
+      });
+
+      // ── lens: depth of field, then a gentle vignette and the opening fade ──
+      const target = new THREE.WebGLRenderTarget(W, H, { type: THREE.HalfFloatType, samples: 4 });
+      const composer = new EffectComposer(renderer, target);
+      composer.setPixelRatio(1); composer.setSize(W, H);
+      composer.addPass(new RenderPass(scene, camera));
+      const bokeh = new BokehPass(scene, camera, { focus: 4, aperture: 0.004, maxblur: 0.011 });
+      composer.addPass(bokeh);
+      composer.addPass(new OutputPass());
+      const finish = new ShaderPass({
+        uniforms: { tDiffuse: { value: null }, uFade: { value: 0 } },
+        vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+        fragmentShader: `
+          varying vec2 vUv; uniform sampler2D tDiffuse; uniform float uFade;
+          void main(){
+            vec3 col = texture2D(tDiffuse, vUv).rgb;
+            vec2 c = vUv - 0.5;
+            col *= mix(1.0, 0.86, smoothstep(0.3, 0.85, length(c * vec2(1.0, 0.8)) * 1.3));
+            col = mix(vec3(0.985, 0.94, 0.9), col, uFade);
+            gl_FragColor = vec4(col, 1.0);
+          }`,
+      });
+      composer.addPass(finish);
+
+      // ── camera: one take, from the cap down the glass and out to the hero frame ──
+      //        t     position             looks at           fov  aperture
+      const KEYS = [
+        [0.0,  [1.9, 4.05, 2.7],    [0, 3.5, 0],       27,  0.0075],
+        [3.6,  [-1.6, 3.7, 3.0],    [0, 3.2, 0],       28,  0.0070],
+        [7.2,  [-2.9, 2.5, 3.5],    [0, 2.2, 0],       30,  0.0055],
+        [10.6, [1.3, 2.2, 6.4],     [0.2, 2.55, 0],    32,  0.0036],
+        [14.0, [2.6, 3.0, 11.6],    [1.9, 2.75, 0],    29,  0.0024],
+        [18.0, [2.9, 2.9, 12.6],    [2.1, 2.75, 0],    28,  0.0022],
+      ];
+      const flat = KEYS.map(([t, p, l, fov, aperture]) => ({ t, v: [...p, ...l, fov, aperture] }));
+      function cameraAt(t) {
+        let i = 0;
+        while (i < flat.length - 2 && t >= flat[i + 1].t) i++;
+        const a = flat[i], b = flat[i + 1], dt = b.t - a.t, s = clamp((t - a.t) / dt);
+        const slope = (k) => { const p = flat[Math.max(0, k - 1)], n = flat[Math.min(flat.length - 1, k + 1)]; return p.v.map((value, c) => (n.v[c] - value) / (n.t - p.t)); };
+        const ma = slope(i), mb = slope(i + 1), s2 = s * s, s3 = s2 * s;
+        const h00 = 2 * s3 - 3 * s2 + 1, h10 = s3 - 2 * s2 + s, h01 = -2 * s3 + 3 * s2, h11 = s3 - s2;
+        return a.v.map((value, c) => h00 * value + h10 * dt * ma[c] + h01 * b.v[c] + h11 * dt * mb[c]);
+      }
+      const eye = new THREE.Vector3(), look = new THREE.Vector3();
+
+      function renderAt(time) {
+        const t = clamp(time, 0, DURATION);
+        bottle.rotation.y = -0.5 + t * 0.07;
+        shapeRibbon(t);
+        beads.forEach((b) => {
+          const a = b.angle + t * b.speed;
+          b.mesh.position.set(Math.cos(a) * b.radius, b.height + Math.sin(t * 0.7 + b.bob) * 0.18, Math.sin(a) * b.radius);
+          b.mesh.scale.setScalar(b.size);
+        });
+        key.position.set(-6 + Math.sin(t * 0.25) * 2.5, 11, 7 + Math.cos(t * 0.25) * 1.5);
+
+        const k = cameraAt(t);
+        eye.set(k[0], k[1], k[2]); look.set(k[3], k[4], k[5]);
+        camera.position.copy(eye);
+        camera.lookAt(look);
+        camera.fov = k[6];
+        camera.updateProjectionMatrix();
+        // focus stays on the bottle's axis at the height the camera is looking at
+        bokeh.uniforms.focus.value = eye.distanceTo(look.set(0, k[4], 0)) - 0.9;
+        bokeh.uniforms.aperture.value = k[7];
+        finish.uniforms.uFade.value = smooth(prog(t, 0, 1.1));
+        composer.render();
+      }
+
+      window.addEventListener("hf-seek", (event) => renderAt(event.detail.time));
+
+      const tl = gsap.timeline({ paused: true });
+      const clock = { t: 0 };
+      tl.to(clock, { t: DURATION, duration: DURATION, ease: "none", onUpdate: () => renderAt(clock.t) }, 0);
+      tl.fromTo("#mark-name", { x: 36, opacity: 0 }, { x: 0, opacity: 1, duration: 1.6, ease: "power3.out" }, 14.1);
+      tl.fromTo("#mark-rule", { scaleX: 0, opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: "power2.out" }, 14.9);
+      tl.fromTo("#mark-sub", { x: 20, opacity: 0 }, { x: 0, opacity: 1, duration: 1.2, ease: "power3.out" }, 15.2);
+      renderAt(window.__hfThreeTime || 0);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+      if (window.__hfForceTimelineRebind) window.__hfForceTimelineRebind();
+    </script>
+  </body>
+</html>

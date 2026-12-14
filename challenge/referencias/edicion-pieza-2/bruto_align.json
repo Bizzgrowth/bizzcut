@@ -1,0 +1,518 @@
+[
+ {
+  "w": "The",
+  "start": 0.6,
+  "end": 0.68,
+  "score": 0.962
+ },
+ {
+  "w": "mistake",
+  "start": 0.76,
+  "end": 1.06,
+  "score": 0.576
+ },
+ {
+  "w": "that",
+  "start": 1.1,
+  "end": 1.2,
+  "score": 0.91
+ },
+ {
+  "w": "costs",
+  "start": 1.281,
+  "end": 1.441,
+  "score": 0.526
+ },
+ {
+  "w": "a",
+  "start": 1.501,
+  "end": 1.521,
+  "score": 0.866
+ },
+ {
+  "w": "construction",
+  "start": 1.561,
+  "end": 2.041,
+  "score": 0.621
+ },
+ {
+  "w": "project",
+  "start": 2.121,
+  "end": 2.461,
+  "score": 0.914
+ },
+ {
+  "w": "the",
+  "start": 2.521,
+  "end": 2.581,
+  "score": 0.736
+ },
+ {
+  "w": "most",
+  "start": 2.661,
+  "end": 2.901,
+  "score": 0.579
+ },
+ {
+  "w": "money",
+  "start": 2.981,
+  "end": 3.221,
+  "score": 0.893
+ },
+ {
+  "w": "isn't",
+  "start": 3.421,
+  "end": 3.621,
+  "score": 0.425
+ },
+ {
+  "w": "one",
+  "start": 3.822,
+  "end": 3.922,
+  "score": 0.574
+ },
+ {
+  "w": "big",
+  "start": 3.962,
+  "end": 4.122,
+  "score": 0.118
+ },
+ {
+  "w": "thing.",
+  "start": 4.222,
+  "end": 4.422,
+  "score": 0.188
+ },
+ {
+  "w": "It's",
+  "start": 5.042,
+  "end": 5.142,
+  "score": 0.339
+ },
+ {
+  "w": "decisions",
+  "start": 5.242,
+  "end": 5.782,
+  "score": 0.386
+ },
+ {
+  "w": "made",
+  "start": 5.842,
+  "end": 6.002,
+  "score": 0.978
+ },
+ {
+  "w": "too",
+  "start": 6.143,
+  "end": 6.283,
+  "score": 0.996
+ },
+ {
+  "w": "late.",
+  "start": 6.363,
+  "end": 6.563,
+  "score": 0.978
+ },
+ {
+  "w": "Delays",
+  "start": 8.043,
+  "end": 8.463,
+  "score": 0.742
+ },
+ {
+  "w": "push",
+  "start": 8.543,
+  "end": 8.744,
+  "score": 0.917
+ },
+ {
+  "w": "everything",
+  "start": 8.944,
+  "end": 9.264,
+  "score": 0.925
+ },
+ {
+  "w": "back",
+  "start": 9.324,
+  "end": 9.504,
+  "score": 0.671
+ },
+ {
+  "w": "and",
+  "start": 9.744,
+  "end": 9.824,
+  "score": 0.492
+ },
+ {
+  "w": "every",
+  "start": 10.124,
+  "end": 10.384,
+  "score": 0.817
+ },
+ {
+  "w": "extra",
+  "start": 10.564,
+  "end": 10.904,
+  "score": 0.414
+ },
+ {
+  "w": "day",
+  "start": 10.964,
+  "end": 11.125,
+  "score": 0.238
+ },
+ {
+  "w": "costs",
+  "start": 11.265,
+  "end": 11.545,
+  "score": 0.761
+ },
+ {
+  "w": "money.",
+  "start": 11.645,
+  "end": 11.885,
+  "score": 0.972
+ },
+ {
+  "w": "Design",
+  "start": 12.905,
+  "end": 13.425,
+  "score": 0.742
+ },
+ {
+  "w": "changes",
+  "start": 13.566,
+  "end": 14.086,
+  "score": 0.957
+ },
+ {
+  "w": "after",
+  "start": 14.366,
+  "end": 14.666,
+  "score": 0.686
+ },
+ {
+  "w": "work",
+  "start": 14.726,
+  "end": 14.946,
+  "score": 0.795
+ },
+ {
+  "w": "starts",
+  "start": 15.186,
+  "end": 15.626,
+  "score": 0.826
+ },
+ {
+  "w": "mean",
+  "start": 16.187,
+  "end": 16.367,
+  "score": 0.535
+ },
+ {
+  "w": "redoing",
+  "start": 16.487,
+  "end": 16.907,
+  "score": 0.825
+ },
+ {
+  "w": "work.",
+  "start": 17.027,
+  "end": 17.267,
+  "score": 0.731
+ },
+ {
+  "w": "Last",
+  "start": 18.568,
+  "end": 18.848,
+  "score": 0.461
+ },
+ {
+  "w": "minute",
+  "start": 18.968,
+  "end": 19.248,
+  "score": 0.507
+ },
+ {
+  "w": "purchase,",
+  "start": 19.308,
+  "end": 19.888,
+  "score": 0.601
+ },
+ {
+  "w": "you",
+  "start": 20.248,
+  "end": 20.368,
+  "score": 0.873
+ },
+ {
+  "w": "pay",
+  "start": 20.468,
+  "end": 20.628,
+  "score": 0.289
+ },
+ {
+  "w": "more",
+  "start": 20.728,
+  "end": 20.989,
+  "score": 0.49
+ },
+ {
+  "w": "and",
+  "start": 21.169,
+  "end": 21.249,
+  "score": 0.866
+ },
+ {
+  "w": "you",
+  "start": 21.309,
+  "end": 21.409,
+  "score": 0.465
+ },
+ {
+  "w": "wait",
+  "start": 21.449,
+  "end": 21.609,
+  "score": 0.338
+ },
+ {
+  "w": "longer.",
+  "start": 21.689,
+  "end": 22.029,
+  "score": 0.993
+ },
+ {
+  "w": "Same",
+  "start": 23.39,
+  "end": 23.57,
+  "score": 0.272
+ },
+ {
+  "w": "with",
+  "start": 23.61,
+  "end": 23.73,
+  "score": 0.274
+ },
+ {
+  "w": "bids.",
+  "start": 23.79,
+  "end": 24.03,
+  "score": 0.682
+ },
+ {
+  "w": "A",
+  "start": 24.45,
+  "end": 24.47,
+  "score": 0.182
+ },
+ {
+  "w": "rushed",
+  "start": 24.55,
+  "end": 24.85,
+  "score": 0.494
+ },
+ {
+  "w": "estimate",
+  "start": 24.99,
+  "end": 25.41,
+  "score": 0.96
+ },
+ {
+  "w": "either",
+  "start": 25.55,
+  "end": 25.791,
+  "score": 0.959
+ },
+ {
+  "w": "loses",
+  "start": 25.871,
+  "end": 26.091,
+  "score": 0.656
+ },
+ {
+  "w": "the",
+  "start": 26.111,
+  "end": 26.171,
+  "score": 0.1
+ },
+ {
+  "w": "job",
+  "start": 26.231,
+  "end": 26.431,
+  "score": 0.304
+ },
+ {
+  "w": "or",
+  "start": 26.751,
+  "end": 26.811,
+  "score": 0.993
+ },
+ {
+  "w": "wins",
+  "start": 26.891,
+  "end": 27.111,
+  "score": 0.713
+ },
+ {
+  "w": "it",
+  "start": 27.191,
+  "end": 27.271,
+  "score": 0.91
+ },
+ {
+  "w": "at",
+  "start": 27.471,
+  "end": 27.511,
+  "score": 0.988
+ },
+ {
+  "w": "the",
+  "start": 27.571,
+  "end": 27.651,
+  "score": 0.986
+ },
+ {
+  "w": "wrong",
+  "start": 27.711,
+  "end": 27.911,
+  "score": 0.925
+ },
+ {
+  "w": "price.",
+  "start": 27.991,
+  "end": 28.312,
+  "score": 0.823
+ },
+ {
+  "w": "My",
+  "start": 29.132,
+  "end": 29.252,
+  "score": 0.992
+ },
+ {
+  "w": "tip?",
+  "start": 29.372,
+  "end": 29.572,
+  "score": 0.515
+ },
+ {
+  "w": "Decide",
+  "start": 30.132,
+  "end": 30.512,
+  "score": 0.835
+ },
+ {
+  "w": "early,",
+  "start": 30.713,
+  "end": 30.973,
+  "score": 0.908
+ },
+ {
+  "w": "order",
+  "start": 31.393,
+  "end": 31.653,
+  "score": 0.599
+ },
+ {
+  "w": "long",
+  "start": 31.713,
+  "end": 31.933,
+  "score": 0.916
+ },
+ {
+  "w": "lead",
+  "start": 32.013,
+  "end": 32.173,
+  "score": 0.625
+ },
+ {
+  "w": "items",
+  "start": 32.393,
+  "end": 32.673,
+  "score": 0.403
+ },
+ {
+  "w": "ahead",
+  "start": 32.733,
+  "end": 32.913,
+  "score": 0.965
+ },
+ {
+  "w": "of",
+  "start": 32.973,
+  "end": 33.014,
+  "score": 0.993
+ },
+ {
+  "w": "time",
+  "start": 33.094,
+  "end": 33.334,
+  "score": 0.951
+ },
+ {
+  "w": "and",
+  "start": 33.854,
+  "end": 33.954,
+  "score": 0.97
+ },
+ {
+  "w": "get",
+  "start": 34.054,
+  "end": 34.194,
+  "score": 0.986
+ },
+ {
+  "w": "every",
+  "start": 34.514,
+  "end": 34.754,
+  "score": 0.833
+ },
+ {
+  "w": "change",
+  "start": 34.854,
+  "end": 35.114,
+  "score": 0.975
+ },
+ {
+  "w": "approved",
+  "start": 35.194,
+  "end": 35.535,
+  "score": 0.438
+ },
+ {
+  "w": "in",
+  "start": 35.595,
+  "end": 35.635,
+  "score": 0.685
+ },
+ {
+  "w": "writing",
+  "start": 35.735,
+  "end": 36.095,
+  "score": 0.749
+ },
+ {
+  "w": "before",
+  "start": 36.255,
+  "end": 36.555,
+  "score": 0.999
+ },
+ {
+  "w": "anyone",
+  "start": 36.815,
+  "end": 37.155,
+  "score": 0.988
+ },
+ {
+  "w": "bills",
+  "start": 37.215,
+  "end": 37.415,
+  "score": 0.662
+ },
+ {
+  "w": "it.",
+  "start": 37.555,
+  "end": 37.595,
+  "score": 0.88
+ }
+]

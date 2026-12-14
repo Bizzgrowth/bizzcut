@@ -1,0 +1,86 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "soltar alt 1",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Lock_Small_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "soltar alt 2",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Lock_Small_02.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "soltar alt 3",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Lock_Medium_01.wav · variación 1"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "soltar alt 4",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Lock_Medium_02.wav · variación 1"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "soltar alt 5",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Drop_Bubble_01.wav · variación 1"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "soltar alt 6",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Drop_Bubble_02.wav · variación 1"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "soltar alt 7",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Drop_Bubble_03.wav · variación 1"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "soltar alt 8",
+  "tipo": "soltar",
+  "origen": "Puzzle_Game_Drop_Bubble_05.wav · variación 1"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "soltar alt 9",
+  "tipo": "soltar",
+  "origen": "UIMisc_MATCH-Building Blocks_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 10,
+  "segundo": 9.35,
+  "sonido": "soltar alt 10",
+  "tipo": "soltar",
+  "origen": "UIMisc_MATCH-Building Blocks_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 11,
+  "segundo": 10.35,
+  "sonido": "soltar alt 11",
+  "tipo": "soltar",
+  "origen": "UIMisc_MATCH-Building Blocks_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 12,
+  "segundo": 11.35,
+  "sonido": "soltar alt 12",
+  "tipo": "soltar",
+  "origen": "UIMisc_MATCH-Building Blocks_B00M_CUDS.wav · variación 4"
+ }
+]

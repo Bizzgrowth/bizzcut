@@ -1,0 +1,114 @@
+{
+ "tecla_3": {
+  "titulo": "Laptop Keyboard",
+  "autor": "rylandbrooks",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/rylandbrooks/sounds/387930",
+  "ms": 22871,
+  "q": "macbook keyboard typing"
+ },
+ "tecla_5": {
+  "titulo": "MAZE_Martin_2021_2022_MacBookAir_keyboard.wav",
+  "autor": "univ_lyon3",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/univ_lyon3/sounds/612007",
+  "ms": 8718,
+  "q": "macbook air typing"
+ },
+ "clic_4": {
+  "titulo": "MAGIC MOUSE.wav",
+  "autor": "kintana24",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/kintana24/sounds/371223",
+  "ms": 14720,
+  "q": "magic mouse click"
+ },
+ "clic_7": {
+  "titulo": "dh mouse click.wav",
+  "autor": "MinecraftM153",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/MinecraftM153/sounds/634112",
+  "ms": 311,
+  "q": "magic mouse click"
+ },
+ "tic_7": {
+  "titulo": "14 - Pen clicking",
+  "autor": "14GSionJ",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/14GSionJ/sounds/419394",
+  "ms": 7378,
+  "q": "pen click"
+ },
+ "tic_3": {
+  "titulo": "Pen click",
+  "autor": "spycrah",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/spycrah/sounds/556065",
+  "ms": 464,
+  "q": "pen click"
+ },
+ "pop_4": {
+  "titulo": "Soap bubbles pop",
+  "autor": "bojan_t95",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/bojan_t95/sounds/507006",
+  "ms": 1578,
+  "q": "bubble pop"
+ },
+ "pop_1": {
+  "titulo": "Bubble Pop",
+  "autor": "Mafon2",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/Mafon2/sounds/253956",
+  "ms": 223,
+  "q": "bubble pop"
+ },
+ "aterriza_4": {
+  "titulo": "Pillow hit.wav",
+  "autor": "bsmacbride",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/bsmacbride/sounds/108521",
+  "ms": 11488,
+  "q": "pillow hit"
+ },
+ "aterriza_7": {
+  "titulo": "Big Pillow Hit.wav",
+  "autor": "saturdaysoundguy",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/saturdaysoundguy/sounds/388021",
+  "ms": 1578,
+  "q": "pillow hit"
+ },
+ "swish_5": {
+  "titulo": "Swishes_11_gentle.wav",
+  "autor": "videofueralle",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/videofueralle/sounds/614153",
+  "ms": 2144,
+  "q": "swish soft"
+ },
+ "swish_6": {
+  "titulo": "Swishes_13_fast.wav",
+  "autor": "videofueralle",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/videofueralle/sounds/614151",
+  "ms": 1185,
+  "q": "swish soft"
+ },
+ "swish_7": {
+  "titulo": "Swishes_16_soft_slower.wav",
+  "autor": "videofueralle",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/videofueralle/sounds/614156",
+  "ms": 1993,
+  "q": "swish soft"
+ },
+ "swish_3": {
+  "titulo": "Soft Swish Air Release",
+  "autor": "mbezzola",
+  "licencia": "cc0",
+  "fuente": "https://freesound.org/people/mbezzola/sounds/275550",
+  "ms": 7176,
+  "q": "swish soft"
+ }
+}

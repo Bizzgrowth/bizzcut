@@ -1,0 +1,9 @@
+# v2_14_claude_md · montaje 401.27–425.43 (24.16 s). Tiempos relativos al inicio de la escena.
+[  0.04] Para eso vamos a utilizar un archivo llamado CLAUDE.md,
+[  4.04] Piensa en este archivo como un manual de instrucciones de
+[  6.46] tu proyecto. vamos a poder guardar quiénes somos, cómo funciona
+[  9.60] nuestra empresa, qué servicio ofrecemos, cuánto cobramos, cómo
+[ 12.68] queremos que trabaje nuestra IA, qué reglas debe
+[ 15.70] respetar siempre lo mejor es que no tiene que escribirlo
+[ 18.98] manualmente. Puedes pedirle a Claude que lo construya utilizando
+[ 22.26] los documentos que ya tenemos.

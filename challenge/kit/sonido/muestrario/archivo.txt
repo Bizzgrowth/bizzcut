@@ -1,0 +1,7 @@
+Muestrario «archivo» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  archivo_1         Puzzle_Game_Item_Select_01.wav · variación 1
+   2    1.35 s  archivo_2         Puzzle_Game_Item_Select_03.wav · variación 1
+   3    2.35 s  archivo_3         Puzzle_Game_Select_Bubble_03.wav · variación 1

@@ -1,0 +1,16 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "exito_1",
+  "tipo": "exito",
+  "origen": "Puzzle_Game_Affirmation_Positive_UI_Button_1.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "exito_2",
+  "tipo": "exito",
+  "origen": "Puzzle_Game_Affirmation_Dry_Metal_UI_Button_1.wav · variación 1"
+ }
+]

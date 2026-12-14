@@ -1,0 +1,7 @@
+nit,dv,razon_social,contacto,correo,direccion,ciudad,plazo_dias,retencion
+900123456,8,Clínica Sonríe S.A.S.,Laura Méndez,pagos@clinicasonrie.co,Carrera 15 # 93-60,Medellín,30,si
+901000001,0,Café Alto Bonito S.A.S.,Andrés Gil,pagos@altobonito.co,Calle 10 # 40-21,Medellín,30,si
+901000004,0,Clínica Los Robles S.A.S.,Marta Ríos,tesoreria@losrobles.co,Avenida 80 # 32-15,Medellín,30,si
+901000002,0,Estudio Lumen,Sara Vélez,hola@estudiolumen.co,Calle 37 Sur # 41-10,Envigado,15,no
+901000005,0,Imprenta Senda,Jorge Ramírez,admin@imprentasenda.co,Carrera 50 # 44-12,Bello,15,no
+901000003,1,Logística Río Claro S.A.S.,Ricardo Gómez,cuentas@rioclaro.co,Calle 51 # 48-09,Itagüí,30,si

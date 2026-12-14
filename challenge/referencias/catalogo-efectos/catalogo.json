@@ -1,0 +1,1174 @@
+{
+  "version": "1.0.0",
+  "fecha": "2026-10-25",
+  "descripcion": "Catálogo propio de efectos para el editor con IA. Nombres genéricos sin marcas. Lo consulta la IA para decidir qué aplicar según las señales del contexto (lo que se dice y lo que se ve). Recetas de tiempos en ../edicion-profesional/investigacion.md; licencias en licencias.md.",
+  "convenciones": {
+    "fps": 30,
+    "unidad_tiempo": "f = fotogramas a 30 fps (1 f = 33,3 ms). Los valores en s se indican con sufijo _s.",
+    "desfase_sonido_f": "Relativo al evento visual: 0 = mismo fotograma, negativo = antes. Para whoosh y riser se refiere al PICO del sonido, no a su inicio.",
+    "nivel_db": "Relativo a los picos de la voz.",
+    "coordenadas": "px en el lienzo del formato: 1080x1920 (9:16) o 1920x1080 (16:9). Las regiones son {x,y,w,h}.",
+    "formatos": ["9:16", "16:9"],
+    "origen_valores": "documentado | practica | criterio. Dice de dónde sale el valor por defecto (ver catalogo.md §8)."
+  },
+
+  "motores": {
+    "html": {
+      "nombre": "Motor HTML + GSAP renderizado con Chrome",
+      "herramienta": "kit/herramientas/render.js (Chrome por Vulkan/ANGLE; SwiftShader por CPU de respaldo)",
+      "salida": "MOV con alfa (ProRes 4444 o PNG) o MP4 por escena",
+      "ideal_para": "texto, subtítulos con CSS completo, anotaciones SVG, stickers, iconos, contadores, capas con alfa, fugas de luz generadas",
+      "prohibido": "WebGL como requisito (si se usa, solo opcional y por ANGLE/SwiftShader); ninguna ruta OpenGL nativa"
+    },
+    "mlt": {
+      "nombre": "MLT / melt por CPU",
+      "herramienta": "kit/editor/mlt.py",
+      "ideal_para": "cortes, zooms y movimientos de cámara con subpíxel (affine/qtblend), composición de capas con alfa, lumas, congelados, audio en línea de tiempo",
+      "prohibido": "filtros movit.* y glsl.*; variantes *_opencl y *_vulkan de avfilter"
+    },
+    "ffmpeg": {
+      "nombre": "Filtros de ffmpeg por CPU",
+      "herramienta": "ffmpeg 8.1 (build GPL con vidstab y rubberband)",
+      "ideal_para": "transiciones xfade (con xfade-easing para curvas), aberración, grano, blur por tramos, LUTs (lut3d), croma, estabilización, cadena de voz, loudness",
+      "prohibido": "xfade_vulkan, *_opencl, *_vulkan, *_cuda; zoompan para zooms (tiembla, ticket #4298)"
+    },
+    "python": {
+      "nombre": "Preproceso de análisis por CPU",
+      "herramienta": "WhisperX, OpenCV, MediaPipe, librosa, auto-editor",
+      "ideal_para": "producir DATOS (tiempos por palabra, trayectorias, máscaras, beats), no píxeles finales; los consume mlt/ffmpeg/html"
+    },
+    "audio": {
+      "nombre": "Motor de sonido",
+      "herramienta": "kit/sonido/motor_sonido.py + ffmpeg (amix, volume, loudnorm)",
+      "ideal_para": "colocar SFX por su pico, raleo, buses, automatización de volumen"
+    }
+  },
+
+  "sonidos": {
+    "pop": { "banco": "pop", "largo_ms": "<=200", "nivel_db": -15 },
+    "clic": { "banco": "clic", "largo_ms": "30-80", "nivel_db": -17 },
+    "tic": { "banco": "tic", "largo_ms": "20-60", "nivel_db": -20 },
+    "tecla": { "banco": "tecla", "largo_ms": "30-80", "nivel_db": -22 },
+    "whoosh": { "banco": "whoosh", "largo_ms": "300-800", "nivel_db": -8 },
+    "swoosh": { "banco": "whip", "largo_ms": "150-400", "nivel_db": -12, "nota": "en el banco actual el más corto es 'whip'" },
+    "exito": { "banco": "exito", "largo_ms": "300-800", "nivel_db": -12 },
+    "error": { "banco": "error", "largo_ms": "200-600", "nivel_db": -12 },
+    "aterriza": { "banco": "aterriza", "largo_ms": "100-300", "nivel_db": -14 },
+    "zap": { "banco": "zap", "largo_ms": "80-300", "nivel_db": -14 },
+    "linea": { "banco": "linea", "largo_ms": "200-500", "nivel_db": -18, "nota": "trazo o marcador" },
+    "ventana": { "banco": "ventana", "largo_ms": "150-400", "nivel_db": -16 },
+    "pose": { "banco": "pose", "largo_ms": "100-400", "nivel_db": -14 },
+    "riser": { "banco": null, "falta": true, "largo_ms": "1000-2000", "nivel_db": "de -30 a -12", "como_obtener": "sintetizar (ruido filtrado con barrido de paso bajo + tono ascendente) o Kenney/Freesound CC0" },
+    "impacto": { "banco": null, "falta": true, "largo_ms": "500-1500", "nivel_db": -6, "como_obtener": "sintetizar (sub 40-60 Hz con caída exponencial + transitorio) o Kenney Impact Sounds (CC0)" },
+    "brillo": { "banco": null, "falta": true, "largo_ms": "300-900", "nivel_db": -16, "como_obtener": "sintetizar (campanitas/shimmer con reverb) o Freesound CC0" }
+  },
+
+  "senales": {
+    "voz_presente": { "descripcion": "Hay voz en el tramo", "deteccion": "VAD / WhisperX" },
+    "presentadora_en_camara": { "descripcion": "Se ve a la presentadora hablando", "deteccion": "detección de cara (OpenCV YuNet / MediaPipe) en la pista de cámara" },
+    "grabacion_de_pantalla": { "descripcion": "Grabación real de pantalla", "deteccion": "metadato del clip" },
+    "video_soporte": { "descripcion": "Escena generada por el kit que ya trae su propia cámara y zooms", "deteccion": "metadato del clip (Dia_NN/NN_*.mp4)" },
+    "imagen_fija": { "descripcion": "Captura o foto estática en pantalla más de 2 s", "deteccion": "metadato o diferencia entre fotogramas ~0" },
+    "b_roll": { "descripcion": "Material de apoyo sin la presentadora", "deteccion": "metadato del clip" },
+    "palabra_clave": { "descripcion": "Palabra con más peso semántico del bloque (nombres, verbos de acción, cifras)", "deteccion": "LLM sobre la transcripción; máximo 1 por bloque" },
+    "dato_numerico": { "descripcion": "Cifra relevante: cantidad, precio, tiempo, multiplicador", "deteccion": "regex de dígitos o números en palabras + unidad (%, x, €, $, mil, millones, horas, minutos) y LLM para descartar irrelevantes" },
+    "anio_o_version": { "descripcion": "Número que NO es una magnitud (años, versiones, nombres de modelo)", "deteccion": "regex 19xx/20xx, 'versión', 'v2', nombres con número" },
+    "lista_enumerada": { "descripcion": "Enumeración hablada", "deteccion": "'primero', 'segundo', 'por último', 'tres cosas', 'paso 1'" },
+    "paso_a_paso": { "descripcion": "Instrucciones que se ejecutan en pantalla", "deteccion": "verbos imperativos ('abre', 'escribe', 'haz clic') + grabacion_de_pantalla o video_soporte" },
+    "clic_en_pantalla": { "descripcion": "Clic del cursor", "deteccion": "eventos de motor.js en video_soporte; en grabaciones, log de clics o detección del cursor" },
+    "escritura_en_pantalla": { "descripcion": "Se escribe texto en un campo o terminal", "deteccion": "eventos de motor.js / cambio de texto por OCR" },
+    "codigo_o_comando": { "descripcion": "Se dice o se muestra un comando, prompt o fragmento de código", "deteccion": "'escribe', 'comando', 'prompt', terminal visible, texto monoespaciado por OCR" },
+    "atajo_de_teclado": { "descripcion": "Se menciona un atajo", "deteccion": "regex (Cmd|Command|Ctrl|Control|Opción|Alt|Shift|⌘|⌥|⇧)\\s*\\+?\\s*\\w" },
+    "url_o_ruta": { "descripcion": "Dirección web o ruta de archivo", "deteccion": "regex de URL/ruta, 'punto com', 'barra'" },
+    "nombre_propio_o_herramienta": { "descripcion": "Primera mención de una herramienta, app o persona", "deteccion": "NER + lista de herramientas conocidas; solo la primera vez por pieza" },
+    "cambio_de_tema": { "descripcion": "Empieza una idea nueva dentro del mismo capítulo", "deteccion": "LLM de segmentación + marcadores ('ahora', 'vamos con', 'pasemos a', 'otra cosa')" },
+    "cambio_de_capitulo": { "descripcion": "Cambio de bloque grande del guion", "deteccion": "bloques del guion de narración" },
+    "enfasis_emocional": { "descripcion": "Momento de energía o emoción", "deteccion": "prosodia (energía y tono por encima del percentil 85 de la persona) + léxico ('increíble', 'brutal', exclamaciones)" },
+    "revelacion": { "descripcion": "Remate o dato que se estaba construyendo", "deteccion": "LLM; marcadores previos ('resulta que', 'el secreto es', 'lo que nadie te dice') y la frase siguiente" },
+    "pausa_dramatica": { "descripcion": "Silencio intencional de 400-900 ms antes de una palabra clave", "deteccion": "huecos entre palabras de WhisperX que NO se recortaron" },
+    "pregunta_retorica": { "descripcion": "Pregunta al espectador", "deteccion": "'¿sabías…?', '¿qué pasa si…?', entonación ascendente" },
+    "error_o_advertencia": { "descripcion": "Error, riesgo o cosa que no hay que hacer", "deteccion": "'error', 'cuidado', 'no hagas', 'falla', 'ojo', diálogo de error visible" },
+    "exito_o_logro": { "descripcion": "Algo funcionó o se completó", "deteccion": "'listo', 'funciona', 'ya está', check verde visible" },
+    "mito_vs_realidad": { "descripcion": "Corrección de una idea", "deteccion": "'no es X, es Y', 'en realidad', 'mucha gente cree'" },
+    "antes_despues": { "descripcion": "Comparación de dos estados", "deteccion": "'antes… ahora', 'sin… con'" },
+    "ubicacion_en_pantalla": { "descripcion": "Deíctico que señala un lugar de la pantalla", "deteccion": "'aquí', 'este botón', 'arriba a la derecha', 'en la esquina' + región del elemento (OCR o coordenadas del kit)" },
+    "concepto_abstracto": { "descripcion": "Concepto que tiene un icono claro", "deteccion": "LLM con lista concepto→icono (seguridad→candado, velocidad→rayo, dinero→moneda, idea→bombilla, tiempo→reloj, archivo→documento)" },
+    "emocion_explicita": { "descripcion": "Emoción nombrada o gesto evidente (risa, sorpresa, fuego, amor)", "deteccion": "léxico + LLM" },
+    "humor": { "descripcion": "Chiste o ironía", "deteccion": "LLM" },
+    "espera_o_carga": { "descripcion": "Tramo de espera en pantalla", "deteccion": "'mientras carga', 'esperamos', spinner o barra de progreso visible, poca diferencia entre fotogramas" },
+    "gancho": { "descripcion": "Primeros 3 s de la pieza", "deteccion": "tiempo" },
+    "cierre_cta": { "descripcion": "Últimos 3 s o llamada a la acción", "deteccion": "tiempo + 'sígueme', 'guárdalo', 'comenta'" },
+    "dato_sensible": { "descripcion": "Clave, token, correo o dato personal visible", "deteccion": "OCR + regex (sk-, ghp_, xox, AKIA, correos, tarjetas)" },
+    "musica_presente": { "descripcion": "Hay música de fondo", "deteccion": "pista de música en el proyecto" },
+    "tesis": { "descripcion": "Frase central de un bloque", "deteccion": "LLM; 1 por bloque como máximo" }
+  },
+
+  "reglas_globales": {
+    "corte_seco_por_defecto": "El 80-90 % de los cambios son cortes secos. Las transiciones con efecto solo marcan cambio_de_tema o cambio_de_capitulo.",
+    "densidad_acentos": {
+      "9:16_primeros_10_s": "un acento visual cada 1,5-3 s",
+      "9:16_resto": "cada 3-5 s",
+      "16:9_clase": "cada 4-8 s, siguiendo los pasos del guion",
+      "acento": "cualquier efecto de categoría camara, texto, anotacion, sticker o imagen; los subtítulos no cuentan"
+    },
+    "max_elementos_animando_a_la_vez": 2,
+    "una_cosa_nueva_a_la_vez": true,
+    "max_familias_de_transicion_por_pieza": 2,
+    "camara_quieta_min_fraccion": 0.7,
+    "sfx_raleo": { "fraccion_eventos_con_sonido": [0.3, 0.5], "prioridad": "cambios de bloque > revelaciones > clics > palabras clave" },
+    "sincronia": { "golpes_pop_clic_impacto_f": [0, 1], "whoosh_y_riser": "pico en el evento" },
+    "no_zoom_sobre": ["video_soporte", "b_roll con movimiento propio"],
+    "paleta": { "fondo": "#f6f3ec", "tinta": "#1d1b16", "acento_amarillo": "#FACC15", "positivo": "#22C55E", "negativo": "#EF4444", "regla": "nada oscuro por defecto: los focos usan velo claro, no oscurecido" },
+    "zona_segura_9x16": { "x": [120, 888], "y": [288, 1248], "subtitulos_pantalla_dividida_y": [900, 1050] },
+    "prioridad_de_capas": ["dato_sensible", "subtitulos", "anotacion_por_deictico", "camara", "texto", "sticker", "imagen", "transicion_decorativa"],
+    "algoritmo": [
+      "1. Detectar señales sobre la transcripción alineada y los eventos visuales.",
+      "2. Para cada señal, candidatos = efectos cuyo 'disparadores' la incluya; puntuación = peso × prioridad.",
+      "3. Descartar candidatos con alguna condición de 'evitar_si', sin el formato actual o que superen 'limites' (por pieza, por minuto o la separación mínima con su mismo id).",
+      "4. Resolver choques por 'capa': en una capa solo un efecto a la vez; aplicar 'incompatible_con'.",
+      "5. Respetar densidad_acentos y max_elementos_animando_a_la_vez; si sobra algo, cae el de menor puntuación.",
+      "6. Asignar sonido según 'sonido.probabilidad' y sfx_raleo, colocándolo por su pico.",
+      "7. Emitir la lista de eventos {t_f, id, parametros} y validar con hoja de contacto, nunca abriendo el video en un reproductor."
+    ]
+  },
+
+  "categorias": [
+    { "id": "subtitulos", "nombre": "Subtítulos", "descripcion": "Texto de lo que se dice, sincronizado por palabra" },
+    { "id": "texto", "nombre": "Texto animado y tipografía cinética", "descripcion": "Títulos, cifras, listas y rótulos que refuerzan una idea" },
+    { "id": "camara", "nombre": "Cámara y zoom", "descripcion": "Movimientos de encuadre sobre el plano: punch-in, push-in, zoom al clic, sacudida" },
+    { "id": "transicion", "nombre": "Transiciones", "descripcion": "Cambio entre dos planos cuando hay cambio de tema o capítulo" },
+    { "id": "anotacion", "nombre": "Anotaciones y callouts", "descripcion": "Marcas sobre la imagen: flechas, círculos, foco, etiquetas, atajos, difuminado" },
+    { "id": "sticker", "nombre": "Stickers, emojis e iconos", "descripcion": "Gráficos pequeños con pop que añaden tono o concepto" },
+    { "id": "imagen", "nombre": "Efectos de imagen y tiempo", "descripcion": "Aberración, fugas de luz, rampas de velocidad, congelado" },
+    { "id": "audio", "nombre": "Acentos de audio", "descripcion": "Gestos sonoros que no dependen de otro efecto visual" }
+  ],
+
+  "efectos": [
+    {
+      "id": "sub_bloque",
+      "nombre": "Subtítulo por bloques",
+      "categoria": "subtitulos",
+      "capa": "subtitulos",
+      "descripcion": "Bloques de 1-6 palabras partidos por pausas y puntuación, con entrada corta. Nunca cruzan un corte de plano.",
+      "motor": { "principal": "html", "alternativo": "ffmpeg", "implementacion": "html: una capa por pieza con un <div> por bloque y GSAP; ffmpeg: ASS/libass con \\t para volumen rápido (sin pastilla redondeada ni sombras suaves)" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 6, "min_f": 0, "max_f": 8, "sostener": "hasta el inicio del siguiente bloque", "salida": "corte al siguiente bloque o fade de 3-4 f", "origen": "practica" },
+      "easing": { "entrada": "back.out(1.7) en 'pop'; power3.out en 'subir'", "salida": "power2.in" },
+      "parametros": {
+        "animacion": { "tipo": "enum", "opciones": ["pop", "subir", "corte"], "defecto": "pop", "descripcion": "pop: escala 0.8→1.12→1.0; subir: y +24 px→0 con opacidad; corte: aparece sin animación" },
+        "palabras_max": { "tipo": "int", "min": 1, "max": 6, "defecto": 3, "descripcion": "1-3 en reels de energía, 3-6 en educativo y clases" },
+        "estilo": { "tipo": "enum", "opciones": ["pastilla_clara", "blanco_sombra", "tinta_sin_caja"], "defecto": "pastilla_clara", "descripcion": "pastilla_clara: tinta #1d1b16 sobre #f6f3ec al 92 % con sombra suave" },
+        "fuente": { "tipo": "enum", "opciones": ["Inter 800", "Plus Jakarta Sans 800", "Montserrat 900"], "defecto": "Inter 800" },
+        "tamano_px": { "tipo": "int", "min": 56, "max": 96, "defecto": 72, "unidad": "px a 1080 de ancho" },
+        "mayusculas": { "tipo": "bool", "defecto": false },
+        "posicion_y": { "tipo": "int", "min": 288, "max": 1248, "defecto": 975, "descripcion": "9:16; en pantalla dividida, sobre la costura" },
+        "ancho_max_px": { "tipo": "int", "min": 400, "max": 768, "defecto": 696 }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "voz_presente", "peso": 1.0 } ],
+      "evitar_si": ["el bloque cruzaría un corte de plano"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": null, "separacion_min_s": 0 },
+      "prioridad": 5
+    },
+    {
+      "id": "sub_palabra_activa",
+      "nombre": "Palabra activa",
+      "categoria": "subtitulos",
+      "capa": "subtitulos",
+      "descripcion": "Dentro del bloque se resalta la palabra que se está diciendo (karaoke). Se aplica como modo del bloque, no como evento aislado.",
+      "motor": { "principal": "html", "alternativo": "ffmpeg", "implementacion": "html: clase .activa por palabra en su onset; la pastilla se desplaza con GSAP; ffmpeg: un evento ASS por palabra" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "transicion_f": 2, "min_f": 0, "max_f": 3, "origen": "criterio" },
+      "easing": { "entrada": "linear", "salida": "linear" },
+      "parametros": {
+        "modo": { "tipo": "enum", "opciones": ["color", "color_escala", "pastilla"], "defecto": "color", "descripcion": "de menor a mayor ruido visual" },
+        "color": { "tipo": "color", "defecto": "#FACC15" },
+        "escala": { "tipo": "float", "min": 1.0, "max": 1.15, "defecto": 1.08 },
+        "pastilla_radio_px": { "tipo": "int", "min": 8, "max": 20, "defecto": 14 }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "voz_presente", "peso": 0.6 }, { "senal": "gancho", "peso": 0.8 } ],
+      "evitar_si": ["formato 16:9 con mucho texto en pantalla (compite con la captura)"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": null, "separacion_min_s": 0 },
+      "prioridad": 4
+    },
+    {
+      "id": "sub_palabra_clave",
+      "nombre": "Palabra clave enfatizada",
+      "categoria": "subtitulos",
+      "capa": "subtitulos",
+      "descripcion": "Una palabra del bloque cambia a color de énfasis y crece un poco; si es muy fuerte, el bloque se parte para que quede sola.",
+      "motor": { "principal": "html", "alternativo": "ffmpeg", "implementacion": "html: <span> con color y scale; ffmpeg: \\c y \\fscx en ASS" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 4, "min_f": 3, "max_f": 6, "origen": "criterio" },
+      "easing": { "entrada": "back.out(2)", "salida": "power2.out" },
+      "parametros": {
+        "color": { "tipo": "enum", "opciones": ["#FACC15", "#22C55E", "#EF4444"], "defecto": "#FACC15", "descripcion": "verde para positivo/éxito, rojo para error/negación" },
+        "escala": { "tipo": "float", "min": 1.05, "max": 1.25, "defecto": 1.15 },
+        "aislar_palabra": { "tipo": "bool", "defecto": false, "descripcion": "parte el bloque para que la palabra salga sola" }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.3 },
+      "disparadores": [
+        { "senal": "palabra_clave", "peso": 1.0 },
+        { "senal": "dato_numerico", "peso": 0.7 },
+        { "senal": "nombre_propio_o_herramienta", "peso": 0.6 },
+        { "senal": "error_o_advertencia", "peso": 0.6 },
+        { "senal": "exito_o_logro", "peso": 0.5 }
+      ],
+      "evitar_si": ["ya hay una palabra clave en el bloque"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": 12, "separacion_min_s": 1.0 },
+      "prioridad": 4
+    },
+
+    {
+      "id": "txt_entrada_escalonada",
+      "nombre": "Título escalonado",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Las palabras (o letras) de un título suben, se enfocan y aparecen una tras otra. Equivale a la familia de animaciones de entrada 'rise/blur in' con stagger.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "GSAP SplitText (o split propio) → from {y: 40, opacity: 0, filter: blur(8px)} con stagger" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 10, "min_f": 8, "max_f": 16, "por_unidad": true, "sostener": "2-4 s o hasta el fin de la frase", "salida_f": 6, "origen": "criterio" },
+      "easing": { "entrada": "power3.out", "salida": "power2.in" },
+      "parametros": {
+        "unidad": { "tipo": "enum", "opciones": ["palabra", "letra", "linea"], "defecto": "palabra" },
+        "stagger_f": { "tipo": "float", "min": 0.5, "max": 4, "defecto": 2, "descripcion": "1 f por letra; 2-3 f por palabra" },
+        "desplazamiento_px": { "tipo": "int", "min": 0, "max": 80, "defecto": 40 },
+        "blur_px": { "tipo": "int", "min": 0, "max": 16, "defecto": 8 },
+        "texto": { "tipo": "string", "max_caracteres": 40 }
+      },
+      "sonido": { "tipo": "swoosh", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [
+        { "senal": "cambio_de_capitulo", "peso": 0.9 },
+        { "senal": "cambio_de_tema", "peso": 0.5 },
+        { "senal": "gancho", "peso": 0.6 },
+        { "senal": "tesis", "peso": 0.4 }
+      ],
+      "evitar_si": ["el mismo texto ya está en el subtítulo y en pantalla a la vez"],
+      "incompatible_con": ["txt_palabra_gigante"],
+      "limites": { "max_por_pieza": 6, "por_minuto": 3, "separacion_min_s": 6 },
+      "prioridad": 3
+    },
+    {
+      "id": "txt_maquina_escribir",
+      "nombre": "Máquina de escribir",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "El texto aparece carácter a carácter con cursor parpadeante. Para prompts, comandos y URLs; no para subtítulos de voz.",
+      "motor": { "principal": "html", "alternativo": "mlt", "implementacion": "html: revelado por carácter con steps() o TextPlugin; mlt: filtro typewriter" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "por_caracter_f": 1.5, "min_f": 1, "max_f": 2, "max_total_f": 90, "cursor_parpadeo_f": 15, "origen": "practica" },
+      "easing": { "entrada": "steps(1)", "salida": "power2.in" },
+      "parametros": {
+        "texto": { "tipo": "string", "max_caracteres": 120 },
+        "fuente": { "tipo": "enum", "opciones": ["JetBrains Mono 600", "Inter 600"], "defecto": "JetBrains Mono 600" },
+        "cursor": { "tipo": "enum", "opciones": ["barra", "bloque", "ninguno"], "defecto": "barra" },
+        "acelerar_si_largo": { "tipo": "bool", "defecto": true, "descripcion": "si pasa de max_total_f, baja a 1 f por carácter o revela por palabras" }
+      },
+      "sonido": { "tipo": "tecla", "desfase_f": 0, "probabilidad": 1.0, "nota": "una tecla cada 2-3 caracteres con variaciones; nunca en todos" },
+      "disparadores": [
+        { "senal": "codigo_o_comando", "peso": 1.0 },
+        { "senal": "url_o_ruta", "peso": 0.8 },
+        { "senal": "escritura_en_pantalla", "peso": 0.5 }
+      ],
+      "evitar_si": ["video_soporte (ya muestra la escritura real)", "texto de más de 120 caracteres"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 6, "por_minuto": 3, "separacion_min_s": 4 },
+      "prioridad": 3
+    },
+    {
+      "id": "txt_contador",
+      "nombre": "Contador animado",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Una cifra sube (o baja) hasta su valor y remata con un pequeño pop.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "GSAP tween de un objeto {v} con onUpdate → Intl.NumberFormat('es') + sufijo; pop final scale 1→1.12→1" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 24, "min_f": 15, "max_f": 36, "remate_f": 6, "sostener": "1,5-3 s", "origen": "criterio" },
+      "easing": { "entrada": "power2.out (expo.out si el número es grande)", "salida": "back.out(1.7) en el remate" },
+      "parametros": {
+        "valor": { "tipo": "float", "requerido": true },
+        "valor_inicial": { "tipo": "float", "defecto": 0 },
+        "decimales": { "tipo": "int", "min": 0, "max": 2, "defecto": 0 },
+        "prefijo": { "tipo": "string", "defecto": "" },
+        "sufijo": { "tipo": "string", "defecto": "", "ejemplos": ["%", "x", " €", " h", " min"] },
+        "etiqueta": { "tipo": "string", "max_caracteres": 28, "descripcion": "texto pequeño bajo la cifra" },
+        "color_cifra": { "tipo": "color", "defecto": "#1d1b16" }
+      },
+      "sonido": { "tipo": "tic", "desfase_f": 0, "probabilidad": 0.7, "nota": "tic cada 3 f durante la subida (no más) + 'aterriza' o 'exito' en el remate" },
+      "disparadores": [
+        { "senal": "dato_numerico", "peso": 1.0 },
+        { "senal": "antes_despues", "peso": 0.4 }
+      ],
+      "evitar_si": ["anio_o_version", "el número es parte de una lista de pasos", "hay más de 2 cifras en la misma frase (usar sub_palabra_clave)"],
+      "incompatible_con": ["txt_palabra_gigante"],
+      "limites": { "max_por_pieza": 4, "por_minuto": 3, "separacion_min_s": 5 },
+      "prioridad": 4
+    },
+    {
+      "id": "txt_palabra_gigante",
+      "nombre": "Palabra a pantalla completa",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Tipografía cinética: una sola palabra ocupa el 60-80 % del ancho, entra de golpe y puede tapar el plano con el fondo claro durante un instante.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "from {scale: 1.4, opacity: 0} 4 f expo.out + micro-sacudida de 4 f; fondo #f6f3ec opcional" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 18, "min_f": 12, "max_f": 30, "entrada_f": 4, "origen": "criterio" },
+      "easing": { "entrada": "expo.out", "salida": "corte" },
+      "parametros": {
+        "palabra": { "tipo": "string", "max_caracteres": 14 },
+        "tapar_plano": { "tipo": "bool", "defecto": false },
+        "ancho_fraccion": { "tipo": "float", "min": 0.5, "max": 0.85, "defecto": 0.7 },
+        "fuente": { "tipo": "enum", "opciones": ["Anton", "Montserrat 900", "Plus Jakarta Sans 800"], "defecto": "Plus Jakarta Sans 800" },
+        "color": { "tipo": "color", "defecto": "#1d1b16" }
+      },
+      "sonido": { "tipo": "impacto", "desfase_f": 0, "probabilidad": 0.6 },
+      "disparadores": [
+        { "senal": "revelacion", "peso": 0.9 },
+        { "senal": "enfasis_emocional", "peso": 0.8 },
+        { "senal": "gancho", "peso": 0.5 }
+      ],
+      "evitar_si": ["formato 16:9 clase (demasiado gritón)", "presentadora a mitad de frase larga"],
+      "incompatible_con": ["txt_entrada_escalonada", "txt_contador", "cam_punch_in"],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 3
+    },
+    {
+      "id": "txt_rotulo_herramienta",
+      "nombre": "Rótulo de herramienta",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Pastilla con icono y nombre (de app, herramienta o persona) que entra desde un lateral en la primera mención: un rótulo inferior compacto.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "pastilla con icono (Lucide/Tabler o logo propio permitido) + texto; from {x: -40, opacity: 0} y máscara de revelado" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 12, "min_f": 8, "max_f": 16, "sostener_s": 2.5, "salida_f": 8, "origen": "criterio" },
+      "easing": { "entrada": "power3.out", "salida": "power2.in" },
+      "parametros": {
+        "texto": { "tipo": "string", "max_caracteres": 24 },
+        "subtexto": { "tipo": "string", "max_caracteres": 32, "defecto": "" },
+        "icono": { "tipo": "string", "descripcion": "nombre de icono Lucide/Tabler; nunca logos de terceros sin permiso" },
+        "lado": { "tipo": "enum", "opciones": ["izquierda", "derecha"], "defecto": "izquierda" }
+      },
+      "sonido": { "tipo": "ventana", "desfase_f": 0, "probabilidad": 0.5 },
+      "disparadores": [ { "senal": "nombre_propio_o_herramienta", "peso": 1.0 } ],
+      "evitar_si": ["ya se rotuló esa herramienta en la pieza"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 4, "por_minuto": 2, "separacion_min_s": 8 },
+      "prioridad": 3
+    },
+    {
+      "id": "txt_lista_progresiva",
+      "nombre": "Lista que se construye",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Los elementos de una enumeración aparecen uno a uno cuando se nombran; los anteriores se atenúan.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "timeline con un label por ítem en su onset; from {y: 20, opacity: 0}; los anteriores a opacity 0.5" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "por_item_f": 8, "min_f": 6, "max_f": 12, "sostener": "hasta el fin de la enumeración", "origen": "criterio" },
+      "easing": { "entrada": "power3.out", "salida": "power2.in" },
+      "parametros": {
+        "items": { "tipo": "array<string>", "min": 2, "max": 5, "max_caracteres_item": 28 },
+        "marcador": { "tipo": "enum", "opciones": ["numero", "check", "punto", "icono"], "defecto": "numero" },
+        "atenuar_anteriores": { "tipo": "float", "min": 0.3, "max": 1.0, "defecto": 0.5 }
+      },
+      "sonido": { "tipo": "tic", "desfase_f": 0, "probabilidad": 0.5 },
+      "disparadores": [ { "senal": "lista_enumerada", "peso": 1.0 } ],
+      "evitar_si": ["más de 5 elementos", "presentadora_en_camara con cam_zoom_escalera activo"],
+      "incompatible_con": ["cam_zoom_escalera"],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 3
+    },
+    {
+      "id": "txt_tachar_corregir",
+      "nombre": "Tachar y corregir",
+      "categoria": "texto",
+      "capa": "texto",
+      "descripcion": "Una línea roja tacha la idea equivocada, que se atenúa, y entra la correcta con un pop.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "SVG line con stroke-dashoffset 8 f; texto A a opacity 0.4; texto B from scale 0.8 back.out" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 20, "min_f": 14, "max_f": 30, "trazo_f": 8, "origen": "criterio" },
+      "easing": { "entrada": "power2.out (trazo); back.out(1.7) (texto nuevo)", "salida": "power2.in" },
+      "parametros": {
+        "texto_mal": { "tipo": "string", "max_caracteres": 28 },
+        "texto_bien": { "tipo": "string", "max_caracteres": 28 },
+        "color_trazo": { "tipo": "color", "defecto": "#EF4444" }
+      },
+      "sonido": { "tipo": "linea", "desfase_f": 0, "probabilidad": 0.6, "nota": "y 'pop' al entrar el texto bueno, con raleo" },
+      "disparadores": [ { "senal": "mito_vs_realidad", "peso": 1.0 }, { "senal": "antes_despues", "peso": 0.4 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 2, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 3
+    },
+
+    {
+      "id": "cam_punch_in",
+      "nombre": "Corte a zoom",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "Corte duro a una escala mayor justo en el onset de la palabra. Se sale con otro corte, no con un zoom out animado.",
+      "motor": { "principal": "mlt", "alternativo": null, "implementacion": "mlt.py zoom=[(t_onset, escala)] con keyframe discreto; ancla en la cara o en el punto de interés" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "transicion_f": 0, "min_f": 0, "max_f": 4, "sostener": "hasta el fin de la frase o el siguiente corte (1-3 s)", "origen": "criterio" },
+      "easing": { "entrada": "ninguno (corte) o expo.out en 2-4 f", "salida": "corte" },
+      "parametros": {
+        "escala": { "tipo": "float", "min": 1.08, "max": 1.3, "defecto": 1.15 },
+        "ancla": { "tipo": "enum", "opciones": ["cara", "centro", "region"], "defecto": "cara" }
+      },
+      "sonido": { "tipo": "impacto", "desfase_f": 0, "probabilidad": 0.15, "nota": "suave y grave" },
+      "disparadores": [
+        { "senal": "palabra_clave", "peso": 0.6 },
+        { "senal": "enfasis_emocional", "peso": 0.9 },
+        { "senal": "revelacion", "peso": 0.7 },
+        { "senal": "humor", "peso": 0.5 }
+      ],
+      "evitar_si": ["video_soporte", "grabacion_de_pantalla", "no presentadora_en_camara"],
+      "incompatible_con": ["cam_push_in", "cam_zoom_escalera", "txt_palabra_gigante"],
+      "limites": { "max_por_pieza": null, "por_minuto": 10, "separacion_min_s": 2 },
+      "prioridad": 4
+    },
+    {
+      "id": "cam_push_in",
+      "nombre": "Acercamiento lento",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "Acercamiento continuo y lento durante una frase importante. El único movimiento suave permitido.",
+      "motor": { "principal": "mlt", "alternativo": null, "implementacion": "affine/qtblend con keyframes 1.00→escala y easing sinusoidal (MLT ≥7.20 trae tipos de keyframe con easing; verificar en 7.22)" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 105, "min_f": 60, "max_f": 150, "origen": "criterio" },
+      "easing": { "entrada": "sine.inOut", "salida": "corte" },
+      "parametros": {
+        "escala_final": { "tipo": "float", "min": 1.04, "max": 1.12, "defecto": 1.08 },
+        "ancla": { "tipo": "enum", "opciones": ["cara", "centro", "region"], "defecto": "cara" }
+      },
+      "sonido": { "tipo": "riser", "desfase_f": 0, "probabilidad": 0.1, "nota": "muy bajo" },
+      "disparadores": [ { "senal": "tesis", "peso": 0.9 }, { "senal": "pausa_dramatica", "peso": 0.6 } ],
+      "evitar_si": ["video_soporte", "grabacion_de_pantalla", "ya hubo un acercamiento lento en los últimos 20 s"],
+      "incompatible_con": ["cam_punch_in", "cam_zoom_escalera", "cam_sacudida"],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 20 },
+      "prioridad": 3
+    },
+    {
+      "id": "cam_zoom_clic",
+      "nombre": "Zoom al clic",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "La cámara se acerca a la zona del clic o de la escritura, empezando antes del clic, se sostiene durante la acción y sale cuando el cursor se va.",
+      "motor": { "principal": "html", "alternativo": "mlt", "implementacion": "html: cámara de motor.js en escenas del kit; mlt: affine sobre grabaciones reales con las coordenadas del log de clics" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 18, "min_f": 15, "max_f": 24, "adelanto_f": -8, "sostener": "toda la acción", "salida_f": 18, "origen": "criterio" },
+      "easing": { "entrada": "power3.inOut", "salida": "power3.inOut" },
+      "parametros": {
+        "escala": { "tipo": "float", "min": 1.3, "max": 2.2, "defecto": 1.6 },
+        "region": { "tipo": "rect", "descripcion": "zona del clic con margen; se ajusta para no salirse del lienzo" },
+        "onda_clic": { "tipo": "bool", "defecto": true, "descripcion": "círculo de 0→40 px con fade-out en 12 f" }
+      },
+      "sonido": { "tipo": "clic", "desfase_f": 0, "probabilidad": 0.9, "nota": "en el fotograma del press, no del release" },
+      "disparadores": [
+        { "senal": "clic_en_pantalla", "peso": 1.0 },
+        { "senal": "escritura_en_pantalla", "peso": 0.8 },
+        { "senal": "paso_a_paso", "peso": 0.6 }
+      ],
+      "evitar_si": ["video_soporte que ya trae su zoom (no duplicar)", "clics a menos de 1 s entre sí: agrupar en un solo zoom"],
+      "incompatible_con": ["cam_paneo_imagen", "img_rampa_velocidad", "img_congelar"],
+      "limites": { "max_por_pieza": null, "por_minuto": 8, "separacion_min_s": 1.5 },
+      "prioridad": 4
+    },
+    {
+      "id": "cam_zoom_escalera",
+      "nombre": "Zoom en escalera",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "En una enumeración con la presentadora, cada elemento sube un escalón de zoom por corte; al final se vuelve a 1.0 con otro corte.",
+      "motor": { "principal": "mlt", "alternativo": null, "implementacion": "keyframes discretos 1.00 → 1.00+paso → 1.00+2·paso… en cada onset de ítem" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "transicion_f": 0, "min_f": 0, "max_f": 0, "sostener": "hasta el siguiente ítem", "origen": "practica" },
+      "easing": { "entrada": "corte", "salida": "corte" },
+      "parametros": {
+        "paso": { "tipo": "float", "min": 0.05, "max": 0.1, "defecto": 0.08 },
+        "max_escalones": { "tipo": "int", "min": 2, "max": 4, "defecto": 3 }
+      },
+      "sonido": { "tipo": "tic", "desfase_f": 0, "probabilidad": 0.3 },
+      "disparadores": [ { "senal": "lista_enumerada", "peso": 0.8 } ],
+      "evitar_si": ["no presentadora_en_camara", "video_soporte"],
+      "incompatible_con": ["cam_punch_in", "cam_push_in", "txt_lista_progresiva"],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 20 },
+      "prioridad": 3
+    },
+    {
+      "id": "cam_sacudida",
+      "nombre": "Sacudida de impacto",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "Temblor corto que decae rápido, como un golpe. Desplazamiento y rotación pseudoaleatorios con amplitud A·e^(−f/4).",
+      "motor": { "principal": "mlt", "alternativo": "html", "implementacion": "python genera keyframes por fotograma (ruido con semilla) → affine en mlt con la capa escalada a 1.04; html si se aplica solo a una capa gráfica" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 9, "min_f": 6, "max_f": 12, "origen": "criterio" },
+      "easing": { "entrada": "decaimiento exponencial", "salida": "—" },
+      "parametros": {
+        "amplitud_px": { "tipo": "int", "min": 6, "max": 20, "defecto": 12 },
+        "rotacion_grados": { "tipo": "float", "min": 0, "max": 1.5, "defecto": 0.8 },
+        "frecuencia_hz": { "tipo": "float", "min": 10, "max": 20, "defecto": 15 },
+        "decaimiento_f": { "tipo": "float", "min": 2, "max": 6, "defecto": 4 },
+        "semilla": { "tipo": "int", "defecto": 0 }
+      },
+      "sonido": { "tipo": "impacto", "desfase_f": 0, "probabilidad": 0.9 },
+      "disparadores": [
+        { "senal": "revelacion", "peso": 0.6 },
+        { "senal": "dato_numerico", "peso": 0.3 },
+        { "senal": "error_o_advertencia", "peso": 0.4 }
+      ],
+      "evitar_si": ["formato 16:9 clase", "texto pequeño en pantalla que hay que leer"],
+      "incompatible_con": ["cam_push_in"],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 15 },
+      "prioridad": 2
+    },
+    {
+      "id": "cam_paneo_imagen",
+      "nombre": "Recorrido por imagen",
+      "categoria": "camara",
+      "capa": "camara",
+      "descripcion": "Sobre una captura o foto fija, acercamiento suave con desplazamiento hacia la zona de interés, para que la imagen no se quede muerta.",
+      "motor": { "principal": "mlt", "alternativo": "html", "implementacion": "affine con keyframes de rect (inicio → región) y easing sinusoidal" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 120, "min_f": 75, "max_f": 180, "origen": "criterio" },
+      "easing": { "entrada": "sine.inOut", "salida": "corte" },
+      "parametros": {
+        "escala_final": { "tipo": "float", "min": 1.05, "max": 1.25, "defecto": 1.12 },
+        "region_destino": { "tipo": "rect", "descripcion": "zona que se nombra; por defecto el centro" }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "imagen_fija", "peso": 0.9 } ],
+      "evitar_si": ["la imagen ya lleva anotaciones que dependen de coordenadas fijas (aplicar el paneo antes de anotar)"],
+      "incompatible_con": ["cam_zoom_clic"],
+      "limites": { "max_por_pieza": null, "por_minuto": 4, "separacion_min_s": 3 },
+      "prioridad": 2
+    },
+
+    {
+      "id": "trn_barrido",
+      "nombre": "Barrido rápido",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "La imagen sale disparada en una dirección con desenfoque direccional y entra la siguiente desde el lado opuesto; la velocidad máxima cae justo en el corte.",
+      "motor": { "principal": "mlt", "alternativo": "ffmpeg", "implementacion": "mlt: affine ±1 ancho con easing expo + avfilter.dblur por tramos; ffmpeg: xfade custom (xfade-easing, expo.inOut) + dblur radio proporcional a la velocidad" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 10, "min_f": 8, "max_f": 14, "origen": "practica" },
+      "easing": { "entrada": "expo.in (clip A)", "salida": "expo.out (clip B)" },
+      "parametros": {
+        "direccion": { "tipo": "enum", "opciones": ["izquierda", "derecha", "arriba", "abajo"], "defecto": "izquierda" },
+        "blur_px_max": { "tipo": "int", "min": 30, "max": 120, "defecto": 70 }
+      },
+      "sonido": { "tipo": "whoosh", "desfase_f": 0, "probabilidad": 0.9, "nota": "pico en el corte; empieza 4-8 f antes" },
+      "disparadores": [ { "senal": "cambio_de_tema", "peso": 0.8 }, { "senal": "cambio_de_capitulo", "peso": 0.5 } ],
+      "evitar_si": ["formato 16:9 clase (preferir trn_cortinilla_luma o corte)"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 4, "por_minuto": 3, "separacion_min_s": 8 },
+      "prioridad": 3
+    },
+    {
+      "id": "trn_zoom_atravesar",
+      "nombre": "Zoom a través",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "La cámara se lanza hacia el centro del plano A (o hacia un punto), corta en la máxima velocidad y el plano B llega desde muy cerca.",
+      "motor": { "principal": "mlt", "alternativo": "ffmpeg", "implementacion": "affine escala 1→3 (A, ease-in) y 3→1 (B, ease-out) con bordes en espejo; motion blur por submuestreo (render a 120 fps + tmix) solo en esos 12 f" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 12, "min_f": 10, "max_f": 16, "origen": "documentado" },
+      "easing": { "entrada": "power3.in", "salida": "power3.out" },
+      "parametros": {
+        "escala_max": { "tipo": "float", "min": 2.0, "max": 4.0, "defecto": 3.0 },
+        "punto": { "tipo": "point", "descripcion": "centro del zoom; por defecto el centro o el objeto nombrado" },
+        "motion_blur": { "tipo": "bool", "defecto": true }
+      },
+      "sonido": { "tipo": "whoosh", "desfase_f": 0, "probabilidad": 0.9 },
+      "disparadores": [ { "senal": "cambio_de_tema", "peso": 0.6 }, { "senal": "paso_a_paso", "peso": 0.3, "condicion": "entrar en el detalle de algo que se ve" } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 3
+    },
+    {
+      "id": "trn_empujar",
+      "nombre": "Empujar",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "El plano nuevo empuja al anterior fuera de cuadro. Lenguaje de 'siguiente paso'.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "xfade=slideleft/slideup con easing cubic de xfade-easing; mlt: dos affine sincronizados" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 10, "min_f": 8, "max_f": 14, "origen": "practica" },
+      "easing": { "entrada": "power3.inOut", "salida": "power3.inOut" },
+      "parametros": {
+        "direccion": { "tipo": "enum", "opciones": ["izquierda", "arriba"], "defecto": "izquierda" },
+        "blur_px": { "tipo": "int", "min": 0, "max": 40, "defecto": 20 }
+      },
+      "sonido": { "tipo": "swoosh", "desfase_f": 0, "probabilidad": 0.6, "nota": "pico en el punto medio" },
+      "disparadores": [ { "senal": "paso_a_paso", "peso": 0.6 }, { "senal": "lista_enumerada", "peso": 0.4 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 6, "por_minuto": 4, "separacion_min_s": 5 },
+      "prioridad": 2
+    },
+    {
+      "id": "trn_disolver_desenfoque",
+      "nombre": "Disolver con desenfoque",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "Fundido cruzado con un desenfoque que sube y baja. Tranquilo, para pasar de una idea a otra sin golpe.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "xfade=fade + gblur sigma 0→20→0 por tramos; mlt: transición mix + avfilter.gblur con keyframes" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 12, "min_f": 8, "max_f": 18, "origen": "practica" },
+      "easing": { "entrada": "sine.inOut", "salida": "sine.inOut" },
+      "parametros": { "blur_max": { "tipo": "int", "min": 6, "max": 30, "defecto": 18 } },
+      "sonido": null,
+      "disparadores": [ { "senal": "cambio_de_tema", "peso": 0.5 }, { "senal": "cambio_de_capitulo", "peso": 0.4 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 4, "por_minuto": 2, "separacion_min_s": 8 },
+      "prioridad": 2
+    },
+    {
+      "id": "trn_destello",
+      "nombre": "Destello claro",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "El plano A se sobreexpone hasta un blanco hueso, se sostiene un instante y el plano B baja desde ahí. Como un flash de foto, en nuestra paleta.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "xfade=fadewhite con color ajustado a #fffdf7 (o overlay de color con fade); mlt: color producer + mix" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 8, "min_f": 6, "max_f": 12, "pico_f": 2, "origen": "criterio" },
+      "easing": { "entrada": "power2.in", "salida": "power2.out" },
+      "parametros": { "color": { "tipo": "color", "defecto": "#fffdf7" } },
+      "sonido": { "tipo": "brillo", "desfase_f": 0, "probabilidad": 0.5 },
+      "disparadores": [ { "senal": "revelacion", "peso": 0.5 }, { "senal": "antes_despues", "peso": 0.7 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 2
+    },
+    {
+      "id": "trn_iris",
+      "nombre": "Apertura desde un punto",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "El plano nuevo se revela con una forma (círculo o rectángulo redondeado) que crece desde un punto: el cursor, un botón, un icono.",
+      "motor": { "principal": "html", "alternativo": "ffmpeg", "implementacion": "html: clip-path circle() animado cuando el plano entrante es una capa generada; ffmpeg: xfade custom con distancia al punto (xfade-easing) o circleopen si es el centro" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 14, "min_f": 10, "max_f": 18, "origen": "criterio" },
+      "easing": { "entrada": "expo.out", "salida": "—" },
+      "parametros": {
+        "punto": { "tipo": "point", "descripcion": "por defecto, la última posición del cursor" },
+        "forma": { "tipo": "enum", "opciones": ["circulo", "rect_redondeado"], "defecto": "circulo" }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.5 },
+      "disparadores": [ { "senal": "clic_en_pantalla", "peso": 0.5, "condicion": "el clic abre una ventana o pantalla nueva" }, { "senal": "ubicacion_en_pantalla", "peso": 0.3 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 4, "por_minuto": 2, "separacion_min_s": 8 },
+      "prioridad": 2
+    },
+    {
+      "id": "trn_glitch",
+      "nombre": "Corte con fallo digital",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "Unos fotogramas de separación RGB, bloques desplazados y ruido alrededor del corte.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "por tramos: rgbashift (rh/bh ±6-12 px) + crop/overlay de franjas desplazadas + noise; mlt: frei0r glitch0r + rgbsplit0r" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 6, "min_f": 4, "max_f": 10, "origen": "practica" },
+      "easing": { "entrada": "steps (saltos sin curva)", "salida": "steps" },
+      "parametros": {
+        "intensidad": { "tipo": "float", "min": 0.2, "max": 1.0, "defecto": 0.6 },
+        "semilla": { "tipo": "int", "defecto": 0 }
+      },
+      "sonido": { "tipo": "zap", "desfase_f": 0, "probabilidad": 0.8 },
+      "disparadores": [ { "senal": "error_o_advertencia", "peso": 0.7 }, { "senal": "cambio_de_tema", "peso": 0.2, "condicion": "tema de seguridad, bugs o hackeo" } ],
+      "evitar_si": ["formato 16:9 clase", "como transición genérica"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 15 },
+      "prioridad": 2
+    },
+    {
+      "id": "trn_cortinilla_luma",
+      "nombre": "Cortinilla de luminancia",
+      "categoria": "transicion",
+      "capa": "transicion",
+      "descripcion": "El plano nuevo entra siguiendo un mapa de grises (lineal, radial, de reloj o de barras) con borde suave. Editorial, para capítulos.",
+      "motor": { "principal": "mlt", "alternativo": "ffmpeg", "implementacion": "transición luma con resource=PGM propio y softness 0.2; lumas generados con numpy (1080x1920 y 1920x1080)" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 15, "min_f": 10, "max_f": 20, "origen": "practica" },
+      "easing": { "entrada": "sine.inOut", "salida": "sine.inOut" },
+      "parametros": {
+        "forma": { "tipo": "enum", "opciones": ["lineal", "radial", "reloj", "barras", "diagonal"], "defecto": "lineal" },
+        "suavidad": { "tipo": "float", "min": 0.0, "max": 0.5, "defecto": 0.2 },
+        "invertir": { "tipo": "bool", "defecto": false }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "cambio_de_capitulo", "peso": 0.8 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 6, "por_minuto": 2, "separacion_min_s": 15 },
+      "prioridad": 2
+    },
+
+    {
+      "id": "ano_flecha",
+      "nombre": "Flecha dibujada",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Una flecha se dibuja hacia el elemento nombrado y su punta aparece al final con un pop.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "SVG path con stroke-dashoffset (GSAP; DrawSVG opcional) + punta con scale 0→1; trazo ligeramente curvo, no recto de PowerPoint" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "trazo_f": 12, "min_f": 10, "max_f": 15, "punta_f": 4, "sostener": "mientras se habla del elemento (≥1,5 s)", "salida_f": 5, "origen": "criterio" },
+      "easing": { "entrada": "power2.out", "salida": "power2.in" },
+      "parametros": {
+        "destino": { "tipo": "point", "requerido": true },
+        "origen": { "tipo": "point", "descripcion": "por defecto, desde el lado con más espacio libre" },
+        "grosor_px": { "tipo": "int", "min": 5, "max": 12, "defecto": 8 },
+        "color": { "tipo": "color", "defecto": "#EF4444" },
+        "curvatura": { "tipo": "float", "min": 0, "max": 0.4, "defecto": 0.2 }
+      },
+      "sonido": { "tipo": "linea", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "ubicacion_en_pantalla", "peso": 1.0 }, { "senal": "paso_a_paso", "peso": 0.3 } ],
+      "evitar_si": ["ya hay otra flecha o círculo visible"],
+      "incompatible_con": ["ano_circulo"],
+      "limites": { "max_por_pieza": null, "por_minuto": 4, "separacion_min_s": 3 },
+      "prioridad": 4
+    },
+    {
+      "id": "ano_circulo",
+      "nombre": "Círculo a mano",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Un óvalo irregular rodea el elemento y se pasa unos 20° al cerrarse, como hecho con rotulador.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "SVG path con ruido leve (generado con semilla) y stroke-dashoffset" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "trazo_f": 15, "min_f": 12, "max_f": 18, "sostener": "≥1,5 s", "salida_f": 5, "origen": "criterio" },
+      "easing": { "entrada": "power2.out", "salida": "power2.in" },
+      "parametros": {
+        "region": { "tipo": "rect", "requerido": true },
+        "margen_px": { "tipo": "int", "min": 8, "max": 40, "defecto": 16 },
+        "grosor_px": { "tipo": "int", "min": 4, "max": 10, "defecto": 6 },
+        "color": { "tipo": "color", "defecto": "#EF4444" },
+        "sobrepaso_grados": { "tipo": "int", "min": 0, "max": 40, "defecto": 20 }
+      },
+      "sonido": { "tipo": "linea", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "ubicacion_en_pantalla", "peso": 0.8 }, { "senal": "palabra_clave", "peso": 0.2, "condicion": "la palabra está escrita en pantalla" } ],
+      "evitar_si": ["ya hay otra flecha o círculo visible"],
+      "incompatible_con": ["ano_flecha"],
+      "limites": { "max_por_pieza": null, "por_minuto": 4, "separacion_min_s": 3 },
+      "prioridad": 4
+    },
+    {
+      "id": "ano_foco",
+      "nombre": "Foco con velo claro",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Todo menos una región se cubre con un velo claro o se desenfoca, para dirigir la mirada. En nuestra paleta, velo crema en vez de oscurecer.",
+      "motor": { "principal": "html", "alternativo": "mlt", "implementacion": "html: capa con alfa (rect a pantalla completa con agujero redondeado vía mask/box-shadow) compuesta en mlt; variante blur: mlt con máscara y avfilter.gblur" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 10, "min_f": 8, "max_f": 12, "sostener_min_s": 1.5, "salida_f": 6, "origen": "criterio" },
+      "easing": { "entrada": "power2.out", "salida": "power2.in" },
+      "parametros": {
+        "region": { "tipo": "rect", "requerido": true },
+        "modo": { "tipo": "enum", "opciones": ["velo_claro", "desenfoque"], "defecto": "velo_claro" },
+        "opacidad_velo": { "tipo": "float", "min": 0.4, "max": 0.8, "defecto": 0.65 },
+        "radio_px": { "tipo": "int", "min": 8, "max": 32, "defecto": 16 }
+      },
+      "sonido": { "tipo": "swoosh", "desfase_f": 0, "probabilidad": 0.2 },
+      "disparadores": [ { "senal": "ubicacion_en_pantalla", "peso": 0.7 }, { "senal": "paso_a_paso", "peso": 0.4 } ],
+      "evitar_si": ["ya hay zoom y flecha a la vez (máximo dos cosas)"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": 3, "separacion_min_s": 4 },
+      "prioridad": 3
+    },
+    {
+      "id": "ano_etiqueta",
+      "nombre": "Etiqueta con línea guía",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Pastilla con 1-4 palabras unida al elemento por una línea fina que se dibuja primero.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "línea SVG 6 f + pastilla pop 6 f back.out" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 12, "min_f": 8, "max_f": 16, "sostener": "mientras se nombra", "salida_f": 5, "origen": "criterio" },
+      "easing": { "entrada": "power2.out (línea); back.out(1.7) (pastilla)", "salida": "power2.in" },
+      "parametros": {
+        "texto": { "tipo": "string", "max_caracteres": 24 },
+        "punto": { "tipo": "point", "requerido": true },
+        "lado": { "tipo": "enum", "opciones": ["auto", "arriba", "abajo", "izquierda", "derecha"], "defecto": "auto" }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "ubicacion_en_pantalla", "peso": 0.6 }, { "senal": "nombre_propio_o_herramienta", "peso": 0.3, "condicion": "el elemento está visible" } ],
+      "evitar_si": ["más de 4 palabras"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": 4, "separacion_min_s": 3 },
+      "prioridad": 3
+    },
+    {
+      "id": "ano_difuminar_dato",
+      "nombre": "Difuminar dato sensible",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Desenfoca o pixela automáticamente claves, tokens, correos o datos personales visibles. Siempre gana a cualquier otro efecto.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "crop de la región → boxblur fuerte o pixelado (scale abajo/arriba con flags=neighbor) → overlay con enable=between(t,a,b); si la región se mueve, trayectoria de fn_seguimiento" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "sostener": "todo el tiempo que el dato sea visible + 3 f de margen a cada lado", "origen": "criterio" },
+      "easing": { "entrada": "corte", "salida": "corte" },
+      "parametros": {
+        "region": { "tipo": "rect", "requerido": true },
+        "modo": { "tipo": "enum", "opciones": ["desenfoque", "pixelado", "caja"], "defecto": "desenfoque" },
+        "fuerza": { "tipo": "int", "min": 10, "max": 40, "defecto": 24 }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "dato_sensible", "peso": 1.0 } ],
+      "evitar_si": [],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": null, "separacion_min_s": 0 },
+      "prioridad": 5
+    },
+    {
+      "id": "ano_atajo_teclado",
+      "nombre": "Teclas del atajo",
+      "categoria": "anotacion",
+      "capa": "anotacion",
+      "descripcion": "Teclas dibujadas (⌘ + K) que aparecen y se hunden una tras otra cuando se pulsan o se nombran.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "componentes de tecla en CSS; pop 6 f; al 'pulsar', y +4 px y sombra menor durante 3 f" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 6, "pulsacion_f": 3, "sostener_s": 1.5, "salida_f": 5, "origen": "criterio" },
+      "easing": { "entrada": "back.out(1.7)", "salida": "power2.in" },
+      "parametros": {
+        "teclas": { "tipo": "array<string>", "min": 1, "max": 4, "ejemplos": [["⌘", "K"], ["Ctrl", "Shift", "P"]] },
+        "posicion": { "tipo": "enum", "opciones": ["abajo_centro", "arriba_centro", "junto_al_cursor"], "defecto": "abajo_centro" }
+      },
+      "sonido": { "tipo": "tecla", "desfase_f": 0, "probabilidad": 0.8 },
+      "disparadores": [ { "senal": "atajo_de_teclado", "peso": 1.0 } ],
+      "evitar_si": ["video_soporte que ya muestra las teclas"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": null, "por_minuto": 4, "separacion_min_s": 2 },
+      "prioridad": 4
+    },
+
+    {
+      "id": "stk_emoji",
+      "nombre": "Emoji con pop",
+      "categoria": "sticker",
+      "capa": "sticker",
+      "descripcion": "Un emoji aparece junto al subtítulo o a la cara con escala y giro, y se queda quieto.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "SVG/PNG de Noto Emoji (OFL/Apache) o Fluent Emoji (MIT); from {scale: 0, rotation: -10} back.out(2); loop opcional de balanceo ±3° a 1 Hz" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 8, "min_f": 6, "max_f": 10, "sostener_s": 1.5, "salida_f": 4, "origen": "criterio" },
+      "easing": { "entrada": "back.out(2)", "salida": "power2.in" },
+      "parametros": {
+        "emoji": { "tipo": "string", "descripcion": "código Unicode; solo de Noto o Fluent" },
+        "tamano_rel": { "tipo": "float", "min": 1.2, "max": 2.0, "defecto": 1.4, "descripcion": "respecto a la altura de las mayúsculas del subtítulo" },
+        "posicion": { "tipo": "enum", "opciones": ["sobre_subtitulo", "junto_subtitulo", "junto_cara"], "defecto": "sobre_subtitulo" },
+        "balanceo": { "tipo": "bool", "defecto": false }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "emocion_explicita", "peso": 0.9 }, { "senal": "humor", "peso": 0.6 } ],
+      "evitar_si": ["formato 16:9 clase (salvo humor muy claro)", "el emoji sería solo decorativo"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 6, "por_minuto": 3, "separacion_min_s": 6 },
+      "prioridad": 2
+    },
+    {
+      "id": "stk_icono",
+      "nombre": "Icono de concepto",
+      "categoria": "sticker",
+      "capa": "sticker",
+      "descripcion": "Un icono lineal dentro de una pastilla representa el concepto que se nombra (candado, rayo, reloj, bombilla).",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "SVG de Lucide/Tabler/Phosphor; pastilla pop 8 f + trazo del icono que se dibuja en 12 f (stroke-dashoffset)" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 12, "min_f": 8, "max_f": 16, "sostener_s": 2, "salida_f": 5, "origen": "criterio" },
+      "easing": { "entrada": "back.out(1.7)", "salida": "power2.in" },
+      "parametros": {
+        "icono": { "tipo": "string", "descripcion": "nombre de icono de Lucide/Tabler/Phosphor" },
+        "etiqueta": { "tipo": "string", "max_caracteres": 18, "defecto": "" },
+        "dibujar_trazo": { "tipo": "bool", "defecto": true }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "concepto_abstracto", "peso": 1.0 } ],
+      "evitar_si": ["hay captura de pantalla con mucho detalle donde taparía algo"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 8, "por_minuto": 3, "separacion_min_s": 5 },
+      "prioridad": 2
+    },
+    {
+      "id": "stk_check_cruz",
+      "nombre": "Check o cruz animados",
+      "categoria": "sticker",
+      "capa": "sticker",
+      "descripcion": "Un check verde o una cruz roja se dibujan dentro de un círculo y rematan con un pop.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "círculo que se rellena 6 f + trazo del check/cruz 8 f + pop 1→1.1→1" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 14, "min_f": 10, "max_f": 18, "sostener_s": 1.2, "salida_f": 4, "origen": "criterio" },
+      "easing": { "entrada": "power2.out (trazo); back.out(2) (pop)", "salida": "power2.in" },
+      "parametros": {
+        "tipo": { "tipo": "enum", "opciones": ["check", "cruz"], "defecto": "check" },
+        "posicion": { "tipo": "point_or_enum", "opciones": ["junto_subtitulo", "sobre_elemento"], "defecto": "junto_subtitulo" }
+      },
+      "sonido": { "tipo": "exito", "desfase_f": 0, "probabilidad": 0.8, "nota": "'error' si es cruz" },
+      "disparadores": [ { "senal": "exito_o_logro", "peso": 0.9 }, { "senal": "error_o_advertencia", "peso": 0.7 }, { "senal": "antes_despues", "peso": 0.4 } ],
+      "evitar_si": ["la interfaz ya muestra su propio check o error"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 6, "por_minuto": 3, "separacion_min_s": 4 },
+      "prioridad": 3
+    },
+    {
+      "id": "stk_insignia_cta",
+      "nombre": "Insignia de llamada a la acción",
+      "categoria": "sticker",
+      "capa": "sticker",
+      "descripcion": "Pastilla genérica (sin logos de plataformas) con icono de marcador, campana o comentario y 1-3 palabras: 'Guárdalo', 'Comenta CLAUDE'.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "slide-up 10 f + pop; balanceo ±3° a 2 Hz mientras se sostiene" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "entrada_f": 12, "sostener_s": 2.5, "salida": "corte con el final del video", "origen": "criterio" },
+      "easing": { "entrada": "back.out(1.7)", "salida": "—" },
+      "parametros": {
+        "texto": { "tipo": "string", "max_caracteres": 20 },
+        "icono": { "tipo": "enum", "opciones": ["marcador", "campana", "comentario", "flecha"], "defecto": "marcador" }
+      },
+      "sonido": { "tipo": "pop", "desfase_f": 0, "probabilidad": 0.6 },
+      "disparadores": [ { "senal": "cierre_cta", "peso": 1.0 } ],
+      "evitar_si": ["no hay una acción concreta en la voz"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 1, "por_minuto": 1, "separacion_min_s": 0 },
+      "prioridad": 3
+    },
+
+    {
+      "id": "img_golpe_rgb",
+      "nombre": "Golpe cromático",
+      "categoria": "imagen",
+      "capa": "imagen",
+      "descripcion": "Separación de canales de 1-3 px y un leve salto de escala durante 2-6 f, para acompañar un impacto.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "rgbashift=rh=-N:bh=N con enable=between(t,a,b); mlt: avfilter.rgbashift o frei0r rgbsplit0r con keyframes" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 4, "min_f": 2, "max_f": 6, "origen": "criterio" },
+      "easing": { "entrada": "corte", "salida": "decaimiento lineal" },
+      "parametros": {
+        "desplazamiento_px": { "tipo": "int", "min": 1, "max": 6, "defecto": 3 },
+        "escala": { "tipo": "float", "min": 1.0, "max": 1.05, "defecto": 1.03 }
+      },
+      "sonido": null,
+      "disparadores": [ { "senal": "revelacion", "peso": 0.3 }, { "senal": "error_o_advertencia", "peso": 0.3 } ],
+      "evitar_si": ["formato 16:9 clase", "texto pequeño que hay que leer"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 3, "por_minuto": 2, "separacion_min_s": 10 },
+      "prioridad": 1
+    },
+    {
+      "id": "img_fuga_luz",
+      "nombre": "Fuga de luz generada",
+      "categoria": "imagen",
+      "capa": "imagen",
+      "descripcion": "Dos o tres manchas de luz cálida, grandes y desenfocadas, cruzan el cuadro en modo pantalla. Generadas, sin clips descargados.",
+      "motor": { "principal": "html", "alternativo": null, "implementacion": "gradientes radiales con filter: blur y mix-blend-mode: screen sobre fondo negro → capa con alfa (o se compone en mlt qtblend en modo screen); posición, escala y opacidad animadas con semilla" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 20, "min_f": 15, "max_f": 30, "origen": "documentado" },
+      "easing": { "entrada": "sine.in (primera mitad)", "salida": "sine.out (segunda mitad)" },
+      "parametros": {
+        "tono": { "tipo": "enum", "opciones": ["crema", "melocoton", "dorado"], "defecto": "crema" },
+        "intensidad": { "tipo": "float", "min": 0.2, "max": 0.8, "defecto": 0.45 },
+        "semilla": { "tipo": "int", "defecto": 0 }
+      },
+      "sonido": { "tipo": "brillo", "desfase_f": 0, "probabilidad": 0.4 },
+      "disparadores": [ { "senal": "cambio_de_capitulo", "peso": 0.4 }, { "senal": "cierre_cta", "peso": 0.3 } ],
+      "evitar_si": ["fondo claro donde no se ve (subir intensidad o descartar)"],
+      "incompatible_con": [],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 20 },
+      "prioridad": 1
+    },
+    {
+      "id": "img_rampa_velocidad",
+      "nombre": "Rampa de velocidad",
+      "categoria": "imagen",
+      "capa": "camara",
+      "descripcion": "Acelera un tramo de espera (100 % → 300-800 % → 100 %) con rampas suaves y desenfoque de movimiento en la parte rápida.",
+      "motor": { "principal": "ffmpeg", "alternativo": "mlt", "implementacion": "setpts por tramos con la curva integrada (python calcula el mapa tiempo-salida → tiempo-fuente) + tmix en la parte rápida; mlt: timewarp por segmentos" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "rampa_f": 9, "min_f": 6, "max_f": 12, "origen": "practica" },
+      "easing": { "entrada": "bezier in-out", "salida": "bezier in-out" },
+      "parametros": {
+        "velocidad_max": { "tipo": "float", "min": 2.0, "max": 8.0, "defecto": 4.0 },
+        "preset": { "tipo": "enum", "opciones": ["meseta", "montaje", "heroe", "bala", "salto", "entrada_rapida", "salida_rapida"], "defecto": "meseta", "descripcion": "ver funciones.fn_curva_velocidad" },
+        "motion_blur": { "tipo": "bool", "defecto": true }
+      },
+      "sonido": { "tipo": "whoosh", "desfase_f": 0, "probabilidad": 0.5, "nota": "o tic-tic durante la parte rápida" },
+      "disparadores": [ { "senal": "espera_o_carga", "peso": 1.0 } ],
+      "evitar_si": ["presentadora_en_camara (rompe el lip-sync)", "voz sobre el tramo acelerado (separar el audio primero)"],
+      "incompatible_con": ["cam_zoom_clic", "img_congelar"],
+      "limites": { "max_por_pieza": 4, "por_minuto": 2, "separacion_min_s": 5 },
+      "prioridad": 3
+    },
+    {
+      "id": "img_congelar",
+      "nombre": "Congelado con marca",
+      "categoria": "imagen",
+      "capa": "camara",
+      "descripcion": "La imagen se congela, se acerca un poco, se apaga el color alrededor y aparece una etiqueta o un contorno sobre lo importante.",
+      "motor": { "principal": "mlt", "alternativo": "html", "implementacion": "mlt: producer congelado (freeze) + affine 1.00→1.05 + saturación 30 %; html: etiqueta/contorno encima; contorno de persona con máscara de MediaPipe si se pide" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "defecto_f": 45, "min_f": 30, "max_f": 90, "entrada_f": 6, "origen": "criterio" },
+      "easing": { "entrada": "power2.out", "salida": "corte" },
+      "parametros": {
+        "saturacion_fondo": { "tipo": "float", "min": 0.0, "max": 1.0, "defecto": 0.3 },
+        "escala": { "tipo": "float", "min": 1.0, "max": 1.1, "defecto": 1.05 },
+        "etiqueta": { "tipo": "string", "max_caracteres": 24, "defecto": "" }
+      },
+      "sonido": { "tipo": "pose", "desfase_f": 0, "probabilidad": 0.7 },
+      "disparadores": [ { "senal": "ubicacion_en_pantalla", "peso": 0.3, "condicion": "el elemento se mueve o desaparece rápido" }, { "senal": "pausa_dramatica", "peso": 0.3 } ],
+      "evitar_si": ["presentadora hablando sobre el congelado durante más de 2 s"],
+      "incompatible_con": ["cam_zoom_clic", "img_rampa_velocidad"],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 15 },
+      "prioridad": 2
+    },
+
+    {
+      "id": "aud_riser_impacto",
+      "nombre": "Subida y golpe",
+      "categoria": "audio",
+      "capa": "audio",
+      "descripcion": "Un riser de 1-2 s cuyo pico coincide con el fotograma de la revelación, rematado con un impacto grave.",
+      "motor": { "principal": "audio", "alternativo": "ffmpeg", "implementacion": "motor_sonido.py coloca el riser en t_reveal − duración; impacto a 0 f; ducking de la música 3 dB durante el riser" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "riser_f": 45, "min_f": 30, "max_f": 60, "origen": "practica" },
+      "easing": { "entrada": "exponencial (volumen y brillo suben)", "salida": "impacto + cola" },
+      "parametros": {
+        "duracion_riser_s": { "tipo": "float", "min": 1.0, "max": 2.0, "defecto": 1.5 },
+        "con_impacto": { "tipo": "bool", "defecto": true }
+      },
+      "sonido": { "tipo": "riser", "desfase_f": 0, "probabilidad": 1.0 },
+      "disparadores": [ { "senal": "revelacion", "peso": 0.7 }, { "senal": "cambio_de_capitulo", "peso": 0.3 } ],
+      "evitar_si": ["formato 16:9 clase (salvo apertura)", "ya hubo uno en los últimos 20 s"],
+      "incompatible_con": ["aud_silencio_dramatico"],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 20 },
+      "prioridad": 2
+    },
+    {
+      "id": "aud_silencio_dramatico",
+      "nombre": "Silencio dramático",
+      "categoria": "audio",
+      "capa": "audio",
+      "descripcion": "La música se corta de golpe justo antes de la frase clave, la frase suena sola y la música vuelve con un golpe o en el siguiente compás.",
+      "motor": { "principal": "audio", "alternativo": "ffmpeg", "implementacion": "automatización de volumen de la pista de música: −∞ en 3 f antes del onset; vuelve a nivel en 2 f en el siguiente beat (fn_sincronia_beat)" },
+      "formatos": ["9:16", "16:9"],
+      "duracion": { "silencio_f": 45, "min_f": 20, "max_f": 75, "origen": "criterio" },
+      "easing": { "entrada": "corte (3 f)", "salida": "corte en el beat" },
+      "parametros": { "volver_con_impacto": { "tipo": "bool", "defecto": false } },
+      "sonido": null,
+      "disparadores": [ { "senal": "revelacion", "peso": 0.5, "condicion": "musica_presente" }, { "senal": "pausa_dramatica", "peso": 0.6, "condicion": "musica_presente" } ],
+      "evitar_si": ["no musica_presente"],
+      "incompatible_con": ["aud_riser_impacto"],
+      "limites": { "max_por_pieza": 2, "por_minuto": 1, "separacion_min_s": 20 },
+      "prioridad": 2
+    }
+  ],
+
+  "funciones": [
+    {
+      "id": "fn_transcripcion",
+      "nombre": "Transcripción con tiempos por palabra",
+      "equivale_a": "auto captions",
+      "motor": "python",
+      "implementacion": "WhisperX en CPU (int8, --language es) con alineación forzada; normalizar números antes de alinear. Licencia BSD-2.",
+      "salida": "palabras con inicio/fin, bloques de subtítulo, señales léxicas"
+    },
+    {
+      "id": "fn_recorte_silencios",
+      "nombre": "Recorte de silencios y muletillas",
+      "equivale_a": "auto cut / remove silences",
+      "motor": "python + mlt",
+      "implementacion": "auto-editor (Unlicense) como primera pasada → afinado con WhisperX (padding 50-80 ms antes, 100-150 ms después, huecos a 120-180 ms) → lista de cortes para mlt.py",
+      "salida": "EDL de cortes"
+    },
+    {
+      "id": "fn_reencuadre",
+      "nombre": "Reencuadre al sujeto",
+      "equivale_a": "auto reframe",
+      "motor": "python + mlt",
+      "implementacion": "detección de cara por fotograma (OpenCV YuNet o MediaPipe, Apache 2.0) → trayectoria del centro → suavizado (filtro de Kalman o media móvil de 0,5-1 s + zona muerta del 8 % del ancho para que la cámara no flote) → rect de recorte 9:16 → affine en mlt",
+      "salida": "keyframes de recorte"
+    },
+    {
+      "id": "fn_quitar_fondo",
+      "nombre": "Quitar fondo sin croma",
+      "equivale_a": "remove background",
+      "motor": "python + mlt",
+      "implementacion": "MediaPipe Selfie Segmentation (Apache 2.0) o rembg con modelo u2net (MIT/Apache) → máscara por fotograma → suavizado temporal → alfa (alphamerge) → composición en mlt. Nunca BRIA RMBG (no comercial).",
+      "salida": "video con alfa o máscara"
+    },
+    {
+      "id": "fn_croma",
+      "nombre": "Croma",
+      "equivale_a": "chroma key",
+      "motor": "ffmpeg",
+      "implementacion": "chromakey=color:similarity:blend + despill; alternativa colorkey en RGB",
+      "salida": "video con alfa"
+    },
+    {
+      "id": "fn_estabilizar",
+      "nombre": "Estabilizar",
+      "equivale_a": "stabilize / Warp Stabilizer",
+      "motor": "ffmpeg",
+      "implementacion": "vidstabdetect (shakiness 1-10, por defecto 5) → vidstabtransform (smoothing por defecto 10 = ventana de 21 f; zoom automático para tapar bordes). Solo en planos de cámara en mano.",
+      "salida": "video estabilizado"
+    },
+    {
+      "id": "fn_limpieza_voz",
+      "nombre": "Voz limpia",
+      "equivale_a": "enhance voice / reduce noise",
+      "motor": "ffmpeg",
+      "implementacion": "highpass 90 Hz → afftdn (o DeepFilterNet) → EQ (−3 dB a 300 Hz, +2 dB a 4 kHz) → acompressor 3,5:1 → deesser → alimiter → loudnorm I=-14:TP=-1 en dos pasadas. Ver investigacion.md §5.5.",
+      "salida": "pista de voz"
+    },
+    {
+      "id": "fn_ducking",
+      "nombre": "Música que se aparta",
+      "equivale_a": "audio ducking",
+      "motor": "audio",
+      "implementacion": "automatización de volumen desde los tiempos de WhisperX (−6 a −12 dB, bajada 80 ms, subida 500 ms en huecos >700 ms); alternativa sidechaincompress",
+      "salida": "pista de música automatizada"
+    },
+    {
+      "id": "fn_sincronia_beat",
+      "nombre": "Cortes al ritmo",
+      "equivale_a": "beat sync / auto beats",
+      "motor": "python",
+      "implementacion": "librosa (ISC) beat_track + onset_detect sobre la música → rejilla de beats; los cortes y transiciones se ajustan al beat más cercano si está a ≤4 f, sin mover cortes que dependan de la voz",
+      "salida": "lista de beats"
+    },
+    {
+      "id": "fn_seguimiento",
+      "nombre": "Seguimiento de movimiento",
+      "equivale_a": "motion tracking",
+      "motor": "python",
+      "implementacion": "OpenCV (tracker CSRT o KCF, Apache 2.0) desde una región inicial → trayectoria suavizada → la anotación o el difuminado la sigue",
+      "salida": "trayectoria por fotograma"
+    },
+    {
+      "id": "fn_curva_velocidad",
+      "nombre": "Curvas de velocidad",
+      "equivale_a": "speed curve con presets",
+      "motor": "python + ffmpeg",
+      "implementacion": "curva v(t) por preset → integrar para el mapa de tiempos → setpts por tramos. Presets propios: meseta (lento-rápido-lento), montaje (pulsos rápidos), heroe (rápido-lentísimo-rápido), bala (cámara lenta central larga), salto (cortes de velocidad), entrada_rapida, salida_rapida. La cámara lenta por debajo del 100 % necesita interpolación: evitarla o usar minterpolate solo en tramos cortos.",
+      "salida": "mapa de tiempos"
+    },
+    {
+      "id": "fn_efecto_voz",
+      "nombre": "Voz transformada (solo humor)",
+      "equivale_a": "voice effects",
+      "motor": "ffmpeg",
+      "implementacion": "aguda: rubberband=pitch=1.5 (o asetrate+atempo); grave: rubberband=pitch=0.75; robot: afftfilt con fase anulada; eco: aecho=0.8:0.7:60:0.4; teléfono: bandpass 300-3400 Hz",
+      "salida": "pista de audio"
+    }
+  ],
+
+  "looks": [
+    { "id": "look_claro", "nombre": "Claro del challenge", "motor": "ffmpeg", "implementacion": "curves con negros levantados ligeramente y sin viñeta; fondo #f6f3ec en gráficos", "por_defecto": true },
+    { "id": "look_calido_suave", "nombre": "Cálido suave", "motor": "ffmpeg", "implementacion": "LUT .cube propia (temperatura +300 K, saturación −5 %, curva S leve) aplicada con lut3d", "por_defecto": false },
+    { "id": "look_grano_sutil", "nombre": "Grano sutil", "motor": "ffmpeg", "implementacion": "noise=alls=3:allf=t; solo para pegar capas generadas con video real, nunca sobre pantallas de Mac", "por_defecto": false }
+  ]
+}

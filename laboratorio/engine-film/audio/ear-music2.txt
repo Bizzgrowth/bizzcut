@@ -1,0 +1,6 @@
+You are a demanding music supervisor for a premium tech brand film. Judge this track honestly. Do NOT give timestamps for tempo/beats (they are measured separately). Answer:
+1. Genre/style in one line. Does it sound premium and authored, or generic stock / corporate? Score 1-10 for "premium, not generic".
+2. Instruments you clearly hear.
+3. Any epic-trailer clichés (taiko, brass, choir, orchestral hits)? Any artifacts, distortion, abrupt edits, weird glitches?
+4. Describe the emotional arc from start to end in 4-6 short phrases, in order.
+5. How does it end: does the opening piano motif return at the end, unaccompanied? Does it fade out?

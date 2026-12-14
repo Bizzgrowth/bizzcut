@@ -1,0 +1,836 @@
+[
+ {
+  "w": "Most",
+  "start": 1.16,
+  "end": 1.32,
+  "score": 0.947
+ },
+ {
+  "w": "contractors",
+  "start": 1.36,
+  "end": 1.88,
+  "score": 0.611
+ },
+ {
+  "w": "think",
+  "start": 1.92,
+  "end": 2.06,
+  "score": 0.743
+ },
+ {
+  "w": "more",
+  "start": 2.18,
+  "end": 2.34,
+  "score": 0.994
+ },
+ {
+  "w": "estimating",
+  "start": 2.5,
+  "end": 2.881,
+  "score": 0.882
+ },
+ {
+  "w": "capacity",
+  "start": 2.921,
+  "end": 3.381,
+  "score": 0.894
+ },
+ {
+  "w": "means",
+  "start": 3.421,
+  "end": 3.601,
+  "score": 0.88
+ },
+ {
+  "w": "hiring",
+  "start": 3.681,
+  "end": 4.021,
+  "score": 0.724
+ },
+ {
+  "w": "another",
+  "start": 4.141,
+  "end": 4.441,
+  "score": 0.992
+ },
+ {
+  "w": "estimator",
+  "start": 4.601,
+  "end": 5.101,
+  "score": 0.954
+ },
+ {
+  "w": "and",
+  "start": 5.361,
+  "end": 5.461,
+  "score": 0.762
+ },
+ {
+  "w": "it",
+  "start": 5.521,
+  "end": 5.581,
+  "score": 0.101
+ },
+ {
+  "w": "doesn't.",
+  "start": 5.681,
+  "end": 6.061,
+  "score": 0.778
+ },
+ {
+  "w": "Here's",
+  "start": 6.481,
+  "end": 6.701,
+  "score": 0.425
+ },
+ {
+  "w": "what's",
+  "start": 6.741,
+  "end": 6.981,
+  "score": 0.803
+ },
+ {
+  "w": "actually",
+  "start": 7.181,
+  "end": 7.561,
+  "score": 0.872
+ },
+ {
+  "w": "slowing",
+  "start": 7.601,
+  "end": 7.821,
+  "score": 0.823
+ },
+ {
+  "w": "your",
+  "start": 7.861,
+  "end": 7.981,
+  "score": 0.938
+ },
+ {
+  "w": "team",
+  "start": 8.061,
+  "end": 8.221,
+  "score": 0.333
+ },
+ {
+  "w": "down.",
+  "start": 8.321,
+  "end": 8.522,
+  "score": 0.961
+ },
+ {
+  "w": "Before",
+  "start": 8.822,
+  "end": 9.062,
+  "score": 0.954
+ },
+ {
+  "w": "your",
+  "start": 9.102,
+  "end": 9.262,
+  "score": 0.932
+ },
+ {
+  "w": "estimator",
+  "start": 9.322,
+  "end": 9.662,
+  "score": 0.673
+ },
+ {
+  "w": "can",
+  "start": 9.722,
+  "end": 9.842,
+  "score": 0.879
+ },
+ {
+  "w": "price",
+  "start": 9.922,
+  "end": 10.122,
+  "score": 0.762
+ },
+ {
+  "w": "a",
+  "start": 10.182,
+  "end": 10.202,
+  "score": 0.696
+ },
+ {
+  "w": "job,",
+  "start": 10.262,
+  "end": 10.422,
+  "score": 0.576
+ },
+ {
+  "w": "someone",
+  "start": 10.502,
+  "end": 10.742,
+  "score": 0.563
+ },
+ {
+  "w": "has",
+  "start": 10.802,
+  "end": 10.942,
+  "score": 0.813
+ },
+ {
+  "w": "to",
+  "start": 11.002,
+  "end": 11.082,
+  "score": 0.805
+ },
+ {
+  "w": "dig",
+  "start": 11.122,
+  "end": 11.242,
+  "score": 0.575
+ },
+ {
+  "w": "through",
+  "start": 11.282,
+  "end": 11.442,
+  "score": 0.173
+ },
+ {
+  "w": "the",
+  "start": 11.462,
+  "end": 11.522,
+  "score": 0.024
+ },
+ {
+  "w": "bid",
+  "start": 11.562,
+  "end": 11.682,
+  "score": 0.332
+ },
+ {
+  "w": "email,",
+  "start": 11.842,
+  "end": 12.102,
+  "score": 0.558
+ },
+ {
+  "w": "download",
+  "start": 12.322,
+  "end": 12.622,
+  "score": 0.57
+ },
+ {
+  "w": "the",
+  "start": 12.662,
+  "end": 12.742,
+  "score": 0.559
+ },
+ {
+  "w": "plans,",
+  "start": 12.782,
+  "end": 13.102,
+  "score": 0.889
+ },
+ {
+  "w": "sort",
+  "start": 13.242,
+  "end": 13.442,
+  "score": 0.737
+ },
+ {
+  "w": "the",
+  "start": 13.502,
+  "end": 13.562,
+  "score": 0.235
+ },
+ {
+  "w": "sections",
+  "start": 13.622,
+  "end": 14.022,
+  "score": 0.924
+ },
+ {
+  "w": "and",
+  "start": 14.122,
+  "end": 14.183,
+  "score": 0.588
+ },
+ {
+  "w": "flag",
+  "start": 14.243,
+  "end": 14.423,
+  "score": 0.258
+ },
+ {
+  "w": "what's",
+  "start": 14.583,
+  "end": 14.803,
+  "score": 0.208
+ },
+ {
+  "w": "missing.",
+  "start": 14.863,
+  "end": 15.203,
+  "score": 0.586
+ },
+ {
+  "w": "Instead",
+  "start": 15.343,
+  "end": 15.603,
+  "score": 0.967
+ },
+ {
+  "w": "of",
+  "start": 15.663,
+  "end": 15.703,
+  "score": 0.999
+ },
+ {
+  "w": "adding",
+  "start": 15.843,
+  "end": 16.043,
+  "score": 0.751
+ },
+ {
+  "w": "another",
+  "start": 16.103,
+  "end": 16.403,
+  "score": 0.976
+ },
+ {
+  "w": "slow",
+  "start": 16.503,
+  "end": 16.723,
+  "score": 0.938
+ },
+ {
+  "w": "hire",
+  "start": 16.823,
+  "end": 17.063,
+  "score": 0.726
+ },
+ {
+  "w": "to",
+  "start": 17.163,
+  "end": 17.263,
+  "score": 0.972
+ },
+ {
+  "w": "that",
+  "start": 17.323,
+  "end": 17.483,
+  "score": 0.393
+ },
+ {
+  "w": "process,",
+  "start": 17.563,
+  "end": 18.023,
+  "score": 0.568
+ },
+ {
+  "w": "we",
+  "start": 18.203,
+  "end": 18.263,
+  "score": 0.28
+ },
+ {
+  "w": "install",
+  "start": 18.303,
+  "end": 18.663,
+  "score": 0.873
+ },
+ {
+  "w": "and",
+  "start": 18.763,
+  "end": 18.843,
+  "score": 0.915
+ },
+ {
+  "w": "customize",
+  "start": 18.923,
+  "end": 19.503,
+  "score": 0.91
+ },
+ {
+  "w": "BidFlow,",
+  "start": 19.603,
+  "end": 19.984,
+  "score": 0.569
+ },
+ {
+  "w": "an",
+  "start": 20.504,
+  "end": 20.564,
+  "score": 0.717
+ },
+ {
+  "w": "AI",
+  "start": 20.764,
+  "end": 20.984,
+  "score": 0.716
+ },
+ {
+  "w": "estimated",
+  "start": 21.104,
+  "end": 21.484,
+  "score": 0.861
+ },
+ {
+  "w": "agent",
+  "start": 21.644,
+  "end": 21.884,
+  "score": 0.925
+ },
+ {
+  "w": "system",
+  "start": 21.964,
+  "end": 22.264,
+  "score": 0.972
+ },
+ {
+  "w": "around",
+  "start": 22.404,
+  "end": 22.624,
+  "score": 0.459
+ },
+ {
+  "w": "your",
+  "start": 22.684,
+  "end": 22.864,
+  "score": 0.807
+ },
+ {
+  "w": "inbox",
+  "start": 22.944,
+  "end": 23.204,
+  "score": 0.521
+ },
+ {
+  "w": "and",
+  "start": 23.464,
+  "end": 23.544,
+  "score": 0.911
+ },
+ {
+  "w": "how",
+  "start": 23.624,
+  "end": 23.764,
+  "score": 0.952
+ },
+ {
+  "w": "your",
+  "start": 23.824,
+  "end": 23.964,
+  "score": 0.939
+ },
+ {
+  "w": "team",
+  "start": 24.064,
+  "end": 24.244,
+  "score": 0.289
+ },
+ {
+  "w": "already",
+  "start": 24.304,
+  "end": 24.544,
+  "score": 0.316
+ },
+ {
+  "w": "works.",
+  "start": 24.624,
+  "end": 24.864,
+  "score": 0.969
+ },
+ {
+  "w": "When",
+  "start": 25.304,
+  "end": 25.424,
+  "score": 0.996
+ },
+ {
+  "w": "the",
+  "start": 25.525,
+  "end": 25.605,
+  "score": 0.608
+ },
+ {
+  "w": "GC",
+  "start": 25.685,
+  "end": 25.925,
+  "score": 0.613
+ },
+ {
+  "w": "sends",
+  "start": 26.125,
+  "end": 26.305,
+  "score": 0.947
+ },
+ {
+  "w": "you",
+  "start": 26.345,
+  "end": 26.405,
+  "score": 0.904
+ },
+ {
+  "w": "a",
+  "start": 26.465,
+  "end": 26.485,
+  "score": 0.0
+ },
+ {
+  "w": "bid",
+  "start": 26.545,
+  "end": 26.645,
+  "score": 0.328
+ },
+ {
+  "w": "email,",
+  "start": 26.865,
+  "end": 27.125,
+  "score": 0.545
+ },
+ {
+  "w": "BidFlow",
+  "start": 27.365,
+  "end": 27.785,
+  "score": 0.596
+ },
+ {
+  "w": "organizes",
+  "start": 27.965,
+  "end": 28.545,
+  "score": 0.931
+ },
+ {
+  "w": "the",
+  "start": 28.605,
+  "end": 28.685,
+  "score": 0.854
+ },
+ {
+  "w": "scope",
+  "start": 28.765,
+  "end": 29.065,
+  "score": 0.391
+ },
+ {
+  "w": "line",
+  "start": 29.285,
+  "end": 29.485,
+  "score": 0.786
+ },
+ {
+  "w": "items",
+  "start": 29.725,
+  "end": 30.045,
+  "score": 0.494
+ },
+ {
+  "w": "so",
+  "start": 30.085,
+  "end": 30.185,
+  "score": 0.971
+ },
+ {
+  "w": "your",
+  "start": 30.285,
+  "end": 30.425,
+  "score": 0.934
+ },
+ {
+  "w": "estimator",
+  "start": 30.605,
+  "end": 31.085,
+  "score": 0.912
+ },
+ {
+  "w": "can",
+  "start": 31.166,
+  "end": 31.306,
+  "score": 0.422
+ },
+ {
+  "w": "start",
+  "start": 31.406,
+  "end": 31.666,
+  "score": 0.888
+ },
+ {
+  "w": "ahead.",
+  "start": 31.766,
+  "end": 32.006,
+  "score": 0.854
+ },
+ {
+  "w": "Your",
+  "start": 32.366,
+  "end": 32.526,
+  "score": 0.91
+ },
+ {
+  "w": "estimator",
+  "start": 32.726,
+  "end": 33.246,
+  "score": 0.947
+ },
+ {
+  "w": "stays",
+  "start": 33.366,
+  "end": 33.566,
+  "score": 0.841
+ },
+ {
+  "w": "in",
+  "start": 33.606,
+  "end": 33.646,
+  "score": 0.333
+ },
+ {
+  "w": "control,",
+  "start": 33.686,
+  "end": 34.046,
+  "score": 0.295
+ },
+ {
+  "w": "they",
+  "start": 34.246,
+  "end": 34.386,
+  "score": 0.429
+ },
+ {
+  "w": "just",
+  "start": 34.446,
+  "end": 34.606,
+  "score": 0.609
+ },
+ {
+  "w": "get",
+  "start": 34.666,
+  "end": 34.766,
+  "score": 0.985
+ },
+ {
+  "w": "through",
+  "start": 34.826,
+  "end": 35.006,
+  "score": 0.732
+ },
+ {
+  "w": "more",
+  "start": 35.086,
+  "end": 35.286,
+  "score": 0.942
+ },
+ {
+  "w": "of",
+  "start": 35.346,
+  "end": 35.386,
+  "score": 0.966
+ },
+ {
+  "w": "the",
+  "start": 35.466,
+  "end": 35.526,
+  "score": 0.927
+ },
+ {
+  "w": "bids",
+  "start": 35.586,
+  "end": 35.786,
+  "score": 0.821
+ },
+ {
+  "w": "that",
+  "start": 35.846,
+  "end": 35.946,
+  "score": 0.957
+ },
+ {
+  "w": "are",
+  "start": 36.006,
+  "end": 36.066,
+  "score": 0.555
+ },
+ {
+  "w": "already",
+  "start": 36.126,
+  "end": 36.426,
+  "score": 0.606
+ },
+ {
+  "w": "coming",
+  "start": 36.486,
+  "end": 36.746,
+  "score": 0.904
+ },
+ {
+  "w": "in.",
+  "start": 36.806,
+  "end": 36.847,
+  "score": 0.975
+ },
+ {
+  "w": "Apply",
+  "start": 37.207,
+  "end": 37.447,
+  "score": 0.649
+ },
+ {
+  "w": "below",
+  "start": 37.567,
+  "end": 37.827,
+  "score": 0.924
+ },
+ {
+  "w": "to",
+  "start": 37.947,
+  "end": 38.007,
+  "score": 0.927
+ },
+ {
+  "w": "book",
+  "start": 38.067,
+  "end": 38.227,
+  "score": 0.516
+ },
+ {
+  "w": "a",
+  "start": 38.287,
+  "end": 38.307,
+  "score": 0.824
+ },
+ {
+  "w": "demo.",
+  "start": 38.387,
+  "end": 38.627,
+  "score": 0.533
+ },
+ {
+  "w": "Every",
+  "start": 39.027,
+  "end": 39.207,
+  "score": 0.359
+ },
+ {
+  "w": "system",
+  "start": 39.287,
+  "end": 39.587,
+  "score": 0.9
+ },
+ {
+  "w": "is",
+  "start": 39.687,
+  "end": 39.747,
+  "score": 0.941
+ },
+ {
+  "w": "custom",
+  "start": 39.907,
+  "end": 40.207,
+  "score": 0.928
+ },
+ {
+  "w": "built",
+  "start": 40.327,
+  "end": 40.507,
+  "score": 0.557
+ },
+ {
+  "w": "to",
+  "start": 40.587,
+  "end": 40.647,
+  "score": 0.985
+ },
+ {
+  "w": "your",
+  "start": 40.687,
+  "end": 40.827,
+  "score": 0.812
+ },
+ {
+  "w": "workflow,",
+  "start": 40.867,
+  "end": 41.327,
+  "score": 0.394
+ },
+ {
+  "w": "so",
+  "start": 41.467,
+  "end": 41.547,
+  "score": 0.998
+ },
+ {
+  "w": "we",
+  "start": 41.627,
+  "end": 41.687,
+  "score": 0.977
+ },
+ {
+  "w": "only",
+  "start": 41.827,
+  "end": 42.007,
+  "score": 0.977
+ },
+ {
+  "w": "take",
+  "start": 42.107,
+  "end": 42.287,
+  "score": 0.947
+ },
+ {
+  "w": "5",
+  "start": 42.387,
+  "end": 42.588,
+  "score": 0.998
+ },
+ {
+  "w": "clients",
+  "start": 42.668,
+  "end": 42.928,
+  "score": 0.557
+ },
+ {
+  "w": "at",
+  "start": 43.028,
+  "end": 43.068,
+  "score": 0.82
+ },
+ {
+  "w": "a",
+  "start": 43.108,
+  "end": 43.128,
+  "score": 0.013
+ },
+ {
+  "w": "time.",
+  "start": 43.168,
+  "end": 43.448,
+  "score": 0.979
+ },
+ {
+  "w": "Secure",
+  "start": 43.868,
+  "end": 44.168,
+  "score": 0.82
+ },
+ {
+  "w": "your",
+  "start": 44.228,
+  "end": 44.328,
+  "score": 0.278
+ },
+ {
+  "w": "spot",
+  "start": 44.408,
+  "end": 44.688,
+  "score": 0.413
+ },
+ {
+  "w": "here",
+  "start": 44.928,
+  "end": 45.088,
+  "score": 0.961
+ },
+ {
+  "w": "below.",
+  "start": 45.148,
+  "end": 45.388,
+  "score": 0.997
+ }
+]

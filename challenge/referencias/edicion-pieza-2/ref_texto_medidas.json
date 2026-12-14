@@ -1,0 +1,1029 @@
+[
+ {
+  "texto": "contractors",
+  "f": 51,
+  "plano": 1,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.094,
+   0.666,
+   0.705,
+   0.043
+  ],
+  "pequeno": [
+   [
+    0.139,
+    0.625,
+    0.149,
+    0.029
+   ]
+  ],
+  "cara": [
+   0.4183,
+   0.3636,
+   0.2465,
+   0.2113
+  ],
+  "persona": [
+   0.1076,
+   0.291,
+   0.8924,
+   0.709
+  ],
+  "persona_area": 0.4179,
+  "clave_centro": [
+   0.446,
+   0.688
+  ],
+  "clave_ancho": 0.705,
+  "clave_alto": 0.043,
+  "cara_ancho": 0.246,
+  "dist_bajo_barbilla_en_caras": 0.43,
+  "dx_centro_cara": -0.095,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.68
+ },
+ {
+  "texto": "Estimating",
+  "f": 91,
+  "plano": 2,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.177,
+   0.691,
+   0.646,
+   0.055
+  ],
+  "pequeno": [
+   [
+    0.663,
+    0.666,
+    0.132,
+    0.018
+   ]
+  ],
+  "cara": null,
+  "persona": [
+   0.0938,
+   0.0781,
+   0.9062,
+   0.6816
+  ],
+  "persona_area": 0.0772,
+  "clave_centro": [
+   0.5,
+   0.719
+  ],
+  "clave_ancho": 0.646,
+  "clave_alto": 0.055,
+  "apilado": [
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.32
+ },
+ {
+  "texto": "Estimator",
+  "f": 145,
+  "plano": 3,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.156,
+   0.637,
+   0.688,
+   0.051
+  ],
+  "pequeno": [
+   [
+    0.403,
+    0.592,
+    0.24,
+    0.035
+   ]
+  ],
+  "cara": null,
+  "persona": [
+   0.0,
+   0.2871,
+   0.8194,
+   0.7129
+  ],
+  "persona_area": 0.3398,
+  "clave_centro": [
+   0.5,
+   0.662
+  ],
+  "clave_ancho": 0.688,
+  "clave_alto": 0.051,
+  "apilado": [
+   "arriba-centro"
+  ],
+  "pequeno_alto_rel": 0.69
+ },
+ {
+  "texto": "doesn't",
+  "f": 182,
+  "plano": 4,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.194,
+   0.621,
+   0.521,
+   0.055
+  ],
+  "pequeno": [
+   [
+    0.583,
+    0.545,
+    0.26,
+    0.045
+   ],
+   [
+    0.625,
+    0.592,
+    0.219,
+    0.012
+   ]
+  ],
+  "cara": [
+   0.16,
+   0.3251,
+   0.2697,
+   0.2286
+  ],
+  "persona": [
+   0.0,
+   0.1836,
+   0.9965,
+   0.8164
+  ],
+  "persona_area": 0.4584,
+  "clave_centro": [
+   0.455,
+   0.648
+  ],
+  "clave_ancho": 0.521,
+  "clave_alto": 0.055,
+  "cara_ancho": 0.27,
+  "dist_bajo_barbilla_en_caras": 0.29,
+  "dx_centro_cara": 0.16,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-der",
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.52
+ },
+ {
+  "texto": "slowing",
+  "f": 240,
+  "plano": 5,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.215,
+   0.545,
+   0.59,
+   0.061
+  ],
+  "pequeno": [
+   [
+    0.326,
+    0.498,
+    0.222,
+    0.043
+   ]
+  ],
+  "cara": [
+   0.4245,
+   0.3603,
+   0.1348,
+   0.1089
+  ],
+  "persona": [
+   0.2257,
+   0.3125,
+   0.5903,
+   0.3672
+  ],
+  "persona_area": 0.1177,
+  "clave_centro": [
+   0.51,
+   0.575
+  ],
+  "clave_ancho": 0.59,
+  "clave_alto": 0.061,
+  "cara_ancho": 0.135,
+  "dist_bajo_barbilla_en_caras": 0.7,
+  "dx_centro_cara": 0.019,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-centro"
+  ],
+  "pequeno_alto_rel": 0.71
+ },
+ {
+  "texto": "down",
+  "f": 255,
+  "plano": 5,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.292,
+   0.541,
+   0.413,
+   0.049
+  ],
+  "pequeno": [],
+  "cara": [
+   0.431,
+   0.3657,
+   0.1467,
+   0.1043
+  ],
+  "persona": [
+   0.2326,
+   0.3164,
+   0.5382,
+   0.3613
+  ],
+  "persona_area": 0.1141,
+  "clave_centro": [
+   0.498,
+   0.565
+  ],
+  "clave_ancho": 0.413,
+  "clave_alto": 0.049,
+  "cara_ancho": 0.147,
+  "dist_bajo_barbilla_en_caras": 0.68,
+  "dx_centro_cara": -0.006,
+  "solape_cara": 0.0
+ },
+ {
+  "texto": "Instead",
+  "f": 471,
+  "plano": 7,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.229,
+   0.59,
+   0.559,
+   0.051
+  ],
+  "pequeno": [
+   [
+    0.41,
+    0.654,
+    0.059,
+    0.008
+   ],
+   [
+    0.476,
+    0.654,
+    0.115,
+    0.008
+   ],
+   [
+    0.594,
+    0.654,
+    0.08,
+    0.008
+   ],
+   [
+    0.479,
+    0.668,
+    0.111,
+    0.008
+   ],
+   [
+    0.628,
+    0.668,
+    0.045,
+    0.008
+   ],
+   [
+    0.632,
+    0.678,
+    0.038,
+    0.008
+   ]
+  ],
+  "cara": [
+   0.1789,
+   0.3522,
+   0.2136,
+   0.2308
+  ],
+  "persona": [
+   0.0,
+   0.2617,
+   0.7465,
+   0.7383
+  ],
+  "persona_area": 0.3553,
+  "clave_centro": [
+   0.509,
+   0.615
+  ],
+  "clave_ancho": 0.559,
+  "clave_alto": 0.051,
+  "cara_ancho": 0.214,
+  "dist_bajo_barbilla_en_caras": 0.03,
+  "dx_centro_cara": 0.223,
+  "solape_cara": 0.0,
+  "apilado": [
+   "abajo-centro",
+   "abajo-centro",
+   "abajo-der",
+   "abajo-centro",
+   "abajo-der",
+   "abajo-der"
+  ],
+  "pequeno_alto_rel": 0.15
+ },
+ {
+  "texto": "slow hire",
+  "f": 506,
+  "plano": 7,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.142,
+   0.623,
+   0.406,
+   0.057
+  ],
+  "pequeno": [
+   [
+    0.278,
+    0.57,
+    0.295,
+    0.045
+   ]
+  ],
+  "cara": null,
+  "persona": [
+   0.0,
+   0.2793,
+   0.7396,
+   0.7207
+  ],
+  "persona_area": 0.3588,
+  "clave_centro": [
+   0.345,
+   0.651
+  ],
+  "clave_ancho": 0.406,
+  "clave_alto": 0.057,
+  "apilado": [
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.79
+ },
+ {
+  "texto": "process",
+  "f": 531,
+  "plano": 7,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.368,
+   0.648,
+   0.476,
+   0.029
+  ],
+  "pequeno": [
+   [
+    0.264,
+    0.576,
+    0.188,
+    0.033
+   ]
+  ],
+  "cara": [
+   0.1945,
+   0.3486,
+   0.2046,
+   0.2367
+  ],
+  "persona": [
+   0.0,
+   0.2832,
+   0.8368,
+   0.7168
+  ],
+  "persona_area": 0.3507,
+  "clave_centro": [
+   0.606,
+   0.663
+  ],
+  "clave_ancho": 0.476,
+  "clave_alto": 0.029,
+  "cara_ancho": 0.205,
+  "dist_bajo_barbilla_en_caras": 0.27,
+  "dx_centro_cara": 0.309,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 1.13
+ },
+ {
+  "texto": "we install",
+  "f": 555,
+  "plano": 8,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.434,
+   0.525,
+   0.365,
+   0.041
+  ],
+  "pequeno": [],
+  "cara": [
+   0.5032,
+   0.3144,
+   0.1876,
+   0.145
+  ],
+  "persona": [
+   0.0,
+   0.1914,
+   1.0,
+   0.7402
+  ],
+  "persona_area": 0.4117,
+  "clave_centro": [
+   0.616,
+   0.546
+  ],
+  "clave_ancho": 0.365,
+  "clave_alto": 0.041,
+  "cara_ancho": 0.188,
+  "dist_bajo_barbilla_en_caras": 0.46,
+  "dx_centro_cara": 0.019,
+  "solape_cara": 0.0
+ },
+ {
+  "texto": "AI estimated",
+  "f": 630,
+  "plano": 9,
+  "tipo_plano": "pantalla",
+  "clave": [
+   0.34,
+   0.65,
+   0.479,
+   0.035
+  ],
+  "pequeno": [
+   [
+    0.212,
+    0.576,
+    0.736,
+    0.008
+   ]
+  ],
+  "cara": null,
+  "persona": null,
+  "persona_area": 0.0,
+  "clave_centro": [
+   0.58,
+   0.668
+  ],
+  "clave_ancho": 0.479,
+  "clave_alto": 0.035,
+  "apilado": [
+   "arriba-centro"
+  ],
+  "pequeno_alto_rel": 0.22
+ },
+ {
+  "texto": "your inbox",
+  "f": 692,
+  "plano": 9,
+  "tipo_plano": "pantalla",
+  "clave": [
+   0.479,
+   0.635,
+   0.389,
+   0.039
+  ],
+  "pequeno": [
+   [
+    0.91,
+    0.559,
+    0.073,
+    0.012
+   ],
+   [
+    0.351,
+    0.576,
+    0.646,
+    0.008
+   ],
+   [
+    0.351,
+    0.588,
+    0.035,
+    0.035
+   ]
+  ],
+  "cara": null,
+  "persona": null,
+  "persona_area": 0.0,
+  "clave_centro": [
+   0.674,
+   0.654
+  ],
+  "clave_ancho": 0.389,
+  "clave_alto": 0.039,
+  "apilado": [
+   "arriba-der",
+   "arriba-centro",
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.3
+ },
+ {
+  "texto": "your team",
+  "f": 717,
+  "plano": 9,
+  "tipo_plano": "pantalla",
+  "clave": [
+   0.51,
+   0.66,
+   0.299,
+   0.025
+  ],
+  "pequeno": [
+   [
+    0.389,
+    0.617,
+    0.101,
+    0.023
+   ]
+  ],
+  "cara": null,
+  "persona": null,
+  "persona_area": 0.0,
+  "clave_centro": [
+   0.66,
+   0.673
+  ],
+  "clave_ancho": 0.299,
+  "clave_alto": 0.025,
+  "apilado": [
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.92
+ },
+ {
+  "texto": "works",
+  "f": 746,
+  "plano": 9,
+  "tipo_plano": "pantalla",
+  "clave": [
+   0.25,
+   0.646,
+   0.542,
+   0.055
+  ],
+  "pequeno": [
+   [
+    0.122,
+    0.576,
+    0.799,
+    0.008
+   ],
+   [
+    0.312,
+    0.604,
+    0.226,
+    0.045
+   ]
+  ],
+  "cara": null,
+  "persona": null,
+  "persona_area": 0.0,
+  "clave_centro": [
+   0.521,
+   0.674
+  ],
+  "clave_ancho": 0.542,
+  "clave_alto": 0.055,
+  "apilado": [
+   "arriba-centro",
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.48
+ },
+ {
+  "texto": "estimator",
+  "f": 987,
+  "plano": 11,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.135,
+   0.562,
+   0.733,
+   0.053
+  ],
+  "pequeno": [
+   [
+    0.681,
+    0.525,
+    0.142,
+    0.031
+   ]
+  ],
+  "cara": [
+   0.4163,
+   0.3462,
+   0.1618,
+   0.1354
+  ],
+  "persona": [
+   0.2083,
+   0.2852,
+   0.6493,
+   0.7051
+  ],
+  "persona_area": 0.2041,
+  "clave_centro": [
+   0.502,
+   0.589
+  ],
+  "clave_ancho": 0.733,
+  "clave_alto": 0.053,
+  "cara_ancho": 0.162,
+  "dist_bajo_barbilla_en_caras": 0.6,
+  "dx_centro_cara": 0.005,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.59
+ },
+ {
+  "texto": "control",
+  "f": 1016,
+  "plano": 11,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.188,
+   0.553,
+   0.635,
+   0.062
+  ],
+  "pequeno": [
+   [
+    0.302,
+    0.516,
+    0.208,
+    0.039
+   ]
+  ],
+  "cara": [
+   0.4331,
+   0.3485,
+   0.16,
+   0.1346
+  ],
+  "persona": [
+   0.0174,
+   0.293,
+   0.9826,
+   0.707
+  ],
+  "persona_area": 0.3124,
+  "clave_centro": [
+   0.505,
+   0.584
+  ],
+  "clave_ancho": 0.635,
+  "clave_alto": 0.062,
+  "cara_ancho": 0.16,
+  "dist_bajo_barbilla_en_caras": 0.52,
+  "dx_centro_cara": -0.008,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.62
+ },
+ {
+  "texto": "coming",
+  "f": 1099,
+  "plano": 13,
+  "tipo_plano": "b-roll",
+  "clave": [
+   0.191,
+   0.566,
+   0.312,
+   0.053
+  ],
+  "pequeno": [
+   [
+    0.278,
+    0.514,
+    0.184,
+    0.035
+   ],
+   [
+    0.503,
+    0.516,
+    0.128,
+    0.033
+   ],
+   [
+    0.469,
+    0.529,
+    0.031,
+    0.012
+   ]
+  ],
+  "cara": [
+   0.3576,
+   0.3659,
+   0.0961,
+   0.0762
+  ],
+  "persona": [
+   0.2049,
+   0.3027,
+   0.7049,
+   0.5723
+  ],
+  "persona_area": 0.1314,
+  "clave_centro": [
+   0.347,
+   0.593
+  ],
+  "clave_ancho": 0.312,
+  "clave_alto": 0.053,
+  "cara_ancho": 0.096,
+  "dist_bajo_barbilla_en_caras": 1.63,
+  "dx_centro_cara": -0.058,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-centro",
+   "arriba-der",
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.63
+ },
+ {
+  "texto": "Apply below",
+  "f": 1122,
+  "plano": 14,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.497,
+   0.59,
+   0.323,
+   0.031
+  ],
+  "pequeno": [],
+  "cara": [
+   0.4394,
+   0.2911,
+   0.2666,
+   0.2094
+  ],
+  "persona": [
+   0.0,
+   0.1602,
+   1.0,
+   0.8398
+  ],
+  "persona_area": 0.6041,
+  "clave_centro": [
+   0.658,
+   0.605
+  ],
+  "clave_ancho": 0.323,
+  "clave_alto": 0.031,
+  "cara_ancho": 0.267,
+  "dist_bajo_barbilla_en_caras": 0.43,
+  "dx_centro_cara": 0.085,
+  "solape_cara": 0.0
+ },
+ {
+  "texto": "Every system",
+  "f": 1172,
+  "plano": 15,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.476,
+   0.57,
+   0.375,
+   0.047
+  ],
+  "pequeno": [],
+  "cara": [
+   0.4148,
+   0.3464,
+   0.185,
+   0.1449
+  ],
+  "persona": [
+   0.0,
+   0.2852,
+   1.0,
+   0.7148
+  ],
+  "persona_area": 0.4632,
+  "clave_centro": [
+   0.663,
+   0.594
+  ],
+  "clave_ancho": 0.375,
+  "clave_alto": 0.047,
+  "cara_ancho": 0.185,
+  "dist_bajo_barbilla_en_caras": 0.55,
+  "dx_centro_cara": 0.156,
+  "solape_cara": 0.0
+ },
+ {
+  "texto": "workflow",
+  "f": 1229,
+  "plano": 15,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.188,
+   0.564,
+   0.639,
+   0.047
+  ],
+  "pequeno": [
+   [
+    0.184,
+    0.531,
+    0.208,
+    0.035
+   ]
+  ],
+  "cara": [
+   0.3879,
+   0.3428,
+   0.2019,
+   0.1651
+  ],
+  "persona": [
+   0.0,
+   0.248,
+   1.0,
+   0.752
+  ],
+  "persona_area": 0.4228,
+  "clave_centro": [
+   0.507,
+   0.588
+  ],
+  "clave_ancho": 0.639,
+  "clave_alto": 0.047,
+  "cara_ancho": 0.202,
+  "dist_bajo_barbilla_en_caras": 0.34,
+  "dx_centro_cara": 0.018,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.75
+ },
+ {
+  "texto": "only take",
+  "f": 1253,
+  "plano": 15,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.528,
+   0.607,
+   0.274,
+   0.035
+  ],
+  "pequeno": [
+   [
+    0.438,
+    0.572,
+    0.083,
+    0.025
+   ],
+   [
+    0.524,
+    0.572,
+    0.108,
+    0.025
+   ]
+  ],
+  "cara": [
+   0.337,
+   0.3175,
+   0.2185,
+   0.176
+  ],
+  "persona": [
+   0.0,
+   0.2461,
+   1.0,
+   0.7539
+  ],
+  "persona_area": 0.4896,
+  "clave_centro": [
+   0.665,
+   0.625
+  ],
+  "clave_ancho": 0.274,
+  "clave_alto": 0.035,
+  "cara_ancho": 0.218,
+  "dist_bajo_barbilla_en_caras": 0.65,
+  "dx_centro_cara": 0.219,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-izq",
+   "arriba-izq"
+  ],
+  "pequeno_alto_rel": 0.72
+ },
+ {
+  "texto": "5 clients",
+  "f": 1276,
+  "plano": 15,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.372,
+   0.566,
+   0.413,
+   0.047
+  ],
+  "pequeno": [],
+  "cara": [
+   0.3385,
+   0.3068,
+   0.2455,
+   0.1942
+  ],
+  "persona": [
+   0.0,
+   0.2383,
+   1.0,
+   0.7617
+  ],
+  "persona_area": 0.5326,
+  "clave_centro": [
+   0.578,
+   0.59
+  ],
+  "clave_ancho": 0.413,
+  "clave_alto": 0.047,
+  "cara_ancho": 0.245,
+  "dist_bajo_barbilla_en_caras": 0.34,
+  "dx_centro_cara": 0.117,
+  "solape_cara": 0.0
+ },
+ {
+  "texto": "your spot",
+  "f": 1330,
+  "plano": 15,
+  "tipo_plano": "presentadora",
+  "clave": [
+   0.215,
+   0.619,
+   0.288,
+   0.049
+  ],
+  "pequeno": [
+   [
+    0.569,
+    0.564,
+    0.062,
+    0.033
+   ]
+  ],
+  "cara": [
+   0.3579,
+   0.3222,
+   0.2243,
+   0.1795
+  ],
+  "persona": [
+   0.0,
+   0.209,
+   1.0,
+   0.791
+  ],
+  "persona_area": 0.5507,
+  "clave_centro": [
+   0.359,
+   0.644
+  ],
+  "clave_ancho": 0.288,
+  "clave_alto": 0.049,
+  "cara_ancho": 0.224,
+  "dist_bajo_barbilla_en_caras": 0.65,
+  "dx_centro_cara": -0.111,
+  "solape_cara": 0.0,
+  "apilado": [
+   "arriba-der"
+  ],
+  "pequeno_alto_rel": 0.68
+ }
+]

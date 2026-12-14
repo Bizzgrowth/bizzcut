@@ -1,0 +1,1162 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>escena</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Kit de videos de soporte · AI Challenge — estilos base (macOS, VS Code Light Modern, Safari 18, Finder, Claude Code, escenas gráficas) */
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "SF"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "SF"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "SF"; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "SF"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo-bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "codicon"; src: url("fonts/codicon.ttf") format("truetype"); }
+@font-face { font-family: "Serif"; src: url("fonts/serif-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JBMono"; src: url("fonts/jbmono-600.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --ground: #f6f3ec; --ink: #1e2229; --muted: #6b7078; --line: #e4ded2;
+  --accent: #d9653b; --accent-soft: #f8e3d8; --green: #3f8f6b; --sun: #e2a535; --cc: #d77757;
+  --font: "Jakarta", sans-serif; --ui: "SF", sans-serif; --mono: "Menlo", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: var(--ground); }
+.paperbg { position: absolute; inset: 0; background: var(--ground); }
+.layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.big { font-size: 120px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-align: center; }
+.h2 { font-size: 64px; font-weight: 800; letter-spacing: -.03em; text-align: center; }
+.sub { font-size: 50px; font-weight: 600; color: var(--ink); text-align: center; }
+.accent { color: var(--accent); }
+.kicker { display: inline-block; padding: 11px 26px; border-radius: 999px; background: var(--accent-soft); color: #a8451f; font-size: 26px; font-weight: 800; letter-spacing: .12em; }
+.ghostk { background: #fff; color: #5b6068; border: 2px solid var(--line); }
+.ci { font-family: "codicon"; font-style: normal; font-size: 16px; line-height: 1; display: inline-block; }
+.tw .c { display: none; }
+
+/* ============ cámara + pantalla macOS (1536x864 lógicos → x1.25) ============ */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.screen { position: absolute; left: 0; top: 0; width: 1536px; height: 864px; transform: scale(1.25); transform-origin: 0 0; overflow: hidden; font-family: var(--ui); color: #1d1d1f; }
+.wall { position: absolute; inset: 0; background: linear-gradient(160deg, #e9dccb, #d8e3dc); }
+.menubar { position: absolute; left: 0; right: 0; top: 0; height: 24px; background: rgba(244, 242, 239, .92); display: flex; align-items: center; padding: 0 10px; font-size: 13px; z-index: 30; }
+.mi { padding: 1px 10px; border-radius: 4px; line-height: 20px; }
+.mi.apple { padding: 0 12px 0 8px; display: flex; }
+.mi.b { font-weight: 700; }
+.mi.act { background: rgba(0, 0, 0, .1); }
+.mb-r { margin-left: auto; display: flex; align-items: center; gap: 16px; padding-right: 6px; }
+.app { position: absolute; left: 0; right: 0; top: 24px; bottom: 0; }
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.lights .r { background: #ff5f57; } .lights .y { background: #febc2e; } .lights .g { background: #28c840; }
+.cursor { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 90; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.cursor svg { display: block; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .12); z-index: 40; }
+.macmenu { position: absolute; top: 23px; min-width: 250px; padding: 5px; background: rgba(246, 246, 246, .98); border-radius: 7px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 10px 30px rgba(0, 0, 0, .22); font-size: 13px; z-index: 60; }
+.mm-i { display: flex; justify-content: space-between; padding: 3px 10px; border-radius: 4px; line-height: 16px; }
+.mm-i .k { color: #8a8a8a; }
+.macmenu hr { border: 0; border-top: 1px solid rgba(0, 0, 0, .1); margin: 5px 10px; }
+.mbtn { padding: 3px 14px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 1px 1px rgba(0, 0, 0, .06); font-size: 13px; line-height: 16px; }
+.mbtn.pri { background: #0a7aff; color: #fff; box-shadow: none; }
+
+/* ============ VS Code (Light Modern) ============ */
+.vscode { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; font-size: 13px; color: #3b3b3b; }
+.v-title { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; padding: 0 12px; position: relative; }
+.v-nav { margin-left: 70px; display: flex; gap: 14px; color: #8a8a8a; }
+.v-cc { position: absolute; left: 50%; top: 6px; width: 520px; margin-left: -260px; height: 23px; border: 1px solid #e5e5e5; border-radius: 6px; background: #f2f2f2;
+  display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #616161; }
+.v-cc .ci { font-size: 13px; }
+.v-lay { margin-left: auto; display: flex; gap: 12px; color: #616161; }
+.v-body { flex: 1; display: flex; min-height: 0; }
+.v-act { width: 48px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; align-items: center; padding-top: 4px; color: #616161; }
+.v-act > .ci, .v-act > span { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-act > span.on { color: #1f1f1f; box-shadow: inset 2px 0 0 #005fb8; }
+.v-act > span .ci { font-size: 24px; }
+.v-act-b { margin-top: auto; display: flex; flex-direction: column; }
+.v-act-b .ci { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-side { width: 262px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; font-size: 13px; }
+.ex-h { height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; font-size: 11px; color: #616161; }
+.ex-sec { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 2px; font-size: 11px; color: #3b3b3b; }
+.ex-sec b { font-weight: 700; }
+.ex-sec.on { border-top: 1px solid transparent; }
+.ex-act { margin-left: auto; display: flex; gap: 6px; padding-right: 8px; color: #616161; }
+.ex-empty { padding: 4px 20px 10px; font-size: 13px; line-height: 1.45; color: #3b3b3b; }
+.ex-empty p { margin: 6px 0 10px; }
+.vbtn { background: #005fb8; color: #fff; border-radius: 2px; text-align: center; padding: 4px 0; font-size: 13px; line-height: 18px; margin: 4px 0 8px; }
+.ex-bottom { margin-top: auto; border-top: 1px solid #e5e5e5; }
+.ex-bottom .ex-sec { border-bottom: 1px solid #e5e5e5; }
+.ex-files { padding-top: 0; }
+.ex-f { height: 22px; display: flex; align-items: center; gap: 6px; padding-left: 22px; font-size: 13px; color: #3b3b3b; }
+.ex-f.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ic-html { color: #e37933; font-size: 15px; }
+.v-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.v-ed { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.v-tabs { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; }
+.v-tab { display: flex; align-items: center; gap: 7px; padding: 0 10px 0 12px; font-size: 13px; color: #3b3b3b; border-right: 1px solid #e5e5e5; }
+.v-tab.on { background: #fff; box-shadow: inset 0 1px 0 #005fb8; height: 36px; }
+.v-tab .ci { font-size: 14px; } .v-tab > .ci:last-child { color: #616161; margin-left: 10px; font-size: 14px; }
+.code-ico { width: 15px; height: 15px; }
+.v-edc { flex: 1; position: relative; overflow: hidden; background: #fff; }
+.welcome { display: flex; gap: 60px; padding: 70px 0 0 13%; }
+.wl { width: 380px; } .wr { width: 360px; padding-top: 104px; }
+.w-t { font-size: 34px; font-weight: 400; color: #1f1f1f; letter-spacing: -.01em; }
+.w-s { font-size: 21px; color: #6e6e6e; margin-top: 2px; }
+.w-h { font-size: 17px; margin: 34px 0 10px; color: #1f1f1f; }
+.w-l { display: flex; align-items: center; gap: 8px; color: #005fb8; font-size: 13px; margin: 7px 0; }
+.w-l .ci { font-size: 16px; }
+.w-p { font-size: 13px; color: #6e6e6e; }
+.lnk { color: #005fb8; }
+.w-card { border: 1px solid #e5e5e5; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; background: #fbfbfb; }
+.w-card b { font-weight: 600; color: #1f1f1f; } .w-card span { color: #6e6e6e; font-size: 12px; }
+.ed-stack { position: absolute; inset: 0; }
+.ed-stack > div { position: absolute; inset: 0; }
+.wm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.wm img { width: 150px; height: 150px; filter: grayscale(1); opacity: .09; }
+.wm-k { display: grid; grid-template-columns: auto auto; gap: 9px 14px; font-size: 13px; color: #8a8a8a; }
+.wm-k span { text-align: right; } .wm-k b { font-weight: 400; letter-spacing: .15em; }
+.code { padding-top: 4px; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.cl { display: flex; white-space: pre; }
+.ln { width: 52px; flex: none; text-align: right; padding-right: 22px; color: #6e7681; }
+.code .k { color: #800000; } .code .a { color: #e50000; } .code .s { color: #0451a5; }
+.v-panel { flex: none; border-top: 1px solid #e5e5e5; background: #f8f8f8; display: flex; flex-direction: column; min-height: 0; }
+.p-h { height: 35px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px; font-size: 11px; color: #616161; letter-spacing: .02em; }
+.p-h .on { color: #3b3b3b; box-shadow: 0 1px 0 #005fb8; padding: 4px 0; }
+.p-r { margin-left: auto; display: flex; align-items: center; gap: 10px; color: #616161; letter-spacing: 0; }
+.p-r em { font-style: normal; font-size: 12px; margin: 0 6px 0 -4px; }
+.p-r .ci { font-size: 15px; } .p-r .sm { font-size: 11px; margin-left: -8px; }
+.term { flex: 1; position: relative; padding: 4px 20px; font-family: var(--mono); font-size: 12px; line-height: 15px; color: #3b3b3b; overflow: hidden; display: flex; flex-direction: column; }
+.tr { white-space: pre; min-height: 15px; }
+.h { display: none; }
+.zp { color: #3b3b3b; }
+.caret { display: inline-block; width: 7px; height: 14px; background: #3b3b3b; vertical-align: -2px; margin-left: 1px; }
+.scr { flex-direction: column; }
+.scr.full { flex: 1; }
+.cc-in { margin-top: 2px; }
+.umsg { background: #ececec; padding: 1px 0; }
+.spin { display: inline-flex; align-items: center; gap: 6px; color: #d77757; }
+.sgw { position: relative; width: 9px; height: 15px; display: inline-block; }
+.sg { position: absolute; left: 0; top: 0; font-weight: 400; opacity: 0; }
+.v-status { height: 22px; flex: none; background: #f8f8f8; border-top: 1px solid #e5e5e5; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #3b3b3b; padding-right: 10px; }
+.v-status .ci { font-size: 14px; vertical-align: -2px; }
+.st-remote { width: 34px; height: 22px; background: #005fb8; color: #fff; display: grid; place-items: center; }
+.st-r { margin-left: auto; }
+.vdlg { position: absolute; left: 50%; top: 150px; width: 520px; margin-left: -260px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #e5e5e5, 0 10px 34px rgba(0, 0, 0, .2);
+  padding: 22px 22px 18px; display: flex; gap: 16px; z-index: 50; font-size: 13px; color: #3b3b3b; }
+.vd-ic .ci { font-size: 36px; color: #005fb8; }
+.vd-c b { display: block; font-size: 14px; color: #1f1f1f; margin-bottom: 10px; }
+.vd-c p { margin-bottom: 8px; line-height: 1.45; }
+.vd-c label { display: flex; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.cb { width: 16px; height: 16px; border: 1px solid #cecece; border-radius: 3px; background: #fff; }
+.vd-b { display: flex; flex-direction: column; gap: 8px; }
+.vbtn.big { display: flex; flex-direction: column; padding: 7px 0; border-radius: 3px; }
+.vbtn.big span { font-size: 12px; opacity: .85; }
+.vbtn.sec { background: #f2f2f2; color: #3b3b3b; box-shadow: inset 0 0 0 1px #e5e5e5; }
+
+/* ============ Safari ============ */
+.safari { position: absolute; inset: 0; background: #fff; }
+.sf-bar { height: 52px; background: #f6f6f6; border-bottom: 1px solid #dcdcdc; display: flex; align-items: center; padding: 0 16px; gap: 18px; position: relative; }
+.sf-ic { margin-left: 18px; display: flex; } .sf-nav { display: flex; gap: 20px; }
+.sf-addr { position: absolute; left: 50%; top: 11px; width: 600px; margin-left: -300px; height: 30px; border-radius: 8px; background: #e9e9e9;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #1d1d1f; }
+.sf-addr > svg { position: absolute; right: 10px; }
+.sf-r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.sf-dl { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+.sf-dl .ring { position: absolute; inset: 0; width: 22px; height: 22px; }
+.sf-page { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.shot { width: 1536px; height: 788px; display: block; }
+.hot { position: absolute; border-radius: 8px; }
+.dlpop { position: absolute; right: 74px; top: 74px; width: 330px; padding: 12px; background: rgba(250, 250, 250, .98); border-radius: 10px; z-index: 50;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 12px 32px rgba(0, 0, 0, .2); font-size: 12px; }
+.dl-r { display: flex; gap: 10px; align-items: center; }
+.dl-t { flex: 1; } .dl-t b { font-weight: 600; font-size: 12px; }
+.dl-bar { height: 4px; border-radius: 2px; background: #e2e2e2; margin: 6px 0 4px; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; background: #0a7aff; transform-origin: left center; }
+.dl-t span { color: #8a8a8a; font-size: 11px; }
+.appico { position: relative; border-radius: 22.5%; display: grid; place-items: center; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .12); overflow: hidden; flex: none; }
+.appico.sm { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12); }
+
+/* ============ Finder / diálogos macOS ============ */
+.finder { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; }
+.fd-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #e3e3e3; background: #fbfbfb; font-size: 15px; }
+.fd-nav { display: flex; gap: 18px; margin-left: 200px; }
+.fd-r { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+.fd-body { flex: 1; display: flex; min-height: 0; }
+.fs { width: 190px; flex: none; background: #efeff0; padding: 10px 10px; font-size: 13px; }
+.fs-h { font-size: 11px; font-weight: 600; color: #8c8c8c; padding: 6px 8px 4px; }
+.fs-i { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; line-height: 16px; }
+.fs-i svg { width: 16px; height: 16px; flex: none; }
+.fs-i.on { background: rgba(0, 0, 0, .08); }
+.fs-i.drop { background: #0a7aff; color: #fff; }
+.fd-main { flex: 1; padding: 26px 30px; }
+.fd-item { width: 110px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; text-align: center; }
+.fd-item span { padding: 1px 5px; border-radius: 4px; }
+.fd-item.sel span { background: #0a7aff; color: #fff; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 80; opacity: 0; }
+.mdlg { position: absolute; background: #f6f6f6; border-radius: 12px; z-index: 50; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+.openp { left: 50%; top: 110px; width: 800px; height: 470px; margin-left: -400px; display: flex; flex-direction: column; font-size: 13px; }
+.op-bar { height: 50px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #e0e0e0; }
+.op-bar .fd-nav { margin-left: 4px; }
+.op-path { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-left: 200px; }
+.op-path .ci { font-size: 11px; color: #8a8a8a; }
+.op-search { margin-left: auto; width: 170px; height: 24px; border-radius: 6px; background: #e6e6e6; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #8a8a8a; }
+.op-body { flex: 1; display: flex; min-height: 0; }
+.op-body .fs { background: #ececed; }
+.op-list { flex: 1; background: #fff; }
+.op-hd { display: flex; justify-content: space-between; padding: 6px 16px; font-size: 11px; color: #8a8a8a; border-bottom: 1px solid #ededed; }
+.op-hd span:last-child { width: 200px; }
+.op-r { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 26px; font-size: 13px; }
+.op-r:nth-child(odd) { background: #f5f5f7; }
+.op-r span { flex: 1; } .op-r em { width: 200px; font-style: normal; color: #8a8a8a; font-size: 12px; }
+.op-r.sel { background: #0a7aff; color: #fff; } .op-r.sel em { color: #e6f0ff; }
+.op-foot { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #e0e0e0; }
+.newf { left: 50%; top: 210px; width: 330px; margin-left: -165px; padding: 18px 18px 16px; z-index: 55; font-size: 13px; }
+.nf-l { margin-bottom: 8px; }
+.nf-in { position: relative; height: 24px; background: #fff; border-radius: 5px; box-shadow: 0 0 0 3px rgba(10, 122, 255, .35), 0 0 0 1px #0a7aff; display: flex; align-items: center; padding: 0 6px; }
+.nf-ph { background: #b3d7ff; }
+.icaret { display: inline-block; width: 1px; height: 15px; background: #1d1d1f; margin-left: 1px; }
+.nf-b { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* ============ claude.com ============ */
+.cai { position: absolute; inset: 0; background: #faf9f5; display: grid; place-items: center; font-family: var(--ui); }
+.cai-top { position: absolute; left: 32px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.cai-w { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-card { position: absolute; left: 50%; top: 110px; width: 460px; margin-left: -230px; background: #fff; border: 1px solid #e8e5dc; border-radius: 16px; padding: 30px 32px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .04); }
+.cai-card h1 { font-family: "Serif"; font-weight: 500; font-size: 24px; line-height: 1.25; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-logos { display: flex; align-items: center; gap: 12px; }
+.cai-lg { width: 46px; height: 46px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.cai-lg.term { background: #1f1e1d; color: #fff; font: 600 16px var(--mono); }
+.cai-dots { color: #b5b0a5; letter-spacing: 2px; }
+.cai-acc { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #f5f3ee; width: 100%; text-align: left; }
+.cai-acc div { display: flex; flex-direction: column; font-size: 13px; } .cai-acc span { color: #73726c; font-size: 12px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.cai-l { width: 100%; text-align: left; font-size: 13px; color: #3d3d3a; display: flex; flex-direction: column; gap: 6px; }
+.cai-l p:first-child { color: #73726c; } .cai-l .ci { color: #2c7a39; font-size: 14px; vertical-align: -2px; margin-right: 4px; }
+.cai-btn { position: relative; width: 100%; height: 38px; line-height: 38px; border-radius: 9px; background: #1f1e1d; color: #fff; font-size: 14px; font-weight: 600; }
+.cai-btn span { position: absolute; left: 0; right: 0; top: 0; }
+.cai-btn .ci { font-size: 14px; vertical-align: -2px; }
+.cai-btn2 { font-size: 13px; color: #73726c; }
+.cai-p { font-size: 13px; color: #73726c; }
+.cai-code { width: 100%; padding: 12px; border-radius: 9px; background: #f5f3ee; border: 1px solid #e8e5dc; font-family: var(--mono); font-size: 12px; word-break: break-all; color: #1f1e1d; text-align: left; }
+
+/* ============ sitio de la demo ============ */
+.site { position: absolute; left: 0; top: 0; width: 100%; background: #fff8f1; font-family: var(--ui); color: #3b2a20; }
+.s-nav { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 7%; font-size: 14px; color: #6b5245; }
+.s-nav b { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #5b3a29; margin-right: auto; }
+.s-cta { padding: 8px 16px; border-radius: 999px; background: #5b3a29; color: #fff; }
+.s-hero { display: flex; align-items: center; gap: 50px; padding: 40px 7% 56px; }
+.s-hl { flex: 1; }
+.s-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #b4673f; }
+.s-hero h1 { font-family: "Serif"; font-weight: 500; font-size: 58px; line-height: 1.05; letter-spacing: -.02em; color: #3b2a20; margin: 14px 0 16px; }
+.s-hero p { font-size: 17px; line-height: 1.5; color: #6b5245; max-width: 470px; }
+.s-wa { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; background: #25d366; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 18px rgba(37, 211, 102, .3); }
+.s-img { position: relative; width: 470px; height: 340px; border-radius: 28px; background: linear-gradient(150deg, #fbe2d2, #f7cdb6); overflow: hidden; }
+.s-plate { position: absolute; left: 90px; right: 90px; bottom: 50px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(91, 58, 41, .15); }
+.s-cake { position: absolute; left: 140px; right: 140px; bottom: 64px; display: flex; flex-direction: column-reverse; align-items: center; }
+.s-cake i { display: block; height: 56px; border-radius: 8px 8px 4px 4px; }
+.s-cake i:nth-child(1) { width: 190px; background: #fff3e8; box-shadow: inset 0 -14px 0 #f1c3a8; }
+.s-cake i:nth-child(2) { width: 150px; background: #fff3e8; box-shadow: inset 0 -12px 0 #e9a98a; }
+.s-cake i:nth-child(3) { width: 30px; height: 30px; border-radius: 50%; background: #c84b3a; margin-bottom: -4px; }
+.s-sec { padding: 10px 7% 40px; }
+.s-sec h2 { font-family: "Serif"; font-weight: 500; font-size: 30px; margin-bottom: 18px; }
+.s-cards { display: flex; gap: 18px; }
+.s-cards div { flex: 1; background: #fff; border: 1px solid #f0e2d6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.s-cards b { font-size: 16px; } .s-cards p { font-size: 13px; color: #8a7062; }
+.s-dot { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 6px; }
+
+/* ============ 01 · hook ============ */
+.hookA, .hookB { position: absolute; top: 0; bottom: 0; }
+.hookA { left: 0; width: 1920px; transform-origin: 960px 540px; }
+.hookB { left: 960px; width: 960px; }
+.chat { position: absolute; left: 430px; top: 80px; width: 1060px; display: flex; flex-direction: column; gap: 22px; font-family: var(--ui); }
+.hq { align-self: flex-end; max-width: 720px; padding: 16px 24px; border-radius: 20px; background: #ece5d8; font-size: 32px; color: #2a2a28; }
+.hans { display: flex; gap: 18px; font-size: 32px; line-height: 1.5; color: #2a2a28; }
+.a-ic { padding-top: 6px; }
+.composer { position: relative; height: 100px; border-radius: 22px; background: #fff; border: 1.5px solid #e2dccf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+  display: flex; align-items: center; padding: 0 90px 0 30px; font-size: 32px; color: #2a2a28; margin-top: 10px; }
+.composer .ph { position: absolute; left: 30px; color: #a5a198; }
+.send { position: absolute; right: 18px; width: 44px; height: 44px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.pileA { position: absolute; left: 960px; top: 720px; width: 1px; height: 1px; }
+.pileB { position: absolute; left: 480px; top: 420px; width: 1px; height: 1px; }
+.doc { position: absolute; width: 64px; height: 78px; }
+.doc b { position: absolute; left: 8px; bottom: 12px; padding: 2px 7px; border-radius: 4px; color: #fff; font: 800 13px var(--ui); letter-spacing: .04em; }
+.slow-f { position: absolute; left: 330px; top: 70px; }
+.pileA .cursor { width: 26px; height: 38px; }
+.pileA .cursor svg { width: 26px; height: 38px; }
+.folders { position: absolute; left: 120px; right: 120px; top: 660px; display: flex; justify-content: space-between; }
+.bfold { position: relative; width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 24px var(--font); }
+.bfold em { position: absolute; top: 46px; font-style: normal; font: 800 34px var(--font); color: #fff; }
+.clawd-wrap { position: absolute; left: 359px; top: 230px; }
+.spin { font-family: var(--mono); }
+#h-spin { position: absolute; left: 0; right: 0; top: 140px; justify-content: center; font-size: 34px; }
+#h-spin .sgw { width: 24px; height: 40px; }
+.hlabel { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 48px; font-weight: 800; color: #9a958b; }
+.hlabel.acc { color: var(--accent); }
+#h-lA { left: 0; width: 1920px; font-size: 76px; }
+
+/* ============ 02 / 03 / 06 / 09 / promo ============ */
+.days-wrap { position: relative; margin-top: 40px; }
+.days { display: grid; grid-template-columns: repeat(15, 72px); gap: 12px; }
+.day { height: 72px; border-radius: 16px; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #b9b2a5; }
+.clawd-day { position: absolute; left: -130px; top: -10px; }
+.st-row { display: flex; gap: 40px; align-items: flex-end; }
+.st { width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.st-ic { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+.st-t { font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.st-s { font-size: 24px; color: var(--muted); font-weight: 600; }
+.st-a { margin-top: 10px; font-size: 30px; font-weight: 800; color: var(--accent); }
+.chef { padding-bottom: 6px; }
+.st-groups { display: flex; gap: 40px; width: 1480px; margin-top: 20px; }
+.grp { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; }
+.grp i { display: block; height: 10px; width: 100%; border: 3px solid currentColor; border-top: 0; border-radius: 0 0 10px 10px; }
+.g-on { width: 720px; color: var(--accent); } .g-off { width: 340px; color: #9a958b; } .g-none { width: 340px; }
+.os-col { display: flex; flex-direction: column; gap: 22px; }
+.os { width: 1360px; padding: 24px 30px; border-radius: 24px; background: #fff; border: 2px solid var(--line); display: flex; align-items: center; gap: 30px; }
+.os.on { border-color: var(--accent); }
+.os-l { width: 260px; display: flex; flex-direction: column; gap: 4px; }
+.os-l b { font-size: 38px; } .os-l span { font-size: 22px; color: var(--muted); font-weight: 600; }
+.os code { flex: 1; padding: 18px 24px; border-radius: 14px; background: #1e2229; color: #fff; font: 600 26px "JBMono", monospace; white-space: nowrap; }
+.todo-wrap { position: relative; }
+.todo { display: flex; flex-direction: column; gap: 24px; }
+.todo-row { display: flex; align-items: center; gap: 26px; width: 880px; padding: 26px 34px; border-radius: 22px; background: #fff; border: 2px solid var(--line); font-size: 40px; font-weight: 800; }
+.box { width: 54px; height: 54px; border-radius: 14px; border: 3px solid var(--line); position: relative; flex: none; }
+.box .fill { position: absolute; inset: -3px; border-radius: 14px; background: var(--green); display: grid; place-items: center; color: #fff; }
+.box .ci { font-size: 34px; }
+.todo-cl { position: absolute; right: -200px; top: 0; }
+.promo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 170px; }
+.pr-l { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.pr-d { font-size: 200px; line-height: .95; text-align: left; } .pr-t { font-size: 104px; text-align: left; }
+
+.s-foot { margin-top: 20px; padding: 40px 7% 200px; background: #5b3a29; color: #f6e7dc; display: flex; justify-content: space-between; font-size: 14px; line-height: 1.7; }
+.s-foot b { font-family: "Serif"; font-weight: 500; font-size: 24px; color: #fff; }
+
+/* ---- piezas del hook y de la instalación (Día 1) ---- */
+
+/* ============ HOOK v4 ============ */
+.cw { position: absolute; left: 410px; top: 110px; width: 1100px; height: 740px; background: #fff; border-radius: 18px; border: 1px solid #e6e0d4;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .07); overflow: hidden; font-family: var(--ui); transform-origin: 50% 50%; }
+.cw-h { height: 56px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #efebe3; background: #fbfaf7; position: relative; }
+.cw-t { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: #3d3d3a; pointer-events: none; }
+.cw-b { padding: 40px 60px; display: flex; flex-direction: column; gap: 26px; }
+.a-tx p { margin-bottom: 4px; }
+.copy { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 10px; border: 1px solid #e6e0d4; font-size: 20px; color: #6b6a66; background: #fff; }
+#h-comp { position: absolute; left: 60px; right: 60px; bottom: 34px; margin: 0; }
+.mw { position: absolute; left: 1010px; top: 170px; width: 780px; height: 620px; background: #fff; border-radius: 14px; border: 1px solid #e3ddd1;
+  box-shadow: 0 16px 50px rgba(60, 45, 30, .12); overflow: hidden; font-family: var(--ui); }
+#mail1 { left: 1026px; top: 186px; } #mail2 { left: 1042px; top: 202px; }
+.mw-h { height: 52px; display: flex; align-items: center; padding: 0 18px; background: #f6f5f3; border-bottom: 1px solid #e6e3dd; position: relative; }
+.mw-h b { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 600; color: #555; }
+.mw-f { padding: 16px 26px; border-bottom: 1px solid #efefef; font-size: 22px; color: #2a2a28; }
+.mw-f span { color: #8a8a8a; margin-right: 6px; }
+.mw-body { padding: 24px 26px; font-size: 24px; line-height: 1.55; color: #2a2a28; position: relative; }
+.icaret.big { position: absolute; left: 26px; top: 28px; width: 2px; height: 30px; background: #2a2a28; }
+.gh { position: absolute; left: 520px; top: 300px; width: 420px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 2px solid #f1c9b6;
+  box-shadow: 0 10px 26px rgba(217, 101, 59, .18); display: flex; flex-direction: column; gap: 12px; z-index: 20; opacity: 0; }
+.gh i { display: block; height: 12px; border-radius: 6px; background: #ece5d8; }
+.gh i:nth-child(2) { width: 85%; } .gh i:nth-child(3) { width: 60%; }
+.cnt { position: absolute; left: 50%; top: 34px; width: 280px; margin-left: -140px; padding: 14px 24px 18px; border-radius: 26px; background: #b94f2a; color: #fff;
+  text-align: center; z-index: 30; box-shadow: 0 14px 36px rgba(185, 79, 42, .3); }
+.cnt-n { position: relative; height: 96px; }
+.cnt .n { position: absolute; left: 0; right: 0; top: 0; font-size: 92px; font-weight: 800; line-height: 1; opacity: 0; }
+.cnt-l { font-size: 26px; font-weight: 800; }
+.search { position: absolute; left: 50%; top: 470px; width: 1100px; height: 124px; margin-left: -550px; border-radius: 62px; background: #fff; border: 2px solid #e2dccf;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .08); display: flex; align-items: center; gap: 24px; padding: 0 34px 0 44px; font-family: var(--ui); font-size: 38px; color: #2a2a28; }
+.s-bolt { margin-left: auto; display: flex; }
+#h-lA { left: 0; right: auto; width: 960px; font-size: 48px; }
+.stackrow { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; gap: 70px; }
+.stackt { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 72px; font-weight: 800; letter-spacing: -.03em; }
+.hcur { position: absolute; left: 0; top: 0; z-index: 90; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+
+/* ============ INSTALAR VS CODE ============ */
+.fv { position: absolute; inset: 0; }
+.ls-hd, .ls-r { display: grid; grid-template-columns: 1fr 190px 100px 110px; align-items: center; padding: 0 18px; font-size: 13px; }
+.ls-hd { height: 28px; color: #8a8a8a; font-size: 11px; border-bottom: 1px solid #ededed; }
+.ls-r { height: 26px; color: #1d1d1f; }
+.ls-r:nth-of-type(odd) { background: #f5f5f7; }
+.ls-r span:not(.ls-n) { color: #8a8a8a; font-size: 12px; }
+.ls-n { display: flex; align-items: center; gap: 8px; }
+.mini-ic { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .2); display: inline-block; }
+.ls-r.sel { background: #0a7aff !important; color: #fff; }
+.ls-r.sel span:not(.ls-n) { color: #e6f0ff; }
+.pop-find { width: 24px; height: 24px; border-radius: 50%; background: rgba(10, 122, 255, .1); display: grid; place-items: center; flex: none; }
+.gk { position: absolute; left: 50%; top: 190px; width: 280px; margin-left: -140px; padding: 20px 18px 16px; background: rgba(246, 246, 246, .98); border-radius: 14px; z-index: 60;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.gk b { font-size: 13px; line-height: 1.35; }
+.gk p { font-size: 11px; line-height: 1.4; color: #555; }
+.gk-b { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+.gk-b .mbtn { flex: 1; text-align: center; }
+
+/* ---- Safari mejorado (kit) ---- */
+.sf-pm { position: absolute; left: 10px; top: 8px; display: flex; }
+.sf-fav { display: flex; align-items: center; }
+.sf-fav img, .sf-fav svg { width: 14px; height: 14px; border-radius: 3px; }
+.sf-load { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; border-radius: 2px; background: #0a7aff; opacity: 0; transform-origin: left center; }
+.sf-addr { overflow: hidden; }
+/* cursor: flecha por defecto, mano sobre enlaces (M.mano) */
+.cursor .c-arrow { display: block; }
+.cursor .c-hand { position: absolute; left: -6px; top: -1px; display: none; }
+
+/* ================= componentes web (claude.ai · Google · Calendar · Gmail) ================= */
+.mk { display: inline-block; flex: none; vertical-align: middle; }
+.mk-claude { border-radius: 22%; background: #d97757; display: inline-grid; place-items: center; }
+/* claude.ai */
+.cwa { position: absolute; inset: 0; display: flex; background: #faf9f5; font-family: var(--ui); color: #1f1e1d; }
+.cw-side { width: 272px; flex: none; background: #f5f4ee; border-right: 1px solid #e8e5dc; display: flex; flex-direction: column; padding: 14px 12px; font-size: 13.5px; }
+.cw-logo { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; }
+.cw-logo span { font-family: "Serif"; font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.cw-new { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; color: #c96442; font-weight: 600; }
+.cw-plus { width: 22px; height: 22px; border-radius: 50%; background: #c96442; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.cw-nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 14px; } .cw-nav span { padding: 7px 8px; border-radius: 7px; color: #3d3d3a; }
+.cw-rh { font-size: 12px; color: #8a877e; padding: 6px 8px; }
+.cw-rec { padding: 6px 8px; color: #3d3d3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 7px; }
+.cw-user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid #e8e5dc; }
+.cw-user div { display: flex; flex-direction: column; } .cw-user em { font-style: normal; font-size: 12px; color: #8a877e; }
+.cw-av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.cw-main { flex: 1; position: relative; min-width: 0; }
+.cw-chat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.cw-title { align-self: stretch; padding: 14px 24px; font-size: 14px; color: #3d3d3a; }
+.cw-msgs { width: 720px; flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 30px; overflow: hidden; }
+.cw-u { display: flex; justify-content: flex-end; } .cw-ub { max-width: 560px; background: #f0eee6; border-radius: 16px; padding: 11px 15px; font-size: 15px; line-height: 1.5; }
+.cw-a { font-family: "Serif"; font-size: 16.5px; line-height: 1.6; color: #1f1e1d; } .cw-a p { margin-bottom: 10px; }
+.cw-tool { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 12px; border: 1px solid #e8e5dc; border-radius: 10px; background: #fff; font-size: 13.5px; color: #5e5d59; }
+.cw-chev { margin-left: 6px; color: #a3a097; font-size: 13px; }
+.cw-perm { border: 1px solid #e3dfd3; border-radius: 14px; background: #fff; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); font-size: 14px; }
+.cw-ph1 { display: flex; align-items: center; gap: 10px; } .cw-ph1 code { font-family: var(--mono); font-size: 13px; background: #f3f1ea; padding: 1px 5px; border-radius: 5px; }
+.cw-pdet { margin: 10px 0 12px 30px; font-size: 13px; color: #6b6a64; font-family: var(--mono); }
+.cw-pbtn { display: flex; justify-content: flex-end; gap: 8px; }
+.cw-b1, .cw-b2 { padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; } .cw-b1 { background: #1f1e1d; color: #fff; } .cw-b2 { border: 1px solid #dedad0; color: #3d3d3a; }
+.cw-composer { width: 720px; margin: 10px 0 26px; background: #fff; border: 1px solid #e3dfd3; border-radius: 22px; padding: 14px 16px 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .05); }
+.cw-input { position: relative; min-height: 44px; font-size: 15.5px; line-height: 1.5; color: #1f1e1d; }
+.cw-ph { position: absolute; left: 0; top: 0; color: #9b988f; }
+.cw-tools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cw-tb { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #e8e5dc; display: grid; place-items: center; color: #6b6a64; font-size: 16px; } .cw-tb .ci { font-size: 15px; }
+.cw-model { margin-left: auto; font-size: 13px; color: #6b6a64; } .cw-model .ci { font-size: 11px; }
+.cw-send { width: 32px; height: 32px; border-radius: 9px; background: #c96442; display: grid; place-items: center; }
+/* claude.ai · Settings */
+.cs { position: absolute; inset: 0; padding: 34px 60px; }
+.cs-head { font-family: "Serif"; font-size: 30px; font-weight: 500; margin-bottom: 26px; }
+.cs-body { display: flex; gap: 46px; } .cs-nav { width: 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.cs-n { padding: 8px 12px; border-radius: 8px; color: #3d3d3a; } .cs-n.on { background: #ece9e1; font-weight: 600; color: #1f1e1d; }
+.cs-main { flex: 1; max-width: 760px; } .cs-h { font-size: 18px; font-weight: 600; } .cs-sub { font-size: 14px; color: #6b6a64; margin: 6px 0 18px; }
+.cs-list { border: 1px solid #e8e5dc; border-radius: 14px; background: #fff; }
+.cs-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f0ede6; } .cs-row:last-child { border-bottom: 0; }
+.cs-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; } .cs-t span { font-size: 13px; color: #6b6a64; }
+.cs-btn { padding: 7px 16px; border-radius: 9px; border: 1px solid #dedad0; font-size: 13px; font-weight: 600; color: #1f1e1d; background: #fff; }
+.cs-ok { font-size: 13px; font-weight: 600; color: #2c7a39; } .cs-ok .ci { font-size: 14px; vertical-align: -2px; }
+.cs-browse { margin-top: 16px; font-size: 13.5px; font-weight: 600; color: #c96442; }
+/* Google */
+.gg { position: absolute; inset: 0; background: #f0f4f9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--ui); color: #1f1f1f; }
+.gg-card { width: 1000px; min-height: 380px; background: #fff; border-radius: 28px; padding: 40px 42px; display: flex; gap: 40px; }
+.gg-l { width: 420px; } .gg-r { flex: 1; padding-top: 70px; }
+.gg-logo { font-size: 26px; font-weight: 500; letter-spacing: -.5px; } .gg-logo b { font-weight: 500; }
+.gg-l h1 { font-size: 34px; font-weight: 400; line-height: 1.2; margin: 26px 0 12px; letter-spacing: -.01em; } .gg-l p { font-size: 16px; } .gg-app { color: #0b57d0; font-weight: 500; }
+.gg-acc { display: flex; align-items: center; gap: 14px; padding: 14px 10px; border-bottom: 1px solid #e3e3e3; } .gg-acc div { display: flex; flex-direction: column; font-size: 14px; } .gg-acc span { font-size: 13px; color: #5f6368; }
+.gg-av { width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.gg-av2 { background: #fff; color: #5f6368; border: 1px solid #dadce0; } .gg-sm { width: 22px; height: 22px; font-size: 11px; }
+.gg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gg-w { font-size: 15px; margin-bottom: 14px; } .gg-pi { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.45; }
+.gg-small { font-size: 12.5px; color: #5f6368; margin: 14px 0 22px; line-height: 1.5; }
+.gg-btns { display: flex; justify-content: flex-end; gap: 10px; } .gg-cancel { padding: 10px 22px; border-radius: 999px; color: #0b57d0; font-weight: 600; font-size: 14px; }
+.gg-ok { padding: 10px 24px; border-radius: 999px; background: #0b57d0; color: #fff; font-weight: 600; font-size: 14px; }
+.gg-foot { width: 1000px; display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-top: 14px; padding: 0 20px; }
+/* Google Calendar */
+.gc { position: absolute; inset: 0; background: #fff; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gc-top { height: 62px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid #e0e0e0; }
+.gc-name { font-size: 21px; color: #3c4043; } .gc-today { margin-left: 50px; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-arr { font-size: 22px; color: #5f6368; letter-spacing: 8px; } .gc-mes { font-size: 21px; color: #3c4043; } .gc-week { margin-left: auto; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-body { flex: 1; display: flex; min-height: 0; } .gc-left { width: 230px; flex: none; padding: 16px; }
+.gc-create { display: inline-block; padding: 14px 22px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-size: 14px; font-weight: 500; }
+.gc-grid { flex: 1; display: flex; flex-direction: column; --col: calc((100% - 0px) / var(--n)); }
+.gc-dhs { display: flex; margin-left: 60px; border-bottom: 1px solid #e0e0e0; }
+.gc-dh { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; font-size: 11px; color: #70757a; } .gc-dh b { font-size: 24px; font-weight: 400; color: #3c4043; }
+.gc-dh.hoy span { color: #1a73e8; } .gc-dh.hoy b { background: #1a73e8; color: #fff; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+.gc-cols { display: flex; } .gc-hrs { width: 60px; flex: none; } .gc-hr { height: 52px; font-size: 10px; color: #70757a; text-align: right; padding-right: 8px; transform: translateY(-6px); }
+.gc-area { position: relative; flex: 1; --col: calc(100% / var(--n)); background: repeating-linear-gradient(#fff 0 51px, #e8eaed 51px 52px); }
+.gc-area > i { position: absolute; top: 0; bottom: 0; width: 1px; background: #e8eaed; }
+.gc-ev { position: absolute; width: calc(var(--col) - 8px); border-radius: 6px; color: #fff; padding: 4px 8px; font-size: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.gc-ev b { font-weight: 600; } .gc-ev span { opacity: .9; font-size: 11px; }
+/* Gmail */
+.gm { position: absolute; inset: 0; background: #f6f8fc; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gm-top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; } .gm-name { font-size: 22px; color: #5f6368; width: 150px; }
+.gm-search { flex: 1; max-width: 720px; height: 46px; border-radius: 999px; background: #e9eef6; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 15px; color: #5f6368; }
+.gm-av { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.gm-body { flex: 1; display: flex; min-height: 0; } .gm-left { width: 250px; flex: none; padding: 8px 12px; }
+.gm-compose { display: inline-block; padding: 18px 26px; border-radius: 16px; background: #c2e7ff; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.gm-n { display: flex; justify-content: space-between; padding: 6px 14px 6px 24px; border-radius: 0 999px 999px 0; font-size: 14px; margin-left: -12px; } .gm-n.on { background: #d3e3fd; font-weight: 700; } .gm-n em { font-style: normal; font-size: 12px; }
+.gm-list { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 16px 0; overflow: hidden; } .gm-tb { padding: 14px 18px; font-size: 14px; color: #5f6368; border-bottom: 1px solid #f1f1f1; }
+.gm-row { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid #f1f1f1; font-size: 14px; background: #fff; }
+.gm-cb { width: 16px; height: 16px; border: 2px solid #c4c7c5; border-radius: 3px; flex: none; }
+.gm-de { width: 200px; flex: none; font-weight: 700; } .gm-de em { font-style: normal; color: #d93025; font-weight: 500; margin-right: 6px; }
+.gm-txt { flex: 1; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gm-txt b { color: #1f1f1f; }
+.gm-h { font-size: 12px; font-weight: 700; color: #1f1f1f; }
+
+html, body { width: 1920px; height: 1080px; }
+
+.ex-tree { padding-top: 0; }
+#v .v-side { width: 318px; }   /* explorador un poco más ancho: se lee el nombre completo de la propuesta nueva */
+.ex-r { height: 22px; display: flex; align-items: center; gap: 6px; font-size: 13px; color: #3b3b3b; white-space: nowrap; }
+.ex-r.n0 { padding-left: 4px; } .ex-r.n0.f { padding-left: 22px; } .ex-r.n1 { padding-left: 30px; }
+.ex-r .ci { font-size: 16px; }
+.ex-r .tws { width: 16px; height: 16px; display: inline-flex; color: #3b3b3b; margin-right: -4px; }
+.ex-r.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ic-md { color: #519aba; font-size: 15px !important; }
+.gr { color: #8a8a8a; }
+.dot.ok { color: #2c7a39; } .dot.run { color: #8a8a8a; }
+.icode { color: #5769f7; }
+.term .w { white-space: pre-wrap; width: 100ch; overflow-wrap: anywhere; }
+.term .um { background: #ececec; }
+#flow { position: relative; }
+.cl-logo { position: relative; display: inline-block; width: 0; height: 15px; vertical-align: top; }
+.cl-svg { position: absolute; left: 0; top: 0; width: 9ch; height: 45px; }
+/* la frase de las reglas: resaltado dorado que se "dibuja" de izquierda a derecha (--p de 0 a 100) */
+.oro { --p: 0; background-image: linear-gradient(rgba(226,165,53,.36), rgba(226,165,53,.36)); background-repeat: no-repeat;
+       background-size: calc(var(--p) * 1%) 100%; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.cct { margin-left: 2ch; border-collapse: collapse; border: 1px solid #3b3b3b; font: inherit; line-height: 15px; }
+.cct th, .cct td { padding: 0 1ch; text-align: left; font-weight: 400; white-space: pre; border-right: 1px solid #3b3b3b; }
+.cct th { font-weight: 700; padding-top: 6px; padding-bottom: 6px; border-bottom: 1px solid #3b3b3b; }
+.cct tbody tr:first-child td { padding-top: 6px; } .cct tbody tr:last-child td { padding-bottom: 6px; }
+.pg { position: absolute; left: 0; top: 0; width: 1536px; background: #f6f1e7; }
+.pg img { width: 1536px; display: block; }
+.hot { position: absolute; }
+#a-sf .sf-addr { width: 640px; margin-left: -320px; font-size: 12px; }
+#ctx { background: #f6f6f6; }
+.fdb { display: inline-flex; align-items: center; gap: 5px; }
+#fd .fd-r { gap: 20px; }
+#fd .fd-item { width: 132px; }
+#fd .fd-item span { word-break: break-all; }
+.ex-r.act { background: #e4e6f1; }
+.pmx { display: inline-flex; } .pmx.h { display: none; }
+/* editor (igual que en 07) */
+.v-tab { position: relative; }
+.v-tab.prev span { font-style: italic; }
+.v-tabs-r { margin-left: auto; display: flex; align-items: center; gap: 14px; padding: 0 14px; color: #616161; }
+.v-tabs-r .ci { font-size: 15px; }
+.ed2 { position: absolute; inset: 0; background: #fff; }
+.bc { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 18px; font-size: 12px; color: #616161; }
+.bc-f { display: inline-flex; align-items: center; gap: 5px; }
+.bc .ic-md { font-size: 13px !important; }
+.ed-view { position: absolute; left: 0; right: 0; top: 22px; bottom: 0; overflow: hidden; }
+.mdc { position: absolute; left: 0; top: 0; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.ml { display: flex; }
+.ml .n { width: 66px; flex: none; padding-right: 26px; text-align: right; color: #6e7681; }
+.ml.cur .n { color: #171184; }
+.ml .t { width: var(--wch); white-space: pre-wrap; overflow-wrap: anywhere; }
+.m-h { color: #800000; font-weight: 700; } .m-b { color: #000080; font-weight: 700; } .m-raw { color: #800000; }
+.m-h .m-raw { color: #800000; }
+.m-li { color: #0451a5; }
+.mm { position: absolute; right: 14px; top: 0; width: 92px; padding-top: 2px; }
+.mm i { display: block; height: 2px; background: #c9c9c9; opacity: .8; }
+.mm i.m-mh { background: #b46a6a; }
+.st-r { display: flex; gap: 18px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="escena" data-start="0" data-duration="76" data-width="1920" data-height="1080">
+<section id="s" class="clip scene" data-start="0" data-duration="76" data-track-index="0"><div class="cam" id="cam"><div class="screen"><div class="wall"></div><div id="mb-c"><div class="menubar"><span class="mi apple"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><span class="mi b" id="mc-app">Code</span><span class="mi" id="mc-m0">File</span><span class="mi" id="mc-m1">Edit</span><span class="mi" id="mc-m2">Selection</span><span class="mi" id="mc-m3">View</span><span class="mi" id="mc-m4">Go</span><span class="mi" id="mc-m5">Run</span><span class="mi" id="mc-m6">Terminal</span><span class="mi" id="mc-m7">Window</span><span class="mi" id="mc-m8">Help</span><span class="mb-r"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 30 oct&nbsp;&nbsp;10:36</span></span></div></div><div class="app" id="a-vs"><div class="vscode" id="v"><div class="v-title"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="v-nav"><i class="ci ">&#xea9b;</i><i class="ci ">&#xea9c;</i></span><div class="v-cc"><i class="ci ">&#xea6d;</i><span>ai-challenge</span></div><span class="v-lay"><i class="ci ">&#xec1e;</i><i class="ci ">&#xebf3;</i><i class="ci ">&#xebf2;</i><i class="ci ">&#xebf4;</i></span></div><div class="v-body"><div class="v-act"><span class="on"><i class="ci ">&#xeaf0;</i></span><i class="ci ">&#xea6d;</i><i class="ci ">&#xea68;</i><i class="ci ">&#xeb91;</i><i class="ci ">&#xeae6;</i><div class="v-act-b"><i class="ci ">&#xeb99;</i><i class="ci ">&#xeb51;</i></div></div><div class="v-side"><div class="ex-h"><span>EXPLORER</span><i class="ci ">&#xea7c;</i></div><div class="ex-sec on"><i class="ci ">&#xeab4;</i><b>AI-CHALLENGE</b><span class="ex-act"><i class="ci ">&#xea7f;</i><i class="ci ">&#xea80;</i><i class="ci ">&#xeb37;</i><i class="ci ">&#xeac5;</i></span></div><div class="ex-tree"><div class="ex-r n0" id="x-pd"><span class="tws"><i class="ci ">&#xeab4;</i></span><span class="ex-n">propuestas</span></div><div class="ex-r n1" id="x-pa" style="display:none"><i class="ci ic-html">&#xeae9;</i><span class="ex-n">propuesta_academia_puente_norte.html</span></div><div class="ex-r n1" id="x-pc"><i class="ci ic-html">&#xeae9;</i><span class="ex-n">propuesta_casa_marea.html</span></div><div class="ex-r n0 f sel" id="x-cl"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">CLAUDE.md</span></div><div class="ex-r n0 f" id="x-em"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">empresa.md</span></div><div class="ex-r n0 f" id="x-no"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">notas_reunion.md</span></div><div class="ex-r n0 f" id="x-pe"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">propuesta_ejemplo.md</span></div><div class="ex-r n0 f" id="x-ta"><i class="ci ic-md">&#xeb1d;</i><span class="ex-n">tarifas.md</span></div></div><div class="ex-bottom"><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>OUTLINE</b></div><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>TIMELINE</b></div></div></div><div class="v-main"><div class="v-ed" style=""><div class="v-tabs"><div class="v-tab on prev" id="tb-cm"><i class="ci ic-md">&#xeb1d;</i><span>CLAUDE.md</span><i class="ci tx">&#xea76;</i></div><span class="v-tabs-r"><i class="ci ">&#xeb56;</i><i class="ci ">&#xea7c;</i></span></div><div class="v-edc"><div class="ed2" id="ec"><div class="bc"><span class="bc-f"><i class="ci ic-md">&#xeb1d;</i>CLAUDE.md</span></div><div class="ed-view"><div class="mdc" id="ec-code" style="--wch:80ch"><div class="ml cur" id="ec-l1"><span class="n">1</span><span class="t"><span class="m-h"># Nodo Digital · Propuestas comerciales</span></span></div><div class="ml" id="ec-l2"><span class="n">2</span><span class="t"> </span></div><div class="ml" id="ec-l3"><span class="n">3</span><span class="t">En este proyecto escribimos propuestas comerciales de Nodo Digital para clientes a partir de las notas de reunión. Escribe siempre en español y desde la voz de la empresa.</span></div><div class="ml" id="ec-l4"><span class="n">4</span><span class="t"> </span></div><div class="ml" id="ec-l5"><span class="n">5</span><span class="t"><span class="m-h">## Reglas</span></span></div><div class="ml" id="ec-l6"><span class="n">6</span><span class="t"><span class="m-li">1. </span><span class="m-b">**Los precios salen solo de <span class="m-raw">`tarifas.md`</span>.**</span> Léelo cada vez: no uses precios de memoria ni de propuestas anteriores. Valores en pesos colombianos, sin decimales y con el IVA aparte (19 % sobre el subtotal, en una línea propia).</span></div><div class="ml" id="ec-l7"><span class="n">7</span><span class="t"><span class="m-li">2. </span><span class="m-b">**Nunca ofrezcas servicios que no vendemos.**</span> Solo los de <span class="m-raw">`tarifas.md`</span>. Si el cliente pide algo que no está ahí (por ejemplo, un motor de reservas, una tienda en línea o fotografía), va en "No incluye" o como algo que el cliente contrata aparte.</span></div><div class="ml" id="ec-l8"><span class="n">8</span><span class="t"><span class="m-li">3. </span><span class="m-b">**Si te falta información, pregunta antes de escribir.**</span> Agrupa las preguntas en una sola lista, separa lo que te bloquea de lo que puedes suponer y propone un valor por defecto para cada supuesto.</span></div><div class="ml" id="ec-l9"><span class="n">9</span><span class="t"><span class="m-li">4. </span><span class="m-b">**No prometas nada que no esté en las notas de la reunión.**</span> Nada de cifras de ahorro, resultados garantizados ni plazos que el cliente no haya pedido.</span></div><div class="ml" id="ec-l10"><span class="n">10</span><span class="t"> </span></div><div class="ml" id="ec-l11"><span class="n">11</span><span class="t"><span class="m-h">## Quiénes somos (<span class="m-raw">`empresa.md`</span>)</span></span></div><div class="ml" id="ec-l12"><span class="n">12</span><span class="t"><span class="m-li">- </span><span class="m-b">**Nodo Digital S.A.S.**</span> · NIT 901.458.372-1 · responsable de IVA.</span></div><div class="ml" id="ec-l13"><span class="n">13</span><span class="t"><span class="m-li">- </span>Calle 72 # 10-34, oficina 502, Bogotá D.C. · +57 601 745 2210 · facturacion@nododigital.co</span></div><div class="ml" id="ec-l14"><span class="n">14</span><span class="t"><span class="m-li">- </span>Pago por transferencia a Bancolombia, cuenta de ahorros 245-873190-12, a nombre de Nodo Digital S.A.S. El soporte se envía a facturacion@nododigital.co.</span></div><div class="ml" id="ec-l15"><span class="n">15</span><span class="t"><span class="m-li">- </span>Si cambia algún dato, la fuente es <span class="m-raw">`empresa.md`</span>.</span></div><div class="ml" id="ec-l16"><span class="n">16</span><span class="t"> </span></div><div class="ml" id="ec-l17"><span class="n">17</span><span class="t"><span class="m-h">## Qué vendemos (<span class="m-raw">`tarifas.md`</span>)</span></span></div><div class="ml" id="ec-l18"><span class="n">18</span><span class="t">| Código | Servicio | Cobro |</span></div><div class="ml" id="ec-l19"><span class="n">19</span><span class="t">|---|---|---|</span></div><div class="ml" id="ec-l20"><span class="n">20</span><span class="t">| LP | Diseño de landing page | por proyecto |</span></div><div class="ml" id="ec-l21"><span class="n">21</span><span class="t">| MW | Mantenimiento mensual del sitio web | mensual |</span></div><div class="ml" id="ec-l22"><span class="n">22</span><span class="t">| RS | Gestión de redes sociales | mensual |</span></div><div class="ml" id="ec-l23"><span class="n">23</span><span class="t">| HD | Hosting y dominio | anual |</span></div><div class="ml" id="ec-l24"><span class="n">24</span><span class="t">| SP | Soporte técnico | por hora |</span></div><div class="ml" id="ec-l25"><span class="n">25</span><span class="t"> </span></div><div class="ml" id="ec-l26"><span class="n">26</span><span class="t"><span class="m-li">- </span>Los precios no se copian aquí: consúltalos siempre en <span class="m-raw">`tarifas.md`</span>.</span></div><div class="ml" id="ec-l27"><span class="n">27</span><span class="t"><span class="m-li">- </span><span class="m-raw">`tarifas.md`</span> dice que son tarifas de ejemplo. Recuérdale al usuario que las confirme antes de enviar una propuesta.</span></div><div class="ml" id="ec-l28"><span class="n">28</span><span class="t"><span class="m-li">- </span>En propuestas, separa la inversión por tipo de cobro: pago único, mensualidad y anual u opcional. Cada tabla lleva subtotal, IVA y total.</span></div><div class="ml" id="ec-l29"><span class="n">29</span><span class="t"> </span></div><div class="ml" id="ec-l30"><span class="n">30</span><span class="t"><span class="m-h">## Cómo escribimos (<span class="m-raw">`propuesta_ejemplo.md`</span>)</span></span></div><div class="ml" id="ec-l31"><span class="n">31</span><span class="t"><span class="m-li">- </span><span class="m-b">**Tono:**</span> cercano, claro y sin tecnicismos. Le hablamos al cliente por su nombre.</span></div><div class="ml" id="ec-l32"><span class="n">32</span><span class="t"><span class="m-li">- </span><span class="m-b">**Encabezado:**</span> Para (nombre y cargo) · De: Nodo Digital S.A.S. · Fecha.</span></div><div class="ml" id="ec-l33"><span class="n">33</span><span class="t"><span class="m-li">- </span><span class="m-b">**Estructura, siempre en este orden:**</span></span></div><div class="ml" id="ec-l34"><span class="n">34</span><span class="t">  <span class="m-li">1. </span>Resumen: qué proponemos, en dos o tres frases.</span></div><div class="ml" id="ec-l35"><span class="n">35</span><span class="t">  <span class="m-li">2. </span>Diagnóstico: la situación actual, con datos de las notas.</span></div><div class="ml" id="ec-l36"><span class="n">36</span><span class="t">  <span class="m-li">3. </span>Alcance: "Incluye" y "No incluye". Si hay algo opcional, va en su propio apartado.</span></div><div class="ml" id="ec-l37"><span class="n">37</span><span class="t">  <span class="m-li">4. </span>Cronograma: por semanas.</span></div><div class="ml" id="ec-l38"><span class="n">38</span><span class="t">  <span class="m-li">5. </span>Inversión: tablas con IVA aparte y la forma de pago.</span></div><div class="ml" id="ec-l39"><span class="n">39</span><span class="t">  <span class="m-li">6. </span>Condiciones.</span></div><div class="ml" id="ec-l40"><span class="n">40</span><span class="t">  <span class="m-li">7. </span>Siguientes pasos: lista numerada.</span></div><div class="ml" id="ec-l41"><span class="n">41</span><span class="t"><span class="m-li">- </span><span class="m-b">**Condiciones por defecto:**</span></span></div><div class="ml" id="ec-l42"><span class="n">42</span><span class="t">  <span class="m-li">- </span>Pago del proyecto: 50 % al aprobar y 50 % al publicar.</span></div><div class="ml" id="ec-l43"><span class="n">43</span><span class="t">  <span class="m-li">- </span>Validez de la propuesta: 15 días.</span></div><div class="ml" id="ec-l44"><span class="n">44</span><span class="t">  <span class="m-li">- </span>Dos rondas de ajustes.</span></div><div class="ml" id="ec-l45"><span class="n">45</span><span class="t">  <span class="m-li">- </span>Los servicios mensuales empiezan desde el lanzamiento.</span></div><div class="ml" id="ec-l46"><span class="n">46</span><span class="t"> </span></div><div class="ml" id="ec-l47"><span class="n">47</span><span class="t"><span class="m-h">## Formato de entrega</span></span></div><div class="ml" id="ec-l48"><span class="n">48</span><span class="t"><span class="m-li">- </span>Guarda cada propuesta en <span class="m-raw">`propuestas/`</span> como una página HTML autocontenida, por ejemplo <span class="m-raw">`propuestas/propuesta_&lt;cliente&gt;.html`</span>.</span></div><div class="ml" id="ec-l49"><span class="n">49</span><span class="t"><span class="m-li">- </span>Marca: diseño sobrio, "Nodo Digital" en texto (no tenemos logo), colores azul petróleo y arena.</span></div><div class="ml" id="ec-l50"><span class="n">50</span><span class="t"><span class="m-li">- </span>La página tiene que verse bien en celular y al imprimir.</span></div><div class="ml" id="ec-l51"><span class="n">51</span><span class="t"><span class="m-li">- </span>Al pie van la razón social, el NIT y los datos de contacto.</span></div></div><div class="mm"><i class="m-mh" style="margin-left:0.0px;width:23.4px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:6.6px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:5.4px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:41.4px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:4.8px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:24.0px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:44.4px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:18.6px"></i><i class="" style="margin-left:0.0px;width:40.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:7.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:44.4px"></i><i class="" style="margin-left:0.0px;width:30.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:18.0px"></i><i class="" style="margin-left:0.0px;width:17.4px"></i><i class="" style="margin-left:0.0px;width:7.8px"></i><i class="" style="margin-left:0.0px;width:27.6px"></i><i class="" style="margin-left:0.0px;width:32.4px"></i><i class="" style="margin-left:0.0px;width:26.4px"></i><i class="" style="margin-left:0.0px;width:20.4px"></i><i class="" style="margin-left:0.0px;width:21.0px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="" style="margin-left:0.0px;width:41.4px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:22.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:35.4px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:25.8px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:1.8px"></i><i class="" style="margin-left:0.0px;width:44.4px"></i><i class="" style="margin-left:0.0px;width:24.0px"></i><i class="" style="margin-left:1.2px;width:30.6px"></i><i class="" style="margin-left:1.2px;width:37.2px"></i><i class="" style="margin-left:1.2px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:4.2px"></i><i class="" style="margin-left:1.2px;width:17.4px"></i><i class="" style="margin-left:1.2px;width:34.2px"></i><i class="" style="margin-left:1.2px;width:10.2px"></i><i class="" style="margin-left:1.2px;width:22.8px"></i><i class="" style="margin-left:0.0px;width:18.0px"></i><i class="" style="margin-left:1.2px;width:34.8px"></i><i class="" style="margin-left:1.2px;width:22.2px"></i><i class="" style="margin-left:1.2px;width:15.6px"></i><i class="" style="margin-left:1.2px;width:34.8px"></i><i class="" style="margin-left:0.0px;width:0.0px"></i><i class="m-mh" style="margin-left:0.0px;width:12.6px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:28.2px"></i><i class="" style="margin-left:0.0px;width:48.0px"></i><i class="" style="margin-left:0.0px;width:10.2px"></i><i class="" style="margin-left:0.0px;width:34.8px"></i><i class="" style="margin-left:0.0px;width:36.6px"></i></div></div></div></div></div><div class="v-panel" id="v-panel" style="height:236px"><div class="p-h"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span><span class="p-r"><i class="ci ">&#xea85;</i><em><span id="tn-c">claude</span><span id="tn-z" class="h">zsh</span></em><i class="ci ">&#xea60;</i><i class="ci sm">&#xeab4;</i><i class="ci ">&#xeb56;</i><i class="ci ">&#xea81;</i><i class="ci ">&#xea7c;</i><span id="p-max" class="pmx"><i class="ci ">&#xeab7;</i></span><span id="p-min" class="pmx h"><i class="ci ">&#xeab4;</i></span><i class="ci ">&#xea76;</i></span></div><div class="term" id="v-term"><div id="flow"><div id="old"><div class="" id="oban"><div class="tr ">&nbsp;</div><div class="tr " id="oban-1"><span class="cl-logo"><svg class="cl-svg" viewBox="0 0 18 6" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#d77757"><rect x="3" y="0" width="1.06" height="1.06"/><rect x="3" y="1" width="1.06" height="1.06"/><rect x="4" y="0" width="1.06" height="1.06"/><rect x="5" y="0" width="1.06" height="1.06"/><rect x="4" y="1" width="1.06" height="1.06"/><rect x="6" y="0" width="1.06" height="1.06"/><rect x="7" y="0" width="1.06" height="1.06"/><rect x="6" y="1" width="1.06" height="1.06"/><rect x="7" y="1" width="1.06" height="1.06"/><rect x="8" y="0" width="1.06" height="1.06"/><rect x="9" y="0" width="1.06" height="1.06"/><rect x="8" y="1" width="1.06" height="1.06"/><rect x="9" y="1" width="1.06" height="1.06"/><rect x="10" y="0" width="1.06" height="1.06"/><rect x="11" y="0" width="1.06" height="1.06"/><rect x="10" y="1" width="1.06" height="1.06"/><rect x="11" y="1" width="1.06" height="1.06"/><rect x="12" y="0" width="1.06" height="1.06"/><rect x="13" y="0" width="1.06" height="1.06"/><rect x="12" y="1" width="1.06" height="1.06"/><rect x="14" y="0" width="1.06" height="1.06"/><rect x="15" y="0" width="1.06" height="1.06"/><rect x="14" y="1" width="1.06" height="1.06"/><rect x="15" y="1" width="1.06" height="1.06"/><rect x="1" y="2" width="1.06" height="1.06"/><rect x="2" y="2" width="1.06" height="1.06"/><rect x="3" y="2" width="1.06" height="1.06"/><rect x="3" y="3" width="1.06" height="1.06"/><rect x="4" y="2" width="1.06" height="1.06"/><rect x="5" y="2" width="1.06" height="1.06"/><rect x="4" y="3" width="1.06" height="1.06"/><rect x="5" y="3" width="1.06" height="1.06"/><rect x="6" y="2" width="1.06" height="1.06"/><rect x="7" y="2" width="1.06" height="1.06"/><rect x="6" y="3" width="1.06" height="1.06"/><rect x="7" y="3" width="1.06" height="1.06"/><rect x="8" y="2" width="1.06" height="1.06"/><rect x="9" y="2" width="1.06" height="1.06"/><rect x="8" y="3" width="1.06" height="1.06"/><rect x="9" y="3" width="1.06" height="1.06"/><rect x="10" y="2" width="1.06" height="1.06"/><rect x="11" y="2" width="1.06" height="1.06"/><rect x="10" y="3" width="1.06" height="1.06"/><rect x="11" y="3" width="1.06" height="1.06"/><rect x="12" y="2" width="1.06" height="1.06"/><rect x="13" y="2" width="1.06" height="1.06"/><rect x="12" y="3" width="1.06" height="1.06"/><rect x="13" y="3" width="1.06" height="1.06"/><rect x="14" y="2" width="1.06" height="1.06"/><rect x="15" y="2" width="1.06" height="1.06"/><rect x="14" y="3" width="1.06" height="1.06"/><rect x="15" y="3" width="1.06" height="1.06"/><rect x="16" y="2" width="1.06" height="1.06"/><rect x="17" y="2" width="1.06" height="1.06"/><rect x="3" y="4" width="1.06" height="1.06"/><rect x="5" y="4" width="1.06" height="1.06"/><rect x="13" y="4" width="1.06" height="1.06"/><rect x="15" y="4" width="1.06" height="1.06"/></svg></span>           <b>Claude Code</b> <span style="color:#666">v2.1.314</span></div><div class="tr ">           <span style="color:#666">Opus 5.5 · Claude Pro</span></div><div class="tr " id="oban-3">           <span style="color:#666">~/Documents/ai-challenge</span></div></div><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ Eres el director comercial de Nodo Digital.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Lee notas_reunion.md: son las notas de nuestra llamada con Casa Marea Hotel Boutique, un hotel en Cartagena que quiere recibir reservas directas y depender menos de Booking.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Escribe la propuesta comercial para Valentina Ríos, su gerente general.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Sigue la estructura y el tono de propuesta_ejemplo.md, usa los datos de empresa.md y guárdala como una página profesional con nuestra marca en la carpeta propuestas.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Usa solo los servicios y los precios de tarifas.md, en pesos colombianos y con el IVA aparte, y no prometas nada que no esté en las notas.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Si te falta información, pregúntame antes de escribir.</div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Read</b>(notas_reunion.md)</div><div class="tr ">  <span class="gr">└  Read 32 lines</span></div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Read</b>(tarifas.md)</div><div class="tr ">  <span class="gr">└  Read 23 lines</span></div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Read</b>(empresa.md)</div><div class="tr ">  <span class="gr">└  Read 18 lines</span></div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Read</b>(propuesta_ejemplo.md)</div><div class="tr ">  <span class="gr">└  Read 38 lines</span></div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">● Leí los cuatro archivos. Antes de escribir necesito que me resuelvas algunas cosas. Algunas cambian el alcance y el precio.</div><div class="tr ">&nbsp;</div><div class="tr ">  <b>Lo que me bloquea</b></div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:5ch;text-indent:-5ch">  1. <b>La web y las reservas directas.</b> Valentina pide una web nueva con botón de reservas directas. En <span class="icode">tarifas.md</span> el único servicio de construcción es <b>Diseño de landing page (LP), $2.500.000</b>. No hay sitio completo ni motor de reservas. ¿Cómo lo planteo?</div><div class="tr w " style="padding-left:10ch;text-indent:-10ch">     - a) Landing page (LP) donde el botón "Reservar" lleve a WhatsApp o a un formulario de solicitud.</div><div class="tr w " style="padding-left:10ch;text-indent:-10ch">     - b) Landing page (LP) que enlace a un motor de reservas que el hotel contrate aparte.</div><div class="tr w " style="padding-left:10ch;text-indent:-10ch">     - c) Otra opción, o un servicio con precio que no está en tarifas. En ese caso necesito el precio.</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:5ch;text-indent:-5ch">  2. <b>Hosting y dominio.</b> En las notas quedó pendiente quién se los maneja hoy. ¿Incluyo <b>Hosting y dominio (HD), $650.000 al año</b> como línea en la inversión, como opcional, o lo dejo fuera hasta confirmarlo?</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:5ch;text-indent:-5ch">  3. <b>Marca.</b> En la carpeta no hay logo, colores ni tipografía de Nodo Digital. ¿Me pasas el logo y los colores, o armo un diseño sobrio con el nombre en texto y una paleta neutra?</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">  Con las respuestas a 1, 2 y 3 ya puedo escribir.</div><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ 1: la b, el motor de reservas lo contrata el hotel aparte. 2: inclúyelo como opcional. 3: diseño sobrio con nuestro nombre en texto, azul petróleo y arena. Lo demás, como propones.</div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Write</b>(propuestas/propuesta_casa_marea.html)</div><div class="tr ">  <span class="gr">└  Wrote 255 lines to propuestas/propuesta_casa_marea.html</span></div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">● Escribí la propuesta para Valentina y la guardé en <b><span class="icode">propuestas/propuesta_casa_marea.html</span></b>. Es un HTML de una sola página con un diseño sobrio en azul petróleo y arena, y "Nodo Digital" en texto como marca. Sigue las 7 secciones de <span class="icode">propuesta_ejemplo.md</span>, con el mismo tono cercano y sin tecnicismos.</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">  <b>Inversión</b> (los precios son los de <span class="icode">tarifas.md</span>, en pesos y con el IVA aparte):</div><div class="tr ">&nbsp;</div><div class="tr"><table class="cct"><thead><tr><th>Concepto</th><th>Antes de IVA</th><th>IVA 19 %</th><th>Total</th></tr></thead><tbody><tr><td>Pago único: diseño de landing page</td><td>$2.500.000</td><td>$475.000</td><td>$2.975.000</td></tr><tr><td>Mensual: mantenimiento de la web + Instagram</td><td>$3.000.000</td><td>$570.000</td><td>$3.570.000 al mes</td></tr><tr><td>Opcional: hosting y dominio</td><td>$650.000 al año</td><td>$123.500</td><td>$773.500 al año</td></tr></tbody></table></div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Reservas:</b> el botón "Reservar" se conecta al motor de reservas que contrate el hotel. En "No incluye" quedó claro que ese motor lo paga el hotel aparte.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Hosting y dominio:</b> aparece como opcional.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Sin promesas extra:</b> no hay cifras de ahorro en comisiones ni resultados garantizados.</div><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ Crea el CLAUDE.md de este proyecto con lo que necesitas saber siempre para escribir propuestas de Nodo Digital: quiénes somos según empresa.md, qué vendemos según tarifas.md y cómo escribimos según propuesta_ejemplo.md.</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">  Agrega estas reglas: los precios salen solo de tarifas.md, en pesos colombianos y con el IVA aparte; nunca ofrezcas servicios que no vendemos; y si te falta información, pregunta antes de escribir.</div><div class="tr ">&nbsp;</div><div class="tr "><span class="dot ok">●</span> <b>Write</b>(CLAUDE.md)</div><div class="tr ">  <span class="gr">└  Wrote 51 lines to CLAUDE.md</span></div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">● Creé <span class="icode">CLAUDE.md</span> en la raíz del proyecto. Se carga solo en cada sesión y tiene estas partes:</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Reglas:</b> las tres que pediste (precios solo de <span class="icode">tarifas.md</span> en pesos y con IVA aparte, nunca ofrecer servicios que no vendemos, preguntar antes de escribir si falta información). Agregué una cuarta: no prometer nada que no esté en las notas de la reunión.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Quiénes somos:</b> razón social, NIT, dirección, contacto y datos de pago, tomados de <span class="icode">empresa.md</span>.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Qué vendemos:</b> los 5 servicios de <span class="icode">tarifas.md</span> con su código y cómo se cobra cada uno.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Cómo escribimos:</b> el tono, el encabezado, las 7 secciones en orden y las condiciones por defecto.</div><div class="tr w " style="padding-left:4ch;text-indent:-4ch">  - <b>Formato de entrega:</b> página HTML en <span class="icode">propuestas/</span>, diseño sobrio, "Nodo Digital" en texto y colores azul petróleo y arena.</div><div class="tr ">&nbsp;</div><div class="tr w " style="padding-left:2ch;text-indent:-2ch">  <b>Precios:</b> no los copié en <span class="icode">CLAUDE.md</span>. El archivo pide consultarlos siempre en <span class="icode">tarifas.md</span>, así que si cambias una tarifa no quedan dos versiones distintas.</div></div><div class="h" id="o-exit"><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ /exit</div></div><div class="h" id="sh1"><div class="tr ">&nbsp;</div><div class="tr "><span class="zp">dayanne@MacBook-Pro ai-challenge %</span> <span class="tw" id="tw-clear">clear</span><span class="caret"></span></div></div><div class="h" id="sh2"><div class="tr "><span class="zp">dayanne@MacBook-Pro ai-challenge %</span> <span class="tw" id="tw-claude">claude</span><span class="caret" id="ck-claude"></span></div></div><div class="h" id="ban"><div class="tr ">&nbsp;</div><div class="tr " id="ban-1"><span class="cl-logo"><svg class="cl-svg" viewBox="0 0 18 6" preserveAspectRatio="none" shape-rendering="crispEdges" fill="#d77757"><rect x="3" y="0" width="1.06" height="1.06"/><rect x="3" y="1" width="1.06" height="1.06"/><rect x="4" y="0" width="1.06" height="1.06"/><rect x="5" y="0" width="1.06" height="1.06"/><rect x="4" y="1" width="1.06" height="1.06"/><rect x="6" y="0" width="1.06" height="1.06"/><rect x="7" y="0" width="1.06" height="1.06"/><rect x="6" y="1" width="1.06" height="1.06"/><rect x="7" y="1" width="1.06" height="1.06"/><rect x="8" y="0" width="1.06" height="1.06"/><rect x="9" y="0" width="1.06" height="1.06"/><rect x="8" y="1" width="1.06" height="1.06"/><rect x="9" y="1" width="1.06" height="1.06"/><rect x="10" y="0" width="1.06" height="1.06"/><rect x="11" y="0" width="1.06" height="1.06"/><rect x="10" y="1" width="1.06" height="1.06"/><rect x="11" y="1" width="1.06" height="1.06"/><rect x="12" y="0" width="1.06" height="1.06"/><rect x="13" y="0" width="1.06" height="1.06"/><rect x="12" y="1" width="1.06" height="1.06"/><rect x="14" y="0" width="1.06" height="1.06"/><rect x="15" y="0" width="1.06" height="1.06"/><rect x="14" y="1" width="1.06" height="1.06"/><rect x="15" y="1" width="1.06" height="1.06"/><rect x="1" y="2" width="1.06" height="1.06"/><rect x="2" y="2" width="1.06" height="1.06"/><rect x="3" y="2" width="1.06" height="1.06"/><rect x="3" y="3" width="1.06" height="1.06"/><rect x="4" y="2" width="1.06" height="1.06"/><rect x="5" y="2" width="1.06" height="1.06"/><rect x="4" y="3" width="1.06" height="1.06"/><rect x="5" y="3" width="1.06" height="1.06"/><rect x="6" y="2" width="1.06" height="1.06"/><rect x="7" y="2" width="1.06" height="1.06"/><rect x="6" y="3" width="1.06" height="1.06"/><rect x="7" y="3" width="1.06" height="1.06"/><rect x="8" y="2" width="1.06" height="1.06"/><rect x="9" y="2" width="1.06" height="1.06"/><rect x="8" y="3" width="1.06" height="1.06"/><rect x="9" y="3" width="1.06" height="1.06"/><rect x="10" y="2" width="1.06" height="1.06"/><rect x="11" y="2" width="1.06" height="1.06"/><rect x="10" y="3" width="1.06" height="1.06"/><rect x="11" y="3" width="1.06" height="1.06"/><rect x="12" y="2" width="1.06" height="1.06"/><rect x="13" y="2" width="1.06" height="1.06"/><rect x="12" y="3" width="1.06" height="1.06"/><rect x="13" y="3" width="1.06" height="1.06"/><rect x="14" y="2" width="1.06" height="1.06"/><rect x="15" y="2" width="1.06" height="1.06"/><rect x="14" y="3" width="1.06" height="1.06"/><rect x="15" y="3" width="1.06" height="1.06"/><rect x="16" y="2" width="1.06" height="1.06"/><rect x="17" y="2" width="1.06" height="1.06"/><rect x="3" y="4" width="1.06" height="1.06"/><rect x="5" y="4" width="1.06" height="1.06"/><rect x="13" y="4" width="1.06" height="1.06"/><rect x="15" y="4" width="1.06" height="1.06"/></svg></span>           <b>Claude Code</b> <span style="color:#666">v2.1.314</span></div><div class="tr ">           <span style="color:#666">Opus 5.5 · Claude Pro</span></div><div class="tr " id="ban-3">           <span style="color:#666">~/Documents/ai-challenge</span></div></div><div class="h" id="u1"><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ Escribe la propuesta para Academia Puente Norte, una academia de inglés en Medellín que quiere una landing para recibir inscripciones y que le manejemos las redes.</div></div><div class="h" id="b1"><div class="tr ">&nbsp;</div><div class="tr w " id="b1-1" style="padding-left:2ch;text-indent:-2ch"><span class="dot run" id="b1-d">●</span> <b>Bash</b>(find . -type f &amp;&amp; cat tarifas.md &amp;&amp; grep -ril "puente" .)</div><div class="tr w h" id="b1-2" style="padding-left:5ch;text-indent:-5ch">  <span class="gr">└  ./CLAUDE.md  ./tarifas.md  ./notas_reunion.md  ./propuesta_ejemplo.md  ./empresa.md  …</span></div></div><div class="h" id="b2"><div class="tr ">&nbsp;</div><div class="tr w " id="b2-1" style="padding-left:2ch;text-indent:-2ch"><span class="dot run" id="b2-d">●</span> <b>Bash</b>(head -15 notas_reunion.md)</div><div class="tr w h" id="b2-2" style="padding-left:5ch;text-indent:-5ch">  <span class="gr">└  # Notas · Llamada con Casa Marea Hotel Boutique …</span></div></div><div class="h" id="ans"><div class="tr ">&nbsp;</div><div class="tr w " id="a-0" style="padding-left:2ch;text-indent:-2ch">● Antes de escribir necesito resolver algunas cosas: no encontré notas de reunión de Academia Puente Norte. <span class="icode">notas_reunion.md</span> es de Casa Marea Hotel Boutique, y en el proyecto no hay nada más sobre esta academia. <span class="oro" id="oro">Las reglas no me dejan prometer nada que no esté en las notas, así que no voy a inventar diagnóstico, cifras ni plazos.</span></div><div class="tr ">&nbsp;</div><div class="tr " id="a-h1">  <b>Me bloquean (sin esto no puedo escribir la propuesta)</b></div><div class="tr w " id="a-1" style="padding-left:5ch;text-indent:-5ch">  1. <b>Contacto:</b> ¿a quién va dirigida? Necesito nombre y cargo.</div><div class="tr w " id="a-2" style="padding-left:5ch;text-indent:-5ch">  2. <b>Situación actual:</b> ¿tienen sitio web? ¿Cómo reciben hoy las inscripciones (WhatsApp, formulario, en persona)? ¿Qué redes manejan, cuántos seguidores tienen y quién las lleva ahora?</div><div class="tr w " id="a-3" style="padding-left:5ch;text-indent:-5ch">  3. <b>Qué esperan de la landing:</b> ¿solo un formulario de inscripción o también información de cursos, horarios y niveles? Si piden pago en línea o una plataforma de clases, eso no lo vendemos y quedaría en "No incluye".</div><div class="tr w " id="a-4" style="padding-left:5ch;text-indent:-5ch">  4. <b>Plazos:</b> ¿pidieron alguna fecha, por ejemplo antes del inicio de un ciclo de matrículas? Si no la pidieron, no pongo ninguna fecha comprometida.</div><div class="tr ">&nbsp;</div><div class="tr " id="a-h2">  <b>Puedo suponerlas (te propongo un valor por defecto)</b></div><div class="tr w " id="a-5" style="padding-left:5ch;text-indent:-5ch">  5. <b>Servicios:</b> Diseño de landing page (LP) y Gestión de redes sociales (RS) como base. Por defecto, Hosting y dominio (HD) y Mantenimiento mensual (MW) irían como <b>opcionales</b>.</div><div class="tr w " id="a-6" style="padding-left:5ch;text-indent:-5ch">  6. <b>Contenido:</b> por defecto, la academia entrega textos, fotos y logo. La fotografía va en "No incluye".</div><div class="tr ">&nbsp;</div><div class="tr w " id="a-7" style="padding-left:2ch;text-indent:-2ch">  Si me pasas las notas de la reunión, lo saco todo de ahí. Si no, respóndeme las preguntas 1 a 4 y confírmame o ajusta los supuestos.</div></div><div class="h" id="u2"><div class="tr ">&nbsp;</div><div class="tr w um" style="padding-left:2ch;text-indent:-2ch">❯ 1: Camila Restrepo, directora. 2: no tienen web; las inscripciones llegan por WhatsApp y por Instagram (1.800 seguidores), que lleva ella misma. 3: cursos, niveles, horarios y un formulario de inscripción. 4: la quieren antes de las matrículas del 18 de enero. Lo demás, como propones.</div></div><div class="h" id="b3"><div class="tr ">&nbsp;</div><div class="tr w " id="b3-1" style="padding-left:2ch;text-indent:-2ch"><span class="dot run" id="b3-d">●</span> <b>Bash</b>(cat empresa.md &amp;&amp; cat propuesta_ejemplo.md &amp;&amp; cat propuestas/propuesta_casa_marea.html)</div><div class="tr w h" id="b3-2" style="padding-left:5ch;text-indent:-5ch">  <span class="gr">└  # Nodo Digital S.A.S. · Datos de facturación …</span></div></div><div class="h" id="g-wr"><div class="tr ">&nbsp;</div><div class="tr w " id="wr-1" style="padding-left:2ch;text-indent:-2ch"><span class="dot run" id="wr-d">●</span> <b>Write</b>(propuestas/propuesta_academia_puente_norte.html)</div><div class="h" id="perm"><div class="tr "><span style="color:#5769f7">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></div><div class="tr "> <b style="color:#5769f7">Create file</b></div><div class="tr "> propuestas/propuesta_academia_puente_norte.html</div><div class="tr "><span style="color:#afafaf"> ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌</span></div><div class="tr ">  <span class="gr">  1</span> &lt;!DOCTYPE html&gt;</div><div class="tr ">  <span class="gr">  2</span> &lt;html lang=&quot;es&quot;&gt;</div><div class="tr ">  <span class="gr">  3</span> &lt;head&gt;</div><div class="tr ">  <span class="gr">  4</span> &lt;meta charset=&quot;UTF-8&quot;&gt;</div><div class="tr ">  <span class="gr">  5</span> &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;</div><div class="tr ">  <span class="gr">  6</span> &lt;title&gt;Propuesta comercial · Academia Puente Norte · Nodo Digital&lt;/title&gt;</div><div class="tr ">  <span class="gr">  …</span></div><div class="tr "><span style="color:#afafaf"> ╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌╌</span></div><div class="tr " id="perm-q"> Do you want to create <b>propuesta_academia_puente_norte.html</b>?</div><div class="tr " id="perm-yes"><span style="color:#5769f7"> ❯ 1. Yes</span></div><div class="tr ">   2. Yes, allow all edits during this session <span style="color:#666">(shift+tab)</span></div><div class="tr ">   3. No, and tell Claude what to do differently <span style="color:#666">(esc)</span></div></div><div class="tr w h" id="wr-2" style="padding-left:5ch;text-indent:-5ch">  <span class="gr">└  Wrote 262 lines to propuestas/propuesta_academia_puente_norte.html</span></div></div><div class="h" id="res"><div class="tr ">&nbsp;</div><div class="tr w " id="r-0" style="padding-left:2ch;text-indent:-2ch">● La propuesta está en <span class="icode">propuestas/propuesta_academia_puente_norte.html</span>. Va dirigida a Camila Restrepo, directora, con fecha del 30 de octubre de 2026. Usé el mismo diseño de la propuesta de Casa Marea.</div><div class="tr ">&nbsp;</div><div class="tr w " id="r-1" style="padding-left:4ch;text-indent:-4ch">  - <b>Diagnóstico:</b> solo lo que me diste. No tienen web, las inscripciones llegan por WhatsApp e Instagram, el Instagram tiene 1.800 seguidores y lo maneja Camila, y las matrículas abren el 18 de enero.</div><div class="tr ">&nbsp;</div><div class="tr w " id="r-2" style="padding-left:2ch;text-indent:-2ch">  <b>Inversión</b> (precios de <span class="icode">tarifas.md</span>):</div><div class="tr ">&nbsp;</div><div class="tr" id="tb"><table class="cct"><thead><tr><th>Tipo</th><th>Concepto</th><th>Antes de IVA</th><th>IVA (19 %)</th><th>Total</th></tr></thead><tbody><tr id="tb-0"><td>Pago único</td><td>Diseño de landing page</td><td>$2.500.000</td><td>$475.000</td><td>$2.975.000</td></tr><tr id="tb-1"><td>Mensual</td><td>Gestión de redes sociales (Instagram)</td><td>$1.800.000</td><td>$342.000</td><td>$2.142.000</td></tr><tr id="tb-2"><td>Opcional, anual</td><td>Hosting y dominio</td><td>$650.000</td><td>$123.500</td><td>$773.500</td></tr><tr id="tb-3"><td>Opcional, mensual</td><td>Mantenimiento del sitio web</td><td>$1.200.000</td><td>$228.000</td><td>$1.428.000</td></tr></tbody></table></div><div class="tr ">&nbsp;</div><div class="tr w " id="r-3" style="padding-left:2ch;text-indent:-2ch">  La landing se paga 50 % al aprobar y 50 % al publicar ($1.487.500 cada pago).</div></div><div class="h" id="t-spin"><div class="tr ">&nbsp;</div><div class="tr "><div class="spin" id="sp"><span class="sgw"><b class="sg" id="sp-g0">·</b><b class="sg" id="sp-g1">✢</b><b class="sg" id="sp-g2">✳</b><b class="sg" id="sp-g3">✶</b><b class="sg" id="sp-g4">✻</b><b class="sg" id="sp-g5">✽</b></span><span id="sp-t"><span id="sp-a">Thinking…</span><span id="sp-b" class="h">Cogitating…</span><span id="sp-c" class="h">Crafting…</span> <span class=gr>(esc to interrupt)</span></span></div></div></div><div id="inw"><div class="tr ">&nbsp;</div><div class="cc-in" id="t-in"><div class="tr "><span style="color:#8a8a8a">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></div><div class="tr " id="in-vacio">❯ <span class="caret"></span></div><div class="tr h" id="in-exit">❯ <span class="tw" id="tw-exit">/exit</span><span class="caret"></span></div><div class="tr w h" id="in-frase" style="padding-left:2ch;text-indent:-2ch">❯ <span class="tw" id="tw-frase">Escribe la propuesta para Academia Puente Norte, una academia de inglés en Medellín que quiere una landing para recibir inscripciones y que le manejemos las redes.</span><span class="caret"></span></div><div class="tr w h" id="in-resp" style="padding-left:2ch;text-indent:-2ch">❯ <span class="tw" id="tw-resp">1: Camila Restrepo, directora. 2: no tienen web; las inscripciones llegan por WhatsApp y por Instagram (1.800 seguidores), que lleva ella misma. 3: cursos, niveles, horarios y un formulario de inscripción. 4: la quieren antes de las matrículas del 18 de enero. Lo demás, como propones.</span><span class="caret"></span></div><div class="tr "><span style="color:#8a8a8a">────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────</span></div><div class="tr ">  <span style="color:#666">? for shortcuts</span></div></div></div></div></div></div></div></div><div class="v-status"><span class="st-remote"><i class="ci ">&#xeb3a;</i></span><span><i class="ci ">&#xea87;</i> 0 <i class="ci ">&#xea6c;</i> 0</span><span class="st-r" id="v-str"><span id="st-ed">Ln 1, Col 1&nbsp;&nbsp;&nbsp;Spaces: 2&nbsp;&nbsp;&nbsp;UTF-8&nbsp;&nbsp;&nbsp;LF&nbsp;&nbsp;&nbsp;{ } Markdown</span></span><i class="ci ">&#xeaa2;</i></div></div></div><div class="macmenu" id="ctx" style="left:0px"><div class="mm-i" id="ctx-i0"><span>Open to the Side</span><span class="k">⌃↩</span></div><div class="mm-i" id="ctx-i1"><span>Open With...</span><span class="k"></span></div><div class="mm-i" id="ctx-i2"><span>Reveal in Finder</span><span class="k">⌥⌘R</span></div><div class="mm-i" id="ctx-i3"><span>Open in Integrated Terminal</span><span class="k"></span></div><hr/><div class="mm-i" id="ctx-i5"><span>Select for Compare</span><span class="k"></span></div><hr/><div class="mm-i" id="ctx-i7"><span>Open Timeline</span><span class="k"></span></div><hr/><div class="mm-i" id="ctx-i9"><span>Cut</span><span class="k">⌘X</span></div><div class="mm-i" id="ctx-i10"><span>Copy</span><span class="k">⌘C</span></div><hr/><div class="mm-i" id="ctx-i12"><span>Copy Path</span><span class="k">⌥⌘C</span></div><div class="mm-i" id="ctx-i13"><span>Copy Relative Path</span><span class="k">⌥⇧⌘C</span></div><hr/><div class="mm-i" id="ctx-i15"><span>Rename...</span><span class="k">↩</span></div><div class="mm-i" id="ctx-i16"><span>Delete</span><span class="k">⌘⌫</span></div></div><div id="mb-f"><div class="menubar"><span class="mi apple"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><span class="mi b" id="mf-app">Finder</span><span class="mi" id="mf-m0">Archivo</span><span class="mi" id="mf-m1">Edición</span><span class="mi" id="mf-m2">Visualización</span><span class="mi" id="mf-m3">Ir</span><span class="mi" id="mf-m4">Ventana</span><span class="mi" id="mf-m5">Ayuda</span><span class="mb-r"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 30 oct&nbsp;&nbsp;10:36</span></span></div></div><div class="app" id="a-fd"><div class="finder" id="fd"><div class="fd-bar"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="fd-nav"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#c2c2c2" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6-6 6"/></svg></span><b><span id="fd-t1">propuestas</span></b><span class="fd-r"><span class="fdb"><svg width="17" height="17" viewBox="0 0 17 17" fill="none" stroke="#5f5f5f" stroke-width="1.3"><rect x="1" y="1" width="6" height="6" rx="1.3"/><rect x="10" y="1" width="6" height="6" rx="1.3"/><rect x="1" y="10" width="6" height="6" rx="1.3"/><rect x="10" y="10" width="6" height="6" rx="1.3"/></svg><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="#7a7a7a" stroke-width="1.3"><path d="M1 1l3 3 3-3"/></svg></span><span class="fdb"><svg width="19" height="17" viewBox="0 0 19 17" fill="none" stroke="#5f5f5f" stroke-width="1.3"><rect x="1" y="1" width="4.5" height="4.5" rx="1"/><rect x="7.25" y="1" width="4.5" height="4.5" rx="1"/><rect x="13.5" y="1" width="4.5" height="4.5" rx="1"/><path d="M1 8.5h17"/><rect x="1" y="11.5" width="4.5" height="4.5" rx="1"/><rect x="7.25" y="11.5" width="4.5" height="4.5" rx="1"/></svg><svg width="8" height="5" viewBox="0 0 8 5" fill="none" stroke="#7a7a7a" stroke-width="1.3"><path d="M1 1l3 3 3-3"/></svg></span><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="#5f5f5f" stroke-width="1.4"><path d="M7.5 1v11M4 4.5L7.5 1 11 4.5M5 7H2v10h11V7h-3"/></svg><svg width="18" height="17" viewBox="0 0 18 17" fill="none" stroke="#5f5f5f" stroke-width="1.3"><path d="M1.5 3.2v4.7l8 7.7 6.6-6.6-7.7-8H3.7a2.2 2.2 0 00-2.2 2.2z"/><circle cx="5.2" cy="5.2" r="1.3"/></svg><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="#5f5f5f" stroke-width="1.3"><circle cx="10" cy="10" r="8.3"/><circle cx="6.2" cy="10" r="1" fill="#5f5f5f" stroke="none"/><circle cx="10" cy="10" r="1" fill="#5f5f5f" stroke="none"/><circle cx="13.8" cy="10" r="1" fill="#5f5f5f" stroke="none"/></svg><svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="#5f5f5f" stroke-width="1.5"><circle cx="6.5" cy="6.5" r="5"/><path d="M10.5 10.5L15 15"/></svg></span></div><div class="fd-body"><div class="fs"><div class="fs-h">Favoritos</div><div class="fs-i" id="fd-sb-0"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><circle cx="8" cy="8" r="3.5"/><circle cx="8" cy="8" r=".8" fill="#0a7aff"/></svg>AirDrop</div><div class="fs-i" id="fd-sb-1"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4v4l3 2"/></svg>Recientes</div><div class="fs-i" id="fd-sb-2"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><path d="M3 14L8 2l5 12M5 10h6"/></svg>Aplicaciones</div><div class="fs-i" id="fd-sb-3"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5 14.5h6"/></svg>Escritorio</div><div class="fs-i" id="fd-sb-4"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><path d="M3.5 1.5h6l3 3v10h-9z"/><path d="M9.5 1.5v3h3"/></svg>Documentos</div><div class="fs-i" id="fd-sb-5"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><circle cx="8" cy="8" r="6.5"/><path d="M8 4.5v6M5.5 8.5L8 11l2.5-2.5"/></svg>Descargas</div><div class="fs-h" style="margin-top:14px">Ubicaciones</div><div class="fs-i"><svg viewBox="0 0 16 16" fill="none" stroke="#0a7aff" stroke-width="1.3"><rect x="1.5" y="2.5" width="13" height="9" rx="1.5"/><path d="M5 14.5h6"/></svg>MacBook Pro</div></div><div class="fd-main" style="position:relative;padding:0"><div class="fv" id="fd-v" style="padding:26px 30px;display:flex;gap:20px;flex-wrap:wrap;align-content:flex-start"><div class="fd-item" id="fd-pa"><svg width="64" height="78" viewBox="0 0 64 78"><path d="M3 1h40l18 18v55a3 3 0 01-3 3H3a3 3 0 01-3-3V4a3 3 0 013-3z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/><path d="M43 1v15a3 3 0 003 3h15" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/><circle cx="31" cy="40" r="12" fill="none" stroke="#2b8bf5" stroke-width="2.4"/><path d="M36 35l-3.5 7.5L26 46l3.5-7.5z" fill="#ff5f57"/><text x="31" y="68" text-anchor="middle" font-family="SF" font-weight="700" font-size="9" fill="#8a8a8a">HTML</text></svg><span>propuesta_academia_puente_norte.html</span></div><div class="fd-item" id="fd-pc"><svg width="64" height="78" viewBox="0 0 64 78"><path d="M3 1h40l18 18v55a3 3 0 01-3 3H3a3 3 0 01-3-3V4a3 3 0 013-3z" fill="#fff" stroke="#cfcfcf" stroke-width="1.5"/><path d="M43 1v15a3 3 0 003 3h15" fill="#f1f1f1" stroke="#cfcfcf" stroke-width="1.5"/><circle cx="31" cy="40" r="12" fill="none" stroke="#2b8bf5" stroke-width="2.4"/><path d="M36 35l-3.5 7.5L26 46l3.5-7.5z" fill="#ff5f57"/><text x="31" y="68" text-anchor="middle" font-family="SF" font-weight="700" font-size="9" fill="#8a8a8a">HTML</text></svg><span>propuesta_casa_marea.html</span></div></div></div></div></div></div><div id="mb-s"><div class="menubar"><span class="mi apple"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><span class="mi b" id="ms-app">Safari</span><span class="mi" id="ms-m0">Archivo</span><span class="mi" id="ms-m1">Edición</span><span class="mi" id="ms-m2">Visualización</span><span class="mi" id="ms-m3">Historial</span><span class="mi" id="ms-m4">Marcadores</span><span class="mi" id="ms-m5">Ventana</span><span class="mi" id="ms-m6">Ayuda</span><span class="mb-r"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 30 oct&nbsp;&nbsp;10:36</span></span></div></div><div class="app" id="a-sf"><div class="safari" id="sf"><div class="sf-bar" style="background:#f6f1e7"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="sf-ic"><svg width="20" height="15" viewBox="0 0 20 15" fill="none" stroke="#5f5f5f" stroke-width="1.4"><rect x=".7" y=".7" width="18.6" height="13.6" rx="3"/><path d="M7 1v13"/></svg></span><span class="sf-nav"><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#5f5f5f" stroke-width="1.8" stroke-linecap="round"><path d="M8 2L2 8l6 6"/></svg><svg width="10" height="16" viewBox="0 0 10 16" fill="none" stroke="#c2c2c2" stroke-width="1.8" stroke-linecap="round"><path d="M2 2l6 6-6 6"/></svg></span><div class="sf-addr" id="sf-addr"><span class="sf-pm"><svg width="16" height="13" viewBox="0 0 16 13" fill="none" stroke="#6f6f6f" stroke-width="1.3"><rect x=".7" y=".7" width="14.6" height="11.6" rx="2"/><path d="M4 4.5h8M4 6.5h8M4 8.5h5"/></svg></span><span id="sf-dom">file:///Users/dayanne/Documents/ai-challenge/propuestas/propuesta_academia_puente_norte.html</span><svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="#6f6f6f" stroke-width="1.4"><path d="M12 7a5 5 0 11-1.5-3.6M12 1.5V4H9.5"/></svg><i class="sf-load" id="sf-load"></i></div><span class="sf-r"><svg width="15" height="18" viewBox="0 0 15 18" fill="none" stroke="#5f5f5f" stroke-width="1.4"><path d="M7.5 1v11M4 4.5L7.5 1 11 4.5M5 7H2v10h11V7h-3"/></svg><svg width="14" height="14" viewBox="0 0 14 14" stroke="#5f5f5f" stroke-width="1.5"><path d="M7 1v12M1 7h12"/></svg><svg width="18" height="16" viewBox="0 0 18 16" fill="none" stroke="#5f5f5f" stroke-width="1.4"><rect x="1" y="4" width="12" height="11" rx="2"/><path d="M5 1h10a2 2 0 012 2v9"/></svg></span></div><div class="sf-page" id="sf-page"><div id="pg" class="pg"><img src="assets/propuesta-academia.png" alt=""/><div class="hot" id="h-head" style="left:358px;top:40px;width:820px;height:294px"></div><div class="hot" id="h-meta" style="left:400px;top:279px;width:560px;height:55px"></div><div class="hot" id="h-inv" style="left:400px;top:1920px;width:735px;height:585px"></div><div class="hot" id="h-pu" style="left:400px;top:2020px;width:735px;height:205px"></div><div class="hot" id="h-me" style="left:400px;top:2270px;width:735px;height:205px"></div><div class="hot" id="h-op" style="left:400px;top:2530px;width:735px;height:420px"></div></div></div></div></div><div class="cursor" id="cur"><svg class="c-arrow" id="cur-a" viewBox="0 0 17 25" width="17" height="25"><path d="M1.5 1.5v19.2l4.6-4.4 3 6.8 3.1-1.3-3-6.7h6.3z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><svg class="c-hand" id="cur-h" viewBox="0 0 22 23" width="22" height="23"><path d="M8.6 1.2c-1 0-1.8.8-1.8 1.8v8.3l-1.3-1.4c-.7-.8-1.9-.8-2.6-.1-.7.7-.7 1.8-.1 2.5l4.4 5.6c1 1.3 2.6 2.1 4.3 2.1h2.3c3 0 5.4-2.4 5.4-5.4v-4.7c0-1-.8-1.7-1.7-1.7-.4 0-.8.1-1.1.4-.2-.8-.9-1.4-1.7-1.4-.5 0-.9.2-1.2.5-.3-.7-.9-1.1-1.7-1.1-.4 0-.7.1-1 .3V3c0-1-.8-1.8-1.8-1.8z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 12.6v3.6M13.2 12.6v3.6M16 12.6v3.6" stroke="#000" stroke-width=".9" stroke-linecap="round"/></svg></div></div></div></section>
+</div>
+<script>
+/* Motor de animación del kit (GSAP 3, determinista, compatible con HyperFrames y con render.js).
+ *
+ * Uso en el timeline.js de un día:
+ *   Motor.iniciar("main", (M) => {
+ *     const pt = M.medir({ boton: "#vss-btn", term: ["#v6-term", 0.3, 0.2] });   // mide ANTES de animar
+ *     M.curIn("cur4", 35.2, { x: 1100, y: 640 });
+ *     M.cam("cam4", 35.4, 1.5, pt.boton);            // zoom suave a un punto
+ *     M.curTo("cur4", 35.8, pt.boton); M.clic("cur4", 36.9);
+ *   });
+ *
+ * Coordenadas: dentro de una .screen (apps de Mac) son lógicas (1536x864); en escenas gráficas, píxeles de 1920x1080.
+ * Tiempos: siempre absolutos (segundos desde el inicio de la composición).
+ */
+const Motor = (() => {
+  const SC = 1.25;
+
+  function partirTexto() {
+    document.querySelectorAll(".tw").forEach((el) => {
+      const txt = el.textContent;
+      el.textContent = "";
+      for (const ch of txt) {
+        const s = document.createElement("span");
+        s.className = "c";
+        s.textContent = ch;
+        el.appendChild(s);
+      }
+    });
+  }
+
+  function crear(opciones = {}) {
+    const tl = gsap.timeline({ paused: true });
+    const E = "power3.out";
+    // ---------- sonido: cada acción deja su EVENTO con el tiempo exacto (render.js --audio los mezcla) ----------
+    // Los helpers emiten eventos SEMÁNTICOS ("clic", "dialogo", "linea", "clawd_salta"…), también los que van en silencio
+    // ("menu", "spinner", "arrastre"): qué suena en cada uno lo decide PRESETS en kit/sonido/motor_sonido.py, así se
+    // cambia un sonido para todos los videos sin tocar escenas. Tabla: motor_sonido.py eventos.
+    const sonidos = [];
+    const auto = opciones.sonido !== false;
+    const silenciar = new Set(opciones.silenciar || []);   // p. ej. { silenciar: ["zoom", "linea"] } en una escena
+    /** Evento manual: M.sonido(t, "pop", { db: -3, tono: 2, pan: 0.3 }). Sirve un evento semántico o un tipo del banco:
+     *  clic tecla linea tic pop ventana icono archivo envio copiar aceptar listo exito error zap agarrar soltar
+     *  whip (movimiento corto) whoosh (transición grande) salto pose aterriza · teclado (con { dur }: tramo de tecleo real).
+     *  Una serie diseñada (cascada, contador) lleva { serie: true } para que el raleo no la toque. */
+    const sonido = (t, tipo, extra = {}) => { sonidos.push({ t: +t.toFixed(4), tipo, ...extra }); };
+    const sAuto = (t, tipo, extra) => { if (auto && !silenciar.has(tipo)) sonido(t, tipo, extra); };
+    const escalaCam = {};
+    const root = document.querySelector("[data-composition-id]");
+
+    // ---------- medición ----------
+    const P = (sel, ax = 0.5, ay = 0.5) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error("Motor.P: no existe " + sel);
+      const r = el.getBoundingClientRect();
+      const scr = el.closest(".screen");
+      if (scr) {
+        const s = scr.getBoundingClientRect();
+        return { x: (r.left - s.left + r.width * ax) / SC, y: (r.top - s.top + r.height * ay) / SC };
+      }
+      const R = root.getBoundingClientRect();
+      return { x: r.left - R.left + r.width * ax, y: r.top - R.top + r.height * ay };
+    };
+    /** Mide varios puntos con todas las escenas visibles. mapa: {nombre: "#sel" | ["#sel", ax, ay]}.
+     *  opciones.mostrar: selectores ocultos (.h) que deben mostrarse un instante para medirlos.
+     *  opciones.antes: función que acomoda layout (p. ej. posicionarJunto) antes de medir. */
+    const medir = (mapa, opciones = {}) => {
+      const scenes = [...document.querySelectorAll(".scene")];
+      const saved = scenes.map((s) => s.getAttribute("style"));
+      scenes.forEach((s) => { s.style.display = "block"; s.style.visibility = "visible"; s.style.opacity = "1"; });
+      const mostrados = (opciones.mostrar || []).map((sel) => { const el = document.querySelector(sel); const prev = el.style.display; el.style.display = "block"; return [el, prev]; });
+      if (opciones.antes) opciones.antes(P);
+      const out = {};
+      for (const [k, v] of Object.entries(mapa)) {
+        const [sel, ax = 0.5, ay = 0.5] = Array.isArray(v) ? v : [v];
+        out[k] = P(sel, ax, ay);
+      }
+      mostrados.forEach(([el, prev]) => { el.style.display = prev; });
+      scenes.forEach((s, i) => (saved[i] === null ? s.removeAttribute("style") : s.setAttribute("style", saved[i])));
+      return out;
+    };
+    /** Ubica un elemento absoluto (menú contextual, popover) junto a otro, en coordenadas lógicas. Usar dentro de medir({...}, {antes}). */
+    const posicionarJunto = (sel, objetivo, dx = 60, dy = 14) => {
+      const el = document.querySelector(sel), t = document.querySelector(objetivo);
+      const scr = t.closest(".screen").getBoundingClientRect(), r = t.getBoundingClientRect();
+      el.style.left = (r.left - scr.left) / SC + dx + "px";
+      el.style.top = (r.top - scr.top) / SC + dy + "px";
+    };
+
+    // ---------- aparición ----------
+    const fin = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+    const fout = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, t);
+    const up = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E, ...extra }, t);
+    const pop = (sel, t, d = 0.35) => { sAuto(t + 0.03, "pop"); return tl.fromTo(sel, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: d, ease: E }, t); };
+    const ocultar = (sels, t) => tl.set(sels, { opacity: 0 }, t);          // estado inicial oculto (por opacidad)
+    const on = (sel, t, disp = "block") => tl.set(sel, { display: disp }, t);   // mostrar algo con clase .h
+    const off = (sel, t) => tl.set(sel, { display: "none" }, t);
+    const clase = (sel, t, cls) => tl.set(sel, { attr: { class: cls } }, t);   // GSAP 3 no tiene className
+    /** Escribe un texto .tw letra por letra (ritmo humano). Devuelve el tiempo en que termina. */
+    const type = (sel, t, step = 0.045) => {
+      const cs = document.querySelectorAll(sel + " .c");
+      cs.forEach((c, i) => tl.set(c, { display: "inline" }, t + i * step + ((i * 7) % 5) * 0.006));
+      if (cs.length) sAuto(t, "escribir", { dur: cs.length * step + 0.08 });   // tecleo real continuo durante todo el tramo
+      return t + cs.length * step;
+    };
+    /** Pegado instantáneo (⌘V): el elemento empieza con display:none y aparece entero. Suenan ⌘ y V (dos teclas reales). */
+    const pegar = (sel, t, disp = "inline") => { sAuto(t, "atajo"); return on(sel, t, disp); };
+    /** Enter (ejecutar un comando, mandar un prompt): una tecla real algo más presente. Solo sonido. */
+    const enter = (t) => sAuto(t, "enter");
+
+    // ---------- cursor ----------
+    const curIn = (c, t, p) => tl.fromTo(`#${c}`, { x: p.x, y: p.y, opacity: 0 }, { x: p.x, y: p.y, opacity: 1, duration: 0.2 }, t);
+    const curTo = (c, t, p, d = 0.7) => tl.to(`#${c}`, { x: p.x, y: p.y, duration: d, ease: "power2.inOut" }, t);
+    const presion = (c, t) => tl.to(`#${c}`, { scale: 0.86, transformOrigin: "0 0", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const clic = (c, t) => { sAuto(t, "clic"); return presion(c, t); };
+    const dobleClic = (c, t) => { sAuto(t, "doble_clic"); presion(c, t); presion(c, t + 0.2); };   // el segundo clic suena 2 dB más bajo
+    /** Clic derecho (abre un menú contextual): mismo gesto, clic apenas más suave. */
+    const clicDerecho = (c, t) => { sAuto(t, "clic_derecho"); return presion(c, t); };
+    /** Flecha ↔ mano (sobre enlaces y botones de páginas web). */
+    const mano = (c, t, siMano = true) => {
+      sAuto(t, "mano");
+      tl.set(`#${c}-a`, { display: siMano ? "none" : "block" }, t);
+      tl.set(`#${c}-h`, { display: siMano ? "block" : "none" }, t);
+    };
+    /** Arrastra un "fantasma" (copia del ícono) junto con el cursor. */
+    const arrastrar = (ghost, c, desde, hasta, t, d = 1.0, off = { x: -36, y: -52 }) => {
+      tl.fromTo(ghost, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0 }, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0.75, duration: 0.1 }, t);
+      tl.to(ghost, { x: hasta.x + off.x, y: hasta.y - 40, duration: d, ease: "power2.inOut" }, t + 0.1);
+      sAuto(t + 0.05, "agarrar");                       // se toma el ícono
+      sAuto(t + 0.1, "arrastre", { dur: d });           // el trayecto va en silencio (un whoosh sonaba a arrastre)
+      sAuto(t + 0.1 + d, "soltar");                     // llega a su destino
+      curTo(c, t + 0.1, hasta, d);
+    };
+
+    // ---------- cámara (zoom tipo ScreenFlow) ----------
+    const encuadre = (s, fx, fy) => {
+      let x = 960 - fx * SC * s, y = 540 - fy * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      return { x, y };
+    };
+    /** Zoom centrado en un punto lógico. Escalas recomendadas: 1.3 (contexto) · 1.5 (botón/diálogo) · 1.7 (menú, texto pequeño). */
+    const zoomSonido = (id, t, s, d) => {
+      const a = escalaCam[id] || 1;
+      sAuto(t + d * 0.5, Math.abs(s - a) >= 0.3 ? "zoom" : "zoom_suave", { tono: s > a ? 0.5 : -0.5 });   // solo los grandes suenan
+      escalaCam[id] = s;
+    };
+    const cam = (id, t, s, p, d = 0.9) => { zoomSonido(id, t, s, d); return tl.to(`#${id}`, { scale: s, ...encuadre(s, p.x, p.y), duration: d, ease: "power2.inOut" }, t); };
+    /** Zoom que deja el borde izquierdo de un bloque a la vista (terminal, código): left lógico, yc centro vertical. */
+    const camL = (id, t, s, left, yc, d = 0.9) => {
+      let x = 36 - left * SC * s, y = 540 - yc * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      zoomSonido(id, t, s, d);
+      tl.to(`#${id}`, { scale: s, x, y, duration: d, ease: "power2.inOut" }, t);
+    };
+    const camReset = (id, t, d = 0.8) => { zoomSonido(id, t, 1, d); return tl.to(`#${id}`, { scale: 1, x: 0, y: 0, duration: d, ease: "power2.inOut" }, t); };
+
+    // ---------- apps ----------
+    /** Cambia de app: oculta menubar/app de salida y muestra los de entrada (como ⌘Tab o abrir una app). */
+    const cambiarApp = (t, sale, entra, d = 0.3) => {
+      sAuto(t + d * 0.5, "cambiar_app");
+      (sale.menubar ? [sale.menubar] : []).forEach((m) => tl.set(m, { opacity: 0 }, t));
+      (entra.menubar ? [entra.menubar] : []).forEach((m) => tl.set(m, { opacity: 1 }, t));
+      if (sale.app) tl.to(sale.app, { opacity: 0, duration: d }, t);
+      if (entra.app) tl.fromTo(entra.app, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: d, ease: E }, t);
+    };
+    /** Barra de carga azul de Safari (#<sid>-load) al navegar. */
+    const cargar = (sid, t, d = 0.8) => {
+      sAuto(t, "carga", { dur: d });   // silencio: el clic en el enlace ya sonó
+      tl.fromTo(`#${sid}-load`, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: d, ease: "power1.inOut" }, t);
+      tl.to(`#${sid}-load`, { opacity: 0, duration: 0.2 }, t + d);
+    };
+    /** Anillo de progreso del botón de descargas de Safari. */
+    const descarga = (sid, t, d = 2.4) => {
+      sAuto(t, "descarga"); sAuto(t + 0.1 + d, "descarga_lista");   // empieza en silencio, suena al completarse
+      fin(`#${sid}-dl`, t, 0.2);
+      tl.fromTo(`#${sid}-ring`, { attr: { "stroke-dashoffset": 59.7 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power1.inOut" }, t + 0.1);
+    };
+
+    // ---------- Claude Code ----------
+    /** Spinner real (· ✢ ✳ ✶ ✻ ✽) del componente spinner(sid, texto). */
+    const spin = (sid, t0, t1) => {
+      sAuto(t0, "spinner", { dur: t1 - t0 });   // pensando: silencio; suena lo que llega después
+      let k = 0;
+      for (let t = t0; t < t1 - 0.01; t += 0.12, k++) {
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 1 }, t);
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 0 }, t + 0.12);
+      }
+    };
+
+    // ---------- Clawd ----------
+    const blink = (id, t) => (sAuto(t, "clawd_parpadea"), tl).to(`#${id}-e`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const walk = (id, t0, t1, step = 0.14) => {
+      sAuto(t0, "clawd_camina", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}-la`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0);
+      tl.to(`#${id}-lb`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0 + step);
+    };
+    const bob = (id, t0, t1, amp = -5, step = 0.32) => {
+      sAuto(t0, "clawd_flota", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}`, { y: amp, duration: step, yoyo: true, repeat: n % 2 ? n : n - 1, ease: "sine.inOut" }, t0);
+    };
+    const aterriza = (wrap, svg, t, alto = -560) => {
+      sAuto(t + 0.55, "clawd_aterriza");   // cae en silencio y se apoya (un whoosh en la caída sonaba a raspado)
+      tl.fromTo(wrap, { y: alto }, { y: 0, duration: 0.55, ease: "power2.in" }, t);
+      tl.to(svg, { scaleY: 0.82, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, t + 0.55);
+    };
+    const salta = (wrap, t, alto = -70) => { sAuto(t, "clawd_salta"); sAuto(t + 0.5, "clawd_apoya"); return tl.to(wrap, { y: alto, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, t); };
+
+    /** Contador que acelera (1 → n): elementos #<prefijo>1..n apilados. Devuelve el tiempo final. */
+    const contador = (prefijo, n, t0, gap = 0.36, factor = 0.86, min = 0.075) => {
+      let t = t0;
+      for (let k = 1; k <= n; k++) {
+        tl.set(`#${prefijo}${k}`, { opacity: 1 }, t);
+        sAuto(t, "contador", { tono: (k / n) * 4 });   // serie: el raleo la respeta
+        if (k > 1) tl.set(`#${prefijo}${k - 1}`, { opacity: 0 }, t);
+        t += gap; gap = Math.max(min, gap * factor);
+      }
+      return t;
+    };
+
+    // ---------- interfaz con su sonido (menús, diálogos, terminal, Claude Code, resultados) ----------
+    /** Abre un menú (de la barra o contextual), ya posicionado y oculto por opacidad. Silencio: lo carga el clic. */
+    const menu = (sel, t) => { sAuto(t, "menu"); return tl.set(sel, { opacity: 1 }, t); };
+    /** Resalta un ítem de menú en azul de macOS (hover). Silencio por diseño. */
+    const resaltar = (sel, t) => { sAuto(t, "menu_item"); return tl.set(sel, { backgroundColor: "#0a7aff", color: "#ffffff" }, t); };
+    /** Selecciona una fila o un ícono cambiando su clase (p. ej. "fd-item sel"). Silencio: lo carga el clic. */
+    const seleccionar = (sel, t, cls) => { sAuto(t, "seleccion"); return clase(sel, t, cls); };
+    /** Aparece un diálogo u hoja de macOS/VS Code (baja 12 px y aparece). Suena la "ventana" suave, sin whoosh. */
+    const dialogo = (sel, t, d = 0.3) => { sAuto(t + 0.03, "dialogo"); return tl.fromTo(sel, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: d, ease: E }, t); };
+    /** Cierra un diálogo, menú o popover. Silencio: lo carga el clic del botón. */
+    const cerrar = (sel, t, d = 0.15) => { sAuto(t, "cerrar"); return d ? fout(sel, t, d) : tl.set(sel, { opacity: 0 }, t); };
+    /** Salida de terminal por líneas: lineas(["#o0", "#o1"], t0, gap) o lineas([["#o0", 72.1], ["#o1", 72.6]]).
+     *  Cada línea deja un tic muy bajo; el raleo evita la ametralladora. Devuelve el tiempo de la última línea. */
+    const lineas = (sels, t0 = 0, gap = 0.5, disp = "block") => {
+      let t = t0;
+      sels.forEach((x, i) => {
+        const [s, tt] = Array.isArray(x) ? x : [x, t0 + i * gap];
+        on(s, tt, disp); sAuto(tt, "linea"); t = tt;
+      });
+      return t;
+    };
+    /** Acepta un permiso de Claude Code (Enter sobre "Yes"): oculta el cuadro y suena la confirmación. */
+    const permiso = (sel, t) => { sAuto(t, "permiso"); if (sel) off(sel, t); };
+    /** Aparece un archivo nuevo (explorador de VS Code, Finder). */
+    const archivo = (sel, t, d = 0.2) => { sAuto(t, "archivo"); return fin(sel, t, d); };
+    /** Llega la respuesta de Claude (bloque de texto que aparece). */
+    const respuesta = (sel, t, disp = "block") => { sAuto(t, "respuesta"); return on(sel, t, disp); };
+    /** Resultado: logro grande o algo que salió mal (solo sonido; la animación va aparte). */
+    const exito = (t) => sAuto(t, "exito");
+    const error = (t) => sAuto(t, "error");
+
+    return { tl, E, SC, P, medir, posicionarJunto, fin, fout, up, pop, ocultar, on, off, clase, type, pegar, enter,
+      curIn, curTo, clic, dobleClic, clicDerecho, mano, arrastrar, cam, camL, camReset, cambiarApp, cargar, descarga, spin,
+      menu, resaltar, seleccionar, dialogo, cerrar, lineas, permiso, archivo, respuesta, exito, error,
+      blink, walk, bob, aterriza, salta, contador, sonido, sonidos };
+  }
+
+  /** Arranca la composición: parte textos, espera fuentes, construye y registra el timeline. */
+  /** opciones.sonido = false desactiva los sonidos automáticos (los manuales con M.sonido siguen). */
+  function iniciar(id, construir, opciones = {}) {
+    partirTexto();
+    document.fonts.ready.then(() => {
+      const M = crear(opciones);
+      construir(M);
+      window.__sonidos = M.sonidos.sort((a, b) => a.t - b.t);
+      window.__timelines[id] = M.tl;
+      M.tl.seek(0);
+    });
+  }
+
+  return { iniciar };
+})();
+
+// 08 · Sesión nueva: la sesión anterior → /exit → clear → claude (banner limpio) → la frase de Academia Puente Norte →
+// Bash ×2 → respuesta real de run4 (la frase de las reglas en dorado, zoom sostenido) → preguntas → respuesta de run6 →
+// Bash (lee empresa, ejemplo y Casa Marea) → Write con permiso → el archivo aparece en el explorador → resumen con la inversión →
+// Reveal in Finder → Safari: encabezado (Para: Camila Restrepo) → inversión. Todo medido con M.medir.
+Motor.iniciar("escena", (M) => {
+  const { tl, SC } = M;
+  const CAM = "cam";
+  const $ = (s) => document.querySelector(s);
+  const $$ = (s) => [...document.querySelectorAll(s)];
+
+  // ---------- medición por estados (el transcript cambia y la terminal "hace scroll") ----------
+  // estado(mapa, mostrar, ocultar, letras): muestra/oculta lo que haga falta, mide y lo deja todo como estaba
+  // cajas de cada línea de texto visible (en px lógicos, sin el scroll de #flow): sirven para que ningún borde de un plano
+  // sostenido corte una línea. Las líneas en blanco no cuentan; las tablas cuentan por fila; .w ajustadas, por renglón.
+  const cajas = () => {
+    const scr = $("#v-term").closest(".screen").getBoundingClientRect();
+    const out = [];
+    const caja = (el, n = 1) => {
+      const r = el.getBoundingClientRect();
+      if (!r.height) return;
+      const t = (r.top - scr.top) / SC, h = r.height / SC;
+      for (let k = 0; k < n; k++) out.push([t + (k * h) / n, t + ((k + 1) * h) / n]);
+    };
+    $$("#v-term .tr").forEach((el) => {
+      if (el.querySelector(".tr")) return;                       // contenedor: cuentan sus hijos
+      if (el.querySelector("table")) { el.querySelectorAll("tr").forEach((tr) => caja(tr)); return; }
+      if (!el.textContent.trim()) return;                        // línea en blanco
+      const h = el.getBoundingClientRect().height / SC;
+      caja(el, Math.max(1, Math.round(h / 15)));
+    });
+    ["#v-panel .p-h", "#v .v-title"].forEach((q) => caja($(q)));
+    ["#ban", "#oban"].forEach((q) => { const e = $(q); if (e && e.offsetParent) caja(e); });   // el banner (con Clawd) es un solo bloque
+    return out;
+  };
+  let lineas = [];
+  const estado = (mapa, mostrar = [], ocultar = [], letras = [], extra = null) => {
+    const ocultos = ocultar.flatMap((s) => $$(s));
+    const chars = letras.flatMap((s) => $$(s + " .c"));
+    const r = M.medir({ ...mapa, fin: ["#flow", 0.5, 1], termB: ["#v-term", 0.5, 1] }, {
+      mostrar,
+      antes: (P) => {
+        ocultos.forEach((e) => (e.style.display = "none"));
+        chars.forEach((c) => (c.style.display = "inline"));
+        if (extra) extra(P);
+        lineas = cajas();
+      },
+    });
+    ocultos.forEach((e) => (e.style.display = ""));
+    chars.forEach((c) => (c.style.display = ""));
+    r.sobra = Math.max(0, r.fin.y - (r.termB.y - 6));
+    r.lines = lineas;
+    return r;
+  };
+  const OLD = ["#old", "#o-exit", "#sh1", "#sh2"];
+  const B = (g) => [`#${g}`, `#${g}-2`];
+  const IZQ = { izq: ["#flow", 0, 0] };
+
+  // hasta que llega la respuesta, el panel está restaurado: arriba CLAUDE.md (la memoria), abajo la terminal (como en 09)
+  const vEd = $("#v .v-ed"), panel = $("#v-panel");
+  const edSt = vEd.getAttribute("style") || "", paSt = panel.getAttribute("style");
+  const sR = estado({ max: ["#p-max", 0.5, 0.5], main: ["#v .v-main", 0, 0], edV: ["#ec .ed-view", 0, 0], l9: ["#ec-l9", 0, 0] });
+  const r1 = estado({}, ["#o-exit", "#sh1"], ["#inw"], ["#tw-clear"]);
+  const r2 = estado({}, ["#sh2"], ["#old", "#inw"], ["#tw-claude"]);
+  const r3 = estado({}, ["#ban"], OLD);
+  const r4 = estado({ inR: ["#in-frase", 1, 0.5] }, ["#ban", "#in-frase"], [...OLD, "#in-vacio"], ["#tw-frase"]);
+  // enviada: el transcript crece con cada herramienta (el panel restaurado hace scroll)
+  const R5 = [["#ban", "#u1", "#t-spin"], ["#b1"], ["#b1-2"], ["#b2"], ["#b2-2"]]
+    .reduce((acc, m) => [...acc, [...(acc.length ? acc[acc.length - 1] : []), ...m]], [])
+    .map((m) => estado({}, m, [...OLD, "#b1-2", "#b2-2"].filter((q) => !m.includes(q))));
+  // el resto se mide con el panel maximizado
+  vEd.style.display = "none"; panel.setAttribute("style", "flex:1");
+  // 0 · la sesión anterior con la caja vacía
+  const s0 = estado({ ...IZQ, tt: ["#v .v-title", 0.5, 1], inp: ["#t-in", 0, 0.5], cl: ["#x-cl .ex-n", 0.5, 0.5] }, ["#in-exit"], ["#in-vacio"], ["#tw-exit"]);
+  const L = s0.izq.x;                                              // borde izquierdo del texto de la terminal
+  const ajusta = (derecha, max) => Math.min(max, (1920 - 36 - 50) / ((derecha - L) * SC));   // zoom máximo sin cortar a la derecha
+  // 1 · /exit enviado: vuelve zsh y se escribe clear
+  const s1 = estado({ sh: ["#sh1", 0, 1] }, ["#o-exit", "#sh1"], ["#inw"], ["#tw-clear"]);
+  // 2 · después de clear: terminal vacía con el prompt y `claude`
+  const s2 = estado({ sh: ["#sh2", 0, 0.5], ph: ["#v-panel .p-h", 0, 0], shB: ["#sh2", 0, 1] }, ["#sh2"], ["#old", "#inw"], ["#tw-claude"]);
+  // 3 · sesión nueva: banner + caja vacía
+  const s3 = estado({ ban: ["#ban-1", 0, 0], inB: ["#t-in", 0, 1], banR: ["#ban-1", 1, 0.5] }, ["#ban"], OLD);
+  // 4 · la frase escrita
+  const s4 = estado({ inT: ["#in-frase", 0, 0], inB: ["#t-in", 0, 1], ban: ["#ban-1", 0, 0], inR: ["#in-frase", 1, 0.5] }, ["#ban", "#in-frase"], [...OLD, "#in-vacio"], ["#tw-frase"]);
+  // 5 · enviada: u1 + Bash ×2 + spinner
+  const NUEVA = ["#ban", "#u1", ...B("b1"), ...B("b2")];
+  const s5 = estado({ u1: ["#u1", 0, 0], b1: ["#b1-1", 0, 0], b2: ["#b2-2", 0, 1], spin: ["#t-spin", 0, 1], b1R: ["#b1-1", 1, 0.5] },
+    [...NUEVA, "#t-spin"], OLD);
+  // 6 · la respuesta de run4
+  const ANS = [...NUEVA, "#ans"];
+  const s6 = estado({
+    um: ["#u1 .um", 0, 0], a0: ["#a-0", 0, 0], a0b: ["#a-0", 0, 1], a0R: ["#a-0", 1, 0.5], h1: ["#a-h1", 0, 0], a4: ["#a-4", 0, 1],
+    h2: ["#a-h2", 0, 0], a7: ["#a-7", 0, 1], b2: ["#b2-1", 0, 0],
+  }, ANS, OLD);
+  // 7 · se escribe la respuesta
+  const s7 = estado({ h2: ["#a-h2", 0, 0], resp: ["#in-resp", 0, 1] }, [...ANS, "#in-resp"], [...OLD, "#in-vacio"], ["#tw-resp"]);
+  // 8 · enviada: u2 + Bash + spinner
+  const s8 = estado({ u2: ["#u2", 0, 0], spin: ["#t-spin", 0, 1], b3R: ["#b3-1", 1, 0.5] }, [...ANS, "#u2", ...B("b3"), "#t-spin"], OLD);
+  // 9 · Write con el permiso abierto (sin spinner ni caja)
+  const W = [...ANS, "#u2", ...B("b3"), "#g-wr"];
+  const s9 = estado({ w1: ["#wr-1", 0, 0], permB: ["#perm", 0, 1] }, [...W, "#perm"], [...OLD, "#inw"]);
+  // 10 · escrito: Wrote 262 lines + spinner + archivo en el explorador
+  const s10 = estado({ w1: ["#wr-1", 0, 0], spin: ["#t-spin", 0, 1], pa: ["#x-pa .ex-n", 0.5, 0.5] },
+    [...W, "#wr-2", "#t-spin", "#x-pa"], OLD);
+  // 11 · resumen con la tabla + menú contextual sobre el archivo nuevo
+  const s11 = estado({
+    r0: ["#r-0", 0, 0], r1: ["#r-1", 0, 1], r0R: ["#r-0", 1, 0.5], r1R: ["#r-1", 1, 0.5], tbT: ["#r-2", 0, 0], tbB: ["#r-3", 0, 1],
+    tbR: ["#tb .cct", 1, 0.5], fila: ["#x-pa", 0.3, 0.5], ctx: "#ctx", reveal: ["#ctx-i2", 0.3, 0.5],
+  }, [...W, "#wr-2", "#res", "#x-pa"], OLD, [], () => {
+    $("#x-pa").style.display = "flex";
+    const w = $("#x-pa").getBoundingClientRect().width / SC;
+    M.posicionarJunto("#ctx", "#x-pa", w * 0.3, 11);             // el menú se abre con la esquina en la punta del cursor
+  });
+  $("#x-pa").style.display = "none";
+  vEd.setAttribute("style", edSt); panel.setAttribute("style", paSt);
+  // 12 · Finder y Safari
+  const S = 1810;                                                  // scroll de la página hasta la inversión (px lógicos)
+  const pf = M.medir({ ic: ["#fd-pa svg", 0.5, 0.5], item: "#fd-pa", head: "#h-head", pg: ["#pg", 0, 0] });
+  // marco(t, estado, zoom, arriba, abajo, d, izq): plano sostenido sobre un bloque. Si cabe, lo centra; si no, lo ancla arriba
+  // con margen. Ningún borde corta una línea: arriba sube hasta la línea entera; abajo, abre un poco el zoom para incluirla.
+  const VH = 864;
+  const TOPMIN = s0.tt.y;
+  const sEx = Math.min(1.4, (1920 - 20) / ((L + 100 * 7.224 + 12) * SC));   // explorador + terminal enteros a lo ancho
+  const marco = (t, st, s, top, bot, d = 0.9, izq = null, ancla = false) => {
+    const ls = st.lines.map(([a, b]) => [a - st.sobra, b - st.sobra]);
+    top -= st.sobra; bot -= st.sobra;
+    let H = VH / s;
+    let vt = !ancla && bot - top + 36 <= H ? (top + bot) / 2 - H / 2 : top - (ancla ? 12 : 16);
+    for (let k = 0; k < 6; k++) {
+      vt = Math.max(TOPMIN, Math.min(VH - H, vt));      // nunca por encima de la barra de título (no corta el menú)
+      const cT = ls.find(([a, b]) => a < vt - 0.5 && b > vt + 0.5);
+      if (cT) { vt = cT[0] - 4; continue; }
+      const cB = ls.find(([a, b]) => a < vt + H - 0.5 && b > vt + H + 0.5);
+      if (cB) { H = cB[1] + 4 - vt; if (vt + H > VH) vt = VH - H; continue; }
+      break;
+    }
+    s = VH / H;
+    M.camL(CAM, t, s, izq === null ? L : izq, vt + H / 2, d);
+  };
+  const scroll = (s, t) => tl.set("#flow", { y: -s.sobra }, t);
+
+  M.ocultar(["#mb-f", "#mb-s", "#a-fd", "#a-sf", "#ctx", "#cur"], 0);
+  scroll(sR, 0);
+
+  // ---------- 0 · como terminó 07: CLAUDE.md arriba, la sesión anterior abajo → plano de la terminal + el final de CLAUDE.md ----------
+  // plano fijo hasta la respuesta: borde inferior en el fondo de la pantalla, izquierda en el borde del editor (números de línea
+  // enteros); el zoom se ajusta para que la regla 4 ("No prometas nada que no esté en las notas…", fila 9, la que Claude cita
+  // en su respuesta) entre entera bajo el borde superior, con aire.
+  const sT = Math.min(2.0, (1920 - 30) / ((L + 100 * 7.224 + 12 - sR.main.x) * SC), VH / (VH - sR.l9.y));   // borde justo en la fila 9
+  const HT = VH / sT, vtT = VH - HT;
+  const planoT = (t, d) => M.camL(CAM, t, sT, sR.main.x + 4, vtT + HT / 2, d);
+  planoT(0.5, 1.0);
+
+  // ---------- 1 · /exit → zsh → clear → claude ----------
+  const tX = 1.8;
+  M.off("#in-vacio", tX); M.on("#in-exit", tX);
+  const fX = M.type("#tw-exit", tX + 0.05, 0.09);
+  const eX = fX + 0.4;
+  M.enter(eX);
+  M.off(["#inw", "#in-exit"], eX); M.on("#o-exit", eX); M.on("#sh1", eX + 0.25);
+  M.off("#tn-c", eX + 0.25); M.on("#tn-z", eX + 0.25, "inline");
+  scroll(r1, eX);
+  const fC = M.type("#tw-clear", eX + 0.8, 0.08);
+  const eC = fC + 0.35;
+  M.enter(eC);
+  M.off(["#old", "#o-exit", "#sh1"], eC); M.on("#sh2", eC);
+  scroll(r2, eC);
+  const fL = M.type("#tw-claude", eC + 0.6, 0.09);
+  const eL = fL + 0.35;
+  M.enter(eL);
+  M.off("#sh2", eL + 0.1);
+  M.on("#ban", eL + 0.1); M.on(["#inw", "#in-vacio"], eL + 0.1);
+  M.off("#tn-z", eL + 0.1); M.on("#tn-c", eL + 0.1, "inline");
+  scroll(r3, eL + 0.1);
+
+  // ---------- 2 · la frase de una línea ----------
+  const tF = eL + 2.9;                                             // el banner limpio, quieto ~2,8 s
+  M.off("#in-vacio", tF); M.on("#in-frase", tF);
+  scroll(r4, tF);
+  const fF = M.type("#tw-frase", tF + 0.05, 0.036);
+  const eF = fF + 0.45;
+  M.enter(eF);
+  M.off("#in-frase", eF); M.on("#in-vacio", eF);
+  M.on(["#u1", "#t-spin"], eF);
+  scroll(R5[0], eF);
+  const tB1 = eF + 1.3;
+  [tB1, tB1 + 0.6, tB1 + 1.4, tB1 + 2.0].forEach((t, i) => scroll(R5[i + 1], t));
+  ["b1", "b2"].forEach((g, i) => {
+    const ti = tB1 + i * 1.4;
+    M.lineas([`#${g}`], ti);
+    M.clase(`#${g}-d`, ti + 0.6, "dot ok");
+    M.on(`#${g}-2`, ti + 0.6);
+  });
+  M.off("#sp-a", tB1 + 0.5); M.on("#sp-b", tB1 + 0.5, "inline");
+  const tA = tB1 + 3.6;
+  M.spin("sp", eF, tA);
+  // llega la respuesta: clic real en "Maximize Panel Size" (medido) y el panel ocupa todo
+  M.camReset(CAM, tA - 1.6, 0.7);                                  // plano completo: se ve el botón y el clic
+  M.curIn("cur", tA - 1.3, { x: 1100, y: 640 });
+  M.curTo("cur", tA - 1.1, sR.max, 0.6);
+  const tMax = tA - 0.25;
+  M.clic("cur", tMax);
+  tl.set("#v .v-ed", { display: "none" }, tMax + 0.05);
+  tl.set("#v-panel", { attr: { style: "flex:1" } }, tMax + 0.05);
+  M.off("#p-max", tMax + 0.05); M.on("#p-min", tMax + 0.05, "inline-flex");
+  M.clase("#x-cl", tMax + 0.05, "ex-r n0 f act");                // el foco pasa a la terminal
+  scroll(s5, tMax + 0.05);
+  M.fout("#cur", tMax + 0.3, 0.3);
+
+  // ---------- 3 · la respuesta: "Las reglas no me dejan prometer…" (dorado, zoom sostenido) ----------
+  M.off("#t-spin", tA);
+  M.respuesta("#ans", tA);
+  scroll(s6, tA);
+  const sA = ajusta(s6.a0R.x, 2.05);
+  marco(tMax + 0.1, s6, sA, s6.um.y, s6.a0b.y, 1.0, null, true);    // desde el pedido "Escribe la propuesta…": el banner queda fuera
+  const tO = tA + 1.6;
+  tl.fromTo("#oro", { "--p": 0 }, { "--p": 100, duration: 1.1, ease: "power2.inOut" }, tO);
+  M.sonido(tO + 0.05, "pop", { db: -4 });
+  const tQ = tO + 4.6;
+  marco(tQ, s6, sA, s6.h1.y, s6.a4.y, 0.9);                         // Me bloquean: 1 a 4
+  const tS = tQ + 4.2;
+  marco(tS, s6, sA, s6.h2.y, s6.a7.y, 0.9);                         // Puedo suponerlas + cierre
+
+  // ---------- 4 · la respuesta (run6) ----------
+  const tR = tS + 3.0;
+  M.off("#in-vacio", tR); M.on("#in-resp", tR);
+  scroll(s7, tR);
+  marco(tR, s7, sA, s7.h2.y, s7.resp.y, 0.8);
+  const fR = M.type("#tw-resp", tR + 0.4, 0.018);
+  const eR = fR + 0.45;
+  M.enter(eR);
+  M.off("#in-resp", eR); M.on("#in-vacio", eR);
+  M.on(["#u2", "#t-spin"], eR);
+  M.off("#sp-b", eR); M.on("#sp-c", eR, "inline");
+  scroll(s8, eR);
+  marco(eR + 0.1, s8, ajusta(s8.b3R.x, 1.9), s8.u2.y, s8.spin.y, 0.8);
+  const tB3 = eR + 1.3;
+  M.lineas(["#b3"], tB3);
+  M.clase("#b3-d", tB3 + 0.6, "dot ok");
+  M.on("#b3-2", tB3 + 0.6);
+
+  // ---------- 5 · Write con permiso → Wrote 262 lines → el archivo aparece en el explorador ----------
+  const tW = tB3 + 2.0;
+  M.spin("sp", eR, tW);
+  M.lineas(["#g-wr"], tW);
+  M.off(["#inw", "#t-spin"], tW);
+  M.dialogo("#perm", tW + 0.05);
+  M.on("#perm", tW + 0.05);
+  scroll(s9, tW);
+  marco(tW + 0.05, s9, 1.75, s9.w1.y, s9.permB.y, 0.8);
+  const tY = tW + 1.9;
+  M.enter(tY);
+  M.permiso("#perm", tY);
+  M.on("#wr-2", tY);
+  M.clase("#wr-d", tY, "dot ok");
+  M.on(["#inw", "#t-spin"], tY);
+  scroll(s10, tY);
+  M.on("#x-pa", tY + 0.15, "flex");
+  M.archivo("#x-pa", tY + 0.15);
+  marco(tY + 0.3, s10, sEx, 0, 0, 0.8, 0);                          // el archivo nuevo en el explorador, con la terminal entera al lado
+  const tRes = tY + 3.0;
+  M.spin("sp", tY, tRes);
+
+  // ---------- 6 · resumen real con la tabla de inversión ----------
+  M.off("#t-spin", tRes);
+  M.respuesta("#res", tRes);
+  scroll(s11, tRes);
+  marco(tRes + 0.05, s11, ajusta(Math.max(s11.r0R.x, s11.r1R.x), 1.9), s11.r0.y, s11.r1.y, 0.9);
+  const tT = tRes + 4.2;
+  marco(tT, s11, ajusta(s11.tbR.x, 2.0), s11.tbT.y, s11.tbB.y, 1.0);   // inversión: LP, RS y opcionales
+  M.exito(tT + 0.6);
+
+  // ---------- 7 · el archivo en el explorador → Reveal in Finder → Safari ----------
+  const tX2 = tT + 4.6;
+  marco(tX2, s11, sEx, 0, 0, 0.9, 0);                               // explorador + terminal enteros (el menú cabe en el plano)
+  M.curIn("cur", tX2 + 0.8, { x: 700, y: 600 });
+  M.curTo("cur", tX2 + 1.0, s11.fila, 0.75);
+  const tRc = tX2 + 1.95;
+  M.clicDerecho("cur", tRc);
+  M.seleccionar("#x-pa", tRc + 0.05, "ex-r n1 sel");
+  M.menu("#ctx", tRc + 0.05);
+  M.curTo("cur", tRc + 0.45, s11.reveal, 0.5);
+  M.resaltar("#ctx-i2", tRc + 0.95);
+  M.clic("cur", tRc + 1.15);
+  M.cerrar("#ctx", tRc + 1.25, 0);
+  const tFd = tRc + 1.45;
+  M.cambiarApp(tFd, { menubar: "#mb-c", app: "#a-vs" }, { menubar: "#mb-f", app: "#a-fd" });
+  M.seleccionar("#fd-pa", tFd, "fd-item sel");
+  M.camReset(CAM, tFd, 0);
+  M.curTo("cur", tFd + 0.35, pf.ic, 0.7);
+  M.dobleClic("cur", tFd + 1.3);
+  const tSf = tFd + 1.9;
+  M.cambiarApp(tSf, { menubar: "#mb-f", app: "#a-fd" }, { menubar: "#mb-s", app: "#a-sf" });
+  M.cargar("sf", tSf, 0.8);
+  M.curTo("cur", tSf + 0.3, { x: 1330, y: 700 }, 0.8);
+  M.fout("#cur", tSf + 1.2, 0.3);
+
+  // ---------- 8 · la propuesta: encabezado → diagnóstico → inversión ----------
+  // Encuadres elegidos sobre la captura (px lógicos de la página) para que ningún borde corte una línea; cada encabezado
+  // de sección entra entero con aire arriba. pg = borde superior de la página en pantalla; cx = centro de la tarjeta.
+  const pg = pf.pg.y, cx = pf.head.x;
+  const pagina = (t, s, arriba, scroll, d) => {                    // arriba: borde superior del plano en la página
+    const H = VH / s;
+    M.cam(CAM, t, s, { x: cx, y: pg + arriba - scroll + H / 2 }, d);
+  };
+  const tP = tSf + 1.3;
+  const sH = Math.min(2.02, VH / (pg - 24 + 386));                 // de la barra de Safari (bajo el menú) a "Fecha" (antes de "1. Resumen", y 396)
+  M.cam(CAM, tP, sH, { x: cx, y: 24 + VH / sH / 2 }, 1.0);              // Propuesta comercial · Para: Camila Restrepo, directora
+  const tM = tP + 2.6;
+  const S1 = pg + 590 - 190;                                       // "2. Diagnóstico" (y 636) con 46 px de aire
+  tl.to("#pg", { y: -S1, duration: 1.2, ease: "power2.inOut" }, tM);
+  pagina(tM, VH / 458, 590, S1, 1.2);                             // 590–1048: diagnóstico (1.800 seguidores, 18 de enero) + Incluye (2 ítems enteros)
+  const tI = tM + 2.5;
+  const S2 = pg + 1878 - 150;
+  tl.to("#pg", { y: -S2, duration: 1.4, ease: "power2.inOut" }, tI);
+  pagina(tI, 2.025, 1875, S2, 1.4);                                // 1875–2302: "5. Inversión" + pago único ($2.975.000)
+  const tU = tI + 3.2;
+  pagina(tU, 1.45, 1880, S2, 1.0);                                 // 1880–2476: pago único + mensualidad enteras (calma final)
+  window.__t08 = { tMax, eX, eC, eL, tF, eF, tB1, tA, tO, tQ, tS, tR, eR, tW, tY, tRes, tT, tX2, tFd, tSf, tP, tM, tI, tU };
+});
+
+</script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "salto alt 1",
+  "tipo": "salto",
+  "origen": "UIClick_CLICK-Plop Star_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "salto alt 2",
+  "tipo": "salto",
+  "origen": "UIClick_CLICK-Plop Star_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "salto alt 3",
+  "tipo": "salto",
+  "origen": "UIClick_CLICK-Plop Star_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "salto alt 4",
+  "tipo": "salto",
+  "origen": "UIClick_CLICK-Plop Star_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "salto alt 5",
+  "tipo": "salto",
+  "origen": "Puzzle_Game_Accent_Boing_01.wav · variación 1"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "salto alt 6",
+  "tipo": "salto",
+  "origen": "Puzzle_Game_Accent_Boing_02.wav · variación 1"
+ }
+]

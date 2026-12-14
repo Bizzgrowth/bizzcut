@@ -1,0 +1,15 @@
+== a16 (865.63 → 906.03, dur 40.4)
+[  0.08] Pero acá todavía nos falta algo y es que ¿quién
+[  2.92] va a revisar que esas facturas estén bien antes de
+[  5.86] que nosotros las enviemos? Ahí es donde vamos a crear
+[  8.37] nuestro primer agente de inteligencia artificial se lo Vamos a
+[ 11.07] pedir a crea un agente llamado Auditor. Su
+[ 14.11] única función será revisar las facturas antes de que sean
+[ 17.15] enviadas. Debe verificar la numeración sea consecutiva,
+[ 20.58] que esté dentro del rango autorizado, que los datos del
+[ 23.00] cliente coincidan con clientes .csv y
+[ 26.15] que los precios y impuestos sean correctos según el
+[ 29.94] y que no existan cobros duplicados. Este agente solamente
+[ 33.08] va a leer la información, no tiene permiso de modificar
+[ 35.36] ni eliminar, si encuentra algún error debe generar un reporte
+[ 38.49] explicando qué está mal y cómo

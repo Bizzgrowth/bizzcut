@@ -1,0 +1,8 @@
+# v2_02_rapida · montaje 17.57–37.93 (20.36 s). Tiempos relativos al inicio de la escena.
+[  0.00] ¿Les ha pasado? yo le pedí a la inteligencia artificial
+[  2.74] que me hiciera una propuesta para un hotel o sea
+[  4.92] literalmente le escribí de mi prompt dije hazme una propuesta
+[  8.15] para un hotel sí o sea me entregó una propuesta
+[ 10.57] pero pues tenía procesos inventados servicios que ni siquiera
+[ 13.63] vendía el hotel no sabía absolutamente nada del pero
+[ 16.67] ahora qué pasa si yo le doy el contexto

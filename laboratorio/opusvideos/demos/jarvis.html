@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Creando a Jarvis</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// "La creación de un Jarvis": arranque → entrenamiento → ensamblaje del HUD → voz → en línea.
+// Todo se dibuja en función del tiempo: renderAt(t) siempre produce el mismo frame.
+// Espacio = pausa · ?t=12.5 en la URL congela ese instante.
+
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080, DUR = 24, TAU = Math.PI * 2;
+const WHITE = '#eafcff', ORANGE = '#ffb347';
+const cyan = a => `rgba(92,242,255,${a})`, orange = a => `rgba(255,179,71,${a})`;
+const MONO = 'Consolas, "Courier New", monospace', THIN = '"Segoe UI", "Helvetica Neue", sans-serif';
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const typed = (s, t, t0, cps) => s.slice(0, clamp(Math.floor((t - t0) * cps), 0, s.length));
+
+function rng(seed) {
+  return () => {
+    seed = seed + 0x6D2B79F5 | 0;
+    let t = Math.imul(seed ^ seed >>> 15, 1 | seed);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+
+function text(s, x, y, font, color, align = 'left', spacing = 0) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.letterSpacing = spacing + 'px';
+  ctx.fillText(s, x, y);
+  ctx.letterSpacing = '0px';
+}
+function arc(r, a0, a1, width, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = width;
+  ctx.beginPath(); ctx.arc(0, 0, r, a0, a1); ctx.stroke();
+}
+
+// ── fondo y marco ──────────────────────────────────────────────────────────
+function background() {
+  const g = ctx.createRadialGradient(W / 2, H / 2, 0, W / 2, H / 2, 1100);
+  g.addColorStop(0, '#0a1828'); g.addColorStop(1, '#03050a');
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = cyan(.1);
+  for (let x = 60; x < W; x += 60) for (let y = 60; y < H; y += 60) ctx.fillRect(x - 1, y - 1, 2, 2);
+}
+
+const PHASES = [[0, '01 · ARRANQUE'], [4, '02 · ENTRENAMIENTO'], [9, '03 · ENSAMBLAJE'], [14, '04 · VOZ'], [19, '05 · EN LÍNEA']];
+
+function frame(t) {
+  ctx.strokeStyle = cyan(.5); ctx.lineWidth = 2;
+  [[40, 40, 1, 1], [W - 40, 40, -1, 1], [40, H - 40, 1, -1], [W - 40, H - 40, -1, -1]].forEach(([x, y, sx, sy]) => {
+    ctx.beginPath(); ctx.moveTo(x + 36 * sx, y); ctx.lineTo(x, y); ctx.lineTo(x, y + 36 * sy); ctx.stroke();
+  });
+  text('PROYECTO J.A.R.V.I.S. // BUILD 0.0.1', 70, 70, `600 20px ${MONO}`, cyan(.7), 'left', 3);
+  text(`T+${t.toFixed(2).padStart(5, '0')}s`, W - 70, 70, `600 20px ${MONO}`, cyan(.7), 'right', 3);
+  const phase = PHASES.filter(p => t >= p[0]).pop()[1];
+  text('FASE ' + phase, 70, H - 70, `600 20px ${MONO}`, orange(.9), 'left', 3);
+}
+
+// ── 1 · arranque ───────────────────────────────────────────────────────────
+const BOOT = [
+  [.3, '> jarvis init --core', true],
+  [1.3, '[ ok ] kernel cognitivo cargado'],
+  [1.6, '[ ok ] 12 módulos detectados'],
+  [1.9, '[ ok ] memoria a largo plazo montada'],
+  [2.2, '[ .. ] compilando red neuronal · 1.2B parámetros'],
+  [2.9, '> jarvis train --despertar', true],
+];
+
+function terminal(t) {
+  const alpha = 1 - prog(t, 4, 4.6);
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  const x = 220, y0 = 300, font = `500 36px ${MONO}`;
+  let cursor = null;
+  BOOT.forEach(([t0, s, cmd], i) => {
+    if (t < t0) return;
+    const shown = cmd ? typed(s, t, t0, 28) : s, y = y0 + i * 62;
+    text(shown, x, y, font, cmd ? WHITE : cyan(.8));
+    if (cmd) cursor = [x + ctx.measureText(shown).width + 8, y];
+  });
+  if (cursor && Math.floor(t * 3) % 2 === 0) { ctx.fillStyle = WHITE; ctx.fillRect(cursor[0], cursor[1] - 20, 18, 38); }
+
+  const p = prog(t, .3, 3.8);
+  ctx.fillStyle = cyan(.15); ctx.fillRect(x, 740, 900, 8);
+  ctx.fillStyle = cyan(1); ctx.fillRect(x, 740, 900 * p, 8);
+  text(`ARRANQUE ${Math.round(p * 100)}%`, x, 780, `600 22px ${MONO}`, cyan(.8), 'left', 4);
+  ctx.globalAlpha = 1;
+}
+
+// ── núcleo: red neuronal en 3D ─────────────────────────────────────────────
+const NP = 700, R3 = rng(3);
+const PTS = Array.from({ length: NP }, (_, i) => {
+  const y = 1 - 2 * (i + .5) / NP, r = Math.sqrt(1 - y * y), a = i * 2.39996323;
+  return { s: [Math.cos(a) * r, y, Math.sin(a) * r], o: [(R3() - .5) * 9, (R3() - .5) * 5, (R3() - .5) * 6], d: R3() };
+});
+const LINKS = [];
+for (let i = 0; i < NP; i++) for (const o of [8, 13, 21]) if (i + o < NP) LINKS.push([i, i + o]);
+const PULSES = Array.from({ length: 70 }, () => ({ k: Math.floor(R3() * LINKS.length), sp: .6 + R3() * 1.2, ph: R3(), hot: R3() < .25 }));
+const PX = new Float32Array(NP), PY = new Float32Array(NP), PF = new Float32Array(NP);
+
+function core(t, R, amp) {
+  const alpha = prog(t, 3.6, 4.4);
+  if (alpha <= 0) return;
+  const ay = t * .5, ax = .35 + .15 * Math.sin(t * .4), cy = Math.cos(ay), sy = Math.sin(ay), cx = Math.cos(ax), sx = Math.sin(ax);
+  PTS.forEach((p, i) => {
+    const e = inOut(prog(t, 3.8 + p.d * 1.2, 5.6 + p.d * 1.2));
+    let x = lerp(p.o[0], p.s[0], e), y = lerp(p.o[1], p.s[1], e), z = lerp(p.o[2], p.s[2], e);
+    [x, z] = [x * cy + z * sy, z * cy - x * sy];
+    [y, z] = [y * cx - z * sx, z * cx + y * sx];
+    const f = 3.2 / (3.2 + z);
+    PX[i] = x * R * f; PY[i] = y * R * f; PF[i] = f;
+  });
+
+  ctx.globalCompositeOperation = 'lighter';
+  const glow = ctx.createRadialGradient(0, 0, 0, 0, 0, R * 1.5);
+  glow.addColorStop(0, cyan((.22 + .4 * amp) * prog(t, 5.5, 7))); glow.addColorStop(1, cyan(0));
+  ctx.fillStyle = glow; ctx.beginPath(); ctx.arc(0, 0, R * 1.5, 0, TAU); ctx.fill();
+
+  const linkA = prog(t, 6, 7.6);
+  if (linkA > 0) {
+    ctx.strokeStyle = cyan(.2 * linkA); ctx.lineWidth = 1; ctx.beginPath();
+    LINKS.forEach(([a, b]) => { ctx.moveTo(PX[a], PY[a]); ctx.lineTo(PX[b], PY[b]); });
+    ctx.stroke();
+  }
+  const k = clamp(R / 290, .55, 1);
+  for (let i = 0; i < NP; i++) {
+    const f = PF[i];
+    ctx.fillStyle = cyan(alpha * clamp(.15 + .75 * (f - .75) * 2));
+    ctx.beginPath(); ctx.arc(PX[i], PY[i], (1 + 2.2 * f * f) * k, 0, TAU); ctx.fill();
+  }
+  const pulseA = prog(t, 6.8, 7.6);
+  if (pulseA > 0) PULSES.forEach(p => {
+    const [a, b] = LINKS[p.k], u = (t * p.sp + p.ph) % 1;
+    ctx.fillStyle = p.hot ? orange(pulseA) : `rgba(234,252,255,${pulseA})`;
+    ctx.beginPath(); ctx.arc(lerp(PX[a], PX[b], u), lerp(PY[a], PY[b], u), 3.2 * k, 0, TAU); ctx.fill();
+  });
+  ctx.globalCompositeOperation = 'source-over';
+}
+
+// ── 2 · entrenamiento ──────────────────────────────────────────────────────
+const lossAt = u => .02 + .98 * Math.exp(-5.5 * u) + .05 * Math.sin(u * 70) * Math.exp(-3 * u);
+
+function training(t) {
+  const alpha = prog(t, 4.6, 5.2) * (1 - prog(t, 8.6, 9.2));
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  const p = prog(t, 5, 8.6), x = 120;
+  text('ENTRENANDO RED NEURONAL', x, 300, `600 26px ${MONO}`, cyan(1), 'left', 4);
+  text(Math.round(1.2e9 * Math.pow(p, .7)).toLocaleString('es-ES'), x, 385, `200 64px ${THIN}`, WHITE);
+  text('PARÁMETROS AJUSTADOS', x, 440, `600 18px ${MONO}`, cyan(.7), 'left', 4);
+  text(`ÉPOCA ${String(Math.round(p * 500)).padStart(3, '0')} / 500`, x, 530, `600 24px ${MONO}`, WHITE, 'left', 3);
+  const acc = .987 * Math.pow(p, .45);
+  ctx.fillStyle = cyan(.15); ctx.fillRect(x, 580, 400, 8);
+  ctx.fillStyle = cyan(1); ctx.fillRect(x, 580, 400 * acc, 8);
+  text(`PRECISIÓN ${(acc * 100).toFixed(1)}%`, x, 620, `600 20px ${MONO}`, cyan(.8), 'left', 3);
+
+  const cx = 1380, cw = 420, cy = 340, ch = 260;
+  text('FUNCIÓN DE PÉRDIDA', cx, 300, `600 26px ${MONO}`, cyan(1), 'left', 4);
+  ctx.strokeStyle = cyan(.25); ctx.lineWidth = 1;
+  for (let i = 0; i <= 4; i++) { ctx.beginPath(); ctx.moveTo(cx, cy + ch * i / 4); ctx.lineTo(cx + cw, cy + ch * i / 4); ctx.stroke(); }
+  ctx.strokeStyle = ORANGE; ctx.lineWidth = 3; ctx.lineJoin = 'round'; ctx.beginPath();
+  for (let u = 0; u <= p; u += .005) ctx.lineTo(cx + cw * u, cy + ch * (1 - clamp(lossAt(u))));
+  ctx.stroke();
+  ctx.fillStyle = WHITE; ctx.shadowColor = ORANGE; ctx.shadowBlur = 20;
+  ctx.beginPath(); ctx.arc(cx + cw * p, cy + ch * (1 - clamp(lossAt(p))), 6, 0, TAU); ctx.fill();
+  ctx.shadowBlur = 0;
+  text(`LOSS ${lossAt(p).toFixed(4)}`, cx, 640, `600 24px ${MONO}`, WHITE, 'left', 3);
+  ctx.globalAlpha = 1;
+}
+
+// ── 3 · ensamblaje del HUD ─────────────────────────────────────────────────
+function rings(t) {
+  const d = k => outExpo(prog(t, 9 + k * .25, 10.4 + k * .25));
+  ctx.lineCap = 'butt';
+
+  let p = d(0);
+  if (p > 0) {
+    ctx.save(); ctx.rotate(t * .15);
+    arc(250, 0, TAU * p, 1.5, cyan(.5));
+    ctx.strokeStyle = cyan(.8 * p); ctx.lineWidth = 2;
+    for (let i = 0; i < 72 * p; i++) {
+      const a = i / 72 * TAU, len = i % 6 ? 8 : 18;
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * 250, Math.sin(a) * 250); ctx.lineTo(Math.cos(a) * (250 - len), Math.sin(a) * (250 - len)); ctx.stroke();
+    }
+    ctx.restore();
+  }
+  p = d(1);
+  if (p > 0) {
+    ctx.save(); ctx.rotate(-t * .5);
+    for (let i = 0; i < 3; i++) arc(290, i * TAU / 3, i * TAU / 3 + 1.4 * p, 14, cyan(.75));
+    ctx.restore();
+  }
+  p = d(2);
+  if (p > 0) {
+    ctx.save(); ctx.rotate(t * .3);
+    ctx.setLineDash([4, 10]); arc(330, 0, TAU * p, 6, cyan(.5)); ctx.setLineDash([]);
+    arc(330, .3, .3 + .55 * p, 6, ORANGE); arc(330, .3 + Math.PI, .3 + Math.PI + .55 * p, 6, ORANGE);
+    ctx.restore();
+  }
+  p = d(3);
+  if (p > 0) {
+    ctx.save(); ctx.rotate(-t * .1);
+    arc(360, 0, TAU * p, 1.5, cyan(.6));
+    for (let i = 0; i < 4; i++) arc(360, i * TAU / 4 - .12 * p, i * TAU / 4 + .12 * p, 8, cyan(.9));
+    ctx.restore();
+  }
+}
+
+const MODULES = ['VISIÓN', 'VOZ', 'LENGUAJE', 'MEMORIA', 'RAZONAMIENTO', 'HERRAMIENTAS'];
+const SIGNALS = ['AUDIO', 'VISIÓN', 'CONTEXTO', 'LATENCIA'];
+
+function panelBox(x, title) {
+  ctx.strokeStyle = cyan(.25); ctx.lineWidth = 1; ctx.strokeRect(x, 250, 430, 580);
+  ctx.fillStyle = cyan(1); ctx.fillRect(x, 250, 60, 3); ctx.fillRect(x + 370, 827, 60, 3);
+  text(title, x + 24, 292, `600 24px ${MONO}`, cyan(1), 'left', 5);
+}
+
+function panels(t) {
+  const alpha = prog(t, 9.4, 10) * (1 - prog(t, 18.8, 19.4));
+  if (alpha <= 0) return;
+  ctx.globalAlpha = alpha;
+  const off = (1 - outExpo(prog(t, 9.4, 10.4))) * 70, xl = 90 - off, xr = 1400 + off;
+
+  ctx.strokeStyle = cyan(.5); ctx.lineWidth = 1.5;
+  ctx.beginPath(); ctx.moveTo(xl + 430, 540); ctx.lineTo(600, 540); ctx.moveTo(1320, 540); ctx.lineTo(xr, 540); ctx.stroke();
+  ctx.fillStyle = ORANGE; ctx.fillRect(596, 536, 8, 8); ctx.fillRect(1316, 536, 8, 8);
+
+  panelBox(xl, 'MÓDULOS');
+  MODULES.forEach((name, i) => {
+    const y = 356 + i * 76, p = inOut(prog(t, 10 + i * .5, 11.4 + i * .5));
+    text(name, xl + 24, y, `600 22px ${MONO}`, WHITE, 'left', 2);
+    text(p >= 1 ? 'OK' : `${Math.round(p * 100)}%`, xl + 406, y, `600 22px ${MONO}`, p >= 1 ? ORANGE : cyan(.8), 'right');
+    ctx.fillStyle = cyan(.15); ctx.fillRect(xl + 24, y + 22, 382, 6);
+    ctx.fillStyle = p >= 1 ? ORANGE : cyan(1); ctx.fillRect(xl + 24, y + 22, 382 * p, 6);
+  });
+
+  panelBox(xr, 'SEÑALES');
+  SIGNALS.forEach((name, i) => {
+    const y = 350 + i * 90;
+    text(name, xr + 24, y, `600 18px ${MONO}`, cyan(.8), 'left', 3);
+    ctx.strokeStyle = i === 3 ? ORANGE : cyan(1); ctx.lineWidth = 2; ctx.beginPath();
+    for (let k = 0; k <= 96; k++) ctx.lineTo(xr + 24 + k * 382 / 96, y + 38 + Math.sin(k * .16 * (i + 1) + t * (3 + i)) * Math.sin(k * .07 + t * 1.3 + i) * 16);
+    ctx.stroke();
+  });
+  for (let r = 0; r < 3; r++) {
+    let s = '';
+    for (let g = 0; g < 7; g++) s += Math.floor(hash(r * 31 + g * 7 + Math.floor(t * 6) * 13) * 65536).toString(16).toUpperCase().padStart(4, '0') + ' ';
+    text(s, xr + 24, 730 + r * 30, `500 17px ${MONO}`, cyan(.45));
+  }
+  ctx.globalAlpha = 1;
+}
+
+// ── 4 · voz ────────────────────────────────────────────────────────────────
+const LINE1 = 'Buenos días. Todos los sistemas en línea.', LINE2 = '¿En qué trabajamos hoy?';
+
+function speech(t) {
+  const e = Math.max(Math.min(prog(t, 14.4, 14.55), 1 - prog(t, 16.6, 16.8)), Math.min(prog(t, 17.2, 17.35), 1 - prog(t, 18.4, 18.6)));
+  return e * (.3 + .7 * Math.abs(Math.sin(t * 11) * Math.sin(t * 6.3 + 1)));
+}
+
+function waveform(t, amp) {
+  const alpha = prog(t, 13.4, 14.2);
+  if (alpha <= 0) return;
+  ctx.strokeStyle = cyan(alpha); ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.beginPath();
+  for (let i = 0; i < 120; i++) {
+    const a = i / 120 * TAU - Math.PI / 2, n = .5 + .5 * Math.sin(i * .7 + t * 9) * Math.sin(i * .31 - t * 5);
+    const len = 5 + 62 * amp * n, c = Math.cos(a), s = Math.sin(a);
+    ctx.moveTo(c * 165, s * 165); ctx.lineTo(c * (165 + len), s * (165 + len));
+  }
+  ctx.stroke();
+  ctx.lineCap = 'butt';
+}
+
+function subtitles(t) {
+  const tag = prog(t, 14.2, 14.5) * (1 - prog(t, 18.7, 19));
+  if (tag <= 0) return;
+  ctx.globalAlpha = tag;
+  text('● JARVIS', W / 2, 940, `600 20px ${MONO}`, ORANGE, 'center', 6);
+  ctx.globalAlpha = tag * (1 - prog(t, 16.9, 17.15));
+  text(typed(LINE1, t, 14.4, 18), W / 2, 990, `300 44px ${THIN}`, WHITE, 'center');
+  ctx.globalAlpha = tag * prog(t, 17.15, 17.2);
+  text(typed(LINE2, t, 17.2, 18), W / 2, 990, `300 44px ${THIN}`, WHITE, 'center');
+  ctx.globalAlpha = 1;
+}
+
+// ── 5 · en línea ───────────────────────────────────────────────────────────
+function title(t) {
+  if (t < 19.8) return;
+  const word = 'J.A.R.V.I.S.', gap = 26;
+  ctx.font = `200 150px ${THIN}`; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  const widths = [...word].map(ch => ctx.measureText(ch).width);
+  let x = (W - widths.reduce((a, b) => a + b, 0) - gap * (word.length - 1)) / 2;
+  ctx.shadowColor = cyan(1); ctx.shadowBlur = 34;
+  [...word].forEach((ch, i) => {
+    const a = prog(t, 19.8 + i * .11, 20.3 + i * .11);
+    ctx.fillStyle = `rgba(234,252,255,${a})`;
+    ctx.fillText(ch, x + widths[i] / 2, 860 + (1 - outExpo(a)) * 34);
+    x += widths[i] + gap;
+  });
+  ctx.shadowBlur = 0;
+  const w = 560 * outExpo(prog(t, 21, 22));
+  ctx.fillStyle = ORANGE; ctx.fillRect(W / 2 - w, 955, w * 2, 3);
+  ctx.globalAlpha = prog(t, 21.4, 22);
+  text('SISTEMA EN LÍNEA', W / 2, 998, `600 22px ${MONO}`, cyan(1), 'center', 7);
+  ctx.globalAlpha = 1;
+}
+
+// ── línea de tiempo ────────────────────────────────────────────────────────
+const scan = document.createElement('canvas'); scan.width = 4; scan.height = 4;
+scan.getContext('2d').fillRect(0, 0, 4, 1);
+const SCANLINES = ctx.createPattern(scan, 'repeat');
+
+function renderAt(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  ctx.save();
+  background();
+  terminal(t);
+  training(t);
+
+  const amp = speech(t), up = inOut(prog(t, 19, 20.2));
+  ctx.save();
+  ctx.translate(W / 2, lerp(540, 430, up)); ctx.scale(lerp(1, .8, up), lerp(1, .8, up));
+  core(t, lerp(290, 130, inOut(prog(t, 8.8, 10))) * (1 + .06 * amp), amp);
+  waveform(t, amp);
+  rings(t);
+  ctx.restore();
+
+  panels(t);
+  subtitles(t);
+  title(t);
+  frame(t);
+
+  // destello al despertar, líneas de escaneo, viñeta y fundido final
+  const flash = prog(t, 19, 19.08) * (1 - prog(t, 19.08, 19.7));
+  if (flash > 0) { ctx.fillStyle = `rgba(190,245,255,${.55 * flash})`; ctx.fillRect(0, 0, W, H); }
+  ctx.globalAlpha = .16; ctx.fillStyle = SCANLINES; ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+  const v = ctx.createRadialGradient(W / 2, H / 2, 500, W / 2, H / 2, 1150);
+  v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.6)');
+  ctx.fillStyle = v; ctx.fillRect(0, 0, W, H);
+  ctx.fillStyle = `rgba(0,0,0,${Math.max(1 - prog(t, 0, .4), prog(t, 23.4, 24))})`; ctx.fillRect(0, 0, W, H);
+  ctx.restore();
+}
+window.renderAt = renderAt;
+window.DURATION = DUR;
+
+const fixed = new URLSearchParams(location.search).get('t');
+if (fixed !== null) {
+  renderAt(parseFloat(fixed));
+} else {
+  let offset = 0, last = performance.now(), paused = false;
+  addEventListener('keydown', e => { if (e.code === 'Space') paused = !paused; });
+  (function loop(now) {
+    if (!paused) offset += (now - last) / 1000;
+    last = now;
+    renderAt(offset);
+    requestAnimationFrame(loop);
+  })(last);
+}
+</script>
+</body>
+</html>

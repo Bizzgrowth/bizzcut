@@ -1,0 +1,13 @@
+== a01 (5.3 → 42.0, dur 36.7)
+[  0.07] ¿Te imaginas tener un empleado que sepa exactamente cómo
+[  3.47] hacer cada tarea de tu negocio, que siga las instrucciones
+[  6.44] y que además otros agentes revisando su trabajo?
+[ 10.13] precisamente eso es lo que vamos a construir el día
+[ 12.69] de porque hay algo que tenemos que entender y es
+[ 14.94] que pedirle o mandarle una instrucción a Chachipiti no significa
+[ 18.18] que tengamos un sistema, Si mañana volvemos
+[ 21.45] a tener que usar otra forma de inteligencia artificial y
+[ 24.24] pedirle o mandarle instrucciones hacerlo diferente,
+[ 27.30] puede cambiar el formato o puede cometer errores. Pero hoy
+[ 30.26] vamos a enseñarle a nuestra trabajar a nuestra
+[ 33.34] manera creando nuestra primer skill y nuestro primer

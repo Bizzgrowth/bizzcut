@@ -1,0 +1,8 @@
+Muestrario «whip» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  whip_1            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 1
+   2    1.35 s  whip_2            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 2
+   3    2.35 s  whip_3            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 3
+   4    3.35 s  whip_4            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 4

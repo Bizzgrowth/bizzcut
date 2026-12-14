@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BidFlow — product film</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0e0f11; overflow: hidden; font: 12px/1.4 Consolas, monospace; color: #9aa0a6; }
+  #out { position: absolute; inset: 0 0 34px 0; margin: auto; width: min(100vw, calc((100vh - 34px) * 16 / 9)); height: auto; aspect-ratio: 16 / 9; }
+  #ctl { position: absolute; left: 0; right: 0; bottom: 0; height: 34px; display: flex; gap: 12px; align-items: center; padding: 0 12px; }
+  #bar { flex: 1; }
+  body.capture #ctl { display: none; }
+  body.capture #out { inset: 0; width: 1920px; height: 1080px; }
+  body.vertical #out { aspect-ratio: 9 / 16; width: auto; height: calc(100vh - 34px); }
+  body.vertical.capture #out { width: 1080px; height: 1920px; }
+</style>
+<script type="importmap">
+  { "imports": { "three": "./vendor/three/build/three.module.js", "three/addons/": "./vendor/three/examples/jsm/" } }
+</script>
+</head>
+<body>
+<canvas id="out" width="1920" height="1080"></canvas>
+<div id="ctl"><input id="bar" type="range" min="0" value="0"><span id="info"></span></div>
+<script>if (location.search.includes('capture')) document.body.classList.add('capture');</script>
+<script type="module" src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "render-rapido",
+  "private": true,
+  "type": "commonjs",
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

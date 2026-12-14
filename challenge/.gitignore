@@ -1,0 +1,36 @@
+# Entregas y material de grabación (se comparten aparte, pesan GB)
+Dia_*/
+# Coordinación interna entre cuentas
+puente/
+# Renders, pruebas y medios
+**/salida/
+**/renders/
+**/prueba/
+estudio/proyectos/
+kit/editor/proyectos/
+*.mp4
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+*.flac
+*.aac
+*.m4a
+*.ogg
+*.fcproj
+# Entornos y dependencias
+**/.venv*/
+**/venv/
+**/node_modules/
+**/__pycache__/
+*.pyc
+# Varios
+*.log
+logs/
+.DS_Store
+.claude/settings.local.json
+# Corridas crudas de Claude Code (traen rutas y datos de la máquina)
+**/capturas/corridas/
+**/_reposteria/
+proyectos/dia-04-prompt-ai-engineering/capturas/propuesta_rapida.md

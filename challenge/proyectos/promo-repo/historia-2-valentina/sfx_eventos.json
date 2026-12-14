@@ -1,0 +1,551 @@
+[
+ {
+  "t": 1.69,
+  "f": "bank:whoosh_1",
+  "db": -24,
+  "tg": 1.69,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 1.79,
+  "f": "bank:tick_1",
+  "db": -26.0,
+  "tg": 1.79,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.048,
+  "f": "bank:tick_2",
+  "db": -25.7,
+  "tg": 2.048,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.287,
+  "f": "bank:tick_3",
+  "db": -25.4,
+  "tg": 2.287,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.506,
+  "f": "bank:tick_4",
+  "db": -25.1,
+  "tg": 2.506,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.704,
+  "f": "bank:tick_5",
+  "db": -24.8,
+  "tg": 2.704,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 2.88,
+  "f": "bank:tick_1",
+  "db": -24.5,
+  "tg": 2.88,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.02,
+  "f": "ui:soft/select",
+  "db": -22,
+  "tg": 3.02,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.031,
+  "f": "bank:tick_2",
+  "db": -24.2,
+  "tg": 3.031,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.155,
+  "f": "bank:tick_3",
+  "db": -23.9,
+  "tg": 3.155,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 3.245,
+  "f": "bank:tick_4",
+  "db": -23.6,
+  "tg": 3.245,
+  "escena": "01_gancho"
+ },
+ {
+  "t": 0.23,
+  "f": "ui:soft/press",
+  "db": -22,
+  "tg": 5.03,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 0.33,
+  "f": "bank:whip_1",
+  "db": -28,
+  "tg": 5.13,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 1.31,
+  "f": "ui:soft/press",
+  "db": -22,
+  "tg": 6.109999999999999,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 1.41,
+  "f": "bank:whip_2",
+  "db": -28,
+  "tg": 6.21,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 2.89,
+  "f": "ui:soft/drag-start",
+  "db": -24,
+  "tg": 7.6899999999999995,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 3.64,
+  "f": "ui:soft/drop",
+  "db": -24,
+  "tg": 8.44,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 4.9,
+  "f": "ui:soft/notification",
+  "db": -19,
+  "tg": 9.7,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 5.65,
+  "f": "ui:soft/select",
+  "db": -24,
+  "tg": 10.45,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 6.03,
+  "f": "bank:cut_hit_1",
+  "db": -24,
+  "tg": 10.83,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 6.66,
+  "f": "bank:cut_hit_2",
+  "db": -24,
+  "tg": 11.46,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 7.26,
+  "f": "ui:soft/delete",
+  "db": -22,
+  "tg": 12.059999999999999,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 7.46,
+  "f": "bank:swish_2",
+  "db": -28,
+  "tg": 12.26,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 8.28,
+  "f": "bank:scan_1",
+  "db": -30,
+  "tg": 13.079999999999998,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 9.88,
+  "f": "ui:soft/error",
+  "db": -24,
+  "tg": 14.68,
+  "escena": "02_dolor"
+ },
+ {
+  "t": 0.43,
+  "f": "bank:tick_1",
+  "db": -27,
+  "tg": 16.03,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 0.65,
+  "f": "bank:tick_2",
+  "db": -27,
+  "tg": 16.25,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 0.87,
+  "f": "bank:tick_3",
+  "db": -27,
+  "tg": 16.47,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 1.09,
+  "f": "bank:tick_4",
+  "db": -27,
+  "tg": 16.69,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 1.31,
+  "f": "bank:tick_5",
+  "db": -27,
+  "tg": 16.91,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 1.53,
+  "f": "bank:tick_1",
+  "db": -27,
+  "tg": 17.13,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 1.75,
+  "f": "bank:tick_2",
+  "db": -27,
+  "tg": 17.35,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 2.3,
+  "f": "ui:soft/drop",
+  "db": -19,
+  "tg": 17.9,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 3.86,
+  "f": "bank:mallet_1",
+  "db": -24,
+  "tg": 19.46,
+  "escena": "03_madrugada"
+ },
+ {
+  "t": 1.407,
+  "f": "ui:soft/focus",
+  "db": -24,
+  "tg": 22.140333333333334,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 2.287,
+  "f": "bank:whoosh_2",
+  "db": -24,
+  "tg": 23.020333333333333,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 2.787,
+  "f": "ui:soft/start",
+  "db": -20,
+  "tg": 23.520333333333333,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 5.257,
+  "f": "ui:soft/open",
+  "db": -26,
+  "tg": 25.990333333333332,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 5.687,
+  "f": "ui:soft/drag-start",
+  "db": -24,
+  "tg": 26.420333333333335,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 6.977,
+  "f": "ui:soft/drop",
+  "db": -19,
+  "tg": 27.710333333333335,
+  "escena": "04_grabo"
+ },
+ {
+  "t": 0.593,
+  "f": "bank:swell_1",
+  "db": -28,
+  "tg": 29.059666666666665,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 2.193,
+  "f": "bank:pop_soft_1",
+  "db": -27,
+  "tg": 30.659666666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 2.273,
+  "f": "bank:pop_soft_2",
+  "db": -27,
+  "tg": 30.739666666666665,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 2.353,
+  "f": "bank:pop_soft_3",
+  "db": -27,
+  "tg": 30.819666666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 3.803,
+  "f": "ui:soft/mention",
+  "db": -24,
+  "tg": 32.269666666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 5.453,
+  "f": "bank:swoosh_up_1",
+  "db": -25,
+  "tg": 33.919666666666664,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 5.903,
+  "f": "cc0:typing_bed",
+  "db": -27,
+  "dur": 0.75,
+  "tg": 34.36966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 5.923,
+  "f": "bank:reveal_2",
+  "db": -26,
+  "tg": 34.38966666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 6.703,
+  "f": "cc0:key_3",
+  "db": -22,
+  "tg": 35.169666666666664,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 8.463,
+  "f": "ui:soft/mention",
+  "db": -24,
+  "tg": 36.92966666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 9.893,
+  "f": "bank:swoosh_up_1",
+  "db": -25,
+  "tg": 38.35966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 10.153,
+  "f": "cc0:key_2",
+  "db": -24,
+  "tg": 38.61966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 10.333,
+  "f": "cc0:key_3",
+  "db": -22,
+  "tg": 38.79966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 10.363,
+  "f": "bank:reveal_2",
+  "db": -26,
+  "tg": 38.82966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 12.183,
+  "f": "ui:soft/mention",
+  "db": -24,
+  "tg": 40.64966666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 13.753,
+  "f": "bank:swoosh_up_1",
+  "db": -25,
+  "tg": 42.21966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 14.223,
+  "f": "bank:reveal_2",
+  "db": -26,
+  "tg": 42.68966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 14.393,
+  "f": "cc0:typing_bed",
+  "db": -28,
+  "dur": 0.75,
+  "desde": 4.0,
+  "tg": 42.85966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 15.143,
+  "f": "ui:soft/success",
+  "db": -20,
+  "tg": 43.60966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 17.003,
+  "f": "bank:chime_1",
+  "db": -27,
+  "tg": 45.46966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 17.323,
+  "f": "bank:chime_2",
+  "db": -27,
+  "tg": 45.78966666666666,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 17.643,
+  "f": "bank:chime_3",
+  "db": -27,
+  "tg": 46.10966666666667,
+  "escena": "05_pantallas"
+ },
+ {
+  "t": 0.1,
+  "f": "bank:swell_2",
+  "db": -28,
+  "tg": 46.93333333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 0.6,
+  "f": "bank:chime_4",
+  "db": -30,
+  "tg": 47.43333333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 1.667,
+  "f": "bank:whoosh_3",
+  "db": -26,
+  "tg": 48.50033333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 2.727,
+  "f": "ui:soft/complete",
+  "db": -21,
+  "tg": 49.56033333333333,
+  "escena": "06_manana"
+ },
+ {
+  "t": 5.047,
+  "f": "bank:whip_3",
+  "db": -30,
+  "tg": 51.88033333333333,
+  "escena": "06_manana"
+ },
+ {
+  "t": 6.587,
+  "f": "bank:cut_hit_2",
+  "db": -27,
+  "tg": 53.42033333333333,
+  "escena": "06_manana"
+ },
+ {
+  "t": 6.667,
+  "f": "bank:cut_hit_3",
+  "db": -27,
+  "tg": 53.50033333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 6.747,
+  "f": "bank:cut_hit_4",
+  "db": -27,
+  "tg": 53.580333333333336,
+  "escena": "06_manana"
+ },
+ {
+  "t": 6.827,
+  "f": "bank:cut_hit_5",
+  "db": -27,
+  "tg": 53.660333333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 7.667,
+  "f": "ui:soft/snap",
+  "db": -21,
+  "tg": 54.50033333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 9.447,
+  "f": "ui:soft/check",
+  "db": -22,
+  "tg": 56.28033333333333,
+  "escena": "06_manana"
+ },
+ {
+  "t": 10.967,
+  "f": "ui:soft/lock",
+  "db": -22,
+  "tg": 57.800333333333334,
+  "escena": "06_manana"
+ },
+ {
+  "t": 0.753,
+  "f": "ui:soft/sleep",
+  "db": -22,
+  "tg": 60.31966666666667,
+  "escena": "07_dormir"
+ },
+ {
+  "t": 0.05,
+  "f": "bank:reveal_1",
+  "db": -26,
+  "tg": 61.949999999999996,
+  "escena": "08_tarjeta"
+ },
+ {
+  "t": 2.75,
+  "f": "ui:soft/send",
+  "db": -20,
+  "tg": 64.65,
+  "escena": "08_tarjeta"
+ },
+ {
+  "t": 4.02,
+  "f": "bank:swish_1",
+  "db": -30,
+  "tg": 65.92,
+  "escena": "08_tarjeta"
+ }
+]

@@ -1,0 +1,2084 @@
+{
+ "archivo": "editado.mp4",
+ "idioma": "en",
+ "fps": 29.97003,
+ "notas": "Whisper medium (CPU int8) da el texto; el texto se corrigió a mano con el contexto y los subtítulos en pantalla (hiding->hiring, beat/bit email->bid email, Bitflow->BidFlow, GSC->GC, sculpt->scope, bits->bids; Whisper omitió 'already works' en 24,3-24,9 s y 'a' en 'sends you a bid email'). Los tiempos 'start/end' salen de alineación forzada CTC (wav2vec2 base 960h): precisión típica ±40 ms; los finales tienden a quedarse cortos y los inicios un poco tarde. 'whisper' conserva los tiempos y la probabilidad originales.",
+ "texto_corregido": "Most contractors think more estimating capacity means hiring another estimator and it doesn't. Here's what's actually slowing your team down. Before your estimator can price a job, someone has to dig through the bid email, download the plans, sort the sections and flag what's missing. Instead of adding another slow hire to that process, we install and customize BidFlow, an AI estimated agent system around your inbox and how your team already works. When the GC sends you a bid email, BidFlow organizes the scope line items so your estimator can start ahead. Your estimator stays in control, they just get through more of the bids that are already coming in. Apply below to book a demo. Every system is custom built to your workflow, so we only take 5 clients at a time. Secure your spot here below.",
+ "palabras": [
+  {
+   "i": 0,
+   "palabra": "Most",
+   "start": 1.16,
+   "end": 1.32,
+   "frame_in": 35,
+   "frame_out": 40,
+   "confianza_alineacion": 0.947
+  },
+  {
+   "i": 1,
+   "palabra": "contractors",
+   "start": 1.36,
+   "end": 1.88,
+   "frame_in": 41,
+   "frame_out": 56,
+   "confianza_alineacion": 0.611
+  },
+  {
+   "i": 2,
+   "palabra": "think",
+   "start": 1.92,
+   "end": 2.06,
+   "frame_in": 58,
+   "frame_out": 62,
+   "confianza_alineacion": 0.743
+  },
+  {
+   "i": 3,
+   "palabra": "more",
+   "start": 2.18,
+   "end": 2.34,
+   "frame_in": 65,
+   "frame_out": 70,
+   "confianza_alineacion": 0.994
+  },
+  {
+   "i": 4,
+   "palabra": "estimating",
+   "start": 2.5,
+   "end": 2.881,
+   "frame_in": 75,
+   "frame_out": 86,
+   "confianza_alineacion": 0.882
+  },
+  {
+   "i": 5,
+   "palabra": "capacity",
+   "start": 2.921,
+   "end": 3.381,
+   "frame_in": 88,
+   "frame_out": 101,
+   "confianza_alineacion": 0.894
+  },
+  {
+   "i": 6,
+   "palabra": "means",
+   "start": 3.421,
+   "end": 3.601,
+   "frame_in": 103,
+   "frame_out": 108,
+   "confianza_alineacion": 0.88
+  },
+  {
+   "i": 7,
+   "palabra": "hiring",
+   "start": 3.681,
+   "end": 4.021,
+   "frame_in": 110,
+   "frame_out": 121,
+   "confianza_alineacion": 0.724
+  },
+  {
+   "i": 8,
+   "palabra": "another",
+   "start": 4.141,
+   "end": 4.441,
+   "frame_in": 124,
+   "frame_out": 133,
+   "confianza_alineacion": 0.992
+  },
+  {
+   "i": 9,
+   "palabra": "estimator",
+   "start": 4.601,
+   "end": 5.101,
+   "frame_in": 138,
+   "frame_out": 153,
+   "confianza_alineacion": 0.954
+  },
+  {
+   "i": 10,
+   "palabra": "and",
+   "start": 5.361,
+   "end": 5.461,
+   "frame_in": 161,
+   "frame_out": 164,
+   "confianza_alineacion": 0.762
+  },
+  {
+   "i": 11,
+   "palabra": "it",
+   "start": 5.521,
+   "end": 5.581,
+   "frame_in": 165,
+   "frame_out": 167,
+   "confianza_alineacion": 0.101
+  },
+  {
+   "i": 12,
+   "palabra": "doesn't.",
+   "start": 5.681,
+   "end": 6.061,
+   "frame_in": 170,
+   "frame_out": 182,
+   "confianza_alineacion": 0.778
+  },
+  {
+   "i": 13,
+   "palabra": "Here's",
+   "start": 6.481,
+   "end": 6.701,
+   "frame_in": 194,
+   "frame_out": 201,
+   "confianza_alineacion": 0.425
+  },
+  {
+   "i": 14,
+   "palabra": "what's",
+   "start": 6.741,
+   "end": 6.981,
+   "frame_in": 202,
+   "frame_out": 209,
+   "confianza_alineacion": 0.803
+  },
+  {
+   "i": 15,
+   "palabra": "actually",
+   "start": 7.181,
+   "end": 7.561,
+   "frame_in": 215,
+   "frame_out": 227,
+   "confianza_alineacion": 0.872
+  },
+  {
+   "i": 16,
+   "palabra": "slowing",
+   "start": 7.601,
+   "end": 7.821,
+   "frame_in": 228,
+   "frame_out": 234,
+   "confianza_alineacion": 0.823
+  },
+  {
+   "i": 17,
+   "palabra": "your",
+   "start": 7.861,
+   "end": 7.981,
+   "frame_in": 236,
+   "frame_out": 239,
+   "confianza_alineacion": 0.938
+  },
+  {
+   "i": 18,
+   "palabra": "team",
+   "start": 8.061,
+   "end": 8.221,
+   "frame_in": 242,
+   "frame_out": 246,
+   "confianza_alineacion": 0.333
+  },
+  {
+   "i": 19,
+   "palabra": "down.",
+   "start": 8.321,
+   "end": 8.522,
+   "frame_in": 249,
+   "frame_out": 255,
+   "confianza_alineacion": 0.961
+  },
+  {
+   "i": 20,
+   "palabra": "Before",
+   "start": 8.822,
+   "end": 9.062,
+   "frame_in": 264,
+   "frame_out": 272,
+   "confianza_alineacion": 0.954
+  },
+  {
+   "i": 21,
+   "palabra": "your",
+   "start": 9.102,
+   "end": 9.262,
+   "frame_in": 273,
+   "frame_out": 278,
+   "confianza_alineacion": 0.932
+  },
+  {
+   "i": 22,
+   "palabra": "estimator",
+   "start": 9.322,
+   "end": 9.662,
+   "frame_in": 279,
+   "frame_out": 290,
+   "confianza_alineacion": 0.673
+  },
+  {
+   "i": 23,
+   "palabra": "can",
+   "start": 9.722,
+   "end": 9.842,
+   "frame_in": 291,
+   "frame_out": 295,
+   "confianza_alineacion": 0.879
+  },
+  {
+   "i": 24,
+   "palabra": "price",
+   "start": 9.922,
+   "end": 10.122,
+   "frame_in": 297,
+   "frame_out": 303,
+   "confianza_alineacion": 0.762
+  },
+  {
+   "i": 25,
+   "palabra": "a",
+   "start": 10.182,
+   "end": 10.202,
+   "frame_in": 305,
+   "frame_out": 306,
+   "confianza_alineacion": 0.696
+  },
+  {
+   "i": 26,
+   "palabra": "job,",
+   "start": 10.262,
+   "end": 10.422,
+   "frame_in": 308,
+   "frame_out": 312,
+   "confianza_alineacion": 0.576
+  },
+  {
+   "i": 27,
+   "palabra": "someone",
+   "start": 10.502,
+   "end": 10.742,
+   "frame_in": 315,
+   "frame_out": 322,
+   "confianza_alineacion": 0.563
+  },
+  {
+   "i": 28,
+   "palabra": "has",
+   "start": 10.802,
+   "end": 10.942,
+   "frame_in": 324,
+   "frame_out": 328,
+   "confianza_alineacion": 0.813
+  },
+  {
+   "i": 29,
+   "palabra": "to",
+   "start": 11.002,
+   "end": 11.082,
+   "frame_in": 330,
+   "frame_out": 332,
+   "confianza_alineacion": 0.805
+  },
+  {
+   "i": 30,
+   "palabra": "dig",
+   "start": 11.122,
+   "end": 11.242,
+   "frame_in": 333,
+   "frame_out": 337,
+   "confianza_alineacion": 0.575
+  },
+  {
+   "i": 31,
+   "palabra": "through",
+   "start": 11.282,
+   "end": 11.442,
+   "frame_in": 338,
+   "frame_out": 343,
+   "confianza_alineacion": 0.173
+  },
+  {
+   "i": 32,
+   "palabra": "the",
+   "start": 11.462,
+   "end": 11.522,
+   "frame_in": 344,
+   "frame_out": 345,
+   "confianza_alineacion": 0.024
+  },
+  {
+   "i": 33,
+   "palabra": "bid",
+   "start": 11.562,
+   "end": 11.682,
+   "frame_in": 347,
+   "frame_out": 350,
+   "confianza_alineacion": 0.332
+  },
+  {
+   "i": 34,
+   "palabra": "email,",
+   "start": 11.842,
+   "end": 12.102,
+   "frame_in": 355,
+   "frame_out": 363,
+   "confianza_alineacion": 0.558
+  },
+  {
+   "i": 35,
+   "palabra": "download",
+   "start": 12.322,
+   "end": 12.622,
+   "frame_in": 369,
+   "frame_out": 378,
+   "confianza_alineacion": 0.57
+  },
+  {
+   "i": 36,
+   "palabra": "the",
+   "start": 12.662,
+   "end": 12.742,
+   "frame_in": 379,
+   "frame_out": 382,
+   "confianza_alineacion": 0.559
+  },
+  {
+   "i": 37,
+   "palabra": "plans,",
+   "start": 12.782,
+   "end": 13.102,
+   "frame_in": 383,
+   "frame_out": 393,
+   "confianza_alineacion": 0.889
+  },
+  {
+   "i": 38,
+   "palabra": "sort",
+   "start": 13.242,
+   "end": 13.442,
+   "frame_in": 397,
+   "frame_out": 403,
+   "confianza_alineacion": 0.737
+  },
+  {
+   "i": 39,
+   "palabra": "the",
+   "start": 13.502,
+   "end": 13.562,
+   "frame_in": 405,
+   "frame_out": 406,
+   "confianza_alineacion": 0.235
+  },
+  {
+   "i": 40,
+   "palabra": "sections",
+   "start": 13.622,
+   "end": 14.022,
+   "frame_in": 408,
+   "frame_out": 420,
+   "confianza_alineacion": 0.924
+  },
+  {
+   "i": 41,
+   "palabra": "and",
+   "start": 14.122,
+   "end": 14.183,
+   "frame_in": 423,
+   "frame_out": 425,
+   "confianza_alineacion": 0.588
+  },
+  {
+   "i": 42,
+   "palabra": "flag",
+   "start": 14.243,
+   "end": 14.423,
+   "frame_in": 427,
+   "frame_out": 432,
+   "confianza_alineacion": 0.258
+  },
+  {
+   "i": 43,
+   "palabra": "what's",
+   "start": 14.583,
+   "end": 14.803,
+   "frame_in": 437,
+   "frame_out": 444,
+   "confianza_alineacion": 0.208
+  },
+  {
+   "i": 44,
+   "palabra": "missing.",
+   "start": 14.863,
+   "end": 15.203,
+   "frame_in": 445,
+   "frame_out": 456,
+   "confianza_alineacion": 0.586
+  },
+  {
+   "i": 45,
+   "palabra": "Instead",
+   "start": 15.343,
+   "end": 15.603,
+   "frame_in": 460,
+   "frame_out": 468,
+   "confianza_alineacion": 0.967
+  },
+  {
+   "i": 46,
+   "palabra": "of",
+   "start": 15.663,
+   "end": 15.703,
+   "frame_in": 469,
+   "frame_out": 471,
+   "confianza_alineacion": 0.999
+  },
+  {
+   "i": 47,
+   "palabra": "adding",
+   "start": 15.843,
+   "end": 16.043,
+   "frame_in": 475,
+   "frame_out": 481,
+   "confianza_alineacion": 0.751
+  },
+  {
+   "i": 48,
+   "palabra": "another",
+   "start": 16.103,
+   "end": 16.403,
+   "frame_in": 483,
+   "frame_out": 492,
+   "confianza_alineacion": 0.976
+  },
+  {
+   "i": 49,
+   "palabra": "slow",
+   "start": 16.503,
+   "end": 16.723,
+   "frame_in": 495,
+   "frame_out": 501,
+   "confianza_alineacion": 0.938
+  },
+  {
+   "i": 50,
+   "palabra": "hire",
+   "start": 16.823,
+   "end": 17.063,
+   "frame_in": 504,
+   "frame_out": 511,
+   "confianza_alineacion": 0.726
+  },
+  {
+   "i": 51,
+   "palabra": "to",
+   "start": 17.163,
+   "end": 17.263,
+   "frame_in": 514,
+   "frame_out": 517,
+   "confianza_alineacion": 0.972
+  },
+  {
+   "i": 52,
+   "palabra": "that",
+   "start": 17.323,
+   "end": 17.483,
+   "frame_in": 519,
+   "frame_out": 524,
+   "confianza_alineacion": 0.393
+  },
+  {
+   "i": 53,
+   "palabra": "process,",
+   "start": 17.563,
+   "end": 18.023,
+   "frame_in": 526,
+   "frame_out": 540,
+   "confianza_alineacion": 0.568
+  },
+  {
+   "i": 54,
+   "palabra": "we",
+   "start": 18.203,
+   "end": 18.263,
+   "frame_in": 546,
+   "frame_out": 547,
+   "confianza_alineacion": 0.28
+  },
+  {
+   "i": 55,
+   "palabra": "install",
+   "start": 18.303,
+   "end": 18.663,
+   "frame_in": 549,
+   "frame_out": 559,
+   "confianza_alineacion": 0.873
+  },
+  {
+   "i": 56,
+   "palabra": "and",
+   "start": 18.763,
+   "end": 18.843,
+   "frame_in": 562,
+   "frame_out": 565,
+   "confianza_alineacion": 0.915
+  },
+  {
+   "i": 57,
+   "palabra": "customize",
+   "start": 18.923,
+   "end": 19.503,
+   "frame_in": 567,
+   "frame_out": 585,
+   "confianza_alineacion": 0.91
+  },
+  {
+   "i": 58,
+   "palabra": "BidFlow,",
+   "start": 19.603,
+   "end": 19.984,
+   "frame_in": 588,
+   "frame_out": 599,
+   "confianza_alineacion": 0.569
+  },
+  {
+   "i": 59,
+   "palabra": "an",
+   "start": 20.504,
+   "end": 20.564,
+   "frame_in": 615,
+   "frame_out": 616,
+   "confianza_alineacion": 0.717
+  },
+  {
+   "i": 60,
+   "palabra": "AI",
+   "start": 20.764,
+   "end": 20.984,
+   "frame_in": 622,
+   "frame_out": 629,
+   "confianza_alineacion": 0.716
+  },
+  {
+   "i": 61,
+   "palabra": "estimated",
+   "start": 21.104,
+   "end": 21.484,
+   "frame_in": 632,
+   "frame_out": 644,
+   "confianza_alineacion": 0.861
+  },
+  {
+   "i": 62,
+   "palabra": "agent",
+   "start": 21.644,
+   "end": 21.884,
+   "frame_in": 649,
+   "frame_out": 656,
+   "confianza_alineacion": 0.925
+  },
+  {
+   "i": 63,
+   "palabra": "system",
+   "start": 21.964,
+   "end": 22.264,
+   "frame_in": 658,
+   "frame_out": 667,
+   "confianza_alineacion": 0.972
+  },
+  {
+   "i": 64,
+   "palabra": "around",
+   "start": 22.404,
+   "end": 22.624,
+   "frame_in": 671,
+   "frame_out": 678,
+   "confianza_alineacion": 0.459
+  },
+  {
+   "i": 65,
+   "palabra": "your",
+   "start": 22.684,
+   "end": 22.864,
+   "frame_in": 680,
+   "frame_out": 685,
+   "confianza_alineacion": 0.807
+  },
+  {
+   "i": 66,
+   "palabra": "inbox",
+   "start": 22.944,
+   "end": 23.204,
+   "frame_in": 688,
+   "frame_out": 695,
+   "confianza_alineacion": 0.521
+  },
+  {
+   "i": 67,
+   "palabra": "and",
+   "start": 23.464,
+   "end": 23.544,
+   "frame_in": 703,
+   "frame_out": 706,
+   "confianza_alineacion": 0.911
+  },
+  {
+   "i": 68,
+   "palabra": "how",
+   "start": 23.624,
+   "end": 23.764,
+   "frame_in": 708,
+   "frame_out": 712,
+   "confianza_alineacion": 0.952
+  },
+  {
+   "i": 69,
+   "palabra": "your",
+   "start": 23.824,
+   "end": 23.964,
+   "frame_in": 714,
+   "frame_out": 718,
+   "confianza_alineacion": 0.939
+  },
+  {
+   "i": 70,
+   "palabra": "team",
+   "start": 24.064,
+   "end": 24.244,
+   "frame_in": 721,
+   "frame_out": 727,
+   "confianza_alineacion": 0.289
+  },
+  {
+   "i": 71,
+   "palabra": "already",
+   "start": 24.304,
+   "end": 24.544,
+   "frame_in": 728,
+   "frame_out": 736,
+   "confianza_alineacion": 0.316
+  },
+  {
+   "i": 72,
+   "palabra": "works.",
+   "start": 24.624,
+   "end": 24.864,
+   "frame_in": 738,
+   "frame_out": 745,
+   "confianza_alineacion": 0.969
+  },
+  {
+   "i": 73,
+   "palabra": "When",
+   "start": 25.304,
+   "end": 25.424,
+   "frame_in": 758,
+   "frame_out": 762,
+   "confianza_alineacion": 0.996
+  },
+  {
+   "i": 74,
+   "palabra": "the",
+   "start": 25.525,
+   "end": 25.605,
+   "frame_in": 765,
+   "frame_out": 767,
+   "confianza_alineacion": 0.608
+  },
+  {
+   "i": 75,
+   "palabra": "GC",
+   "start": 25.685,
+   "end": 25.925,
+   "frame_in": 770,
+   "frame_out": 777,
+   "confianza_alineacion": 0.613
+  },
+  {
+   "i": 76,
+   "palabra": "sends",
+   "start": 26.125,
+   "end": 26.305,
+   "frame_in": 783,
+   "frame_out": 788,
+   "confianza_alineacion": 0.947
+  },
+  {
+   "i": 77,
+   "palabra": "you",
+   "start": 26.345,
+   "end": 26.405,
+   "frame_in": 790,
+   "frame_out": 791,
+   "confianza_alineacion": 0.904
+  },
+  {
+   "i": 78,
+   "palabra": "a",
+   "start": 26.465,
+   "end": 26.485,
+   "frame_in": 793,
+   "frame_out": 794,
+   "confianza_alineacion": 0.0
+  },
+  {
+   "i": 79,
+   "palabra": "bid",
+   "start": 26.545,
+   "end": 26.645,
+   "frame_in": 796,
+   "frame_out": 799,
+   "confianza_alineacion": 0.328
+  },
+  {
+   "i": 80,
+   "palabra": "email,",
+   "start": 26.865,
+   "end": 27.125,
+   "frame_in": 805,
+   "frame_out": 813,
+   "confianza_alineacion": 0.545
+  },
+  {
+   "i": 81,
+   "palabra": "BidFlow",
+   "start": 27.365,
+   "end": 27.785,
+   "frame_in": 820,
+   "frame_out": 833,
+   "confianza_alineacion": 0.596
+  },
+  {
+   "i": 82,
+   "palabra": "organizes",
+   "start": 27.965,
+   "end": 28.545,
+   "frame_in": 838,
+   "frame_out": 855,
+   "confianza_alineacion": 0.931
+  },
+  {
+   "i": 83,
+   "palabra": "the",
+   "start": 28.605,
+   "end": 28.685,
+   "frame_in": 857,
+   "frame_out": 860,
+   "confianza_alineacion": 0.854
+  },
+  {
+   "i": 84,
+   "palabra": "scope",
+   "start": 28.765,
+   "end": 29.065,
+   "frame_in": 862,
+   "frame_out": 871,
+   "confianza_alineacion": 0.391
+  },
+  {
+   "i": 85,
+   "palabra": "line",
+   "start": 29.285,
+   "end": 29.485,
+   "frame_in": 878,
+   "frame_out": 884,
+   "confianza_alineacion": 0.786
+  },
+  {
+   "i": 86,
+   "palabra": "items",
+   "start": 29.725,
+   "end": 30.045,
+   "frame_in": 891,
+   "frame_out": 900,
+   "confianza_alineacion": 0.494
+  },
+  {
+   "i": 87,
+   "palabra": "so",
+   "start": 30.085,
+   "end": 30.185,
+   "frame_in": 902,
+   "frame_out": 905,
+   "confianza_alineacion": 0.971
+  },
+  {
+   "i": 88,
+   "palabra": "your",
+   "start": 30.285,
+   "end": 30.425,
+   "frame_in": 908,
+   "frame_out": 912,
+   "confianza_alineacion": 0.934
+  },
+  {
+   "i": 89,
+   "palabra": "estimator",
+   "start": 30.605,
+   "end": 31.085,
+   "frame_in": 917,
+   "frame_out": 932,
+   "confianza_alineacion": 0.912
+  },
+  {
+   "i": 90,
+   "palabra": "can",
+   "start": 31.166,
+   "end": 31.306,
+   "frame_in": 934,
+   "frame_out": 938,
+   "confianza_alineacion": 0.422
+  },
+  {
+   "i": 91,
+   "palabra": "start",
+   "start": 31.406,
+   "end": 31.666,
+   "frame_in": 941,
+   "frame_out": 949,
+   "confianza_alineacion": 0.888
+  },
+  {
+   "i": 92,
+   "palabra": "ahead.",
+   "start": 31.766,
+   "end": 32.006,
+   "frame_in": 952,
+   "frame_out": 959,
+   "confianza_alineacion": 0.854
+  },
+  {
+   "i": 93,
+   "palabra": "Your",
+   "start": 32.366,
+   "end": 32.526,
+   "frame_in": 970,
+   "frame_out": 975,
+   "confianza_alineacion": 0.91
+  },
+  {
+   "i": 94,
+   "palabra": "estimator",
+   "start": 32.726,
+   "end": 33.246,
+   "frame_in": 981,
+   "frame_out": 996,
+   "confianza_alineacion": 0.947
+  },
+  {
+   "i": 95,
+   "palabra": "stays",
+   "start": 33.366,
+   "end": 33.566,
+   "frame_in": 1000,
+   "frame_out": 1006,
+   "confianza_alineacion": 0.841
+  },
+  {
+   "i": 96,
+   "palabra": "in",
+   "start": 33.606,
+   "end": 33.646,
+   "frame_in": 1007,
+   "frame_out": 1008,
+   "confianza_alineacion": 0.333
+  },
+  {
+   "i": 97,
+   "palabra": "control,",
+   "start": 33.686,
+   "end": 34.046,
+   "frame_in": 1010,
+   "frame_out": 1020,
+   "confianza_alineacion": 0.295
+  },
+  {
+   "i": 98,
+   "palabra": "they",
+   "start": 34.246,
+   "end": 34.386,
+   "frame_in": 1026,
+   "frame_out": 1031,
+   "confianza_alineacion": 0.429
+  },
+  {
+   "i": 99,
+   "palabra": "just",
+   "start": 34.446,
+   "end": 34.606,
+   "frame_in": 1032,
+   "frame_out": 1037,
+   "confianza_alineacion": 0.609
+  },
+  {
+   "i": 100,
+   "palabra": "get",
+   "start": 34.666,
+   "end": 34.766,
+   "frame_in": 1039,
+   "frame_out": 1042,
+   "confianza_alineacion": 0.985
+  },
+  {
+   "i": 101,
+   "palabra": "through",
+   "start": 34.826,
+   "end": 35.006,
+   "frame_in": 1044,
+   "frame_out": 1049,
+   "confianza_alineacion": 0.732
+  },
+  {
+   "i": 102,
+   "palabra": "more",
+   "start": 35.086,
+   "end": 35.286,
+   "frame_in": 1052,
+   "frame_out": 1058,
+   "confianza_alineacion": 0.942
+  },
+  {
+   "i": 103,
+   "palabra": "of",
+   "start": 35.346,
+   "end": 35.386,
+   "frame_in": 1059,
+   "frame_out": 1061,
+   "confianza_alineacion": 0.966
+  },
+  {
+   "i": 104,
+   "palabra": "the",
+   "start": 35.466,
+   "end": 35.526,
+   "frame_in": 1063,
+   "frame_out": 1065,
+   "confianza_alineacion": 0.927
+  },
+  {
+   "i": 105,
+   "palabra": "bids",
+   "start": 35.586,
+   "end": 35.786,
+   "frame_in": 1067,
+   "frame_out": 1073,
+   "confianza_alineacion": 0.821
+  },
+  {
+   "i": 106,
+   "palabra": "that",
+   "start": 35.846,
+   "end": 35.946,
+   "frame_in": 1074,
+   "frame_out": 1077,
+   "confianza_alineacion": 0.957
+  },
+  {
+   "i": 107,
+   "palabra": "are",
+   "start": 36.006,
+   "end": 36.066,
+   "frame_in": 1079,
+   "frame_out": 1081,
+   "confianza_alineacion": 0.555
+  },
+  {
+   "i": 108,
+   "palabra": "already",
+   "start": 36.126,
+   "end": 36.426,
+   "frame_in": 1083,
+   "frame_out": 1092,
+   "confianza_alineacion": 0.606
+  },
+  {
+   "i": 109,
+   "palabra": "coming",
+   "start": 36.486,
+   "end": 36.746,
+   "frame_in": 1093,
+   "frame_out": 1101,
+   "confianza_alineacion": 0.904
+  },
+  {
+   "i": 110,
+   "palabra": "in.",
+   "start": 36.806,
+   "end": 36.847,
+   "frame_in": 1103,
+   "frame_out": 1104,
+   "confianza_alineacion": 0.975
+  },
+  {
+   "i": 111,
+   "palabra": "Apply",
+   "start": 37.207,
+   "end": 37.447,
+   "frame_in": 1115,
+   "frame_out": 1122,
+   "confianza_alineacion": 0.649
+  },
+  {
+   "i": 112,
+   "palabra": "below",
+   "start": 37.567,
+   "end": 37.827,
+   "frame_in": 1126,
+   "frame_out": 1134,
+   "confianza_alineacion": 0.924
+  },
+  {
+   "i": 113,
+   "palabra": "to",
+   "start": 37.947,
+   "end": 38.007,
+   "frame_in": 1137,
+   "frame_out": 1139,
+   "confianza_alineacion": 0.927
+  },
+  {
+   "i": 114,
+   "palabra": "book",
+   "start": 38.067,
+   "end": 38.227,
+   "frame_in": 1141,
+   "frame_out": 1146,
+   "confianza_alineacion": 0.516
+  },
+  {
+   "i": 115,
+   "palabra": "a",
+   "start": 38.287,
+   "end": 38.307,
+   "frame_in": 1147,
+   "frame_out": 1148,
+   "confianza_alineacion": 0.824
+  },
+  {
+   "i": 116,
+   "palabra": "demo.",
+   "start": 38.387,
+   "end": 38.627,
+   "frame_in": 1150,
+   "frame_out": 1158,
+   "confianza_alineacion": 0.533
+  },
+  {
+   "i": 117,
+   "palabra": "Every",
+   "start": 39.027,
+   "end": 39.207,
+   "frame_in": 1170,
+   "frame_out": 1175,
+   "confianza_alineacion": 0.359
+  },
+  {
+   "i": 118,
+   "palabra": "system",
+   "start": 39.287,
+   "end": 39.587,
+   "frame_in": 1177,
+   "frame_out": 1186,
+   "confianza_alineacion": 0.9
+  },
+  {
+   "i": 119,
+   "palabra": "is",
+   "start": 39.687,
+   "end": 39.747,
+   "frame_in": 1189,
+   "frame_out": 1191,
+   "confianza_alineacion": 0.941
+  },
+  {
+   "i": 120,
+   "palabra": "custom",
+   "start": 39.907,
+   "end": 40.207,
+   "frame_in": 1196,
+   "frame_out": 1205,
+   "confianza_alineacion": 0.928
+  },
+  {
+   "i": 121,
+   "palabra": "built",
+   "start": 40.327,
+   "end": 40.507,
+   "frame_in": 1209,
+   "frame_out": 1214,
+   "confianza_alineacion": 0.557
+  },
+  {
+   "i": 122,
+   "palabra": "to",
+   "start": 40.587,
+   "end": 40.647,
+   "frame_in": 1216,
+   "frame_out": 1218,
+   "confianza_alineacion": 0.985
+  },
+  {
+   "i": 123,
+   "palabra": "your",
+   "start": 40.687,
+   "end": 40.827,
+   "frame_in": 1219,
+   "frame_out": 1224,
+   "confianza_alineacion": 0.812
+  },
+  {
+   "i": 124,
+   "palabra": "workflow,",
+   "start": 40.867,
+   "end": 41.327,
+   "frame_in": 1225,
+   "frame_out": 1239,
+   "confianza_alineacion": 0.394
+  },
+  {
+   "i": 125,
+   "palabra": "so",
+   "start": 41.467,
+   "end": 41.547,
+   "frame_in": 1243,
+   "frame_out": 1245,
+   "confianza_alineacion": 0.998
+  },
+  {
+   "i": 126,
+   "palabra": "we",
+   "start": 41.627,
+   "end": 41.687,
+   "frame_in": 1248,
+   "frame_out": 1249,
+   "confianza_alineacion": 0.977
+  },
+  {
+   "i": 127,
+   "palabra": "only",
+   "start": 41.827,
+   "end": 42.007,
+   "frame_in": 1254,
+   "frame_out": 1259,
+   "confianza_alineacion": 0.977
+  },
+  {
+   "i": 128,
+   "palabra": "take",
+   "start": 42.107,
+   "end": 42.287,
+   "frame_in": 1262,
+   "frame_out": 1267,
+   "confianza_alineacion": 0.947
+  },
+  {
+   "i": 129,
+   "palabra": "5",
+   "start": 42.387,
+   "end": 42.588,
+   "frame_in": 1270,
+   "frame_out": 1276,
+   "confianza_alineacion": 0.998
+  },
+  {
+   "i": 130,
+   "palabra": "clients",
+   "start": 42.668,
+   "end": 42.928,
+   "frame_in": 1279,
+   "frame_out": 1287,
+   "confianza_alineacion": 0.557
+  },
+  {
+   "i": 131,
+   "palabra": "at",
+   "start": 43.028,
+   "end": 43.068,
+   "frame_in": 1290,
+   "frame_out": 1291,
+   "confianza_alineacion": 0.82
+  },
+  {
+   "i": 132,
+   "palabra": "a",
+   "start": 43.108,
+   "end": 43.128,
+   "frame_in": 1292,
+   "frame_out": 1293,
+   "confianza_alineacion": 0.013
+  },
+  {
+   "i": 133,
+   "palabra": "time.",
+   "start": 43.168,
+   "end": 43.448,
+   "frame_in": 1294,
+   "frame_out": 1302,
+   "confianza_alineacion": 0.979
+  },
+  {
+   "i": 134,
+   "palabra": "Secure",
+   "start": 43.868,
+   "end": 44.168,
+   "frame_in": 1315,
+   "frame_out": 1324,
+   "confianza_alineacion": 0.82
+  },
+  {
+   "i": 135,
+   "palabra": "your",
+   "start": 44.228,
+   "end": 44.328,
+   "frame_in": 1326,
+   "frame_out": 1329,
+   "confianza_alineacion": 0.278
+  },
+  {
+   "i": 136,
+   "palabra": "spot",
+   "start": 44.408,
+   "end": 44.688,
+   "frame_in": 1331,
+   "frame_out": 1339,
+   "confianza_alineacion": 0.413
+  },
+  {
+   "i": 137,
+   "palabra": "here",
+   "start": 44.928,
+   "end": 45.088,
+   "frame_in": 1346,
+   "frame_out": 1351,
+   "confianza_alineacion": 0.961
+  },
+  {
+   "i": 138,
+   "palabra": "below.",
+   "start": 45.148,
+   "end": 45.388,
+   "frame_in": 1353,
+   "frame_out": 1360,
+   "confianza_alineacion": 0.997
+  }
+ ],
+ "whisper_crudo": [
+  {
+   "w": "Most",
+   "start": 0.76,
+   "end": 1.36,
+   "p": 0.921
+  },
+  {
+   "w": "contractors",
+   "start": 1.36,
+   "end": 1.86,
+   "p": 0.961
+  },
+  {
+   "w": "think",
+   "start": 1.86,
+   "end": 2.14,
+   "p": 0.99
+  },
+  {
+   "w": "more",
+   "start": 2.14,
+   "end": 2.58,
+   "p": 0.803
+  },
+  {
+   "w": "estimating",
+   "start": 2.58,
+   "end": 2.94,
+   "p": 0.981
+  },
+  {
+   "w": "capacity",
+   "start": 2.94,
+   "end": 3.38,
+   "p": 0.98
+  },
+  {
+   "w": "means",
+   "start": 3.38,
+   "end": 3.7,
+   "p": 0.989
+  },
+  {
+   "w": "hiding",
+   "start": 3.7,
+   "end": 4.04,
+   "p": 0.972
+  },
+  {
+   "w": "another",
+   "start": 4.04,
+   "end": 4.64,
+   "p": 0.959
+  },
+  {
+   "w": "estimator",
+   "start": 4.64,
+   "end": 5.2,
+   "p": 0.986
+  },
+  {
+   "w": "and",
+   "start": 5.2,
+   "end": 5.54,
+   "p": 0.346
+  },
+  {
+   "w": "it",
+   "start": 5.54,
+   "end": 5.72,
+   "p": 0.986
+  },
+  {
+   "w": "doesn't.",
+   "start": 5.72,
+   "end": 6.34,
+   "p": 0.983
+  },
+  {
+   "w": "Here's",
+   "start": 6.64,
+   "end": 6.82,
+   "p": 0.924
+  },
+  {
+   "w": "what's",
+   "start": 6.82,
+   "end": 7.16,
+   "p": 0.941
+  },
+  {
+   "w": "actually",
+   "start": 7.16,
+   "end": 7.6,
+   "p": 0.984
+  },
+  {
+   "w": "slowing",
+   "start": 7.6,
+   "end": 7.82,
+   "p": 0.997
+  },
+  {
+   "w": "your",
+   "start": 7.82,
+   "end": 8.14,
+   "p": 0.988
+  },
+  {
+   "w": "team",
+   "start": 8.14,
+   "end": 8.3,
+   "p": 0.997
+  },
+  {
+   "w": "down.",
+   "start": 8.3,
+   "end": 8.7,
+   "p": 0.997
+  },
+  {
+   "w": "Before",
+   "start": 8.98,
+   "end": 9.06,
+   "p": 0.9
+  },
+  {
+   "w": "your",
+   "start": 9.06,
+   "end": 9.4,
+   "p": 0.985
+  },
+  {
+   "w": "estimator",
+   "start": 9.4,
+   "end": 9.72,
+   "p": 0.997
+  },
+  {
+   "w": "can",
+   "start": 9.72,
+   "end": 9.94,
+   "p": 0.994
+  },
+  {
+   "w": "price",
+   "start": 9.94,
+   "end": 10.2,
+   "p": 0.744
+  },
+  {
+   "w": "a",
+   "start": 10.2,
+   "end": 10.36,
+   "p": 0.978
+  },
+  {
+   "w": "job,",
+   "start": 10.36,
+   "end": 10.52,
+   "p": 0.995
+  },
+  {
+   "w": "someone",
+   "start": 10.76,
+   "end": 10.76,
+   "p": 0.981
+  },
+  {
+   "w": "has",
+   "start": 10.76,
+   "end": 11.06,
+   "p": 0.994
+  },
+  {
+   "w": "to",
+   "start": 11.06,
+   "end": 11.18,
+   "p": 0.996
+  },
+  {
+   "w": "dig",
+   "start": 11.18,
+   "end": 11.34,
+   "p": 0.978
+  },
+  {
+   "w": "through",
+   "start": 11.34,
+   "end": 11.54,
+   "p": 0.985
+  },
+  {
+   "w": "the",
+   "start": 11.54,
+   "end": 11.64,
+   "p": 0.961
+  },
+  {
+   "w": "beat",
+   "start": 11.64,
+   "end": 11.74,
+   "p": 0.629
+  },
+  {
+   "w": "email,",
+   "start": 11.74,
+   "end": 12.14,
+   "p": 0.967
+  },
+  {
+   "w": "download",
+   "start": 12.44,
+   "end": 12.64,
+   "p": 0.996
+  },
+  {
+   "w": "the",
+   "start": 12.64,
+   "end": 12.92,
+   "p": 0.991
+  },
+  {
+   "w": "plans,",
+   "start": 12.92,
+   "end": 13.14,
+   "p": 0.828
+  },
+  {
+   "w": "sort",
+   "start": 13.38,
+   "end": 13.5,
+   "p": 0.983
+  },
+  {
+   "w": "the",
+   "start": 13.5,
+   "end": 13.72,
+   "p": 0.985
+  },
+  {
+   "w": "sections",
+   "start": 13.72,
+   "end": 14.06,
+   "p": 0.983
+  },
+  {
+   "w": "and",
+   "start": 14.06,
+   "end": 14.38,
+   "p": 0.544
+  },
+  {
+   "w": "flag",
+   "start": 14.38,
+   "end": 14.54,
+   "p": 0.883
+  },
+  {
+   "w": "what's",
+   "start": 14.54,
+   "end": 14.98,
+   "p": 0.989
+  },
+  {
+   "w": "missing.",
+   "start": 14.98,
+   "end": 15.2,
+   "p": 0.995
+  },
+  {
+   "w": "Instead",
+   "start": 15.38,
+   "end": 15.64,
+   "p": 0.991
+  },
+  {
+   "w": "of",
+   "start": 15.64,
+   "end": 15.8,
+   "p": 0.999
+  },
+  {
+   "w": "adding",
+   "start": 15.8,
+   "end": 16.12,
+   "p": 0.996
+  },
+  {
+   "w": "another",
+   "start": 16.12,
+   "end": 16.5,
+   "p": 0.986
+  },
+  {
+   "w": "slow",
+   "start": 16.5,
+   "end": 16.82,
+   "p": 0.941
+  },
+  {
+   "w": "hire",
+   "start": 16.82,
+   "end": 17.12,
+   "p": 0.957
+  },
+  {
+   "w": "to",
+   "start": 17.12,
+   "end": 17.38,
+   "p": 0.933
+  },
+  {
+   "w": "that",
+   "start": 17.38,
+   "end": 17.6,
+   "p": 0.974
+  },
+  {
+   "w": "process,",
+   "start": 17.6,
+   "end": 18.06,
+   "p": 0.999
+  },
+  {
+   "w": "we",
+   "start": 18.14,
+   "end": 18.46,
+   "p": 0.991
+  },
+  {
+   "w": "install",
+   "start": 18.46,
+   "end": 18.74,
+   "p": 0.788
+  },
+  {
+   "w": "and",
+   "start": 18.74,
+   "end": 19.02,
+   "p": 0.961
+  },
+  {
+   "w": "customize",
+   "start": 19.02,
+   "end": 19.6,
+   "p": 0.92
+  },
+  {
+   "w": "Bitflow,",
+   "start": 19.6,
+   "end": 20.06,
+   "p": 0.437
+  },
+  {
+   "w": "an",
+   "start": 20.54,
+   "end": 20.82,
+   "p": 0.979
+  },
+  {
+   "w": "AI",
+   "start": 20.82,
+   "end": 21.18,
+   "p": 0.788
+  },
+  {
+   "w": "estimated",
+   "start": 21.18,
+   "end": 21.54,
+   "p": 0.403
+  },
+  {
+   "w": "agent",
+   "start": 21.54,
+   "end": 22.02,
+   "p": 0.878
+  },
+  {
+   "w": "system",
+   "start": 22.02,
+   "end": 22.34,
+   "p": 0.977
+  },
+  {
+   "w": "around",
+   "start": 22.34,
+   "end": 22.7,
+   "p": 0.954
+  },
+  {
+   "w": "your",
+   "start": 22.7,
+   "end": 23.0,
+   "p": 0.986
+  },
+  {
+   "w": "inbox",
+   "start": 23.0,
+   "end": 23.3,
+   "p": 0.247
+  },
+  {
+   "w": "and",
+   "start": 23.3,
+   "end": 23.66,
+   "p": 0.941
+  },
+  {
+   "w": "how",
+   "start": 23.66,
+   "end": 23.84,
+   "p": 0.996
+  },
+  {
+   "w": "your",
+   "start": 23.84,
+   "end": 24.1,
+   "p": 0.996
+  },
+  {
+   "w": "team",
+   "start": 24.1,
+   "end": 24.32,
+   "p": 0.996
+  },
+  {
+   "w": "When",
+   "start": 24.9,
+   "end": 25.44,
+   "p": 0.236
+  },
+  {
+   "w": "the",
+   "start": 25.44,
+   "end": 25.78,
+   "p": 0.913
+  },
+  {
+   "w": "GSC",
+   "start": 25.78,
+   "end": 26.08,
+   "p": 0.541
+  },
+  {
+   "w": "sends",
+   "start": 26.08,
+   "end": 26.34,
+   "p": 0.933
+  },
+  {
+   "w": "you",
+   "start": 26.34,
+   "end": 26.54,
+   "p": 0.988
+  },
+  {
+   "w": "the",
+   "start": 26.54,
+   "end": 26.62,
+   "p": 0.882
+  },
+  {
+   "w": "bit",
+   "start": 26.62,
+   "end": 26.7,
+   "p": 0.638
+  },
+  {
+   "w": "email,",
+   "start": 26.7,
+   "end": 27.26,
+   "p": 0.811
+  },
+  {
+   "w": "BitFlow",
+   "start": 27.56,
+   "end": 27.88,
+   "p": 0.682
+  },
+  {
+   "w": "organizes",
+   "start": 27.88,
+   "end": 28.7,
+   "p": 0.951
+  },
+  {
+   "w": "the",
+   "start": 28.7,
+   "end": 28.9,
+   "p": 0.967
+  },
+  {
+   "w": "sculpt",
+   "start": 28.9,
+   "end": 29.22,
+   "p": 0.371
+  },
+  {
+   "w": "line",
+   "start": 29.22,
+   "end": 29.62,
+   "p": 0.617
+  },
+  {
+   "w": "items",
+   "start": 29.62,
+   "end": 30.06,
+   "p": 0.428
+  },
+  {
+   "w": "so",
+   "start": 30.06,
+   "end": 30.3,
+   "p": 0.871
+  },
+  {
+   "w": "your",
+   "start": 30.3,
+   "end": 30.72,
+   "p": 0.948
+  },
+  {
+   "w": "estimator",
+   "start": 30.72,
+   "end": 31.12,
+   "p": 0.987
+  },
+  {
+   "w": "can",
+   "start": 31.12,
+   "end": 31.44,
+   "p": 0.993
+  },
+  {
+   "w": "start",
+   "start": 31.44,
+   "end": 31.78,
+   "p": 0.993
+  },
+  {
+   "w": "ahead.",
+   "start": 31.78,
+   "end": 32.14,
+   "p": 0.973
+  },
+  {
+   "w": "Your",
+   "start": 32.5,
+   "end": 32.74,
+   "p": 0.938
+  },
+  {
+   "w": "estimator",
+   "start": 32.74,
+   "end": 33.34,
+   "p": 0.985
+  },
+  {
+   "w": "stays",
+   "start": 33.34,
+   "end": 33.58,
+   "p": 0.964
+  },
+  {
+   "w": "in",
+   "start": 33.58,
+   "end": 33.8,
+   "p": 0.994
+  },
+  {
+   "w": "control,",
+   "start": 33.8,
+   "end": 34.14,
+   "p": 0.997
+  },
+  {
+   "w": "they",
+   "start": 34.36,
+   "end": 34.5,
+   "p": 0.951
+  },
+  {
+   "w": "just",
+   "start": 34.5,
+   "end": 34.74,
+   "p": 0.971
+  },
+  {
+   "w": "get",
+   "start": 34.74,
+   "end": 34.94,
+   "p": 0.982
+  },
+  {
+   "w": "through",
+   "start": 34.94,
+   "end": 35.08,
+   "p": 0.959
+  },
+  {
+   "w": "more",
+   "start": 35.08,
+   "end": 35.4,
+   "p": 0.958
+  },
+  {
+   "w": "of",
+   "start": 35.4,
+   "end": 35.54,
+   "p": 0.943
+  },
+  {
+   "w": "the",
+   "start": 35.54,
+   "end": 35.66,
+   "p": 0.99
+  },
+  {
+   "w": "bits",
+   "start": 35.66,
+   "end": 35.84,
+   "p": 0.991
+  },
+  {
+   "w": "that",
+   "start": 35.84,
+   "end": 36.02,
+   "p": 0.953
+  },
+  {
+   "w": "are",
+   "start": 36.02,
+   "end": 36.22,
+   "p": 0.969
+  },
+  {
+   "w": "already",
+   "start": 36.22,
+   "end": 36.54,
+   "p": 0.96
+  },
+  {
+   "w": "coming",
+   "start": 36.54,
+   "end": 36.78,
+   "p": 0.99
+  },
+  {
+   "w": "in.",
+   "start": 36.78,
+   "end": 37.1,
+   "p": 0.985
+  },
+  {
+   "w": "Apply",
+   "start": 37.2,
+   "end": 37.52,
+   "p": 0.959
+  },
+  {
+   "w": "below",
+   "start": 37.52,
+   "end": 37.94,
+   "p": 0.988
+  },
+  {
+   "w": "to",
+   "start": 37.94,
+   "end": 38.14,
+   "p": 0.974
+  },
+  {
+   "w": "book",
+   "start": 38.14,
+   "end": 38.3,
+   "p": 0.991
+  },
+  {
+   "w": "a",
+   "start": 38.3,
+   "end": 38.46,
+   "p": 0.983
+  },
+  {
+   "w": "demo.",
+   "start": 38.46,
+   "end": 38.72,
+   "p": 0.994
+  },
+  {
+   "w": "Every",
+   "start": 39.12,
+   "end": 39.3,
+   "p": 0.981
+  },
+  {
+   "w": "system",
+   "start": 39.3,
+   "end": 39.64,
+   "p": 0.993
+  },
+  {
+   "w": "is",
+   "start": 39.64,
+   "end": 39.98,
+   "p": 0.995
+  },
+  {
+   "w": "custom",
+   "start": 39.98,
+   "end": 40.32,
+   "p": 0.988
+  },
+  {
+   "w": "built",
+   "start": 40.32,
+   "end": 40.6,
+   "p": 0.633
+  },
+  {
+   "w": "to",
+   "start": 40.6,
+   "end": 40.82,
+   "p": 0.954
+  },
+  {
+   "w": "your",
+   "start": 40.82,
+   "end": 41.0,
+   "p": 0.993
+  },
+  {
+   "w": "workflow,",
+   "start": 41.0,
+   "end": 41.32,
+   "p": 0.964
+  },
+  {
+   "w": "so",
+   "start": 41.54,
+   "end": 41.68,
+   "p": 0.962
+  },
+  {
+   "w": "we",
+   "start": 41.68,
+   "end": 41.82,
+   "p": 0.97
+  },
+  {
+   "w": "only",
+   "start": 41.82,
+   "end": 42.14,
+   "p": 0.971
+  },
+  {
+   "w": "take",
+   "start": 42.14,
+   "end": 42.34,
+   "p": 0.985
+  },
+  {
+   "w": "5",
+   "start": 42.34,
+   "end": 42.7,
+   "p": 0.477
+  },
+  {
+   "w": "clients",
+   "start": 42.7,
+   "end": 42.94,
+   "p": 0.996
+  },
+  {
+   "w": "at",
+   "start": 42.94,
+   "end": 43.3,
+   "p": 0.902
+  },
+  {
+   "w": "a",
+   "start": 43.3,
+   "end": 43.54,
+   "p": 0.754
+  },
+  {
+   "w": "time.",
+   "start": 43.54,
+   "end": 43.7,
+   "p": 0.999
+  },
+  {
+   "w": "Secure",
+   "start": 44.02,
+   "end": 44.28,
+   "p": 0.893
+  },
+  {
+   "w": "your",
+   "start": 44.28,
+   "end": 44.48,
+   "p": 0.887
+  },
+  {
+   "w": "spot",
+   "start": 44.48,
+   "end": 44.76,
+   "p": 0.727
+  },
+  {
+   "w": "here",
+   "start": 44.76,
+   "end": 45.16,
+   "p": 0.862
+  },
+  {
+   "w": "below.",
+   "start": 45.16,
+   "end": 45.48,
+   "p": 0.979
+  }
+ ]
+}

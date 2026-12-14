@@ -1,0 +1,7 @@
+# v2_18_dia5 · montaje 504.2–522.43 (18.23 s). Tiempos relativos al inicio de la escena.
+[  0.35] mañana vamos a subir a otro nivel, mañana vamos a
+[  2.97] aprender la orquestación de agentes en paralelo, cómo hacer que
+[  6.04] varios agentes de inteligencia artificial trabajen simultáneamente
+[  9.40] cada uno con una responsabilidad diferente, porque imagínate tener
+[ 12.44] un equipo de agentes de inteligencia artificial trabajando para tu
+[ 16.25] o implementándolos para un negocio,

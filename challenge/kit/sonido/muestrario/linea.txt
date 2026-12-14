@@ -1,0 +1,7 @@
+Muestrario «linea» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  linea_1           Puzzle_Game_Accent_Small_C_01.wav · variación 1
+   2    1.35 s  linea_2           Puzzle_Game_Accent_Small_C_02.wav · variación 1
+   3    2.35 s  linea_3           Puzzle_Game_Accent_Small_B_03.wav · variación 1

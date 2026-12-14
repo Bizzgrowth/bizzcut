@@ -1,0 +1,18 @@
+== a18 (932.7 → 980.57, dur 47.87)
+[  0.01] Ahora vamos a probar nuestro pequeño equipo y le voy
+[  2.19] a Factura a Clínica Sonría el mantenimiento de
+[  5.34] web de octubre y la renovación del hosting. Después envía
+[  8.51] la factura al agente auditor para que la revise. Y
+[ 11.51] mira lo que acaba de pasar. Nuestro Skill generó la
+[ 14.57] factura, pero cuando el auditor la revisó encontró un
+[ 17.73] problema. El mantenimiento de octubre ya había sido facturado anteriormente.
+[ 21.02] Estábamos a punto de cobrarle dos veces al mismo cliente.
+[ 23.96] esto es precisamente lo que queremos evitar cuando implementamos inteligencia
+[ 27.42] artificial en una empresa, un sistema que
+[ 30.43] no solo ejecuta tareas, sino que también tiene como ese
+[ 32.87] mecanismo de revisar, realmente como que asegurarse
+[ 36.27] de que estemos haciendo las cosas bien. Y ahora simplemente
+[ 38.66] le vamos a decir cómo eliminar el mantenimiento de octubre
+[ 41.04] y conserva únicamente la renovación del hostel, genera nuevamente
+[ 44.08] la factura y pásala a la tenemos una factura corregida
+[ 47.18] y revisada.

@@ -1,0 +1,6 @@
+Muestrario «envio» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  envio_1           UIMisc_MATCH-Bubble Blop_B00M_CUDS.wav · variación 2
+   2    1.35 s  envio_2           UIMisc_MATCH-Bubble Blop_B00M_CUDS.wav · variación 3

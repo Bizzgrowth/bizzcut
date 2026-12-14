@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudio</title>
+<link rel="stylesheet" href="/web/app.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 16 16%22%3E%3Crect x=%222%22 y=%221%22 width=%2212%22 height=%2214%22 rx=%223%22 fill=%22%23e0a526%22/%3E%3Cpath d=%22M6 5l5 3-5 3z%22 fill=%22%23141416%22/%3E%3C/svg%3E">
+</head>
+<body>
+<header id="barra">
+  <div class="marca">Estudio</div>
+  <select id="sel-proyecto" title="Proyecto"></select>
+  <button id="b-nuevo" title="Proyecto nuevo">＋</button>
+  <span class="sep"></span>
+  <button id="b-deshacer" title="Deshacer (Ctrl+Z)">↶</button>
+  <button id="b-rehacer" title="Rehacer (Ctrl+Shift+Z)">↷</button>
+  <span id="estado-version" class="tenue"></span>
+  <span class="flex"></span>
+  <span id="estado-trabajo" class="tenue"></span>
+  <button id="b-exportar" class="primario" title="Render final por CPU (MLT) → MP4">Exportar</button>
+  <span id="conexion" class="punto" title="Conexión en vivo"></span>
+</header>
+
+<main id="cuerpo">
+  <aside id="izq" class="panel">
+    <nav class="pestanas" data-grupo="izq">
+      <button data-p="texto" class="on">Texto</button>
+      <button data-p="propuestas">Cortes <span id="n-prop" class="globo"></span></button>
+      <button data-p="medios">Medios</button>
+      <button data-p="sonidos">Sonidos</button>
+    </nav>
+    <section data-panel="texto" class="on">
+      <div class="ayuda">Clic = ir ahí · doble clic = corregir · Shift+clic = seleccionar · luego <b>Cortar</b> o <b>Restaurar</b>. Tachado = fuera de la edición.</div>
+      <div class="fila"><button id="b-cortar-sel" disabled>✂ Cortar selección</button><button id="b-restaurar-sel" disabled>↺ Restaurar</button><button id="b-texto-sel" disabled title="Nuevo subtítulo con estas palabras">T Subtítulo</button></div>
+      <div id="transcripcion"></div>
+    </section>
+    <section data-panel="propuestas">
+      <div class="ayuda">Partes muertas que propone la IA (pausas largas, arranques en falso, muletillas). Nada se corta hasta que lo apruebas.</div>
+      <div class="fila"><button id="b-proponer">Analizar de nuevo</button><button id="b-aprobar-todas">✓ Aprobar todas</button></div>
+      <div id="propuestas"></div>
+    </section>
+    <section data-panel="medios">
+      <div id="soltar" class="soltar">Arrastra aquí un video<br><span class="tenue">o pega la ruta:</span>
+        <div class="fila"><input id="ruta-medio" placeholder="/home/…/video.mov"><button id="b-importar">Importar</button></div>
+      </div>
+      <div id="medios"></div>
+    </section>
+    <section data-panel="sonidos">
+      <div class="ayuda">▶ escuchar · ＋ ponerlo en el cabezal. Banco propio (kit/sonido/banco).</div>
+      <div id="banco"></div>
+    </section>
+  </aside>
+
+  <section id="centro">
+    <div id="escenario">
+      <div id="lienzo">
+        <video id="va" playsinline preload="auto"></video>
+        <video id="vb" playsinline preload="auto"></video>
+        <div id="capa-subs"></div>
+        <div id="flash"></div>
+        <div id="zona-segura"></div>
+        <div id="mira-foco"></div>
+      </div>
+      <div id="sin-medio">Importa un video en <b>Medios</b> para empezar.</div>
+    </div>
+    <div id="controles">
+      <button id="b-inicio" title="Inicio (Home)">⏮</button>
+      <button id="b-play" title="Reproducir / pausa (Espacio)">▶</button>
+      <span id="tiempo">0:00.00</span><span class="tenue"> / <span id="duracion">0:00.00</span></span>
+      <span class="flex"></span>
+      <label class="tenue"><input type="checkbox" id="c-segura"> zona segura</label>
+      <label class="tenue"><input type="checkbox" id="c-subs" checked> subtítulos</label>
+    </div>
+  </section>
+
+  <aside id="der" class="panel">
+    <nav class="pestanas" data-grupo="der">
+      <button data-p="inspector" class="on">Inspector</button>
+      <button data-p="ia">IA <span id="ia-punto" class="punto apagado"></span></button>
+    </nav>
+    <section data-panel="inspector" class="on"><div id="inspector"></div></section>
+    <section data-panel="ia" class="ia">
+      <div class="atajos">
+        <button data-ia="Revisa la edición completa como editor profesional de reels: cortes, ritmo, zooms y subtítulos. Corrige lo que esté flojo y cuéntame qué cambiaste.">Revisar edición</button>
+        <button data-ia="Revisa la transcripción: corrige palabras mal oídas y elige mejor las palabras clave de los subtítulos.">Corregir texto</button>
+        <button data-ia="Propón y coloca efectos de sonido donde aporten (golpes en los cortes, whoosh en los énfasis), sin saturar.">Sonidos</button>
+      </div>
+      <div id="chat"></div>
+      <div class="redactar">
+        <textarea id="msg" rows="3" placeholder="Pídele a la IA… (Ctrl+Enter)  p. ej.: “haz un punch-in cuando dice My tip”"></textarea>
+        <div class="fila"><button id="b-enviar" class="primario">Enviar</button><button id="b-parar-ia">Parar</button><span class="flex"></span><button id="b-nueva-ia" title="Empieza una conversación nueva">Nueva</button></div>
+      </div>
+      <h4>Actividad</h4>
+      <div id="actividad"></div>
+    </section>
+  </aside>
+</main>
+
+<footer id="linea">
+  <div id="linea-herr">
+    <button id="b-dividir" title="Dividir en el cabezal (S)">✂ Dividir</button>
+    <button id="b-borrar" title="Borrar lo seleccionado (Supr)">🗑 Borrar</button>
+    <span class="flex"></span>
+    <span class="tenue">zoom</span><input type="range" id="zoom-linea" min="20" max="400" value="70">
+  </div>
+  <div id="linea-cuerpo">
+    <div id="etiquetas"><div class="et regla"></div><div class="et">Video</div><div class="et">Texto</div><div class="et">Sonidos</div><div class="et">Música</div></div>
+    <div id="pistas">
+      <div id="pistas-in">
+        <div class="pista regla" id="regla"></div>
+        <div class="pista" id="p-video"></div>
+        <div class="pista" id="p-texto"></div>
+        <div class="pista" id="p-sonidos"></div>
+        <div class="pista" id="p-musica"></div>
+        <div id="cabezal"></div>
+      </div>
+    </div>
+  </div>
+</footer>
+<div id="aviso"></div>
+
+<script src="/web/linea.js"></script>
+<script src="/web/subtitulos.js"></script>
+<script src="/web/app.js"></script>
+</body>
+</html>

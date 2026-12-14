@@ -1,0 +1,9 @@
+Music supervisor review for a premium technology brand film. Be strict and consistent. Reply in exactly this format, one line each:
+STYLE: <one line>
+PREMIUM: <1-10, where 10 = authored, premium, emotional; 1 = generic stock>
+STRINGS: <realistic / somewhat synthetic / plastic>
+CLICHES: <list or none>
+ARTIFACTS: <none or description>
+ARC: <5 short phrases>
+ENDING: <does it fade out? does the opening piano motif return alone at the end?>
+VERDICT: <one sentence>

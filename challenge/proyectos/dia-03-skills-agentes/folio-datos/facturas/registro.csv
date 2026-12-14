@@ -1,0 +1,9 @@
+numero,fecha,nit_cliente,cliente,concepto,subtotal,iva,retencion,total_a_pagar,vencimiento,estado
+FOL-2026-0009,2026-09-30,901000003,Logística Río Claro S.A.S.,Gestión de redes sociales · septiembre 2026,1800000,342000,72000,2070000,2026-10-30,pagada
+FOL-2026-0010,2026-10-01,901000001,Café Alto Bonito S.A.S.,Hosting y dominio · oct 2026 a sep 2027,650000,123500,26000,747500,2026-10-31,pagada
+FOL-2026-0011,2026-10-01,901000002,Estudio Lumen,Diseño de landing page,2500000,475000,0,2975000,2026-10-16,pagada
+FOL-2026-0012,2026-10-01,900123456,Clínica Sonríe S.A.S.,Mantenimiento mensual del sitio web · octubre 2026,1200000,228000,48000,1380000,2026-10-31,pagada
+FOL-2026-0013,2026-10-15,901000005,Imprenta Senda,Soporte técnico · 4 horas,380000,72200,0,452200,2026-10-30,pagada
+FOL-2026-0014,2026-10-26,901000005,Imprenta Senda,Soporte técnico · 5 horas,475000,90250,0,565250,2026-11-10,pagada
+FOL-2026-0015,2026-10-27,901000003,Logística Río Claro S.A.S.,Soporte técnico · 5 horas,475000,90250,19000,546250,2026-11-26,enviada
+FOL-2026-0016,2026-10-29,901000005,Imprenta Senda,Hosting y dominio + Soporte técnico · 1 hora,745000,141550,0,886550,2026-11-13,enviada

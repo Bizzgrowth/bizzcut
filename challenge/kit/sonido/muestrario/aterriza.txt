@@ -1,0 +1,6 @@
+Muestrario «aterriza» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  aterriza_1        Puzzle_Game_Menu_Impact_01.wav · variación 1
+   2    1.35 s  aterriza_2        Puzzle_Game_Menu_Impact_02.wav · variación 1

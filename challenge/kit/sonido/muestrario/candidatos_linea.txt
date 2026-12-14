@@ -1,0 +1,21 @@
+Muestrario «candidatos_linea» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  linea alt 1       Puzzle_Game_Accent_Small_A_01.wav · variación 1
+   2    1.35 s  linea alt 2       Puzzle_Game_Accent_Small_A_02.wav · variación 1
+   3    2.35 s  linea alt 3       Puzzle_Game_Accent_Small_B_01.wav · variación 1
+   4    3.35 s  linea alt 4       Puzzle_Game_Accent_Small_B_02.wav · variación 1
+   5    4.35 s  linea alt 5       Puzzle_Game_Accent_Small_B_03.wav · variación 1
+   6    5.35 s  linea alt 6       Puzzle_Game_Accent_Small_C_01.wav · variación 1
+   7    6.35 s  linea alt 7       Puzzle_Game_Accent_Small_C_02.wav · variación 1
+   8    7.35 s  linea alt 8       Puzzle_Game_Accent_Small_D_01.wav · variación 1
+   9    8.35 s  linea alt 9       Puzzle_Game_Accent_Small_D_02.wav · variación 1
+  10    9.35 s  linea alt 10      UIClick_CLICK-Drip_B00M_CUDS.wav · variación 1
+  11   10.35 s  linea alt 11      UIClick_CLICK-Drip_B00M_CUDS.wav · variación 2
+  12   11.35 s  linea alt 12      UIClick_CLICK-Drip_B00M_CUDS.wav · variación 3
+  13   12.35 s  linea alt 13      UIClick_CLICK-Drip_B00M_CUDS.wav · variación 4
+  14   13.35 s  linea alt 14      UIClick_CLICK-Peep Show_B00M_CUDS.wav · variación 1
+  15   14.35 s  linea alt 15      UIClick_CLICK-Peep Show_B00M_CUDS.wav · variación 2
+  16   15.35 s  linea alt 16      UIClick_CLICK-Peep Show_B00M_CUDS.wav · variación 3
+  17   16.35 s  linea alt 17      UIClick_CLICK-Peep Show_B00M_CUDS.wav · variación 4

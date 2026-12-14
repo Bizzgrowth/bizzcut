@@ -1,0 +1,215 @@
+/* Aldaba Hotel Boutique · estilos (mobile-first, sin dependencias externas) */
+
+:root {
+  --petrol: #0f4c5c;
+  --petrol-dark: #0a3540;
+  --sand: #e9d9bc;
+  --sand-light: #f7f0e3;
+  --sand-dark: #c9b28a;
+  --ink: #1c2a2f;
+  --ink-soft: #44545a;
+  --white: #ffffff;
+  --radius: 14px;
+  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+body {
+  margin: 0;
+  font-family: var(--font);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--ink);
+  background: var(--sand-light);
+}
+
+h1, h2, h3 { font-family: var(--font-serif); line-height: 1.2; margin: 0 0 .6em; }
+h1 { font-size: clamp(2rem, 7vw, 3.25rem); }
+h2 { font-size: clamp(1.6rem, 5vw, 2.4rem); color: var(--petrol); }
+h3 { font-size: 1.3rem; }
+p { margin: 0 0 1em; }
+
+a { color: var(--petrol); text-underline-offset: 3px; }
+a:focus-visible, .btn:focus-visible {
+  outline: 3px solid #f2a541;
+  outline-offset: 3px;
+}
+
+.wrap { width: min(100% - 2.5rem, 1100px); margin-inline: auto; }
+
+.skip-link {
+  position: absolute; left: -999px; top: 0;
+  background: var(--petrol); color: var(--white); padding: .6rem 1rem; z-index: 100;
+}
+.skip-link:focus { left: 1rem; top: 1rem; }
+
+/* Encabezado */
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--petrol); color: var(--white);
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-block: .7rem;
+}
+.brand {
+  color: var(--white); text-decoration: none;
+  font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700;
+}
+.brand span { display: none; font-family: var(--font); font-size: .85rem; font-weight: 400; color: var(--sand); margin-left: .3rem; }
+.nav-list { display: none; list-style: none; margin: 0; padding: 0; gap: 1.4rem; }
+.nav-list a { color: var(--white); text-decoration: none; font-size: .95rem; }
+.nav-list a:hover { text-decoration: underline; }
+
+/* Botones */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: .75rem 1.4rem;
+  border-radius: 999px; border: 2px solid transparent;
+  font-weight: 700; font-size: 1rem; text-decoration: none; text-align: center;
+  transition: transform .15s ease, background-color .15s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn-small { min-height: 40px; padding: .45rem 1.1rem; font-size: .95rem; }
+.btn-sand { background: var(--sand); color: var(--petrol-dark); }
+.btn-sand:hover { background: var(--white); }
+.btn-petrol { background: var(--petrol); color: var(--white); }
+.btn-petrol:hover { background: var(--petrol-dark); }
+.btn-outline { border-color: var(--sand); color: var(--white); }
+.btn-outline:hover { background: rgba(255,255,255,.1); }
+.btn-outline-dark { border-color: var(--petrol); color: var(--petrol); }
+.btn-outline-dark:hover { background: var(--white); }
+
+.actions { display: flex; flex-wrap: wrap; gap: .8rem; margin-top: 1.4rem; }
+.actions .btn { flex: 1 1 100%; }
+
+/* Placeholders de fotos */
+.placeholder {
+  display: flex; align-items: center; justify-content: center;
+  min-height: 200px; padding: 1.2rem;
+  background: repeating-linear-gradient(135deg, var(--sand) 0 14px, #e2cfae 14px 28px);
+  border: 2px dashed var(--sand-dark);
+  border-radius: var(--radius);
+  color: var(--petrol-dark); font-weight: 600; text-align: center;
+}
+.placeholder span { background: rgba(247,240,227,.92); padding: .4rem .8rem; border-radius: 8px; }
+.placeholder-hero { min-height: 240px; border-color: var(--sand); }
+.placeholder-wide { margin-top: 2rem; }
+.placeholder-dark {
+  background: repeating-linear-gradient(135deg, #165f72 0 14px, #13576a 14px 28px);
+  border-color: var(--sand);
+}
+
+/* Portada */
+.hero { background: var(--petrol); color: var(--white); padding: 2.5rem 0 3rem; }
+.hero-grid { display: grid; gap: 2rem; }
+.eyebrow { color: var(--sand); text-transform: uppercase; letter-spacing: .12em; font-size: .85rem; font-weight: 600; margin-bottom: .6rem; }
+.lead { font-size: 1.15rem; color: #eef3f4; max-width: 38ch; }
+
+/* Secciones */
+.section { padding: 3.5rem 0; }
+.section-sand { background: var(--sand); }
+.section-sand h2 { color: var(--petrol-dark); }
+.section-petrol { background: var(--petrol); color: var(--white); }
+.section-petrol h2 { color: var(--white); }
+.section-petrol a { color: var(--sand); }
+
+/* Habitaciones */
+.season {
+  background: var(--white); border-left: 5px solid var(--petrol);
+  padding: .9rem 1.1rem; border-radius: 8px;
+}
+.rooms { list-style: none; margin: 1.8rem 0 0; padding: 0; display: grid; gap: 1.5rem; }
+.room {
+  background: var(--white); border-radius: var(--radius); overflow: hidden;
+  box-shadow: 0 2px 12px rgba(15,76,92,.08);
+  display: flex; flex-direction: column;
+}
+.room .placeholder { border-radius: 0; border-width: 0 0 2px; min-height: 170px; }
+.room-body { padding: 1.2rem 1.3rem 1.4rem; }
+.room-body h3 { color: var(--petrol); margin-bottom: .3rem; }
+.room-meta { color: var(--ink-soft); font-size: .98rem; }
+.price { margin: .4rem 0 .1rem; }
+.amount { font-family: var(--font-serif); font-size: 1.8rem; font-weight: 700; color: var(--petrol-dark); }
+.per { color: var(--ink-soft); font-size: .95rem; }
+.price-note { font-size: .9rem; color: var(--ink-soft); margin: 0; }
+
+.callout {
+  margin-top: 2rem; padding: 1.4rem;
+  background: var(--sand); border-radius: var(--radius);
+}
+.callout p { margin: 0; font-size: 1.1rem; }
+
+/* Qué incluye */
+.features { list-style: none; margin: 1.5rem 0 0; padding: 0; display: grid; gap: 1rem; }
+.feature {
+  background: var(--sand-light); border-radius: var(--radius);
+  padding: 1.3rem; border-top: 4px solid var(--petrol);
+}
+.feature h3 { color: var(--petrol); }
+.feature p { margin: 0; }
+
+/* Políticas */
+.policies { list-style: none; margin: 1.2rem 0 1.5rem; padding: 0; display: grid; gap: .8rem; }
+.policies li {
+  background: var(--white); border-radius: 10px; padding: 1rem 1.2rem;
+  border-left: 5px solid var(--sand-dark);
+}
+.muted { color: var(--ink-soft); }
+
+/* Contacto */
+.contact-grid { display: grid; gap: 2rem; }
+address { font-style: normal; }
+address p { margin-bottom: .5rem; }
+.contact-label {
+  margin: 1.2rem 0 .1rem; color: var(--sand);
+  text-transform: uppercase; letter-spacing: .1em; font-size: .8rem; font-weight: 700;
+}
+.section-petrol .btn-sand { color: var(--petrol-dark); }
+.section-petrol .btn-outline { color: var(--white); }
+
+/* Pie */
+.site-footer {
+  background: var(--petrol-dark); color: #dfe8ea;
+  padding: 1.6rem 0 6rem; font-size: .92rem; text-align: center;
+}
+.site-footer p { margin: .2rem 0; }
+.site-footer a { color: var(--sand); }
+
+/* Botón flotante de WhatsApp */
+.wa-float {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 30;
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 56px; padding: .8rem 1.2rem;
+  background: #1a7f4b; color: var(--white);
+  border-radius: 999px; text-decoration: none; font-weight: 700;
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+}
+.wa-float:hover { background: #156a3e; }
+.wa-float:focus-visible { outline: 3px solid #f2a541; outline-offset: 3px; }
+
+/* Tablet en adelante */
+@media (min-width: 600px) {
+  .actions .btn { flex: 0 1 auto; }
+  .brand span { display: inline; }
+  .features { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (min-width: 860px) {
+  .nav-list { display: flex; }
+  .hero { padding: 4.5rem 0 5rem; }
+  .hero-grid { grid-template-columns: 1.1fr 1fr; align-items: center; }
+  .placeholder-hero { min-height: 360px; }
+  .rooms { grid-template-columns: repeat(3, 1fr); }
+  .contact-grid { grid-template-columns: 1fr 1fr; align-items: center; }
+  .placeholder-dark { min-height: 320px; }
+  .site-footer { padding-bottom: 1.6rem; }
+  /* En escritorio el botón flotante queda más discreto, solo ícono */
+  .wa-float { padding: .9rem; }
+  .wa-float-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}

@@ -1,0 +1,65 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "error alt 1",
+  "tipo": "error",
+  "origen": "Puzzle_Game_Affirmation_Negative_UI_Button_1.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "error alt 2",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-No Way_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "error alt 3",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-No Way_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "error alt 4",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-No Way_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "error alt 5",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-No Way_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "error alt 6",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-Nobody Home_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "error alt 7",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-Nobody Home_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "error alt 8",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-Nobody Home_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "error alt 9",
+  "tipo": "error",
+  "origen": "UIMisc_DENY-Nobody Home_B00M_CUDS.wav · variación 4"
+ }
+]

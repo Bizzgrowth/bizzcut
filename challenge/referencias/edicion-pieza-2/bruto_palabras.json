@@ -1,0 +1,1301 @@
+{
+ "archivo": "bruto.mov",
+ "idioma": "en",
+ "fps": 30.0,
+ "notas": "Whisper medium (CPU int8). Correcciones: 'A Russia estimate' -> 'A rushed estimate', 'lose' -> 'loses', 'approved with writing' -> 'approved in writing'. Tiempos de alineación forzada CTC (±40 ms).",
+ "texto_corregido": "The mistake that costs a construction project the most money isn't one big thing. It's decisions made too late. Delays push everything back and every extra day costs money. Design changes after work starts mean redoing work. Last minute purchase, you pay more and you wait longer. Same with bids. A rushed estimate either loses the job or wins it at the wrong price. My tip? Decide early, order long lead items ahead of time and get every change approved in writing before anyone bills it.",
+ "palabras": [
+  {
+   "i": 0,
+   "palabra": "The",
+   "start": 0.6,
+   "end": 0.68,
+   "frame_in": 18,
+   "frame_out": 20,
+   "confianza_alineacion": 0.962
+  },
+  {
+   "i": 1,
+   "palabra": "mistake",
+   "start": 0.76,
+   "end": 1.06,
+   "frame_in": 23,
+   "frame_out": 32,
+   "confianza_alineacion": 0.576
+  },
+  {
+   "i": 2,
+   "palabra": "that",
+   "start": 1.1,
+   "end": 1.2,
+   "frame_in": 33,
+   "frame_out": 36,
+   "confianza_alineacion": 0.91
+  },
+  {
+   "i": 3,
+   "palabra": "costs",
+   "start": 1.281,
+   "end": 1.441,
+   "frame_in": 38,
+   "frame_out": 43,
+   "confianza_alineacion": 0.526
+  },
+  {
+   "i": 4,
+   "palabra": "a",
+   "start": 1.501,
+   "end": 1.521,
+   "frame_in": 45,
+   "frame_out": 46,
+   "confianza_alineacion": 0.866
+  },
+  {
+   "i": 5,
+   "palabra": "construction",
+   "start": 1.561,
+   "end": 2.041,
+   "frame_in": 47,
+   "frame_out": 61,
+   "confianza_alineacion": 0.621
+  },
+  {
+   "i": 6,
+   "palabra": "project",
+   "start": 2.121,
+   "end": 2.461,
+   "frame_in": 64,
+   "frame_out": 74,
+   "confianza_alineacion": 0.914
+  },
+  {
+   "i": 7,
+   "palabra": "the",
+   "start": 2.521,
+   "end": 2.581,
+   "frame_in": 76,
+   "frame_out": 77,
+   "confianza_alineacion": 0.736
+  },
+  {
+   "i": 8,
+   "palabra": "most",
+   "start": 2.661,
+   "end": 2.901,
+   "frame_in": 80,
+   "frame_out": 87,
+   "confianza_alineacion": 0.579
+  },
+  {
+   "i": 9,
+   "palabra": "money",
+   "start": 2.981,
+   "end": 3.221,
+   "frame_in": 89,
+   "frame_out": 97,
+   "confianza_alineacion": 0.893
+  },
+  {
+   "i": 10,
+   "palabra": "isn't",
+   "start": 3.421,
+   "end": 3.621,
+   "frame_in": 103,
+   "frame_out": 109,
+   "confianza_alineacion": 0.425
+  },
+  {
+   "i": 11,
+   "palabra": "one",
+   "start": 3.822,
+   "end": 3.922,
+   "frame_in": 115,
+   "frame_out": 118,
+   "confianza_alineacion": 0.574
+  },
+  {
+   "i": 12,
+   "palabra": "big",
+   "start": 3.962,
+   "end": 4.122,
+   "frame_in": 119,
+   "frame_out": 124,
+   "confianza_alineacion": 0.118
+  },
+  {
+   "i": 13,
+   "palabra": "thing.",
+   "start": 4.222,
+   "end": 4.422,
+   "frame_in": 127,
+   "frame_out": 133,
+   "confianza_alineacion": 0.188
+  },
+  {
+   "i": 14,
+   "palabra": "It's",
+   "start": 5.042,
+   "end": 5.142,
+   "frame_in": 151,
+   "frame_out": 154,
+   "confianza_alineacion": 0.339
+  },
+  {
+   "i": 15,
+   "palabra": "decisions",
+   "start": 5.242,
+   "end": 5.782,
+   "frame_in": 157,
+   "frame_out": 173,
+   "confianza_alineacion": 0.386
+  },
+  {
+   "i": 16,
+   "palabra": "made",
+   "start": 5.842,
+   "end": 6.002,
+   "frame_in": 175,
+   "frame_out": 180,
+   "confianza_alineacion": 0.978
+  },
+  {
+   "i": 17,
+   "palabra": "too",
+   "start": 6.143,
+   "end": 6.283,
+   "frame_in": 184,
+   "frame_out": 188,
+   "confianza_alineacion": 0.996
+  },
+  {
+   "i": 18,
+   "palabra": "late.",
+   "start": 6.363,
+   "end": 6.563,
+   "frame_in": 191,
+   "frame_out": 197,
+   "confianza_alineacion": 0.978
+  },
+  {
+   "i": 19,
+   "palabra": "Delays",
+   "start": 8.043,
+   "end": 8.463,
+   "frame_in": 241,
+   "frame_out": 254,
+   "confianza_alineacion": 0.742
+  },
+  {
+   "i": 20,
+   "palabra": "push",
+   "start": 8.543,
+   "end": 8.744,
+   "frame_in": 256,
+   "frame_out": 262,
+   "confianza_alineacion": 0.917
+  },
+  {
+   "i": 21,
+   "palabra": "everything",
+   "start": 8.944,
+   "end": 9.264,
+   "frame_in": 268,
+   "frame_out": 278,
+   "confianza_alineacion": 0.925
+  },
+  {
+   "i": 22,
+   "palabra": "back",
+   "start": 9.324,
+   "end": 9.504,
+   "frame_in": 280,
+   "frame_out": 285,
+   "confianza_alineacion": 0.671
+  },
+  {
+   "i": 23,
+   "palabra": "and",
+   "start": 9.744,
+   "end": 9.824,
+   "frame_in": 292,
+   "frame_out": 295,
+   "confianza_alineacion": 0.492
+  },
+  {
+   "i": 24,
+   "palabra": "every",
+   "start": 10.124,
+   "end": 10.384,
+   "frame_in": 304,
+   "frame_out": 312,
+   "confianza_alineacion": 0.817
+  },
+  {
+   "i": 25,
+   "palabra": "extra",
+   "start": 10.564,
+   "end": 10.904,
+   "frame_in": 317,
+   "frame_out": 327,
+   "confianza_alineacion": 0.414
+  },
+  {
+   "i": 26,
+   "palabra": "day",
+   "start": 10.964,
+   "end": 11.125,
+   "frame_in": 329,
+   "frame_out": 334,
+   "confianza_alineacion": 0.238
+  },
+  {
+   "i": 27,
+   "palabra": "costs",
+   "start": 11.265,
+   "end": 11.545,
+   "frame_in": 338,
+   "frame_out": 346,
+   "confianza_alineacion": 0.761
+  },
+  {
+   "i": 28,
+   "palabra": "money.",
+   "start": 11.645,
+   "end": 11.885,
+   "frame_in": 349,
+   "frame_out": 357,
+   "confianza_alineacion": 0.972
+  },
+  {
+   "i": 29,
+   "palabra": "Design",
+   "start": 12.905,
+   "end": 13.425,
+   "frame_in": 387,
+   "frame_out": 403,
+   "confianza_alineacion": 0.742
+  },
+  {
+   "i": 30,
+   "palabra": "changes",
+   "start": 13.566,
+   "end": 14.086,
+   "frame_in": 407,
+   "frame_out": 423,
+   "confianza_alineacion": 0.957
+  },
+  {
+   "i": 31,
+   "palabra": "after",
+   "start": 14.366,
+   "end": 14.666,
+   "frame_in": 431,
+   "frame_out": 440,
+   "confianza_alineacion": 0.686
+  },
+  {
+   "i": 32,
+   "palabra": "work",
+   "start": 14.726,
+   "end": 14.946,
+   "frame_in": 442,
+   "frame_out": 448,
+   "confianza_alineacion": 0.795
+  },
+  {
+   "i": 33,
+   "palabra": "starts",
+   "start": 15.186,
+   "end": 15.626,
+   "frame_in": 456,
+   "frame_out": 469,
+   "confianza_alineacion": 0.826
+  },
+  {
+   "i": 34,
+   "palabra": "mean",
+   "start": 16.187,
+   "end": 16.367,
+   "frame_in": 486,
+   "frame_out": 491,
+   "confianza_alineacion": 0.535
+  },
+  {
+   "i": 35,
+   "palabra": "redoing",
+   "start": 16.487,
+   "end": 16.907,
+   "frame_in": 495,
+   "frame_out": 507,
+   "confianza_alineacion": 0.825
+  },
+  {
+   "i": 36,
+   "palabra": "work.",
+   "start": 17.027,
+   "end": 17.267,
+   "frame_in": 511,
+   "frame_out": 518,
+   "confianza_alineacion": 0.731
+  },
+  {
+   "i": 37,
+   "palabra": "Last",
+   "start": 18.568,
+   "end": 18.848,
+   "frame_in": 557,
+   "frame_out": 565,
+   "confianza_alineacion": 0.461
+  },
+  {
+   "i": 38,
+   "palabra": "minute",
+   "start": 18.968,
+   "end": 19.248,
+   "frame_in": 569,
+   "frame_out": 577,
+   "confianza_alineacion": 0.507
+  },
+  {
+   "i": 39,
+   "palabra": "purchase,",
+   "start": 19.308,
+   "end": 19.888,
+   "frame_in": 579,
+   "frame_out": 597,
+   "confianza_alineacion": 0.601
+  },
+  {
+   "i": 40,
+   "palabra": "you",
+   "start": 20.248,
+   "end": 20.368,
+   "frame_in": 607,
+   "frame_out": 611,
+   "confianza_alineacion": 0.873
+  },
+  {
+   "i": 41,
+   "palabra": "pay",
+   "start": 20.468,
+   "end": 20.628,
+   "frame_in": 614,
+   "frame_out": 619,
+   "confianza_alineacion": 0.289
+  },
+  {
+   "i": 42,
+   "palabra": "more",
+   "start": 20.728,
+   "end": 20.989,
+   "frame_in": 622,
+   "frame_out": 630,
+   "confianza_alineacion": 0.49
+  },
+  {
+   "i": 43,
+   "palabra": "and",
+   "start": 21.169,
+   "end": 21.249,
+   "frame_in": 635,
+   "frame_out": 637,
+   "confianza_alineacion": 0.866
+  },
+  {
+   "i": 44,
+   "palabra": "you",
+   "start": 21.309,
+   "end": 21.409,
+   "frame_in": 639,
+   "frame_out": 642,
+   "confianza_alineacion": 0.465
+  },
+  {
+   "i": 45,
+   "palabra": "wait",
+   "start": 21.449,
+   "end": 21.609,
+   "frame_in": 643,
+   "frame_out": 648,
+   "confianza_alineacion": 0.338
+  },
+  {
+   "i": 46,
+   "palabra": "longer.",
+   "start": 21.689,
+   "end": 22.029,
+   "frame_in": 651,
+   "frame_out": 661,
+   "confianza_alineacion": 0.993
+  },
+  {
+   "i": 47,
+   "palabra": "Same",
+   "start": 23.39,
+   "end": 23.57,
+   "frame_in": 702,
+   "frame_out": 707,
+   "confianza_alineacion": 0.272
+  },
+  {
+   "i": 48,
+   "palabra": "with",
+   "start": 23.61,
+   "end": 23.73,
+   "frame_in": 708,
+   "frame_out": 712,
+   "confianza_alineacion": 0.274
+  },
+  {
+   "i": 49,
+   "palabra": "bids.",
+   "start": 23.79,
+   "end": 24.03,
+   "frame_in": 714,
+   "frame_out": 721,
+   "confianza_alineacion": 0.682
+  },
+  {
+   "i": 50,
+   "palabra": "A",
+   "start": 24.45,
+   "end": 24.47,
+   "frame_in": 734,
+   "frame_out": 734,
+   "confianza_alineacion": 0.182
+  },
+  {
+   "i": 51,
+   "palabra": "rushed",
+   "start": 24.55,
+   "end": 24.85,
+   "frame_in": 736,
+   "frame_out": 746,
+   "confianza_alineacion": 0.494
+  },
+  {
+   "i": 52,
+   "palabra": "estimate",
+   "start": 24.99,
+   "end": 25.41,
+   "frame_in": 750,
+   "frame_out": 762,
+   "confianza_alineacion": 0.96
+  },
+  {
+   "i": 53,
+   "palabra": "either",
+   "start": 25.55,
+   "end": 25.791,
+   "frame_in": 766,
+   "frame_out": 774,
+   "confianza_alineacion": 0.959
+  },
+  {
+   "i": 54,
+   "palabra": "loses",
+   "start": 25.871,
+   "end": 26.091,
+   "frame_in": 776,
+   "frame_out": 783,
+   "confianza_alineacion": 0.656
+  },
+  {
+   "i": 55,
+   "palabra": "the",
+   "start": 26.111,
+   "end": 26.171,
+   "frame_in": 783,
+   "frame_out": 785,
+   "confianza_alineacion": 0.1
+  },
+  {
+   "i": 56,
+   "palabra": "job",
+   "start": 26.231,
+   "end": 26.431,
+   "frame_in": 787,
+   "frame_out": 793,
+   "confianza_alineacion": 0.304
+  },
+  {
+   "i": 57,
+   "palabra": "or",
+   "start": 26.751,
+   "end": 26.811,
+   "frame_in": 803,
+   "frame_out": 804,
+   "confianza_alineacion": 0.993
+  },
+  {
+   "i": 58,
+   "palabra": "wins",
+   "start": 26.891,
+   "end": 27.111,
+   "frame_in": 807,
+   "frame_out": 813,
+   "confianza_alineacion": 0.713
+  },
+  {
+   "i": 59,
+   "palabra": "it",
+   "start": 27.191,
+   "end": 27.271,
+   "frame_in": 816,
+   "frame_out": 818,
+   "confianza_alineacion": 0.91
+  },
+  {
+   "i": 60,
+   "palabra": "at",
+   "start": 27.471,
+   "end": 27.511,
+   "frame_in": 824,
+   "frame_out": 825,
+   "confianza_alineacion": 0.988
+  },
+  {
+   "i": 61,
+   "palabra": "the",
+   "start": 27.571,
+   "end": 27.651,
+   "frame_in": 827,
+   "frame_out": 830,
+   "confianza_alineacion": 0.986
+  },
+  {
+   "i": 62,
+   "palabra": "wrong",
+   "start": 27.711,
+   "end": 27.911,
+   "frame_in": 831,
+   "frame_out": 837,
+   "confianza_alineacion": 0.925
+  },
+  {
+   "i": 63,
+   "palabra": "price.",
+   "start": 27.991,
+   "end": 28.312,
+   "frame_in": 840,
+   "frame_out": 849,
+   "confianza_alineacion": 0.823
+  },
+  {
+   "i": 64,
+   "palabra": "My",
+   "start": 29.132,
+   "end": 29.252,
+   "frame_in": 874,
+   "frame_out": 878,
+   "confianza_alineacion": 0.992
+  },
+  {
+   "i": 65,
+   "palabra": "tip?",
+   "start": 29.372,
+   "end": 29.572,
+   "frame_in": 881,
+   "frame_out": 887,
+   "confianza_alineacion": 0.515
+  },
+  {
+   "i": 66,
+   "palabra": "Decide",
+   "start": 30.132,
+   "end": 30.512,
+   "frame_in": 904,
+   "frame_out": 915,
+   "confianza_alineacion": 0.835
+  },
+  {
+   "i": 67,
+   "palabra": "early,",
+   "start": 30.713,
+   "end": 30.973,
+   "frame_in": 921,
+   "frame_out": 929,
+   "confianza_alineacion": 0.908
+  },
+  {
+   "i": 68,
+   "palabra": "order",
+   "start": 31.393,
+   "end": 31.653,
+   "frame_in": 942,
+   "frame_out": 950,
+   "confianza_alineacion": 0.599
+  },
+  {
+   "i": 69,
+   "palabra": "long",
+   "start": 31.713,
+   "end": 31.933,
+   "frame_in": 951,
+   "frame_out": 958,
+   "confianza_alineacion": 0.916
+  },
+  {
+   "i": 70,
+   "palabra": "lead",
+   "start": 32.013,
+   "end": 32.173,
+   "frame_in": 960,
+   "frame_out": 965,
+   "confianza_alineacion": 0.625
+  },
+  {
+   "i": 71,
+   "palabra": "items",
+   "start": 32.393,
+   "end": 32.673,
+   "frame_in": 972,
+   "frame_out": 980,
+   "confianza_alineacion": 0.403
+  },
+  {
+   "i": 72,
+   "palabra": "ahead",
+   "start": 32.733,
+   "end": 32.913,
+   "frame_in": 982,
+   "frame_out": 987,
+   "confianza_alineacion": 0.965
+  },
+  {
+   "i": 73,
+   "palabra": "of",
+   "start": 32.973,
+   "end": 33.014,
+   "frame_in": 989,
+   "frame_out": 990,
+   "confianza_alineacion": 0.993
+  },
+  {
+   "i": 74,
+   "palabra": "time",
+   "start": 33.094,
+   "end": 33.334,
+   "frame_in": 993,
+   "frame_out": 1000,
+   "confianza_alineacion": 0.951
+  },
+  {
+   "i": 75,
+   "palabra": "and",
+   "start": 33.854,
+   "end": 33.954,
+   "frame_in": 1016,
+   "frame_out": 1019,
+   "confianza_alineacion": 0.97
+  },
+  {
+   "i": 76,
+   "palabra": "get",
+   "start": 34.054,
+   "end": 34.194,
+   "frame_in": 1022,
+   "frame_out": 1026,
+   "confianza_alineacion": 0.986
+  },
+  {
+   "i": 77,
+   "palabra": "every",
+   "start": 34.514,
+   "end": 34.754,
+   "frame_in": 1035,
+   "frame_out": 1043,
+   "confianza_alineacion": 0.833
+  },
+  {
+   "i": 78,
+   "palabra": "change",
+   "start": 34.854,
+   "end": 35.114,
+   "frame_in": 1046,
+   "frame_out": 1053,
+   "confianza_alineacion": 0.975
+  },
+  {
+   "i": 79,
+   "palabra": "approved",
+   "start": 35.194,
+   "end": 35.535,
+   "frame_in": 1056,
+   "frame_out": 1066,
+   "confianza_alineacion": 0.438
+  },
+  {
+   "i": 80,
+   "palabra": "in",
+   "start": 35.595,
+   "end": 35.635,
+   "frame_in": 1068,
+   "frame_out": 1069,
+   "confianza_alineacion": 0.685
+  },
+  {
+   "i": 81,
+   "palabra": "writing",
+   "start": 35.735,
+   "end": 36.095,
+   "frame_in": 1072,
+   "frame_out": 1083,
+   "confianza_alineacion": 0.749
+  },
+  {
+   "i": 82,
+   "palabra": "before",
+   "start": 36.255,
+   "end": 36.555,
+   "frame_in": 1088,
+   "frame_out": 1097,
+   "confianza_alineacion": 0.999
+  },
+  {
+   "i": 83,
+   "palabra": "anyone",
+   "start": 36.815,
+   "end": 37.155,
+   "frame_in": 1104,
+   "frame_out": 1115,
+   "confianza_alineacion": 0.988
+  },
+  {
+   "i": 84,
+   "palabra": "bills",
+   "start": 37.215,
+   "end": 37.415,
+   "frame_in": 1116,
+   "frame_out": 1122,
+   "confianza_alineacion": 0.662
+  },
+  {
+   "i": 85,
+   "palabra": "it.",
+   "start": 37.555,
+   "end": 37.595,
+   "frame_in": 1127,
+   "frame_out": 1128,
+   "confianza_alineacion": 0.88
+  }
+ ],
+ "whisper_crudo": [
+  {
+   "w": "The",
+   "start": 0.0,
+   "end": 0.76,
+   "p": 0.834
+  },
+  {
+   "w": "mistake",
+   "start": 0.76,
+   "end": 1.1,
+   "p": 0.986
+  },
+  {
+   "w": "that",
+   "start": 1.1,
+   "end": 1.34,
+   "p": 0.994
+  },
+  {
+   "w": "costs",
+   "start": 1.34,
+   "end": 1.52,
+   "p": 0.105
+  },
+  {
+   "w": "a",
+   "start": 1.52,
+   "end": 1.76,
+   "p": 0.928
+  },
+  {
+   "w": "construction",
+   "start": 1.76,
+   "end": 2.12,
+   "p": 0.995
+  },
+  {
+   "w": "project",
+   "start": 2.12,
+   "end": 2.54,
+   "p": 0.987
+  },
+  {
+   "w": "the",
+   "start": 2.54,
+   "end": 2.76,
+   "p": 0.778
+  },
+  {
+   "w": "most",
+   "start": 2.76,
+   "end": 2.98,
+   "p": 0.983
+  },
+  {
+   "w": "money",
+   "start": 2.98,
+   "end": 3.36,
+   "p": 0.996
+  },
+  {
+   "w": "isn't",
+   "start": 3.36,
+   "end": 3.72,
+   "p": 0.936
+  },
+  {
+   "w": "one",
+   "start": 3.72,
+   "end": 4.04,
+   "p": 0.949
+  },
+  {
+   "w": "big",
+   "start": 4.04,
+   "end": 4.3,
+   "p": 0.997
+  },
+  {
+   "w": "thing.",
+   "start": 4.3,
+   "end": 4.68,
+   "p": 0.988
+  },
+  {
+   "w": "It's",
+   "start": 5.18,
+   "end": 5.32,
+   "p": 0.87
+  },
+  {
+   "w": "decisions",
+   "start": 5.32,
+   "end": 5.76,
+   "p": 0.927
+  },
+  {
+   "w": "made",
+   "start": 5.76,
+   "end": 6.12,
+   "p": 0.982
+  },
+  {
+   "w": "too",
+   "start": 6.12,
+   "end": 6.46,
+   "p": 0.985
+  },
+  {
+   "w": "late.",
+   "start": 6.46,
+   "end": 7.64,
+   "p": 0.999
+  },
+  {
+   "w": "Delays",
+   "start": 8.18,
+   "end": 8.5,
+   "p": 0.954
+  },
+  {
+   "w": "push",
+   "start": 8.5,
+   "end": 8.88,
+   "p": 0.982
+  },
+  {
+   "w": "everything",
+   "start": 8.88,
+   "end": 9.28,
+   "p": 0.993
+  },
+  {
+   "w": "back",
+   "start": 9.28,
+   "end": 9.66,
+   "p": 0.998
+  },
+  {
+   "w": "and",
+   "start": 9.66,
+   "end": 10.1,
+   "p": 0.86
+  },
+  {
+   "w": "every",
+   "start": 10.1,
+   "end": 10.54,
+   "p": 0.989
+  },
+  {
+   "w": "extra",
+   "start": 10.54,
+   "end": 10.98,
+   "p": 0.985
+  },
+  {
+   "w": "day",
+   "start": 10.98,
+   "end": 11.2,
+   "p": 0.992
+  },
+  {
+   "w": "costs",
+   "start": 11.2,
+   "end": 11.6,
+   "p": 0.773
+  },
+  {
+   "w": "money.",
+   "start": 11.6,
+   "end": 12.48,
+   "p": 0.993
+  },
+  {
+   "w": "Design",
+   "start": 13.16,
+   "end": 13.48,
+   "p": 0.931
+  },
+  {
+   "w": "changes",
+   "start": 13.48,
+   "end": 14.18,
+   "p": 0.976
+  },
+  {
+   "w": "after",
+   "start": 14.18,
+   "end": 14.74,
+   "p": 0.974
+  },
+  {
+   "w": "work",
+   "start": 14.74,
+   "end": 15.14,
+   "p": 0.987
+  },
+  {
+   "w": "starts",
+   "start": 15.14,
+   "end": 15.84,
+   "p": 0.948
+  },
+  {
+   "w": "mean",
+   "start": 15.84,
+   "end": 16.48,
+   "p": 0.619
+  },
+  {
+   "w": "redoing",
+   "start": 16.48,
+   "end": 17.14,
+   "p": 0.967
+  },
+  {
+   "w": "work.",
+   "start": 17.14,
+   "end": 17.8,
+   "p": 0.997
+  },
+  {
+   "w": "Last",
+   "start": 18.76,
+   "end": 18.94,
+   "p": 0.906
+  },
+  {
+   "w": "minute",
+   "start": 18.94,
+   "end": 19.3,
+   "p": 0.885
+  },
+  {
+   "w": "purchase,",
+   "start": 19.3,
+   "end": 19.98,
+   "p": 0.429
+  },
+  {
+   "w": "you",
+   "start": 20.28,
+   "end": 20.56,
+   "p": 0.989
+  },
+  {
+   "w": "pay",
+   "start": 20.56,
+   "end": 20.7,
+   "p": 0.977
+  },
+  {
+   "w": "more",
+   "start": 20.7,
+   "end": 21.1,
+   "p": 0.997
+  },
+  {
+   "w": "and",
+   "start": 21.1,
+   "end": 21.34,
+   "p": 0.933
+  },
+  {
+   "w": "you",
+   "start": 21.34,
+   "end": 21.52,
+   "p": 0.966
+  },
+  {
+   "w": "wait",
+   "start": 21.52,
+   "end": 21.68,
+   "p": 0.932
+  },
+  {
+   "w": "longer.",
+   "start": 21.68,
+   "end": 22.46,
+   "p": 0.998
+  },
+  {
+   "w": "Same",
+   "start": 23.42,
+   "end": 23.6,
+   "p": 0.988
+  },
+  {
+   "w": "with",
+   "start": 23.6,
+   "end": 23.82,
+   "p": 0.992
+  },
+  {
+   "w": "bids.",
+   "start": 23.82,
+   "end": 24.16,
+   "p": 0.786
+  },
+  {
+   "w": "A",
+   "start": 24.5,
+   "end": 24.64,
+   "p": 0.719
+  },
+  {
+   "w": "Russia",
+   "start": 24.64,
+   "end": 24.84,
+   "p": 0.112
+  },
+  {
+   "w": "estimate",
+   "start": 24.84,
+   "end": 25.44,
+   "p": 0.785
+  },
+  {
+   "w": "either",
+   "start": 25.44,
+   "end": 25.84,
+   "p": 0.969
+  },
+  {
+   "w": "lose",
+   "start": 25.84,
+   "end": 26.12,
+   "p": 0.761
+  },
+  {
+   "w": "the",
+   "start": 26.12,
+   "end": 26.32,
+   "p": 0.926
+  },
+  {
+   "w": "job",
+   "start": 26.32,
+   "end": 26.58,
+   "p": 0.999
+  },
+  {
+   "w": "or",
+   "start": 26.58,
+   "end": 26.98,
+   "p": 0.947
+  },
+  {
+   "w": "wins",
+   "start": 26.98,
+   "end": 27.2,
+   "p": 0.831
+  },
+  {
+   "w": "it",
+   "start": 27.2,
+   "end": 27.44,
+   "p": 0.959
+  },
+  {
+   "w": "at",
+   "start": 27.44,
+   "end": 27.64,
+   "p": 0.988
+  },
+  {
+   "w": "the",
+   "start": 27.64,
+   "end": 27.8,
+   "p": 0.96
+  },
+  {
+   "w": "wrong",
+   "start": 27.8,
+   "end": 27.94,
+   "p": 0.985
+  },
+  {
+   "w": "price.",
+   "start": 27.94,
+   "end": 28.48,
+   "p": 0.996
+  },
+  {
+   "w": "My",
+   "start": 28.48,
+   "end": 29.36,
+   "p": 0.848
+  },
+  {
+   "w": "tip?",
+   "start": 29.36,
+   "end": 29.72,
+   "p": 0.92
+  },
+  {
+   "w": "Decide",
+   "start": 30.3,
+   "end": 30.66,
+   "p": 0.95
+  },
+  {
+   "w": "early,",
+   "start": 30.66,
+   "end": 31.14,
+   "p": 0.98
+  },
+  {
+   "w": "order",
+   "start": 31.5,
+   "end": 31.64,
+   "p": 0.961
+  },
+  {
+   "w": "long",
+   "start": 31.64,
+   "end": 32.04,
+   "p": 0.902
+  },
+  {
+   "w": "lead",
+   "start": 32.04,
+   "end": 32.36,
+   "p": 0.61
+  },
+  {
+   "w": "items",
+   "start": 32.36,
+   "end": 32.68,
+   "p": 0.991
+  },
+  {
+   "w": "ahead",
+   "start": 32.68,
+   "end": 32.92,
+   "p": 0.996
+  },
+  {
+   "w": "of",
+   "start": 32.92,
+   "end": 33.22,
+   "p": 0.997
+  },
+  {
+   "w": "time",
+   "start": 33.22,
+   "end": 33.48,
+   "p": 0.998
+  },
+  {
+   "w": "and",
+   "start": 33.48,
+   "end": 34.08,
+   "p": 0.655
+  },
+  {
+   "w": "get",
+   "start": 34.08,
+   "end": 34.44,
+   "p": 0.994
+  },
+  {
+   "w": "every",
+   "start": 34.44,
+   "end": 34.92,
+   "p": 0.873
+  },
+  {
+   "w": "change",
+   "start": 34.92,
+   "end": 35.22,
+   "p": 0.954
+  },
+  {
+   "w": "approved",
+   "start": 35.22,
+   "end": 35.58,
+   "p": 0.74
+  },
+  {
+   "w": "with",
+   "start": 35.58,
+   "end": 35.84,
+   "p": 0.52
+  },
+  {
+   "w": "writing",
+   "start": 35.84,
+   "end": 36.08,
+   "p": 0.918
+  },
+  {
+   "w": "before",
+   "start": 36.08,
+   "end": 36.66,
+   "p": 0.964
+  },
+  {
+   "w": "anyone",
+   "start": 36.66,
+   "end": 37.2,
+   "p": 0.98
+  },
+  {
+   "w": "bills",
+   "start": 37.2,
+   "end": 37.5,
+   "p": 0.157
+  },
+  {
+   "w": "it.",
+   "start": 37.5,
+   "end": 37.84,
+   "p": 0.993
+  }
+ ]
+}

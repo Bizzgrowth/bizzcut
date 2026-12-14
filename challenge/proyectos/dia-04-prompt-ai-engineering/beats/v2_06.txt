@@ -1,0 +1,19 @@
+# v2_06_cinco_piezas · montaje 159.47–210.6 (51.13 s). Tiempos relativos al inicio de la escena.
+[  0.43] prompt debe tener estos cinco elementos y el primero es
+[  3.21] el rol, qué quiero que sea mi inteligencia artificial,
+[  6.63] un director comercial, un experto en ventas, un
+[  9.89] experto o una estratega en marketing, qué es lo que
+[ 11.96] yo quiero que él sea. contexto. ¿Qué necesita saber? Información
+[ 15.09] de mi empresa, de mis servicios, de mis clientes. La
+[ 17.85] tarea. ¿Qué necesito que haga exactamente? Luego el
+[ 20.92] formato, que es ¿cómo quiero yo recibir el resultado?
+[ 24.06] Un documento, una tabla, una página web. ¿Cómo quiero yo
+[ 26.91] recibir esa tarea que le estoy Y por último los
+[ 29.45] límites. Las cosas que no puede hacer. Por ejemplo, no
+[ 32.55] inventar precios o no dar información. Y un elemento
+[ 35.56] adicional que puede marcar muchísimo la diferencia es darle ejemplos,
+[ 38.86] en el mismo prompt, darle ejemplos de resultados que a
+[ 41.42] ti ya te Ah, esto es lo que nosotros lo
+[ 43.84] conocemos como prompt engineering. Básicamente es aprender a darle
+[ 46.96] instrucciones claras a nuestra inteligencia artificial. Ahora lo vamos a
+[ 50.04] llevar a la

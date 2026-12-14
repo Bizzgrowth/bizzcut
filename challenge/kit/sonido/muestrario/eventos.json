@@ -1,0 +1,254 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "clic",
+  "tipo": "clic",
+  "origen": "clic_1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "clic_derecho",
+  "tipo": "clic",
+  "origen": "clic_1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "doble_clic",
+  "tipo": "clic",
+  "origen": "clic_1 + clic_1"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "hover",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "mano",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "escribir",
+  "tipo": "teclado",
+  "origen": "cama de tecleo"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "enter",
+  "tipo": "tecla",
+  "origen": "tecla_1"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "atajo",
+  "tipo": "tecla",
+  "origen": "tecla_1 + tecla_1"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "menu",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 10,
+  "segundo": 9.35,
+  "sonido": "menu_item",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 11,
+  "segundo": 10.35,
+  "sonido": "seleccion",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 12,
+  "segundo": 11.35,
+  "sonido": "dialogo",
+  "tipo": "ventana",
+  "origen": "ventana_1"
+ },
+ {
+  "n": 13,
+  "segundo": 12.35,
+  "sonido": "ventana",
+  "tipo": "ventana",
+  "origen": "ventana_1"
+ },
+ {
+  "n": 14,
+  "segundo": 13.35,
+  "sonido": "cerrar",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 15,
+  "segundo": 14.35,
+  "sonido": "linea",
+  "tipo": "linea",
+  "origen": "linea_1"
+ },
+ {
+  "n": 16,
+  "segundo": 15.35,
+  "sonido": "spinner",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 17,
+  "segundo": 16.35,
+  "sonido": "permiso",
+  "tipo": "aceptar",
+  "origen": "aceptar_1"
+ },
+ {
+  "n": 18,
+  "segundo": 17.35,
+  "sonido": "archivo",
+  "tipo": "archivo",
+  "origen": "archivo_1"
+ },
+ {
+  "n": 19,
+  "segundo": 18.35,
+  "sonido": "respuesta",
+  "tipo": "pop",
+  "origen": "pop_1"
+ },
+ {
+  "n": 20,
+  "segundo": 19.35,
+  "sonido": "cambiar_app",
+  "tipo": "whip",
+  "origen": "whip_1"
+ },
+ {
+  "n": 21,
+  "segundo": 20.35,
+  "sonido": "carga",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 22,
+  "segundo": 21.35,
+  "sonido": "descarga",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 23,
+  "segundo": 22.35,
+  "sonido": "descarga_lista",
+  "tipo": "listo",
+  "origen": "listo_1"
+ },
+ {
+  "n": 24,
+  "segundo": 23.35,
+  "sonido": "zoom",
+  "tipo": "whip",
+  "origen": "whip_1"
+ },
+ {
+  "n": 25,
+  "segundo": 24.35,
+  "sonido": "zoom_suave",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 26,
+  "segundo": 25.35,
+  "sonido": "agarrar",
+  "tipo": "agarrar",
+  "origen": "agarrar_1"
+ },
+ {
+  "n": 27,
+  "segundo": 26.35,
+  "sonido": "arrastre",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 28,
+  "segundo": 27.35,
+  "sonido": "soltar",
+  "tipo": "soltar",
+  "origen": "soltar_1"
+ },
+ {
+  "n": 29,
+  "segundo": 28.35,
+  "sonido": "contador",
+  "tipo": "tic",
+  "origen": "tic_1"
+ },
+ {
+  "n": 30,
+  "segundo": 29.35,
+  "sonido": "clawd_aterriza",
+  "tipo": "pose",
+  "origen": "pose_1"
+ },
+ {
+  "n": 31,
+  "segundo": 30.35,
+  "sonido": "clawd_salta",
+  "tipo": "salto",
+  "origen": "salto_1"
+ },
+ {
+  "n": 32,
+  "segundo": 31.35,
+  "sonido": "clawd_apoya",
+  "tipo": "pose",
+  "origen": "pose_1"
+ },
+ {
+  "n": 33,
+  "segundo": 32.35,
+  "sonido": "clawd_camina",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 34,
+  "segundo": 33.35,
+  "sonido": "clawd_parpadea",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 35,
+  "segundo": 34.35,
+  "sonido": "clawd_flota",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ },
+ {
+  "n": 36,
+  "segundo": 35.35,
+  "sonido": "clawd_piensa",
+  "tipo": "clic",
+  "origen": "silencio por diseño"
+ }
+]

@@ -1,0 +1,10 @@
+== a17 (906.03 → 932.7, dur 26.67)
+[  0.08] Y aquí tenemos algo interesante, este agente va a tener
+[  3.10] tres características, primero la función de
+[  6.56] segundo sus propias instrucciones y contexto de trabajo
+[  9.72] y tercero tiene permisos limitados, es decir puede
+[ 12.93] revisar la información pero no modificarla, eso es fundamental cuando
+[ 15.86] empezamos a construir sistemas con varios agentes, no
+[ 19.00] todos necesitan el mismo acceso, aquí es cuando ya empezamos
+[ 22.14] a utilizar varios agentes y saber a agente le estoy
+[ 25.29] delegando qué función.

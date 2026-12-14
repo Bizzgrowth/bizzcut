@@ -1,0 +1,7 @@
+# v2_03_contexto · montaje 37.93–53.5 (15.57 s). Tiempos relativos al inicio de la escena.
+[  0.00] vamos a hacer el ejercicio es la misma inteligencia artificial
+[  2.45] que estábamos utilizando mismo objetivo esta vez conoce
+[  5.76] el negocio la tarifa es el cliente y lo que
+[  7.69] realmente necesitamos. Obviamente, el resultado va a ser una propuesta
+[ 11.05] comercial prácticamente que está lista para enviar unos detallitos,
+[ 14.45] pero está lista para enviar.

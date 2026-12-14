@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@700;800&family=Tinos:wght@700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#111; display:flex; }
+  .panel { position:relative; width:1080px; height:1920px; overflow:hidden; background-size:cover; }
+  /* "placa limpia": tapa el subtítulo original con el mismo fondo desenfocado para dibujar el nuestro encima */
+  .limpia { position:absolute; left:0; width:1080px; background-size:1080px 1920px; filter:blur(40px) saturate(1.05); }
+</style>
+<script src="subtitulo.js"></script>
+</head><body>
+<div class="panel" id="p1" style="background-image:url(fondos/f_1.0.jpg)"><div class="limpia" style="top:1280px;height:300px;background-image:url(fondos/f_1.0.jpg);background-position:0 -1280px"></div></div>
+<div class="panel" id="p2" style="background-image:url(fondos/f_3.7.jpg)"><div class="limpia" style="top:1220px;height:460px;background-image:url(fondos/f_3.7.jpg);background-position:0 -1220px"></div></div>
+<div class="panel" id="p3" style="background-image:url(fondos/f_31.jpg)"><div class="limpia" style="top:1380px;height:300px;background-image:url(fondos/f_31.jpg);background-position:0 -1380px"></div></div>
+<div class="panel" id="p4" style="background-image:url(fondos/f_80.5.jpg)"><div class="limpia" style="top:1290px;height:300px;background-image:url(fondos/f_80.5.jpg);background-position:0 -1290px"></div></div>
+<script>
+document.fonts.ready.then(() => {
+  Subtitulo.crear(p1, { x: 0.50, y: 0.725, lineas: [{ texto: "Acompañarme a", nivel: "relleno" }, { texto: "automatizar", nivel: "clave" }] });
+  Subtitulo.crear(p2, { x: 0.50, y: 0.71, lineas: [{ texto: "odontólogos", nivel: "clave" }, { texto: "del país", nivel: "remate" }], insignia: "diente" });
+  Subtitulo.crear(p3, { x: 0.47, y: 0.78, ancho: 0.31, alinear: "zigzag", lineas: [{ texto: "en un", nivel: "relleno" }, { texto: "solo", nivel: "clave" }] });
+  Subtitulo.crear(p4, { x: 0.56, y: 0.725, invitado: true, alinear: "zigzag", lineas: [{ texto: "Excelente", nivel: "relleno" }, { texto: "Demasiado", nivel: "clave" }, { texto: "práctico", nivel: "remate" }] });
+  document.body.dataset.listo = "1";
+});
+</script>
+</body></html>

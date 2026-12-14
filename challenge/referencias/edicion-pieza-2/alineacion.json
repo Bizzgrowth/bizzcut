@@ -1,0 +1,404 @@
+{
+ "verdad_de_referencia": {
+  "existe": false,
+  "conclusion": "El video EDITADO no es una edición de este BRUTO. Son dos piezas distintas: el editado es un anuncio de 'BidFlow' (otra presentadora, otro guion, otra localización principal: oficina de ladrillo); el bruto 'Pieza 2' es un consejo sobre decisiones tardías en obra ('The mistake that costs a construction project the most money…'). No hay ni un solo tramo de audio ni de imagen del bruto dentro del editado. Por eso el editado 'dura más que el bruto': no añade material al bruto, es otro video.",
+  "evidencia": {
+   "transcripcion": "0 frases en común entre las dos transcripciones (editado 139 palabras sobre BidFlow; bruto 86 palabras sobre retrasos, cambios y compras de última hora)",
+   "audio": {
+    "metodo": "correlación de log-mel (40 bandas, ventana 1 s) de cada ventana del editado contra todo el bruto",
+    "editado_vs_bruto": {
+     "mediana": 0.345,
+     "p95": 0.457,
+     "max": 0.559
+    },
+    "control_positivo": "el propio bruto filtrado, saturado y con ruido contra el bruto: mediana 0,904. Un tramo compartido daría ≈0,9; el máximo editado->bruto es 0,56 -> no hay audio compartido"
+   },
+   "video": {
+    "metodo": "similitud normalizada de miniaturas 18x32 de cada 5.º fotograma del editado contra cada 3.º del bruto",
+    "mediana": 0.388,
+    "max": 0.753,
+    "nota": "el máximo (0,75) es un falso positivo estructural: banda blanca de la demo (editado 21 s) frente a la pantalla CAD (bruto 12,5 s); a simple vista no se parecen"
+   },
+   "personas": "la presentadora del editado (pelo negro liso, camiseta blanca) no es la del bruto (pelo castaño con mechas, chaleco amarillo, camiseta de rayas); ver contact/compare_persona.jpg",
+   "relacion": "sí comparten producción: el B-roll del editado 34,2-37,0 s (mujer con chaleco hojeando planos, techo de vigas con bombillas, pared morada, montantes metálicos) está rodado en la misma obra que el bruto. Probablemente es el mismo cliente/campaña y el editado es otra pieza (¿'Pieza 1'?) de la misma sesión."
+  },
+  "consecuencia": "no se pueden medir con verdad de referencia las reglas de qué se corta del bruto. Las reglas de ritmo se han medido DENTRO del editado (márgenes en los cortes, huecos entre palabras) y se aplican abajo al bruto como propuesta."
+ },
+ "bruto_estructura": {
+  "nota": "el bruto tampoco es material totalmente en crudo: son 6 clips ya unidos por cortes secos (7,233 / 12,5 / 17,8 / 22,633 / 28,833 s), uno por frase, sin arranques en falso ni repeticiones audibles. Lo 'muerto' está en cabezas y colas de cada clip y en pausas internas.",
+  "clips": [
+   {
+    "clip": "A",
+    "in": 0.0,
+    "out": 7.233,
+    "descripcion": "presentadora sentada con planos"
+   },
+   {
+    "clip": "B",
+    "in": 7.233,
+    "out": 12.5,
+    "descripcion": "de pie junto a sacos de aislante"
+   },
+   {
+    "clip": "C",
+    "in": 12.5,
+    "out": 17.8,
+    "descripcion": "pantalla de portátil con plano CAD (VO)"
+   },
+   {
+    "clip": "D",
+    "in": 17.8,
+    "out": 22.633,
+    "descripcion": "plano general entre cajas"
+   },
+   {
+    "clip": "E",
+    "in": 22.633,
+    "out": 28.833,
+    "descripcion": "sentada con portátil"
+   },
+   {
+    "clip": "F",
+    "in": 28.833,
+    "out": 38.767,
+    "descripcion": "sentada, pared morada"
+   }
+  ]
+ },
+ "propuesta_por_reglas": {
+  "advertencia": "ESTO NO ES VERDAD DE REFERENCIA: es lo que harían las reglas medidas en el editado aplicadas al bruto. Sirve como primera prueba del motor.",
+  "parametros": {
+   "margen_antes_primera_silaba_ms": 100,
+   "margen_despues_ultima_palabra_ms": 150,
+   "pausa_maxima_conservada_ms": 350,
+   "pausa_recortada_a_ms": 250,
+   "pausa_tras_pregunta_ms": 350
+  },
+  "duracion_bruto_s": 38.767,
+  "duracion_resultante_s": 30.9,
+  "porcentaje_conservado": 79.7,
+  "decisiones": [
+   {
+    "bruto_in": 0.0,
+    "bruto_out": 0.5,
+    "duracion_s": 0.5,
+    "accion": "descartar",
+    "motivo": "cabecera del clip A: silencio/preparación (arranca 0,6 s antes de \"The\"; ya está en posición)",
+    "confianza": 0.9,
+    "clip": "A"
+   },
+   {
+    "bruto_in": 0.5,
+    "bruto_out": 4.572,
+    "duracion_s": 4.072,
+    "accion": "conservar",
+    "motivo": "habla: 'The mistake that costs a construction project the most money isn't one big thing.'",
+    "confianza": 0.9,
+    "editado_in": 0.0,
+    "editado_out": 4.072,
+    "clip": "A"
+   },
+   {
+    "bruto_in": 4.572,
+    "bruto_out": 4.942,
+    "duracion_s": 0.37,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (620 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "A",
+    "pausa_original_ms": 620
+   },
+   {
+    "bruto_in": 4.942,
+    "bruto_out": 6.713,
+    "duracion_s": 1.771,
+    "accion": "conservar",
+    "motivo": "habla: 'It's decisions made too late.'",
+    "confianza": 0.9,
+    "editado_in": 4.072,
+    "editado_out": 5.843,
+    "clip": "A"
+   },
+   {
+    "bruto_in": 6.713,
+    "bruto_out": 7.233,
+    "duracion_s": 0.52,
+    "accion": "descartar",
+    "motivo": "cola del clip A: termina y se queda con las manos juntas",
+    "confianza": 0.9,
+    "clip": "A"
+   },
+   {
+    "bruto_in": 7.233,
+    "bruto_out": 7.943,
+    "duracion_s": 0.71,
+    "accion": "descartar",
+    "motivo": "cabecera del clip B: silencio/preparación (gira desde el aislante hacia cámara y señala (preparación))",
+    "confianza": 0.9,
+    "clip": "B"
+   },
+   {
+    "bruto_in": 7.943,
+    "bruto_out": 12.035,
+    "duracion_s": 4.092,
+    "accion": "conservar",
+    "motivo": "habla: 'Delays push everything back and every extra day costs money.'",
+    "confianza": 0.9,
+    "editado_in": 5.843,
+    "editado_out": 9.935,
+    "clip": "B"
+   },
+   {
+    "bruto_in": 12.035,
+    "bruto_out": 12.5,
+    "duracion_s": 0.465,
+    "accion": "descartar",
+    "motivo": "cola del clip B: baja los brazos tras \"money.\"",
+    "confianza": 0.9,
+    "clip": "B"
+   },
+   {
+    "bruto_in": 12.5,
+    "bruto_out": 12.805,
+    "duracion_s": 0.305,
+    "accion": "descartar",
+    "motivo": "cabecera del clip C: silencio/preparación (plano de pantalla sin habla)",
+    "confianza": 0.9,
+    "clip": "C"
+   },
+   {
+    "bruto_in": 12.805,
+    "bruto_out": 15.776,
+    "duracion_s": 2.971,
+    "accion": "conservar",
+    "motivo": "habla: 'Design changes after work starts'",
+    "confianza": 0.9,
+    "editado_in": 9.935,
+    "editado_out": 12.906,
+    "clip": "C"
+   },
+   {
+    "bruto_in": 15.776,
+    "bruto_out": 16.087,
+    "duracion_s": 0.311,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (561 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "C",
+    "pausa_original_ms": 561
+   },
+   {
+    "bruto_in": 16.087,
+    "bruto_out": 17.417,
+    "duracion_s": 1.33,
+    "accion": "conservar",
+    "motivo": "habla: 'mean redoing work.'",
+    "confianza": 0.9,
+    "editado_in": 12.906,
+    "editado_out": 14.236,
+    "clip": "C"
+   },
+   {
+    "bruto_in": 17.417,
+    "bruto_out": 17.8,
+    "duracion_s": 0.383,
+    "accion": "descartar",
+    "motivo": "cola del clip C: pantalla quieta",
+    "confianza": 0.9,
+    "clip": "C"
+   },
+   {
+    "bruto_in": 17.8,
+    "bruto_out": 18.468,
+    "duracion_s": 0.668,
+    "accion": "descartar",
+    "motivo": "cabecera del clip D: silencio/preparación (de pie con una caja en las manos, esperando para hablar)",
+    "confianza": 0.9,
+    "clip": "D"
+   },
+   {
+    "bruto_in": 18.468,
+    "bruto_out": 20.038,
+    "duracion_s": 1.57,
+    "accion": "conservar",
+    "motivo": "habla: 'Last minute purchase,'",
+    "confianza": 0.9,
+    "editado_in": 14.236,
+    "editado_out": 15.806,
+    "clip": "D"
+   },
+   {
+    "bruto_in": 20.038,
+    "bruto_out": 20.148,
+    "duracion_s": 0.11,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (359 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "D",
+    "pausa_original_ms": 359
+   },
+   {
+    "bruto_in": 20.148,
+    "bruto_out": 22.179,
+    "duracion_s": 2.031,
+    "accion": "conservar",
+    "motivo": "habla: 'you pay more and you wait longer.'",
+    "confianza": 0.9,
+    "editado_in": 15.806,
+    "editado_out": 17.837,
+    "clip": "D"
+   },
+   {
+    "bruto_in": 22.179,
+    "bruto_out": 22.633,
+    "duracion_s": 0.454,
+    "accion": "descartar",
+    "motivo": "cola del clip D: se queda quieta tras \"longer.\"",
+    "confianza": 0.9,
+    "clip": "D"
+   },
+   {
+    "bruto_in": 22.633,
+    "bruto_out": 23.29,
+    "duracion_s": 0.657,
+    "accion": "descartar",
+    "motivo": "cabecera del clip E: silencio/preparación (se acomoda en la mesa antes de hablar)",
+    "confianza": 0.9,
+    "clip": "E"
+   },
+   {
+    "bruto_in": 23.29,
+    "bruto_out": 24.18,
+    "duracion_s": 0.89,
+    "accion": "conservar",
+    "motivo": "habla: 'Same with bids.'",
+    "confianza": 0.9,
+    "editado_in": 17.837,
+    "editado_out": 18.727,
+    "clip": "E"
+   },
+   {
+    "bruto_in": 24.18,
+    "bruto_out": 24.35,
+    "duracion_s": 0.17,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (419 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "E",
+    "pausa_original_ms": 419
+   },
+   {
+    "bruto_in": 24.35,
+    "bruto_out": 28.462,
+    "duracion_s": 4.112,
+    "accion": "conservar",
+    "motivo": "habla: 'A rushed estimate either loses the job or wins it at the wrong price.'",
+    "confianza": 0.9,
+    "editado_in": 18.727,
+    "editado_out": 22.839,
+    "clip": "E"
+   },
+   {
+    "bruto_in": 28.462,
+    "bruto_out": 28.833,
+    "duracion_s": 0.371,
+    "accion": "descartar",
+    "motivo": "cola del clip E: mira fuera de cámara (a la derecha) antes del corte",
+    "confianza": 0.9,
+    "clip": "E"
+   },
+   {
+    "bruto_in": 28.833,
+    "bruto_out": 29.032,
+    "duracion_s": 0.199,
+    "accion": "descartar",
+    "motivo": "cabecera del clip F: silencio/preparación (sonríe a cámara antes de \"My tip?\")",
+    "confianza": 0.7,
+    "clip": "F"
+   },
+   {
+    "bruto_in": 29.032,
+    "bruto_out": 29.782,
+    "duracion_s": 0.75,
+    "accion": "conservar",
+    "motivo": "habla: 'My tip?'",
+    "confianza": 0.9,
+    "editado_in": 22.839,
+    "editado_out": 23.589,
+    "clip": "F"
+   },
+   {
+    "bruto_in": 29.782,
+    "bruto_out": 29.992,
+    "duracion_s": 0.21,
+    "accion": "descartar",
+    "motivo": "pausa tras pregunta retórica recortada a 350 ms (se deja algo de pausa dramática)",
+    "confianza": 0.75,
+    "clip": "F",
+    "pausa_original_ms": 560
+   },
+   {
+    "bruto_in": 29.992,
+    "bruto_out": 31.123,
+    "duracion_s": 1.131,
+    "accion": "conservar",
+    "motivo": "habla: 'Decide early,'",
+    "confianza": 0.9,
+    "editado_in": 23.589,
+    "editado_out": 24.72,
+    "clip": "F"
+   },
+   {
+    "bruto_in": 31.123,
+    "bruto_out": 31.293,
+    "duracion_s": 0.17,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (420 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "F",
+    "pausa_original_ms": 420
+   },
+   {
+    "bruto_in": 31.293,
+    "bruto_out": 33.484,
+    "duracion_s": 2.191,
+    "accion": "conservar",
+    "motivo": "habla: 'order long lead items ahead of time'",
+    "confianza": 0.9,
+    "editado_in": 24.72,
+    "editado_out": 26.911,
+    "clip": "F"
+   },
+   {
+    "bruto_in": 33.484,
+    "bruto_out": 33.754,
+    "duracion_s": 0.27,
+    "accion": "descartar",
+    "motivo": "pausa demasiado larga (519 ms) recortada a 250 ms",
+    "confianza": 0.85,
+    "clip": "F",
+    "pausa_original_ms": 519
+   },
+   {
+    "bruto_in": 33.754,
+    "bruto_out": 37.745,
+    "duracion_s": 3.991,
+    "accion": "conservar",
+    "motivo": "habla: 'and get every change approved in writing before anyone bills it.'",
+    "confianza": 0.9,
+    "editado_in": 26.911,
+    "editado_out": 30.902,
+    "clip": "F"
+   },
+   {
+    "bruto_in": 37.745,
+    "bruto_out": 38.767,
+    "duracion_s": 1.022,
+    "accion": "descartar",
+    "motivo": "cola del clip F: se cruza de brazos y sonríe: pose final larga",
+    "confianza": 0.9,
+    "clip": "F"
+   }
+  ]
+ }
+}

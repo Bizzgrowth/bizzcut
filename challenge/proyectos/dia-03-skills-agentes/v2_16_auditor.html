@@ -1,0 +1,1094 @@
+<!doctype html>
+<html lang="es" data-resolution="landscape">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1920, height=1080" />
+<title>escena</title>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<style>
+/* Kit de videos de soporte · AI Challenge — estilos base (macOS, VS Code Light Modern, Safari 18, Finder, Claude Code, escenas gráficas) */
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Jakarta"; src: url("fonts/jakarta-800.woff2") format("woff2"); font-weight: 800; }
+@font-face { font-family: "SF"; src: url("fonts/inter-400.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "SF"; src: url("fonts/inter-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "SF"; src: url("fonts/inter-600.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "SF"; src: url("fonts/inter-700.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo.ttf") format("truetype"); font-weight: 400; }
+@font-face { font-family: "Menlo"; src: url("fonts/menlo-bold.ttf") format("truetype"); font-weight: 700; }
+@font-face { font-family: "codicon"; src: url("fonts/codicon.ttf") format("truetype"); }
+@font-face { font-family: "Serif"; src: url("fonts/serif-500.woff2") format("woff2"); font-weight: 500; }
+@font-face { font-family: "JBMono"; src: url("fonts/jbmono-600.woff2") format("woff2"); font-weight: 600; }
+
+:root {
+  --ground: #f6f3ec; --ink: #1e2229; --muted: #6b7078; --line: #e4ded2;
+  --accent: #d9653b; --accent-soft: #f8e3d8; --green: #3f8f6b; --sun: #e2a535; --cc: #d77757;
+  --font: "Jakarta", sans-serif; --ui: "SF", sans-serif; --mono: "Menlo", monospace;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { width: 1920px; height: 1080px; overflow: hidden; background: var(--ground); font-family: var(--font); color: var(--ink); }
+#root { position: relative; width: 100%; height: 100%; overflow: hidden; }
+.scene { position: absolute; inset: 0; overflow: hidden; }
+.paper { background: var(--ground); }
+.paperbg { position: absolute; inset: 0; background: var(--ground); }
+.layer { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 40px; }
+.big { font-size: 120px; font-weight: 800; letter-spacing: -.035em; line-height: 1.04; text-align: center; }
+.h2 { font-size: 64px; font-weight: 800; letter-spacing: -.03em; text-align: center; }
+.sub { font-size: 50px; font-weight: 600; color: var(--ink); text-align: center; }
+.accent { color: var(--accent); }
+.kicker { display: inline-block; padding: 11px 26px; border-radius: 999px; background: var(--accent-soft); color: #a8451f; font-size: 26px; font-weight: 800; letter-spacing: .12em; }
+.ghostk { background: #fff; color: #5b6068; border: 2px solid var(--line); }
+.ci { font-family: "codicon"; font-style: normal; font-size: 16px; line-height: 1; display: inline-block; }
+.tw .c { display: none; }
+
+/* ============ cámara + pantalla macOS (1536x864 lógicos → x1.25) ============ */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.screen { position: absolute; left: 0; top: 0; width: 1536px; height: 864px; transform: scale(1.25); transform-origin: 0 0; overflow: hidden; font-family: var(--ui); color: #1d1d1f; }
+.wall { position: absolute; inset: 0; background: linear-gradient(160deg, #e9dccb, #d8e3dc); }
+.menubar { position: absolute; left: 0; right: 0; top: 0; height: 24px; background: rgba(244, 242, 239, .92); display: flex; align-items: center; padding: 0 10px; font-size: 13px; z-index: 30; }
+.mi { padding: 1px 10px; border-radius: 4px; line-height: 20px; }
+.mi.apple { padding: 0 12px 0 8px; display: flex; }
+.mi.b { font-weight: 700; }
+.mi.act { background: rgba(0, 0, 0, .1); }
+.mb-r { margin-left: auto; display: flex; align-items: center; gap: 16px; padding-right: 6px; }
+.app { position: absolute; left: 0; right: 0; top: 24px; bottom: 0; }
+.lights { display: flex; gap: 8px; }
+.lights span { width: 12px; height: 12px; border-radius: 50%; display: block; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .12); }
+.lights .r { background: #ff5f57; } .lights .y { background: #febc2e; } .lights .g { background: #28c840; }
+.cursor { position: absolute; left: 0; top: 0; width: 17px; height: 25px; z-index: 90; filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, .35)); }
+.cursor svg { display: block; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .12); z-index: 40; }
+.macmenu { position: absolute; top: 23px; min-width: 250px; padding: 5px; background: rgba(246, 246, 246, .98); border-radius: 7px;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .22), 0 10px 30px rgba(0, 0, 0, .22); font-size: 13px; z-index: 60; }
+.mm-i { display: flex; justify-content: space-between; padding: 3px 10px; border-radius: 4px; line-height: 16px; }
+.mm-i .k { color: #8a8a8a; }
+.macmenu hr { border: 0; border-top: 1px solid rgba(0, 0, 0, .1); margin: 5px 10px; }
+.mbtn { padding: 3px 14px; border-radius: 6px; background: #fff; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 1px 1px rgba(0, 0, 0, .06); font-size: 13px; line-height: 16px; }
+.mbtn.pri { background: #0a7aff; color: #fff; box-shadow: none; }
+
+/* ============ VS Code (Light Modern) ============ */
+.vscode { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; font-size: 13px; color: #3b3b3b; }
+.v-title { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; align-items: center; padding: 0 12px; position: relative; }
+.v-nav { margin-left: 70px; display: flex; gap: 14px; color: #8a8a8a; }
+.v-cc { position: absolute; left: 50%; top: 6px; width: 520px; margin-left: -260px; height: 23px; border: 1px solid #e5e5e5; border-radius: 6px; background: #f2f2f2;
+  display: flex; align-items: center; justify-content: center; gap: 6px; font-size: 12px; color: #616161; }
+.v-cc .ci { font-size: 13px; }
+.v-lay { margin-left: auto; display: flex; gap: 12px; color: #616161; }
+.v-body { flex: 1; display: flex; min-height: 0; }
+.v-act { width: 48px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; align-items: center; padding-top: 4px; color: #616161; }
+.v-act > .ci, .v-act > span { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-act > span.on { color: #1f1f1f; box-shadow: inset 2px 0 0 #005fb8; }
+.v-act > span .ci { font-size: 24px; }
+.v-act-b { margin-top: auto; display: flex; flex-direction: column; }
+.v-act-b .ci { width: 48px; height: 48px; display: grid; place-items: center; font-size: 24px; }
+.v-side { width: 262px; flex: none; background: #f8f8f8; border-right: 1px solid #e5e5e5; display: flex; flex-direction: column; font-size: 13px; }
+.ex-h { height: 35px; display: flex; align-items: center; justify-content: space-between; padding: 0 12px 0 20px; font-size: 11px; color: #616161; }
+.ex-sec { height: 22px; display: flex; align-items: center; gap: 2px; padding-left: 2px; font-size: 11px; color: #3b3b3b; }
+.ex-sec b { font-weight: 700; }
+.ex-sec.on { border-top: 1px solid transparent; }
+.ex-act { margin-left: auto; display: flex; gap: 6px; padding-right: 8px; color: #616161; }
+.ex-empty { padding: 4px 20px 10px; font-size: 13px; line-height: 1.45; color: #3b3b3b; }
+.ex-empty p { margin: 6px 0 10px; }
+.vbtn { background: #005fb8; color: #fff; border-radius: 2px; text-align: center; padding: 4px 0; font-size: 13px; line-height: 18px; margin: 4px 0 8px; }
+.ex-bottom { margin-top: auto; border-top: 1px solid #e5e5e5; }
+.ex-bottom .ex-sec { border-bottom: 1px solid #e5e5e5; }
+.ex-files { padding-top: 0; }
+.ex-f { height: 22px; display: flex; align-items: center; gap: 6px; padding-left: 22px; font-size: 13px; color: #3b3b3b; }
+.ex-f.sel { background: #e4e6f1; box-shadow: inset 0 0 0 1px #005fb8; }
+.ic-html { color: #e37933; font-size: 15px; }
+.v-main { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.v-ed { flex: 1; display: flex; flex-direction: column; min-height: 0; }
+.v-tabs { height: 35px; flex: none; background: #f8f8f8; border-bottom: 1px solid #e5e5e5; display: flex; }
+.v-tab { display: flex; align-items: center; gap: 7px; padding: 0 10px 0 12px; font-size: 13px; color: #3b3b3b; border-right: 1px solid #e5e5e5; }
+.v-tab.on { background: #fff; box-shadow: inset 0 1px 0 #005fb8; height: 36px; }
+.v-tab .ci { font-size: 14px; } .v-tab > .ci:last-child { color: #616161; margin-left: 10px; font-size: 14px; }
+.code-ico { width: 15px; height: 15px; }
+.v-edc { flex: 1; position: relative; overflow: hidden; background: #fff; }
+.welcome { display: flex; gap: 60px; padding: 70px 0 0 13%; }
+.wl { width: 380px; } .wr { width: 360px; padding-top: 104px; }
+.w-t { font-size: 34px; font-weight: 400; color: #1f1f1f; letter-spacing: -.01em; }
+.w-s { font-size: 21px; color: #6e6e6e; margin-top: 2px; }
+.w-h { font-size: 17px; margin: 34px 0 10px; color: #1f1f1f; }
+.w-l { display: flex; align-items: center; gap: 8px; color: #005fb8; font-size: 13px; margin: 7px 0; }
+.w-l .ci { font-size: 16px; }
+.w-p { font-size: 13px; color: #6e6e6e; }
+.lnk { color: #005fb8; }
+.w-card { border: 1px solid #e5e5e5; border-radius: 6px; padding: 12px 14px; margin-bottom: 10px; font-size: 13px; display: flex; flex-direction: column; gap: 4px; background: #fbfbfb; }
+.w-card b { font-weight: 600; color: #1f1f1f; } .w-card span { color: #6e6e6e; font-size: 12px; }
+.ed-stack { position: absolute; inset: 0; }
+.ed-stack > div { position: absolute; inset: 0; }
+.wm { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 24px; }
+.wm img { width: 150px; height: 150px; filter: grayscale(1); opacity: .09; }
+.wm-k { display: grid; grid-template-columns: auto auto; gap: 9px 14px; font-size: 13px; color: #8a8a8a; }
+.wm-k span { text-align: right; } .wm-k b { font-weight: 400; letter-spacing: .15em; }
+.code { padding-top: 4px; font-family: var(--mono); font-size: 12px; line-height: 18px; color: #3b3b3b; }
+.cl { display: flex; white-space: pre; }
+.ln { width: 52px; flex: none; text-align: right; padding-right: 22px; color: #6e7681; }
+.code .k { color: #800000; } .code .a { color: #e50000; } .code .s { color: #0451a5; }
+.v-panel { flex: none; border-top: 1px solid #e5e5e5; background: #f8f8f8; display: flex; flex-direction: column; min-height: 0; }
+.p-h { height: 35px; flex: none; display: flex; align-items: center; gap: 20px; padding: 0 10px 0 20px; font-size: 11px; color: #616161; letter-spacing: .02em; }
+.p-h .on { color: #3b3b3b; box-shadow: 0 1px 0 #005fb8; padding: 4px 0; }
+.p-r { margin-left: auto; display: flex; align-items: center; gap: 10px; color: #616161; letter-spacing: 0; }
+.p-r em { font-style: normal; font-size: 12px; margin: 0 6px 0 -4px; }
+.p-r .ci { font-size: 15px; } .p-r .sm { font-size: 11px; margin-left: -8px; }
+.term { flex: 1; position: relative; padding: 4px 20px; font-family: var(--mono); font-size: 12px; line-height: 15px; color: #3b3b3b; overflow: hidden; display: flex; flex-direction: column; }
+.tr { white-space: pre; min-height: 15px; }
+.h { display: none; }
+.zp { color: #3b3b3b; }
+.caret { display: inline-block; width: 7px; height: 14px; background: #3b3b3b; vertical-align: -2px; margin-left: 1px; }
+.scr { flex-direction: column; }
+.scr.full { flex: 1; }
+.cc-in { margin-top: 2px; }
+.umsg { background: #ececec; padding: 1px 0; }
+.spin { display: inline-flex; align-items: center; gap: 6px; color: #d77757; }
+.sgw { position: relative; width: 9px; height: 15px; display: inline-block; }
+.sg { position: absolute; left: 0; top: 0; font-weight: 400; opacity: 0; }
+.v-status { height: 22px; flex: none; background: #f8f8f8; border-top: 1px solid #e5e5e5; display: flex; align-items: center; gap: 10px; font-size: 12px; color: #3b3b3b; padding-right: 10px; }
+.v-status .ci { font-size: 14px; vertical-align: -2px; }
+.st-remote { width: 34px; height: 22px; background: #005fb8; color: #fff; display: grid; place-items: center; }
+.st-r { margin-left: auto; }
+.vdlg { position: absolute; left: 50%; top: 150px; width: 520px; margin-left: -260px; background: #fff; border-radius: 6px; box-shadow: 0 0 0 1px #e5e5e5, 0 10px 34px rgba(0, 0, 0, .2);
+  padding: 22px 22px 18px; display: flex; gap: 16px; z-index: 50; font-size: 13px; color: #3b3b3b; }
+.vd-ic .ci { font-size: 36px; color: #005fb8; }
+.vd-c b { display: block; font-size: 14px; color: #1f1f1f; margin-bottom: 10px; }
+.vd-c p { margin-bottom: 8px; line-height: 1.45; }
+.vd-c label { display: flex; gap: 8px; align-items: center; margin: 10px 0 14px; }
+.cb { width: 16px; height: 16px; border: 1px solid #cecece; border-radius: 3px; background: #fff; }
+.vd-b { display: flex; flex-direction: column; gap: 8px; }
+.vbtn.big { display: flex; flex-direction: column; padding: 7px 0; border-radius: 3px; }
+.vbtn.big span { font-size: 12px; opacity: .85; }
+.vbtn.sec { background: #f2f2f2; color: #3b3b3b; box-shadow: inset 0 0 0 1px #e5e5e5; }
+
+/* ============ Safari ============ */
+.safari { position: absolute; inset: 0; background: #fff; }
+.sf-bar { height: 52px; background: #f6f6f6; border-bottom: 1px solid #dcdcdc; display: flex; align-items: center; padding: 0 16px; gap: 18px; position: relative; }
+.sf-ic { margin-left: 18px; display: flex; } .sf-nav { display: flex; gap: 20px; }
+.sf-addr { position: absolute; left: 50%; top: 11px; width: 600px; margin-left: -300px; height: 30px; border-radius: 8px; background: #e9e9e9;
+  display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #1d1d1f; }
+.sf-addr > svg { position: absolute; right: 10px; }
+.sf-r { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+.sf-dl { position: relative; width: 22px; height: 22px; display: grid; place-items: center; }
+.sf-dl .ring { position: absolute; inset: 0; width: 22px; height: 22px; }
+.sf-page { position: absolute; top: 52px; left: 0; right: 0; bottom: 0; overflow: hidden; }
+.shot { width: 1536px; height: 788px; display: block; }
+.hot { position: absolute; border-radius: 8px; }
+.dlpop { position: absolute; right: 74px; top: 74px; width: 330px; padding: 12px; background: rgba(250, 250, 250, .98); border-radius: 10px; z-index: 50;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .2), 0 12px 32px rgba(0, 0, 0, .2); font-size: 12px; }
+.dl-r { display: flex; gap: 10px; align-items: center; }
+.dl-t { flex: 1; } .dl-t b { font-weight: 600; font-size: 12px; }
+.dl-bar { height: 4px; border-radius: 2px; background: #e2e2e2; margin: 6px 0 4px; overflow: hidden; }
+.dl-bar i { display: block; height: 100%; background: #0a7aff; transform-origin: left center; }
+.dl-t span { color: #8a8a8a; font-size: 11px; }
+.appico { position: relative; border-radius: 22.5%; display: grid; place-items: center; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12), 0 2px 6px rgba(0, 0, 0, .12); overflow: hidden; flex: none; }
+.appico.sm { box-shadow: 0 0 0 .5px rgba(0, 0, 0, .12); }
+
+/* ============ Finder / diálogos macOS ============ */
+.finder { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; }
+.fd-bar { height: 52px; flex: none; display: flex; align-items: center; gap: 16px; padding: 0 16px; border-bottom: 1px solid #e3e3e3; background: #fbfbfb; font-size: 15px; }
+.fd-nav { display: flex; gap: 18px; margin-left: 200px; }
+.fd-r { margin-left: auto; display: flex; gap: 22px; align-items: center; }
+.fd-body { flex: 1; display: flex; min-height: 0; }
+.fs { width: 190px; flex: none; background: #efeff0; padding: 10px 10px; font-size: 13px; }
+.fs-h { font-size: 11px; font-weight: 600; color: #8c8c8c; padding: 6px 8px 4px; }
+.fs-i { display: flex; align-items: center; gap: 8px; padding: 4px 8px; border-radius: 6px; line-height: 16px; }
+.fs-i svg { width: 16px; height: 16px; flex: none; }
+.fs-i.on { background: rgba(0, 0, 0, .08); }
+.fs-i.drop { background: #0a7aff; color: #fff; }
+.fd-main { flex: 1; padding: 26px 30px; }
+.fd-item { width: 110px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-size: 12px; text-align: center; }
+.fd-item span { padding: 1px 5px; border-radius: 4px; }
+.fd-item.sel span { background: #0a7aff; color: #fff; }
+.ghost { position: absolute; left: 0; top: 0; z-index: 80; opacity: 0; }
+.mdlg { position: absolute; background: #f6f6f6; border-radius: 12px; z-index: 50; box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); overflow: hidden; }
+.openp { left: 50%; top: 110px; width: 800px; height: 470px; margin-left: -400px; display: flex; flex-direction: column; font-size: 13px; }
+.op-bar { height: 50px; flex: none; display: flex; align-items: center; gap: 18px; padding: 0 16px; border-bottom: 1px solid #e0e0e0; }
+.op-bar .fd-nav { margin-left: 4px; }
+.op-path { display: flex; align-items: center; gap: 6px; font-weight: 600; margin-left: 200px; }
+.op-path .ci { font-size: 11px; color: #8a8a8a; }
+.op-search { margin-left: auto; width: 170px; height: 24px; border-radius: 6px; background: #e6e6e6; display: flex; align-items: center; gap: 6px; padding: 0 8px; color: #8a8a8a; }
+.op-body { flex: 1; display: flex; min-height: 0; }
+.op-body .fs { background: #ececed; }
+.op-list { flex: 1; background: #fff; }
+.op-hd { display: flex; justify-content: space-between; padding: 6px 16px; font-size: 11px; color: #8a8a8a; border-bottom: 1px solid #ededed; }
+.op-hd span:last-child { width: 200px; }
+.op-r { display: flex; align-items: center; gap: 8px; padding: 0 16px; height: 26px; font-size: 13px; }
+.op-r:nth-child(odd) { background: #f5f5f7; }
+.op-r span { flex: 1; } .op-r em { width: 200px; font-style: normal; color: #8a8a8a; font-size: 12px; }
+.op-r.sel { background: #0a7aff; color: #fff; } .op-r.sel em { color: #e6f0ff; }
+.op-foot { height: 52px; flex: none; display: flex; align-items: center; gap: 10px; padding: 0 16px; border-top: 1px solid #e0e0e0; }
+.newf { left: 50%; top: 210px; width: 330px; margin-left: -165px; padding: 18px 18px 16px; z-index: 55; font-size: 13px; }
+.nf-l { margin-bottom: 8px; }
+.nf-in { position: relative; height: 24px; background: #fff; border-radius: 5px; box-shadow: 0 0 0 3px rgba(10, 122, 255, .35), 0 0 0 1px #0a7aff; display: flex; align-items: center; padding: 0 6px; }
+.nf-ph { background: #b3d7ff; }
+.icaret { display: inline-block; width: 1px; height: 15px; background: #1d1d1f; margin-left: 1px; }
+.nf-b { display: flex; justify-content: flex-end; gap: 10px; margin-top: 16px; }
+
+/* ============ claude.com ============ */
+.cai { position: absolute; inset: 0; background: #faf9f5; display: grid; place-items: center; font-family: var(--ui); }
+.cai-top { position: absolute; left: 32px; top: 22px; display: flex; align-items: center; gap: 8px; }
+.cai-w { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-card { position: absolute; left: 50%; top: 110px; width: 460px; margin-left: -230px; background: #fff; border: 1px solid #e8e5dc; border-radius: 16px; padding: 30px 32px 24px;
+  display: flex; flex-direction: column; align-items: center; gap: 16px; text-align: center; box-shadow: 0 4px 18px rgba(0, 0, 0, .04); }
+.cai-card h1 { font-family: "Serif"; font-weight: 500; font-size: 24px; line-height: 1.25; color: #1f1e1d; letter-spacing: -.01em; }
+.cai-logos { display: flex; align-items: center; gap: 12px; }
+.cai-lg { width: 46px; height: 46px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.cai-lg.term { background: #1f1e1d; color: #fff; font: 600 16px var(--mono); }
+.cai-dots { color: #b5b0a5; letter-spacing: 2px; }
+.cai-acc { display: flex; align-items: center; gap: 10px; padding: 8px 14px; border-radius: 10px; background: #f5f3ee; width: 100%; text-align: left; }
+.cai-acc div { display: flex; flex-direction: column; font-size: 13px; } .cai-acc span { color: #73726c; font-size: 12px; }
+.av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 13px; font-weight: 600; flex: none; }
+.cai-l { width: 100%; text-align: left; font-size: 13px; color: #3d3d3a; display: flex; flex-direction: column; gap: 6px; }
+.cai-l p:first-child { color: #73726c; } .cai-l .ci { color: #2c7a39; font-size: 14px; vertical-align: -2px; margin-right: 4px; }
+.cai-btn { position: relative; width: 100%; height: 38px; line-height: 38px; border-radius: 9px; background: #1f1e1d; color: #fff; font-size: 14px; font-weight: 600; }
+.cai-btn span { position: absolute; left: 0; right: 0; top: 0; }
+.cai-btn .ci { font-size: 14px; vertical-align: -2px; }
+.cai-btn2 { font-size: 13px; color: #73726c; }
+.cai-p { font-size: 13px; color: #73726c; }
+.cai-code { width: 100%; padding: 12px; border-radius: 9px; background: #f5f3ee; border: 1px solid #e8e5dc; font-family: var(--mono); font-size: 12px; word-break: break-all; color: #1f1e1d; text-align: left; }
+
+/* ============ sitio de la demo ============ */
+.site { position: absolute; left: 0; top: 0; width: 100%; background: #fff8f1; font-family: var(--ui); color: #3b2a20; }
+.s-nav { height: 64px; display: flex; align-items: center; gap: 30px; padding: 0 7%; font-size: 14px; color: #6b5245; }
+.s-nav b { font-family: "Serif"; font-size: 24px; font-weight: 500; color: #5b3a29; margin-right: auto; }
+.s-cta { padding: 8px 16px; border-radius: 999px; background: #5b3a29; color: #fff; }
+.s-hero { display: flex; align-items: center; gap: 50px; padding: 40px 7% 56px; }
+.s-hl { flex: 1; }
+.s-k { font-size: 12px; font-weight: 600; letter-spacing: .14em; color: #b4673f; }
+.s-hero h1 { font-family: "Serif"; font-weight: 500; font-size: 58px; line-height: 1.05; letter-spacing: -.02em; color: #3b2a20; margin: 14px 0 16px; }
+.s-hero p { font-size: 17px; line-height: 1.5; color: #6b5245; max-width: 470px; }
+.s-wa { margin-top: 26px; display: inline-flex; align-items: center; gap: 10px; padding: 13px 24px; border-radius: 999px; background: #25d366; color: #fff; font-size: 16px; font-weight: 600; box-shadow: 0 8px 18px rgba(37, 211, 102, .3); }
+.s-img { position: relative; width: 470px; height: 340px; border-radius: 28px; background: linear-gradient(150deg, #fbe2d2, #f7cdb6); overflow: hidden; }
+.s-plate { position: absolute; left: 90px; right: 90px; bottom: 50px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 6px 16px rgba(91, 58, 41, .15); }
+.s-cake { position: absolute; left: 140px; right: 140px; bottom: 64px; display: flex; flex-direction: column-reverse; align-items: center; }
+.s-cake i { display: block; height: 56px; border-radius: 8px 8px 4px 4px; }
+.s-cake i:nth-child(1) { width: 190px; background: #fff3e8; box-shadow: inset 0 -14px 0 #f1c3a8; }
+.s-cake i:nth-child(2) { width: 150px; background: #fff3e8; box-shadow: inset 0 -12px 0 #e9a98a; }
+.s-cake i:nth-child(3) { width: 30px; height: 30px; border-radius: 50%; background: #c84b3a; margin-bottom: -4px; }
+.s-sec { padding: 10px 7% 40px; }
+.s-sec h2 { font-family: "Serif"; font-weight: 500; font-size: 30px; margin-bottom: 18px; }
+.s-cards { display: flex; gap: 18px; }
+.s-cards div { flex: 1; background: #fff; border: 1px solid #f0e2d6; border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 6px; }
+.s-cards b { font-size: 16px; } .s-cards p { font-size: 13px; color: #8a7062; }
+.s-dot { width: 34px; height: 34px; border-radius: 10px; margin-bottom: 6px; }
+
+/* ============ 01 · hook ============ */
+.hookA, .hookB { position: absolute; top: 0; bottom: 0; }
+.hookA { left: 0; width: 1920px; transform-origin: 960px 540px; }
+.hookB { left: 960px; width: 960px; }
+.chat { position: absolute; left: 430px; top: 80px; width: 1060px; display: flex; flex-direction: column; gap: 22px; font-family: var(--ui); }
+.hq { align-self: flex-end; max-width: 720px; padding: 16px 24px; border-radius: 20px; background: #ece5d8; font-size: 32px; color: #2a2a28; }
+.hans { display: flex; gap: 18px; font-size: 32px; line-height: 1.5; color: #2a2a28; }
+.a-ic { padding-top: 6px; }
+.composer { position: relative; height: 100px; border-radius: 22px; background: #fff; border: 1.5px solid #e2dccf; box-shadow: 0 6px 20px rgba(0, 0, 0, .05);
+  display: flex; align-items: center; padding: 0 90px 0 30px; font-size: 32px; color: #2a2a28; margin-top: 10px; }
+.composer .ph { position: absolute; left: 30px; color: #a5a198; }
+.send { position: absolute; right: 18px; width: 44px; height: 44px; border-radius: 12px; background: #d97757; display: grid; place-items: center; }
+.pileA { position: absolute; left: 960px; top: 720px; width: 1px; height: 1px; }
+.pileB { position: absolute; left: 480px; top: 420px; width: 1px; height: 1px; }
+.doc { position: absolute; width: 64px; height: 78px; }
+.doc b { position: absolute; left: 8px; bottom: 12px; padding: 2px 7px; border-radius: 4px; color: #fff; font: 800 13px var(--ui); letter-spacing: .04em; }
+.slow-f { position: absolute; left: 330px; top: 70px; }
+.pileA .cursor { width: 26px; height: 38px; }
+.pileA .cursor svg { width: 26px; height: 38px; }
+.folders { position: absolute; left: 120px; right: 120px; top: 660px; display: flex; justify-content: space-between; }
+.bfold { position: relative; width: 190px; display: flex; flex-direction: column; align-items: center; gap: 6px; font: 700 24px var(--font); }
+.bfold em { position: absolute; top: 46px; font-style: normal; font: 800 34px var(--font); color: #fff; }
+.clawd-wrap { position: absolute; left: 359px; top: 230px; }
+.spin { font-family: var(--mono); }
+#h-spin { position: absolute; left: 0; right: 0; top: 140px; justify-content: center; font-size: 34px; }
+#h-spin .sgw { width: 24px; height: 40px; }
+.hlabel { position: absolute; left: 0; right: 0; bottom: 60px; text-align: center; font-size: 48px; font-weight: 800; color: #9a958b; }
+.hlabel.acc { color: var(--accent); }
+#h-lA { left: 0; width: 1920px; font-size: 76px; }
+
+/* ============ 02 / 03 / 06 / 09 / promo ============ */
+.days-wrap { position: relative; margin-top: 40px; }
+.days { display: grid; grid-template-columns: repeat(15, 72px); gap: 12px; }
+.day { height: 72px; border-radius: 16px; background: #fff; border: 2px solid var(--line); display: grid; place-items: center; font-size: 24px; font-weight: 800; color: #b9b2a5; }
+.clawd-day { position: absolute; left: -130px; top: -10px; }
+.st-row { display: flex; gap: 40px; align-items: flex-end; }
+.st { width: 340px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.st-ic { height: 220px; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 20px; }
+.st-t { font-size: 46px; font-weight: 800; letter-spacing: -.02em; }
+.st-s { font-size: 24px; color: var(--muted); font-weight: 600; }
+.st-a { margin-top: 10px; font-size: 30px; font-weight: 800; color: var(--accent); }
+.chef { padding-bottom: 6px; }
+.st-groups { display: flex; gap: 40px; width: 1480px; margin-top: 20px; }
+.grp { display: flex; flex-direction: column; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; }
+.grp i { display: block; height: 10px; width: 100%; border: 3px solid currentColor; border-top: 0; border-radius: 0 0 10px 10px; }
+.g-on { width: 720px; color: var(--accent); } .g-off { width: 340px; color: #9a958b; } .g-none { width: 340px; }
+.os-col { display: flex; flex-direction: column; gap: 22px; }
+.os { width: 1360px; padding: 24px 30px; border-radius: 24px; background: #fff; border: 2px solid var(--line); display: flex; align-items: center; gap: 30px; }
+.os.on { border-color: var(--accent); }
+.os-l { width: 260px; display: flex; flex-direction: column; gap: 4px; }
+.os-l b { font-size: 38px; } .os-l span { font-size: 22px; color: var(--muted); font-weight: 600; }
+.os code { flex: 1; padding: 18px 24px; border-radius: 14px; background: #1e2229; color: #fff; font: 600 26px "JBMono", monospace; white-space: nowrap; }
+.todo-wrap { position: relative; }
+.todo { display: flex; flex-direction: column; gap: 24px; }
+.todo-row { display: flex; align-items: center; gap: 26px; width: 880px; padding: 26px 34px; border-radius: 22px; background: #fff; border: 2px solid var(--line); font-size: 40px; font-weight: 800; }
+.box { width: 54px; height: 54px; border-radius: 14px; border: 3px solid var(--line); position: relative; flex: none; }
+.box .fill { position: absolute; inset: -3px; border-radius: 14px; background: var(--green); display: grid; place-items: center; color: #fff; }
+.box .ci { font-size: 34px; }
+.todo-cl { position: absolute; right: -200px; top: 0; }
+.promo { position: absolute; inset: 0; display: flex; align-items: center; justify-content: space-between; padding: 0 170px; }
+.pr-l { display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
+.pr-d { font-size: 200px; line-height: .95; text-align: left; } .pr-t { font-size: 104px; text-align: left; }
+
+.s-foot { margin-top: 20px; padding: 40px 7% 200px; background: #5b3a29; color: #f6e7dc; display: flex; justify-content: space-between; font-size: 14px; line-height: 1.7; }
+.s-foot b { font-family: "Serif"; font-weight: 500; font-size: 24px; color: #fff; }
+
+/* ---- piezas del hook y de la instalación (Día 1) ---- */
+
+/* ============ HOOK v4 ============ */
+.cw { position: absolute; left: 410px; top: 110px; width: 1100px; height: 740px; background: #fff; border-radius: 18px; border: 1px solid #e6e0d4;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .07); overflow: hidden; font-family: var(--ui); transform-origin: 50% 50%; }
+.cw-h { height: 56px; display: flex; align-items: center; padding: 0 20px; border-bottom: 1px solid #efebe3; background: #fbfaf7; position: relative; }
+.cw-t { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 10px; font-size: 20px; font-weight: 600; color: #3d3d3a; pointer-events: none; }
+.cw-b { padding: 40px 60px; display: flex; flex-direction: column; gap: 26px; }
+.a-tx p { margin-bottom: 4px; }
+.copy { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 8px 16px; border-radius: 10px; border: 1px solid #e6e0d4; font-size: 20px; color: #6b6a66; background: #fff; }
+#h-comp { position: absolute; left: 60px; right: 60px; bottom: 34px; margin: 0; }
+.mw { position: absolute; left: 1010px; top: 170px; width: 780px; height: 620px; background: #fff; border-radius: 14px; border: 1px solid #e3ddd1;
+  box-shadow: 0 16px 50px rgba(60, 45, 30, .12); overflow: hidden; font-family: var(--ui); }
+#mail1 { left: 1026px; top: 186px; } #mail2 { left: 1042px; top: 202px; }
+.mw-h { height: 52px; display: flex; align-items: center; padding: 0 18px; background: #f6f5f3; border-bottom: 1px solid #e6e3dd; position: relative; }
+.mw-h b { position: absolute; left: 0; right: 0; text-align: center; font-size: 18px; font-weight: 600; color: #555; }
+.mw-f { padding: 16px 26px; border-bottom: 1px solid #efefef; font-size: 22px; color: #2a2a28; }
+.mw-f span { color: #8a8a8a; margin-right: 6px; }
+.mw-body { padding: 24px 26px; font-size: 24px; line-height: 1.55; color: #2a2a28; position: relative; }
+.icaret.big { position: absolute; left: 26px; top: 28px; width: 2px; height: 30px; background: #2a2a28; }
+.gh { position: absolute; left: 520px; top: 300px; width: 420px; padding: 18px 20px; border-radius: 12px; background: #fff; border: 2px solid #f1c9b6;
+  box-shadow: 0 10px 26px rgba(217, 101, 59, .18); display: flex; flex-direction: column; gap: 12px; z-index: 20; opacity: 0; }
+.gh i { display: block; height: 12px; border-radius: 6px; background: #ece5d8; }
+.gh i:nth-child(2) { width: 85%; } .gh i:nth-child(3) { width: 60%; }
+.cnt { position: absolute; left: 50%; top: 34px; width: 280px; margin-left: -140px; padding: 14px 24px 18px; border-radius: 26px; background: #b94f2a; color: #fff;
+  text-align: center; z-index: 30; box-shadow: 0 14px 36px rgba(185, 79, 42, .3); }
+.cnt-n { position: relative; height: 96px; }
+.cnt .n { position: absolute; left: 0; right: 0; top: 0; font-size: 92px; font-weight: 800; line-height: 1; opacity: 0; }
+.cnt-l { font-size: 26px; font-weight: 800; }
+.search { position: absolute; left: 50%; top: 470px; width: 1100px; height: 124px; margin-left: -550px; border-radius: 62px; background: #fff; border: 2px solid #e2dccf;
+  box-shadow: 0 12px 40px rgba(60, 45, 30, .08); display: flex; align-items: center; gap: 24px; padding: 0 34px 0 44px; font-family: var(--ui); font-size: 38px; color: #2a2a28; }
+.s-bolt { margin-left: auto; display: flex; }
+#h-lA { left: 0; right: auto; width: 960px; font-size: 48px; }
+.stackrow { position: absolute; left: 0; right: 0; top: 250px; display: flex; justify-content: center; gap: 70px; }
+.stackt { position: absolute; left: 0; right: 0; top: 470px; text-align: center; font-size: 72px; font-weight: 800; letter-spacing: -.03em; }
+.hcur { position: absolute; left: 0; top: 0; z-index: 90; filter: drop-shadow(0 2px 2px rgba(0, 0, 0, .3)); }
+
+/* ============ INSTALAR VS CODE ============ */
+.fv { position: absolute; inset: 0; }
+.ls-hd, .ls-r { display: grid; grid-template-columns: 1fr 190px 100px 110px; align-items: center; padding: 0 18px; font-size: 13px; }
+.ls-hd { height: 28px; color: #8a8a8a; font-size: 11px; border-bottom: 1px solid #ededed; }
+.ls-r { height: 26px; color: #1d1d1f; }
+.ls-r:nth-of-type(odd) { background: #f5f5f7; }
+.ls-r span:not(.ls-n) { color: #8a8a8a; font-size: 12px; }
+.ls-n { display: flex; align-items: center; gap: 8px; }
+.mini-ic { width: 15px; height: 15px; border-radius: 4px; box-shadow: inset 0 0 0 .5px rgba(0, 0, 0, .2); display: inline-block; }
+.ls-r.sel { background: #0a7aff !important; color: #fff; }
+.ls-r.sel span:not(.ls-n) { color: #e6f0ff; }
+.pop-find { width: 24px; height: 24px; border-radius: 50%; background: rgba(10, 122, 255, .1); display: grid; place-items: center; flex: none; }
+.gk { position: absolute; left: 50%; top: 190px; width: 280px; margin-left: -140px; padding: 20px 18px 16px; background: rgba(246, 246, 246, .98); border-radius: 14px; z-index: 60;
+  box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25), 0 22px 60px rgba(0, 0, 0, .3); display: flex; flex-direction: column; align-items: center; gap: 10px; text-align: center; }
+.gk b { font-size: 13px; line-height: 1.35; }
+.gk p { font-size: 11px; line-height: 1.4; color: #555; }
+.gk-b { display: flex; gap: 8px; width: 100%; margin-top: 4px; }
+.gk-b .mbtn { flex: 1; text-align: center; }
+
+/* ---- Safari mejorado (kit) ---- */
+.sf-pm { position: absolute; left: 10px; top: 8px; display: flex; }
+.sf-fav { display: flex; align-items: center; }
+.sf-fav img, .sf-fav svg { width: 14px; height: 14px; border-radius: 3px; }
+.sf-load { position: absolute; left: 0; bottom: 0; width: 100%; height: 2.5px; border-radius: 2px; background: #0a7aff; opacity: 0; transform-origin: left center; }
+.sf-addr { overflow: hidden; }
+/* cursor: flecha por defecto, mano sobre enlaces (M.mano) */
+.cursor .c-arrow { display: block; }
+.cursor .c-hand { position: absolute; left: -6px; top: -1px; display: none; }
+
+/* ================= componentes web (claude.ai · Google · Calendar · Gmail) ================= */
+.mk { display: inline-block; flex: none; vertical-align: middle; }
+.mk-claude { border-radius: 22%; background: #d97757; display: inline-grid; place-items: center; }
+/* claude.ai */
+.cwa { position: absolute; inset: 0; display: flex; background: #faf9f5; font-family: var(--ui); color: #1f1e1d; }
+.cw-side { width: 272px; flex: none; background: #f5f4ee; border-right: 1px solid #e8e5dc; display: flex; flex-direction: column; padding: 14px 12px; font-size: 13.5px; }
+.cw-logo { display: flex; align-items: center; gap: 8px; padding: 4px 8px 16px; }
+.cw-logo span { font-family: "Serif"; font-size: 21px; font-weight: 500; letter-spacing: -.01em; }
+.cw-new { display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 8px; color: #c96442; font-weight: 600; }
+.cw-plus { width: 22px; height: 22px; border-radius: 50%; background: #c96442; color: #fff; display: grid; place-items: center; font-weight: 700; }
+.cw-nav { display: flex; flex-direction: column; gap: 2px; margin: 8px 0 14px; } .cw-nav span { padding: 7px 8px; border-radius: 7px; color: #3d3d3a; }
+.cw-rh { font-size: 12px; color: #8a877e; padding: 6px 8px; }
+.cw-rec { padding: 6px 8px; color: #3d3d3a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 7px; }
+.cw-user { margin-top: auto; display: flex; align-items: center; gap: 10px; padding: 10px 8px; border-top: 1px solid #e8e5dc; }
+.cw-user div { display: flex; flex-direction: column; } .cw-user em { font-style: normal; font-size: 12px; color: #8a877e; }
+.cw-av { width: 30px; height: 30px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; font-size: 13px; flex: none; }
+.cw-main { flex: 1; position: relative; min-width: 0; }
+.cw-chat { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; }
+.cw-title { align-self: stretch; padding: 14px 24px; font-size: 14px; color: #3d3d3a; }
+.cw-msgs { width: 720px; flex: 1; display: flex; flex-direction: column; gap: 16px; padding-top: 30px; overflow: hidden; }
+.cw-u { display: flex; justify-content: flex-end; } .cw-ub { max-width: 560px; background: #f0eee6; border-radius: 16px; padding: 11px 15px; font-size: 15px; line-height: 1.5; }
+.cw-a { font-family: "Serif"; font-size: 16.5px; line-height: 1.6; color: #1f1e1d; } .cw-a p { margin-bottom: 10px; }
+.cw-tool { display: flex; align-items: center; gap: 10px; align-self: flex-start; padding: 8px 12px; border: 1px solid #e8e5dc; border-radius: 10px; background: #fff; font-size: 13.5px; color: #5e5d59; }
+.cw-chev { margin-left: 6px; color: #a3a097; font-size: 13px; }
+.cw-perm { border: 1px solid #e3dfd3; border-radius: 14px; background: #fff; padding: 14px 16px; box-shadow: 0 2px 10px rgba(0, 0, 0, .04); font-size: 14px; }
+.cw-ph1 { display: flex; align-items: center; gap: 10px; } .cw-ph1 code { font-family: var(--mono); font-size: 13px; background: #f3f1ea; padding: 1px 5px; border-radius: 5px; }
+.cw-pdet { margin: 10px 0 12px 30px; font-size: 13px; color: #6b6a64; font-family: var(--mono); }
+.cw-pbtn { display: flex; justify-content: flex-end; gap: 8px; }
+.cw-b1, .cw-b2 { padding: 6px 13px; border-radius: 8px; font-size: 13px; font-weight: 600; } .cw-b1 { background: #1f1e1d; color: #fff; } .cw-b2 { border: 1px solid #dedad0; color: #3d3d3a; }
+.cw-composer { width: 720px; margin: 10px 0 26px; background: #fff; border: 1px solid #e3dfd3; border-radius: 22px; padding: 14px 16px 10px; box-shadow: 0 4px 18px rgba(0, 0, 0, .05); }
+.cw-input { position: relative; min-height: 44px; font-size: 15.5px; line-height: 1.5; color: #1f1e1d; }
+.cw-ph { position: absolute; left: 0; top: 0; color: #9b988f; }
+.cw-tools { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+.cw-tb { width: 30px; height: 30px; border-radius: 8px; border: 1px solid #e8e5dc; display: grid; place-items: center; color: #6b6a64; font-size: 16px; } .cw-tb .ci { font-size: 15px; }
+.cw-model { margin-left: auto; font-size: 13px; color: #6b6a64; } .cw-model .ci { font-size: 11px; }
+.cw-send { width: 32px; height: 32px; border-radius: 9px; background: #c96442; display: grid; place-items: center; }
+/* claude.ai · Settings */
+.cs { position: absolute; inset: 0; padding: 34px 60px; }
+.cs-head { font-family: "Serif"; font-size: 30px; font-weight: 500; margin-bottom: 26px; }
+.cs-body { display: flex; gap: 46px; } .cs-nav { width: 170px; display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.cs-n { padding: 8px 12px; border-radius: 8px; color: #3d3d3a; } .cs-n.on { background: #ece9e1; font-weight: 600; color: #1f1e1d; }
+.cs-main { flex: 1; max-width: 760px; } .cs-h { font-size: 18px; font-weight: 600; } .cs-sub { font-size: 14px; color: #6b6a64; margin: 6px 0 18px; }
+.cs-list { border: 1px solid #e8e5dc; border-radius: 14px; background: #fff; }
+.cs-row { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-bottom: 1px solid #f0ede6; } .cs-row:last-child { border-bottom: 0; }
+.cs-t { flex: 1; display: flex; flex-direction: column; gap: 2px; font-size: 14px; } .cs-t span { font-size: 13px; color: #6b6a64; }
+.cs-btn { padding: 7px 16px; border-radius: 9px; border: 1px solid #dedad0; font-size: 13px; font-weight: 600; color: #1f1e1d; background: #fff; }
+.cs-ok { font-size: 13px; font-weight: 600; color: #2c7a39; } .cs-ok .ci { font-size: 14px; vertical-align: -2px; }
+.cs-browse { margin-top: 16px; font-size: 13.5px; font-weight: 600; color: #c96442; }
+/* Google */
+.gg { position: absolute; inset: 0; background: #f0f4f9; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--ui); color: #1f1f1f; }
+.gg-card { width: 1000px; min-height: 380px; background: #fff; border-radius: 28px; padding: 40px 42px; display: flex; gap: 40px; }
+.gg-l { width: 420px; } .gg-r { flex: 1; padding-top: 70px; }
+.gg-logo { font-size: 26px; font-weight: 500; letter-spacing: -.5px; } .gg-logo b { font-weight: 500; }
+.gg-l h1 { font-size: 34px; font-weight: 400; line-height: 1.2; margin: 26px 0 12px; letter-spacing: -.01em; } .gg-l p { font-size: 16px; } .gg-app { color: #0b57d0; font-weight: 500; }
+.gg-acc { display: flex; align-items: center; gap: 14px; padding: 14px 10px; border-bottom: 1px solid #e3e3e3; } .gg-acc div { display: flex; flex-direction: column; font-size: 14px; } .gg-acc span { font-size: 13px; color: #5f6368; }
+.gg-av { width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-size: 14px; font-weight: 600; flex: none; }
+.gg-av2 { background: #fff; color: #5f6368; border: 1px solid #dadce0; } .gg-sm { width: 22px; height: 22px; font-size: 11px; }
+.gg-chip { display: inline-flex; align-items: center; gap: 8px; padding: 4px 12px 4px 4px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gg-w { font-size: 15px; margin-bottom: 14px; } .gg-pi { display: flex; align-items: flex-start; gap: 14px; padding: 12px 0; border-bottom: 1px solid #eee; font-size: 14px; line-height: 1.45; }
+.gg-small { font-size: 12.5px; color: #5f6368; margin: 14px 0 22px; line-height: 1.5; }
+.gg-btns { display: flex; justify-content: flex-end; gap: 10px; } .gg-cancel { padding: 10px 22px; border-radius: 999px; color: #0b57d0; font-weight: 600; font-size: 14px; }
+.gg-ok { padding: 10px 24px; border-radius: 999px; background: #0b57d0; color: #fff; font-weight: 600; font-size: 14px; }
+.gg-foot { width: 1000px; display: flex; justify-content: space-between; font-size: 12px; color: #444; margin-top: 14px; padding: 0 20px; }
+/* Google Calendar */
+.gc { position: absolute; inset: 0; background: #fff; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gc-top { height: 62px; flex: none; display: flex; align-items: center; gap: 14px; padding: 0 22px; border-bottom: 1px solid #e0e0e0; }
+.gc-name { font-size: 21px; color: #3c4043; } .gc-today { margin-left: 50px; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-arr { font-size: 22px; color: #5f6368; letter-spacing: 8px; } .gc-mes { font-size: 21px; color: #3c4043; } .gc-week { margin-left: auto; padding: 7px 16px; border: 1px solid #dadce0; border-radius: 999px; font-size: 14px; }
+.gc-body { flex: 1; display: flex; min-height: 0; } .gc-left { width: 230px; flex: none; padding: 16px; }
+.gc-create { display: inline-block; padding: 14px 22px; border-radius: 16px; box-shadow: 0 1px 3px rgba(0, 0, 0, .25); font-size: 14px; font-weight: 500; }
+.gc-grid { flex: 1; display: flex; flex-direction: column; --col: calc((100% - 0px) / var(--n)); }
+.gc-dhs { display: flex; margin-left: 60px; border-bottom: 1px solid #e0e0e0; }
+.gc-dh { flex: 1; display: flex; flex-direction: column; align-items: center; padding: 8px 0; font-size: 11px; color: #70757a; } .gc-dh b { font-size: 24px; font-weight: 400; color: #3c4043; }
+.gc-dh.hoy span { color: #1a73e8; } .gc-dh.hoy b { background: #1a73e8; color: #fff; border-radius: 50%; width: 44px; height: 44px; display: grid; place-items: center; }
+.gc-cols { display: flex; } .gc-hrs { width: 60px; flex: none; } .gc-hr { height: 52px; font-size: 10px; color: #70757a; text-align: right; padding-right: 8px; transform: translateY(-6px); }
+.gc-area { position: relative; flex: 1; --col: calc(100% / var(--n)); background: repeating-linear-gradient(#fff 0 51px, #e8eaed 51px 52px); }
+.gc-area > i { position: absolute; top: 0; bottom: 0; width: 1px; background: #e8eaed; }
+.gc-ev { position: absolute; width: calc(var(--col) - 8px); border-radius: 6px; color: #fff; padding: 4px 8px; font-size: 12px; display: flex; flex-direction: column; overflow: hidden; }
+.gc-ev b { font-weight: 600; } .gc-ev span { opacity: .9; font-size: 11px; }
+/* Gmail */
+.gm { position: absolute; inset: 0; background: #f6f8fc; font-family: var(--ui); color: #1f1f1f; display: flex; flex-direction: column; }
+.gm-top { height: 64px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 20px; } .gm-name { font-size: 22px; color: #5f6368; width: 150px; }
+.gm-search { flex: 1; max-width: 720px; height: 46px; border-radius: 999px; background: #e9eef6; display: flex; align-items: center; gap: 12px; padding: 0 18px; font-size: 15px; color: #5f6368; }
+.gm-av { margin-left: auto; width: 32px; height: 32px; border-radius: 50%; background: #5b3a29; color: #fff; display: grid; place-items: center; font-weight: 600; }
+.gm-body { flex: 1; display: flex; min-height: 0; } .gm-left { width: 250px; flex: none; padding: 8px 12px; }
+.gm-compose { display: inline-block; padding: 18px 26px; border-radius: 16px; background: #c2e7ff; font-size: 14px; font-weight: 600; margin-bottom: 14px; }
+.gm-n { display: flex; justify-content: space-between; padding: 6px 14px 6px 24px; border-radius: 0 999px 999px 0; font-size: 14px; margin-left: -12px; } .gm-n.on { background: #d3e3fd; font-weight: 700; } .gm-n em { font-style: normal; font-size: 12px; }
+.gm-list { flex: 1; background: #fff; border-radius: 16px; margin: 0 16px 16px 0; overflow: hidden; } .gm-tb { padding: 14px 18px; font-size: 14px; color: #5f6368; border-bottom: 1px solid #f1f1f1; }
+.gm-row { display: flex; align-items: center; gap: 16px; padding: 10px 18px; border-bottom: 1px solid #f1f1f1; font-size: 14px; background: #fff; }
+.gm-cb { width: 16px; height: 16px; border: 2px solid #c4c7c5; border-radius: 3px; flex: none; }
+.gm-de { width: 200px; flex: none; font-weight: 700; } .gm-de em { font-style: normal; color: #d93025; font-weight: 500; margin-right: 6px; }
+.gm-txt { flex: 1; color: #5f6368; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; } .gm-txt b { color: #1f1f1f; }
+.gm-h { font-size: 12px; font-weight: 700; color: #1f1f1f; }
+
+html, body { width: 1920px; height: 1080px; }
+
+/* ---------- VS Code Dark Modern ---------- */
+.ccx.h, .ar-f.h, .v-tab.h, .cct.h, .ccr.h, .ccu.h, .fo-tr.h, .fx-it.h { display:none; }
+.vscode.dk { background:#1f1f1f; color:#cccccc; }
+.dk .v-title { background:#181818; border-bottom-color:#2b2b2b; }
+.dk .v-cc { background:#262626; border-color:#3c3c3c; color:#cccccc; }
+.dk .v-nav, .dk .v-lay { color:#9d9d9d; }
+.dk .v-act { background:#181818; border-right-color:#2b2b2b; color:#868686; }
+.dk .v-act > span.on { color:#d7d7d7; box-shadow: inset 2px 0 0 #0078d4; }
+.dk .v-side { background:#181818; border-right-color:#2b2b2b; color:#cccccc; }
+.dk .ex-h, .dk .ex-act { color:#9d9d9d; } .dk .ex-sec { color:#cccccc; }
+.dk .ex-bottom, .dk .ex-bottom .ex-sec { border-color:#2b2b2b; }
+.dk .v-tabs { background:#181818; border-bottom-color:#2b2b2b; }
+.dk .v-tab { color:#9d9d9d; border-right-color:#2b2b2b; background:#181818; }
+.dk .v-tab.on { background:#1f1f1f; color:#ffffff; box-shadow: inset 0 1px 0 #0078d4; }
+.dk .v-edc { background:#1f1f1f; }
+.dk .code { color:#cccccc; } .dk .ln { color:#6e7681; }
+.dk .v-panel { background:#181818; border-top-color:#2b2b2b; }
+.dk .p-h { color:#9d9d9d; } .dk .p-h .on { color:#e7e7e7; box-shadow: 0 1px 0 #0078d4; } .dk .p-r { color:#9d9d9d; }
+.dk .term { color:#cccccc; background:#181818; font-size:12.5px; line-height:16px; }
+.dk .caret { background:#cccccc; }
+.dk .v-status { background:#181818; border-top-color:#2b2b2b; color:#9d9d9d; }
+.ar-f { height:22px; display:flex; align-items:center; gap:6px; font-size:13px; color:#cccccc; white-space:nowrap; }
+.ar-f.dir .ci { font-size:14px; color:#c5c5c5; margin-right:-2px; }
+.ar-f.sel { background:#04395e; box-shadow: inset 0 0 0 1px #0078d4; }
+.ar-f.nuevo { background:rgba(115,201,145,.14); }
+.fi { font-style:normal; font-size:10px; font-weight:700; width:16px; text-align:center; font-family:var(--ui); }
+.fi.md { color:#519aba; } .fi.csv { color:#89b34a; } .fi.htm { color:#e37933; }
+.code.md { padding-top:6px; font-size:13px; line-height:20px; }
+.code.md .cl { white-space:pre; }
+.code.md .cl.hl { background:rgba(255,213,79,.13); box-shadow: inset 3px 0 0 #ffd54f; }
+.mh { color:#569cd6; font-weight:700; } .mb { color:#e2c08d; font-weight:700; } .mc { color:#ce9178; }
+.ml { color:#6796e6; } .mt { color:#808080; } .mk { color:#9cdcfe; } .cm { color:#808080; }
+/* Claude Code */
+.cco { color:#d77757; } .ccg { color:#8b8b8b; } .ccbp { color:#e06c75; }
+.ccu { background:#2d2d2d; padding:3px 6px; margin:8px 0 6px; white-space:pre-wrap; color:#e6e6e6; }
+.cct, .ccr { white-space:pre-wrap; } .cct { margin-top:8px; } .cct b { color:#ffffff; }
+.ccr { color:#9d9d9d; }
+.ccx { display:flex; gap:8px; margin-top:8px; white-space:normal; color:#dddddd; line-height:18px; }
+.ccx > div { flex:1; } .ccx b { color:#fff; } .ccx code { color:#b9a6ff; font-family:var(--mono); }
+.ccx .li { padding-left:14px; text-indent:-14px; } .ccx .li::before { content:"- "; color:#8b8b8b; }
+.ccx table { border-collapse:collapse; margin:6px 0; } .ccx td { border:1px solid #555; padding:1px 10px; white-space:nowrap; }
+.dot.verde { color:#4eba65; } .dot.blanco { color:#e6e6e6; } .dot.rojo { color:#e5534b; } .dot.gris { color:#8b8b8b; }
+.ccin { margin-top:10px; } .ccin-b { border-top:1px solid #5a5a5a; border-bottom:1px solid #5a5a5a; padding:4px 0; white-space:pre-wrap; color:#e6e6e6; }
+.ccin-h { padding:3px 2px; font-size:11.5px; }
+.dk .spin { color:#d77757; }
+/* ---------- Chrome claro ---------- */
+.chrome { position:absolute; inset:0; background:#fff; display:flex; flex-direction:column; font-family:var(--ui); }
+.ch-top { height:38px; flex:none; background:#e8eaf3; display:flex; align-items:flex-end; padding:0 10px; gap:8px; position:relative; }
+.ch-top .lights { position:absolute; left:12px; top:13px; }
+.ch-tab { margin-left:74px; width:236px; height:30px; background:#fff; border-radius:9px 9px 0 0; display:flex; align-items:center; gap:8px; padding:0 12px; font-size:12px; color:#1f1f1f; }
+.ch-fav { font-style:italic; font-family:"Serif",serif; font-weight:500; width:16px; height:16px; border-radius:50%; background:#5b3fd9; color:#fff; font-size:10px; display:grid; place-items:center; }
+.ch-x { margin-left:auto; color:#6b6b6b; font-size:10px; } .ch-plus { color:#555; margin-bottom:8px; }
+.ch-bar { height:40px; flex:none; display:flex; align-items:center; gap:14px; padding:0 12px; border-bottom:1px solid #e3e3e8; }
+.ch-nav { color:#5f6368; font-size:14px; letter-spacing:2px; }
+.ch-url { flex:1; height:30px; border-radius:15px; background:#eef0f7; display:flex; align-items:center; gap:10px; padding:0 14px; font-size:13.5px; color:#1f1f1f; }
+.ch-i { color:#5f6368; } .ch-star { color:#5f6368; }
+.ch-av { width:24px; height:24px; border-radius:50%; background:#8e6bd8; color:#fff; font-size:12px; display:grid; place-items:center; }
+.ch-page { flex:1; position:relative; overflow:hidden; }
+/* ---------- Folio ---------- */
+.folio { position:absolute; inset:0; display:flex; font-family:var(--ui); color:#151229; }
+.fo-side { width:212px; flex:none; background:linear-gradient(180deg,#2c3553,#28344a); color:#c9cfe0; padding:16px 12px; font-size:13.5px; }
+.fo-logo { display:flex; align-items:center; gap:10px; padding:4px 8px 18px; }
+.fo-logo i { width:30px; height:30px; border-radius:50%; background:#5b3fd9; color:#fff; font-family:"Serif",serif; font-style:italic; font-size:17px; display:grid; place-items:center; }
+.fo-logo b { display:block; color:#fff; font-family:"Serif",serif; font-weight:500; font-size:19px; line-height:1.1; }
+.fo-logo span { font-size:11px; color:#aab2c8; }
+.fo-search { background:rgba(255,255,255,.07); border-radius:8px; padding:8px 10px; font-size:12.5px; color:#aab2c8; display:flex; margin-bottom:14px; }
+.fo-search em { margin-left:auto; font-style:normal; font-size:11px; }
+.fo-sec { font-size:10.5px; letter-spacing:.12em; color:#8d97b3; margin:14px 10px 6px; }
+.fo-nav { display:flex; align-items:center; gap:10px; padding:7px 10px; border-radius:8px; color:#d4d9e8; }
+.fo-nav i { font-style:normal; width:16px; text-align:center; color:#aab2c8; }
+.fo-nav.on { background:#3a3b7e; color:#fff; box-shadow: inset 3px 0 0 #8b6cff; }
+.fo-main { flex:1; position:relative; overflow:hidden; background:linear-gradient(135deg,#f7f6fe 0%,#fbfaff 45%,#f3effd 100%); padding:30px 36px; }
+.fo-head { display:flex; align-items:flex-start; justify-content:space-between; margin-bottom:22px; }
+.fo-kick { font-family:var(--mono); font-size:12px; color:#6b6880; letter-spacing:.06em; }
+.fo-main h1 { font-family:"Serif",serif; font-weight:500; font-size:40px; letter-spacing:-.01em; margin:2px 0 0; color:#151229; }
+.fo-main h2 { font-family:"Serif",serif; font-weight:500; font-size:23px; margin:24px 0 2px; }
+.fo-p { font-size:13.5px; color:#4b4860; margin:4px 0 0; }
+.fo-btn { background:#5b3fd9; color:#fff; border-radius:9px; padding:10px 16px; font-size:13.5px; font-weight:600; box-shadow:0 6px 16px rgba(91,63,217,.25); }
+.fo-kpis { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+.fo-kpi { background:#fff; border-radius:12px; border:1px solid #e7e3f6; border-top:3px solid #623fe5; padding:14px 16px; box-shadow:0 4px 14px rgba(40,30,90,.06); }
+.fo-kpi small { font-size:12.5px; color:#3d3a52; } .fo-kpi b { display:block; font-family:var(--mono); font-size:21px; font-weight:400; margin:8px 0 6px; color:#151229; }
+.fo-kpi span { font-size:11.5px; color:#5d5a72; line-height:1.4; display:block; }
+.fo-kpi.rojo { border-top-color:#d6336c; } .fo-kpi.rojo b { color:#c2255c; }
+.fo-chart { background:#fff; border:1px solid #e7e3f6; border-radius:12px; margin-top:12px; padding:14px 18px; }
+.fo-ley { font-size:12px; color:#3d3a52; display:flex; align-items:center; gap:6px; }
+.fo-ley i { width:10px; height:10px; border-radius:3px; background:#5b3fd9; margin-left:8px; } .fo-ley i.c { background:#a891f5; }
+.fo-bars { display:flex; align-items:flex-end; gap:18px; height:200px; padding-top:16px; }
+.fo-mes { flex:1; display:flex; flex-direction:column; align-items:center; gap:6px; font-size:11px; color:#6b6880; }
+.fo-bb { display:flex; align-items:flex-end; gap:3px; height:180px; } .fo-bb i { width:14px; background:#5b3fd9; border-radius:3px 3px 0 0; } .fo-bb i.c { background:#a891f5; }
+.fo-fls { display:flex; gap:8px; margin-bottom:16px; }
+.fo-fl { border:1px solid #cfc8ec; border-radius:16px; padding:5px 12px; font-size:12.5px; color:#2c2945; background:#fff; }
+.fo-fl.on { background:#5b3fd9; color:#fff; border-color:#5b3fd9; }
+.fo-tabla { background:#fff; border:1px solid #e7e3f6; border-radius:12px; overflow:hidden; }
+.fo-th, .fo-tr { display:grid; grid-template-columns:170px 1fr 140px 120px 130px 130px; align-items:center; padding:0 18px; }
+.fo-th { height:38px; font-size:10.5px; letter-spacing:.1em; color:#4b4860; background:#faf9ff; border-bottom:1px solid #ece8f8; }
+.fo-tr { height:46px; border-bottom:1px solid #f0edf8; font-size:13.5px; }
+.fo-tr .num { font-family:var(--mono); font-size:13px; } .fo-tr em { color:#6b6880; }
+.fo-tr .tot, .fo-th .tot { text-align:right; font-family:var(--mono); font-weight:600; }
+.fo-tr.nueva { background:#f3efff; box-shadow: inset 3px 0 0 #623fe5; }
+.fo-chip { font-size:11px; border-radius:10px; padding:2px 9px; justify-self:start; }
+.fo-chip.borrador { border:1px dashed #9a96ad; color:#4b4860; } .fo-chip.enviada { background:#ebe7ff; color:#4a33c4; }
+.fo-chip.pagada { background:#ede8fb; color:#6b5bb5; } .fo-chip.vencida { background:#fde7ef; color:#b0245a; }
+/* ---------- Factura (diseño Folio) ---------- */
+.fx { position:relative; width:900px; margin:28px auto; background:#fff; border-radius:14px; box-shadow:0 10px 40px rgba(40,30,90,.10); border:1px solid #ece8f8; padding:38px 46px; font-family:var(--ui); color:#151229; overflow:hidden; }
+.fx::before { content:""; position:absolute; left:0; right:0; top:0; height:5px; background:linear-gradient(90deg,#5b3fd9,#a891f5); }
+.fx-top { display:flex; justify-content:space-between; align-items:flex-start; }
+.fx-em { display:flex; gap:12px; } .fx-em i { width:40px; height:40px; border-radius:50%; background:#5b3fd9; color:#fff; font-family:"Serif",serif; font-style:italic; font-size:22px; display:grid; place-items:center; }
+.fx-em b { display:block; font-family:"Serif",serif; font-weight:500; font-size:22px; } .fx-em span { display:block; font-size:12px; color:#5d5a72; line-height:1.5; }
+.fx-n { text-align:right; } .fx-n small { font-size:10.5px; letter-spacing:.12em; color:#6b6880; } .fx-n b { display:block; font-family:var(--mono); font-size:26px; color:#4a33c4; font-weight:600; margin-top:4px; }
+.fx-meta { display:flex; justify-content:space-between; margin:30px 0 22px; padding:18px 20px; background:#faf9ff; border-radius:10px; }
+.fx-meta small { display:block; font-size:10.5px; letter-spacing:.1em; color:#6b6880; margin-bottom:4px; }
+.fx-cli b { font-size:17px; display:block; } .fx-cli span { font-size:12.5px; color:#4b4860; }
+.fx-fe { display:flex; gap:28px; font-size:13px; } .fx-fe span { font-weight:600; }
+.fx-th, .fx-it { display:grid; grid-template-columns:1fr 80px 140px 140px; padding:10px 6px; }
+.fx-th { font-size:10.5px; letter-spacing:.1em; color:#6b6880; border-bottom:2px solid #ece8f8; }
+.fx-it { font-size:14px; border-bottom:1px solid #f0edf8; } .fx-it span:nth-child(n+2), .fx-it b, .fx-th span:nth-child(n+2) { text-align:right; font-family:var(--mono); }
+.fx-it b { font-weight:600; }
+.fx-it.mal { background:#fde7ef; box-shadow: inset 3px 0 0 #d6336c; }
+.fx-tots { width:380px; margin:16px 0 0 auto; font-size:14px; }
+.fx-row { display:flex; justify-content:space-between; padding:6px 6px; } .fx-row span:last-child { font-family:var(--mono); }
+.fx-total { display:flex; justify-content:space-between; align-items:center; margin-top:8px; padding:12px 14px; background:#5b3fd9; color:#fff; border-radius:10px; }
+.fx-total b { font-family:var(--mono); font-size:20px; }
+.fx-res { margin-top:26px; font-size:11.5px; color:#6b6880; line-height:1.6; border-top:1px solid #ece8f8; padding-top:12px; }
+.fx-sello { position:absolute; right:60px; top:150px; transform:rotate(-12deg); border:4px solid #d6336c; color:#d6336c; font-weight:800; font-size:30px; letter-spacing:.08em; padding:6px 18px; border-radius:10px; opacity:0; }
+/* nota "prompts en la descripción" */
+.pdesc { position:absolute; right:60px; top:50px; z-index:30; display:flex; align-items:center; gap:16px; padding:12px 14px 12px 20px;
+  background:#fff; border:2px solid #e6e0f7; border-radius:22px; box-shadow:0 18px 36px -20px rgba(62,44,140,.35); opacity:0;
+  font-family:var(--font); white-space:nowrap; }
+.pdesc svg { display:block; }
+.pdesc-t { display:flex; flex-direction:column; line-height:1.1; }
+.pdesc-t b { font:800 26px var(--font); color:#1e2229; letter-spacing:-.01em; }
+.pdesc-t span { font:600 21px var(--font); color:#6b6480; }
+.pdesc-fl { width:46px; height:46px; border-radius:14px; background:#5b3fd9; display:grid; place-items:center; }
+.pdesc.barra { position:static; margin-left:auto; padding:8px 10px 8px 16px; border-radius:16px; box-shadow:none; }
+.pdesc.barra .pdesc-t b { font-size:22px; } .pdesc.barra .pdesc-t span { font-size:18px; } .pdesc.barra .pdesc-fl { width:38px; height:38px; border-radius:11px; }
+
+/* ---------- gráfica ---------- */
+.lay { position:absolute; inset:0; }
+.layer.g { display:block; background:#f6f3ec; }
+.g-fx { position:absolute; width:300px; height:370px; background:#fff; border-radius:18px; border:1px solid #e7e3f6;
+  box-shadow:0 18px 40px rgba(40,30,90,.10); padding:26px 26px 22px; font-family:var(--ui); overflow:hidden; }
+.g-fx::before { content:""; position:absolute; left:0; right:0; top:0; height:7px; background:linear-gradient(90deg,#5b3fd9,#a891f5); }
+.g-main .g-fx { left:220px; top:305px; }
+.g-pila { position:absolute; inset:0; }
+#gp1 .g-fx { left:220px; top:305px; } #gp2 .g-fx { left:220px; top:305px; }
+.g-fx-h { display:flex; gap:12px; align-items:center; }
+.g-logo { width:44px; height:44px; border-radius:50%; background:#5b3fd9; color:#fff; font:italic 500 24px "Serif",serif; display:grid; place-items:center; }
+.g-fx-h small { display:block; font:800 12px var(--font); letter-spacing:.14em; color:#6b6880; }
+.g-fx-h span { font:600 21px var(--mono); color:#4a33c4; }
+.g-fx-c { margin-top:30px; font:700 19px var(--ui); color:#151229; }
+.g-fx-l { margin-top:22px; display:flex; flex-direction:column; gap:14px; }
+.g-fx-l i { display:block; height:10px; border-radius:5px; background:#ece8f8; }
+.g-fx-t { position:absolute; left:26px; right:26px; bottom:24px; display:flex; justify-content:space-between; align-items:center;
+  background:#5b3fd9; color:#fff; border-radius:12px; padding:12px 14px; font:600 15px var(--ui); }
+.g-fx-t b { font:600 18px var(--mono); }
+.g-linea { position:absolute; left:545px; top:488px; width:780px; height:6px; border-radius:3px; background:#cfc8ec; }
+.g-punta { position:absolute; left:1318px; top:477px; width:0; height:0; border-left:24px solid #cfc8ec; border-top:14px solid transparent; border-bottom:14px solid transparent; }
+.g-env { position:absolute; left:1110px; top:420px; display:flex; align-items:center; gap:8px; font:800 24px var(--font); color:#5b3fd9; opacity:0; }
+.g-cli { position:absolute; left:1365px; top:360px; width:250px; height:262px; background:#fff; border-radius:22px; border:1px solid #e7e3f6;
+  box-shadow:0 18px 40px rgba(40,30,90,.10); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; }
+.g-cli b { font:800 26px var(--font); color:#1e2229; letter-spacing:-.01em; margin-top:10px; }
+.g-cli span { font:600 19px var(--font); color:#6b7078; }
+.g-slot { position:absolute; left:760px; top:340px; width:300px; height:300px; border-radius:30px; border:4px dashed #b9b0dc;
+  background:#f6f3ec; opacity:0; }
+.g-slot.lleno { border:4px solid #5b3fd9; background:#fff; box-shadow:0 22px 50px rgba(91,63,217,.16); }
+.g-q { position:absolute; inset:0; display:grid; place-items:center; font:800 190px/1 var(--font); color:#5b3fd9; opacity:0; padding-bottom:10px; }
+.g-ag { position:absolute; inset:0; }
+.g-cl { position:absolute; left:79px; top:62px; }
+.g-lupa { position:absolute; left:178px; top:120px; opacity:0; }
+.g-lab { position:absolute; left:0; right:0; bottom:28px; text-align:center; font:800 34px var(--font); color:#1e2229; letter-spacing:-.01em; opacity:0; }
+/* ---------- VS Code ---------- */
+.edw { position:absolute; inset:0; }
+.dk .term { justify-content:flex-end; }
+.flow { flex:none; }
+.tmask { position:absolute; left:0; right:0; top:0; height:0; background:#181818; z-index:3; }
+.v-tab.prev { font-style:italic; }
+.v-tab.off { background:#181818 !important; color:#9d9d9d !important; box-shadow:none !important; }
+.ccsp { margin-top:10px; color:#d77757; }
+.ccsp .spin { color:#d77757; }
+.ccin-b .tw .c { white-space:pre-wrap; }
+.ccx.h, .ar-f.h, .v-tab.h, .ccsp.h { display:none; }
+.g-in { position:absolute; inset:0; transform:translateY(34px) scale(1.1); transform-origin:918px 490px; }
+
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="escena" data-start="0" data-duration="40.4" data-width="1920" data-height="1080">
+<section id="s" class="clip scene" data-start="0" data-duration="40.4" data-track-index="0"><div class="lay" id="l1"><div class="cam" id="c1"><div class="screen"><div class="wall"></div><div class="menubar"><span class="mi apple"><svg width="14" height="17" viewBox="0 0 24 28"><path d="M19.6 14.9c0-3.3 2.7-4.9 2.8-5-1.5-2.2-3.9-2.5-4.7-2.6-2-.2-3.9 1.2-4.9 1.2s-2.6-1.2-4.2-1.1C6.4 7.4 4.4 8.6 3.3 10.5c-2.3 4-.6 9.9 1.6 13.1 1.1 1.6 2.4 3.4 4.1 3.3 1.6-.1 2.3-1.1 4.2-1.1s2.5 1.1 4.2 1 2.8-1.6 3.8-3.2c1.2-1.8 1.7-3.6 1.7-3.7-.1 0-3.3-1.3-3.3-5zM16.5 5.2c.9-1.1 1.5-2.6 1.3-4.1-1.3.1-2.8.9-3.7 1.9-.8.9-1.5 2.4-1.3 3.9 1.4.1 2.8-.7 3.7-1.7z" fill="#1d1d1f"/></svg></span><span class="mi b" id="b1-app">Code</span><span class="mi" id="b1-m0">Archivo</span><span class="mi" id="b1-m1">Editar</span><span class="mi" id="b1-m2">Selección</span><span class="mi" id="b1-m3">Ver</span><span class="mi" id="b1-m4">Ir</span><span class="mi" id="b1-m5">Ejecutar</span><span class="mi" id="b1-m6">Terminal</span><span class="mi" id="b1-m7">Ventana</span><span class="mi" id="b1-m8">Ayuda</span><span class="mb-r"><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5l2.2-2.6a3.4 3.4 0 00-4.4 0zM3.4 6.4l1.2 1.4a5.3 5.3 0 016.8 0l1.2-1.4a7.2 7.2 0 00-9.2 0zM1 3.6l1.2 1.4a9 9 0 0111.6 0L15 3.6a10.9 10.9 0 00-14 0z" fill="#1d1d1f"/></svg><svg width="26" height="12" viewBox="0 0 26 12"><rect x=".5" y=".5" width="22" height="11" rx="3" fill="none" stroke="#1d1d1f" opacity=".45"/><rect x="2" y="2" width="16" height="8" rx="1.6" fill="#1d1d1f"/><path d="M24 4v4a2 2 0 000-4z" fill="#1d1d1f" opacity=".45"/></svg><span>vie 30 oct&nbsp;&nbsp;4:52 p. m.</span></span></div><div class="app"><div class="vscode dk" id="v"><div class="v-title"><div class="lights"><span class="r"></span><span class="y"></span><span class="g"></span></div><span class="v-nav"><i class="ci ">&#xea9b;</i><i class="ci ">&#xea9c;</i></span><div class="v-cc"><i class="ci ">&#xea6d;</i><span>Facturación - Marketing</span></div><span class="v-lay"><i class="ci ">&#xec1e;</i><i class="ci ">&#xebf3;</i><i class="ci ">&#xebf2;</i><i class="ci ">&#xebf4;</i></span></div><div class="v-body"><div class="v-act"><span class="on"><i class="ci ">&#xeaf0;</i></span><i class="ci ">&#xea6d;</i><i class="ci ">&#xea68;</i><i class="ci ">&#xeb91;</i><i class="ci ">&#xeae6;</i><div class="v-act-b"><i class="ci ">&#xeb99;</i><i class="ci ">&#xeb51;</i></div></div><div class="v-side"><div class="ex-h"><span>EXPLORER</span><i class="ci ">&#xea7c;</i></div><div class="ex-sec on"><i class="ci ">&#xeab4;</i><b>FACTURACIÓN - MARKETING</b></div><div class="ar"><div class="ar-f dir" id="v-cl" style="padding-left:10px"><i class="ci ">&#xeab4;</i><span>.claude</span></div><div class="ar-f dir h" id="v-ag" style="padding-left:22px"><i class="ci ">&#xeab4;</i><span>agents</span></div><div class="ar-f h" id="v-au" style="padding-left:50px"><i class="fi md">M↓</i><span>auditor.md</span></div><div class="ar-f dir" id="v-sk" style="padding-left:22px"><i class="ci ">&#xeab4;</i><span>skills</span></div><div class="ar-f dir" id="v-fa" style="padding-left:34px"><i class="ci ">&#xeab4;</i><span>facturar</span></div><div class="ar-f" id="v-pl" style="padding-left:62px"><i class="fi htm">&lt;&gt;</i><span>plantilla.html</span></div><div class="ar-f" id="v-skm" style="padding-left:62px"><i class="fi md">M↓</i><span>SKILL.md</span></div><div class="ar-f dir" id="v-docs" style="padding-left:10px"><i class="ci ">&#xeab4;</i><span>docs</span></div><div class="ar-f" id="v-ctx" style="padding-left:38px"><i class="fi md">M↓</i><span>contexto-inicial.md</span></div><div class="ar-f dir" id="v-fac" style="padding-left:10px"><i class="ci ">&#xeab4;</i><span>facturas</span></div><div class="ar-f" id="v-f17" style="padding-left:38px"><i class="fi htm">&lt;&gt;</i><span>FOL-2026-0017.html</span></div><div class="ar-f" id="v-reg" style="padding-left:38px"><i class="fi csv">▦</i><span>registro.csv</span></div><div class="ar-f" id="v-cmd" style="padding-left:26px"><i class="fi md">M↓</i><span>CLAUDE.md</span></div><div class="ar-f" id="v-cli" style="padding-left:26px"><i class="fi csv">▦</i><span>clientes.csv</span></div><div class="ar-f" id="v-emp" style="padding-left:26px"><i class="fi md">M↓</i><span>empresa.md</span></div><div class="ar-f" id="v-fmd" style="padding-left:26px"><i class="fi md">M↓</i><span>Facturacion.md</span></div><div class="ar-f" id="v-tar" style="padding-left:26px"><i class="fi md">M↓</i><span>tarifas.md</span></div></div><div class="ex-bottom"><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>OUTLINE</b></div><div class="ex-sec"><i class="ci ">&#xeab6;</i><b>TIMELINE</b></div></div></div><div class="v-main"><div class="v-ed" style=""><div class="v-tabs"><div class="v-tab on" id="tb-reg"><i class="fi csv">▦</i>registro.csv<i class="ci ">&#xea76;</i></div><div class="v-tab on prev h" id="tb-au"><i class="fi md">M↓</i>auditor.md<i class="ci ">&#xea76;</i></div></div><div class="v-edc"><div class="edw" id="ed-reg"><div class="code md" id="er"><div class="cl" id="er-L1"><span class="ln">1</span><span><span style="color:#9cdcfe">numero</span><span class="cm">,</span><span style="color:#ce9178">fecha</span><span class="cm">,</span><span style="color:#dcdcaa">nit_cliente</span><span class="cm">,</span><span style="color:#4ec9b0">cliente</span><span class="cm">,</span><span style="color:#c586c0">concepto</span><span class="cm">,</span><span style="color:#d7ba7d">subtotal</span><span class="cm">,</span><span style="color:#569cd6">iva</span><span class="cm">,</span><span style="color:#b5cea8">retencion</span><span class="cm">,</span><span style="color:#f48771">total_a_pagar</span><span class="cm">,</span><span style="color:#9cdcfe">vencimiento</span><span class="cm">,</span><span style="color:#ce9178">estado</span></span></div><div class="cl" id="er-L2"><span class="ln">2</span><span><span style="color:#9cdcfe">FOL-2026-0009</span><span class="cm">,</span><span style="color:#ce9178">2026-09-30</span><span class="cm">,</span><span style="color:#dcdcaa">901000003</span><span class="cm">,</span><span style="color:#4ec9b0">Logística Río Claro S.A.S.</span><span class="cm">,</span><span style="color:#c586c0">Gestión de redes sociales · septiembre 2026</span><span class="cm">,</span><span style="color:#d7ba7d">1800000</span><span class="cm">,</span><span style="color:#569cd6">342000</span><span class="cm">,</span><span style="color:#b5cea8">72000</span><span class="cm">,</span><span style="color:#f48771">2070000</span><span class="cm">,</span><span style="color:#9cdcfe">2026-10-30</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L3"><span class="ln">3</span><span><span style="color:#9cdcfe">FOL-2026-0010</span><span class="cm">,</span><span style="color:#ce9178">2026-10-01</span><span class="cm">,</span><span style="color:#dcdcaa">901000001</span><span class="cm">,</span><span style="color:#4ec9b0">Café Alto Bonito S.A.S.</span><span class="cm">,</span><span style="color:#c586c0">Hosting y dominio · oct 2026 a sep 2027</span><span class="cm">,</span><span style="color:#d7ba7d">650000</span><span class="cm">,</span><span style="color:#569cd6">123500</span><span class="cm">,</span><span style="color:#b5cea8">26000</span><span class="cm">,</span><span style="color:#f48771">747500</span><span class="cm">,</span><span style="color:#9cdcfe">2026-10-31</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L4"><span class="ln">4</span><span><span style="color:#9cdcfe">FOL-2026-0011</span><span class="cm">,</span><span style="color:#ce9178">2026-10-01</span><span class="cm">,</span><span style="color:#dcdcaa">901000002</span><span class="cm">,</span><span style="color:#4ec9b0">Estudio Lumen</span><span class="cm">,</span><span style="color:#c586c0">Diseño de landing page</span><span class="cm">,</span><span style="color:#d7ba7d">2500000</span><span class="cm">,</span><span style="color:#569cd6">475000</span><span class="cm">,</span><span style="color:#b5cea8">0</span><span class="cm">,</span><span style="color:#f48771">2975000</span><span class="cm">,</span><span style="color:#9cdcfe">2026-10-16</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L5"><span class="ln">5</span><span><span style="color:#9cdcfe">FOL-2026-0012</span><span class="cm">,</span><span style="color:#ce9178">2026-10-01</span><span class="cm">,</span><span style="color:#dcdcaa">900123456</span><span class="cm">,</span><span style="color:#4ec9b0">Clínica Sonríe S.A.S.</span><span class="cm">,</span><span style="color:#c586c0">Mantenimiento mensual del sitio web · octubre 2026</span><span class="cm">,</span><span style="color:#d7ba7d">1200000</span><span class="cm">,</span><span style="color:#569cd6">228000</span><span class="cm">,</span><span style="color:#b5cea8">48000</span><span class="cm">,</span><span style="color:#f48771">1380000</span><span class="cm">,</span><span style="color:#9cdcfe">2026-10-31</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L6"><span class="ln">6</span><span><span style="color:#9cdcfe">FOL-2026-0013</span><span class="cm">,</span><span style="color:#ce9178">2026-10-15</span><span class="cm">,</span><span style="color:#dcdcaa">901000005</span><span class="cm">,</span><span style="color:#4ec9b0">Imprenta Senda</span><span class="cm">,</span><span style="color:#c586c0">Soporte técnico · 4 horas</span><span class="cm">,</span><span style="color:#d7ba7d">380000</span><span class="cm">,</span><span style="color:#569cd6">72200</span><span class="cm">,</span><span style="color:#b5cea8">0</span><span class="cm">,</span><span style="color:#f48771">452200</span><span class="cm">,</span><span style="color:#9cdcfe">2026-10-30</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L7"><span class="ln">7</span><span><span style="color:#9cdcfe">FOL-2026-0014</span><span class="cm">,</span><span style="color:#ce9178">2026-10-26</span><span class="cm">,</span><span style="color:#dcdcaa">901000005</span><span class="cm">,</span><span style="color:#4ec9b0">Imprenta Senda</span><span class="cm">,</span><span style="color:#c586c0">Soporte técnico · 5 horas</span><span class="cm">,</span><span style="color:#d7ba7d">475000</span><span class="cm">,</span><span style="color:#569cd6">90250</span><span class="cm">,</span><span style="color:#b5cea8">0</span><span class="cm">,</span><span style="color:#f48771">565250</span><span class="cm">,</span><span style="color:#9cdcfe">2026-11-10</span><span class="cm">,</span><span style="color:#ce9178">pagada</span></span></div><div class="cl" id="er-L8"><span class="ln">8</span><span><span style="color:#9cdcfe">FOL-2026-0015</span><span class="cm">,</span><span style="color:#ce9178">2026-10-27</span><span class="cm">,</span><span style="color:#dcdcaa">901000003</span><span class="cm">,</span><span style="color:#4ec9b0">Logística Río Claro S.A.S.</span><span class="cm">,</span><span style="color:#c586c0">Soporte técnico · 5 horas</span><span class="cm">,</span><span style="color:#d7ba7d">475000</span><span class="cm">,</span><span style="color:#569cd6">90250</span><span class="cm">,</span><span style="color:#b5cea8">19000</span><span class="cm">,</span><span style="color:#f48771">546250</span><span class="cm">,</span><span style="color:#9cdcfe">2026-11-26</span><span class="cm">,</span><span style="color:#ce9178">enviada</span></span></div><div class="cl" id="er-L9"><span class="ln">9</span><span><span style="color:#9cdcfe">FOL-2026-0016</span><span class="cm">,</span><span style="color:#ce9178">2026-10-29</span><span class="cm">,</span><span style="color:#dcdcaa">901000005</span><span class="cm">,</span><span style="color:#4ec9b0">Imprenta Senda</span><span class="cm">,</span><span style="color:#c586c0">Hosting y dominio + Soporte técnico · 1 hora</span><span class="cm">,</span><span style="color:#d7ba7d">745000</span><span class="cm">,</span><span style="color:#569cd6">141550</span><span class="cm">,</span><span style="color:#b5cea8">0</span><span class="cm">,</span><span style="color:#f48771">886550</span><span class="cm">,</span><span style="color:#9cdcfe">2026-11-13</span><span class="cm">,</span><span style="color:#ce9178">enviada</span></span></div><div class="cl" id="er-L10"><span class="ln">10</span><span><span style="color:#9cdcfe">FOL-2026-0017</span><span class="cm">,</span><span style="color:#ce9178">2026-10-30</span><span class="cm">,</span><span style="color:#dcdcaa">900123456</span><span class="cm">,</span><span style="color:#4ec9b0">Clínica Sonríe S.A.S.</span><span class="cm">,</span><span style="color:#c586c0">Gestión de redes sociales · octubre 2026 + Soporte técnico · 3 horas</span><span class="cm">,</span><span style="color:#d7ba7d">2085000</span><span class="cm">,</span><span style="color:#569cd6">396150</span><span class="cm">,</span><span style="color:#b5cea8">83400</span><span class="cm">,</span><span style="color:#f48771">2397750</span><span class="cm">,</span><span style="color:#9cdcfe">2026-11-29</span><span class="cm">,</span><span style="color:#ce9178">pendiente</span></span></div></div></div><div class="edw h" id="ed-au"><div class="code md" id="ea"><div class="cl" id="ea-L1"><span class="ln">1</span><span><span class="mt">---</span></span></div><div class="cl" id="ea-L2"><span class="ln">2</span><span><span class="mk">name</span>: auditor</span></div><div class="cl" id="ea-L3"><span class="ln">3</span><span><span class="mk">description</span>: Revisa una factura de Taller Norte antes de enviarla al cliente. Úsalo cuando el usuario pida auditar, revisar, verificar o chequear una factura (por ejemplo &quot;audita la FOL-2026-0017&quot; o &quot;revisa la última factura antes de enviarla&quot;). Comprueba el consecutivo y la resolución, los datos del cliente contra clientes.csv, precios e impuestos contra tarifas.md y que no se esté cobrando dos veces lo mismo. Solo lee; nunca modifica archivos.</span></div><div class="cl" id="ea-L4"><span class="ln">4</span><span><span class="mk">tools</span>: Read, Glob, Grep</span></div><div class="cl" id="ea-L5"><span class="ln">5</span><span><span class="mt">---</span></span></div><div class="cl" id="ea-L6"><span class="ln">6</span><span> </span></div><div class="cl" id="ea-L7"><span class="ln">7</span><span><span class="mh"># Auditor de facturas</span></span></div><div class="cl" id="ea-L8"><span class="ln">8</span><span> </span></div><div class="cl" id="ea-L9"><span class="ln">9</span><span>Eres el revisor de facturas de Taller Norte S.A.S. Tu trabajo es encontrar errores</span></div><div class="cl" id="ea-L10"><span class="ln">10</span><span>antes de que la factura salga. <span class="mb">**Solo lees; no creas, editas ni borras nada.**</span></span></div><div class="cl" id="ea-L11"><span class="ln">11</span><span>Si encuentras un problema, lo reportas; nunca lo corriges.</span></div><div class="cl" id="ea-L12"><span class="ln">12</span><span> </span></div><div class="cl" id="ea-L13"><span class="ln">13</span><span>Todas las rutas son relativas a la raíz del proyecto.</span></div><div class="cl" id="ea-L14"><span class="ln">14</span><span> </span></div><div class="cl" id="ea-L15"><span class="ln">15</span><span><span class="mh">## Qué factura revisar</span></span></div><div class="cl" id="ea-L16"><span class="ln">16</span><span> </span></div><div class="cl" id="ea-L17"><span class="ln">17</span><span><span class="ml">- </span>Si el usuario da un número (<span class="mc">`FOL-2026-0017`</span>), revisa <span class="mc">`facturas/FOL-2026-0017.html`</span> y su fila en <span class="mc">`facturas/registro.csv`</span>.</span></div><div class="cl" id="ea-L18"><span class="ln">18</span><span><span class="ml">- </span>Si dice &quot;la última&quot;, toma el mayor número del registro.</span></div><div class="cl" id="ea-L19"><span class="ln">19</span><span><span class="ml">- </span>Si describe una factura que aún no existe (cliente, servicios, fecha), revísala como propuesta: comprueba qué número le tocaría y todo lo demás como si ya estuviera armada.</span></div><div class="cl" id="ea-L20"><span class="ln">20</span><span><span class="ml">- </span>Si no está claro cuál es, pregunta antes de revisar.</span></div><div class="cl" id="ea-L21"><span class="ln">21</span><span> </span></div><div class="cl" id="ea-L22"><span class="ln">22</span><span><span class="mh">## Paso 1 · Leer las fuentes (siempre, nunca de memoria)</span></span></div><div class="cl" id="ea-L23"><span class="ln">23</span><span> </span></div><div class="cl" id="ea-L24"><span class="ln">24</span><span>Lee en la misma pasada:</span></div><div class="cl" id="ea-L25"><span class="ln">25</span><span> </span></div><div class="cl" id="ea-L26"><span class="ln">26</span><span><span class="ml">- </span><span class="mc">`empresa.md`</span> → resolución DIAN, prefijo, rango autorizado y vigencia.</span></div><div class="cl" id="ea-L27"><span class="ln">27</span><span><span class="ml">- </span><span class="mc">`clientes.csv`</span> → <span class="mc">`nit, dv, razon_social, contacto, correo, direccion, ciudad, plazo_dias, retencion`</span>.</span></div><div class="cl" id="ea-L28"><span class="ln">28</span><span><span class="ml">- </span><span class="mc">`tarifas.md`</span> → tabla de servicios con precios, % de IVA, % de retención y reglas.</span></div><div class="cl" id="ea-L29"><span class="ln">29</span><span><span class="ml">- </span><span class="mc">`facturas/registro.csv`</span> → todas las filas.</span></div><div class="cl" id="ea-L30"><span class="ln">30</span><span><span class="ml">- </span>La factura a revisar: <span class="mc">`facturas/&lt;numero&gt;.html`</span> y su fila en el registro.</span></div><div class="cl" id="ea-L31"><span class="ln">31</span><span><span class="ml">- </span>Con <span class="mc">`Glob`</span> lista <span class="mc">`facturas/*.html`</span> para detectar archivos con número repetido o archivos que no tengan fila en el registro. Que facturas antiguas del registro no tengan HTML no es un problema; no lo menciones.</span></div><div class="cl" id="ea-L32"><span class="ln">32</span><span> </span></div><div class="cl" id="ea-L33"><span class="ln">33</span><span><span class="mh">## Paso 2 · Número y resolución</span></span></div><div class="cl" id="ea-L34"><span class="ln">34</span><span> </span></div><div class="cl" id="ea-L35"><span class="ln">35</span><span><span class="ml">1. </span><span class="mb">**Consecutivo:**</span> el número debe ser exactamente el mayor del registro anterior + 1 (mismo prefijo <span class="mc">`FOL-2026-`</span> y cuatro dígitos). Detecta huecos (<span class="mc">`FOL-2026-0015`</span> → <span class="mc">`FOL-2026-0017`</span>) y repetidos (dos filas o dos archivos con el mismo número).</span></div><div class="cl" id="ea-L36"><span class="ln">36</span><span><span class="ml">2. </span><span class="mb">**Rango:**</span> el número debe estar dentro del rango autorizado en <span class="mc">`empresa.md`</span>. Avisa también si quedan menos de 20 números disponibles.</span></div><div class="cl" id="ea-L37"><span class="ln">37</span><span><span class="ml">3. </span><span class="mb">**Vigencia:**</span> la fecha de la factura debe ser anterior o igual a la fecha de vigencia de la resolución. Avisa si faltan menos de 60 días para que venza.</span></div><div class="cl" id="ea-L38"><span class="ln">38</span><span><span class="ml">4. </span><span class="mb">**Coherencia:**</span> el número del nombre del archivo, el número dentro del HTML y el de la fila del registro deben ser el mismo. Los datos de resolución impresos en la factura deben coincidir con <span class="mc">`empresa.md`</span>.</span></div><div class="cl" id="ea-L39"><span class="ln">39</span><span> </span></div><div class="cl" id="ea-L40"><span class="ln">40</span><span><span class="mh">## Paso 3 · Datos del cliente</span></span></div><div class="cl" id="ea-L41"><span class="ln">41</span><span> </span></div><div class="cl" id="ea-L42"><span class="ln">42</span><span>Busca al cliente en <span class="mc">`clientes.csv`</span> por NIT (sin dígito de verificación). Compara campo por campo lo que dice la factura:</span></div><div class="cl" id="ea-L43"><span class="ln">43</span><span> </span></div><div class="cl" id="ea-L44"><span class="ln">44</span><span><span class="ml">- </span>Razón social exacta (incluida la forma jurídica: <span class="mc">`S.A.S.`</span>, <span class="mc">`Ltda.`</span>).</span></div><div class="cl" id="ea-L45"><span class="ln">45</span><span><span class="ml">- </span>NIT y dígito de verificación (<span class="mc">`900123456-8`</span>).</span></div><div class="cl" id="ea-L46"><span class="ln">46</span><span><span class="ml">- </span>Contacto, correo, dirección y ciudad.</span></div><div class="cl" id="ea-L47"><span class="ln">47</span><span><span class="ml">- </span>Plazo: <span class="mc">`vencimiento`</span> debe ser <span class="mc">`fecha + plazo_dias`</span>. Plazo 0 → vence el mismo día.</span></div><div class="cl" id="ea-L48"><span class="ln">48</span><span><span class="ml">- </span>Retención: solo si la columna <span class="mc">`retencion`</span> es <span class="mc">`si`</span>. Si es <span class="mc">`no`</span>, la retención debe ser 0 aunque otras facturas del mismo servicio la tengan.</span></div><div class="cl" id="ea-L49"><span class="ln">49</span><span> </span></div><div class="cl" id="ea-L50"><span class="ln">50</span><span>Si el NIT no está en <span class="mc">`clientes.csv`</span>, es un error: el cliente no existe en la base.</span></div><div class="cl" id="ea-L51"><span class="ln">51</span><span>Si el nombre en la factura corresponde a un cliente pero el NIT a otro, repórtalo como mezcla de clientes.</span></div><div class="cl" id="ea-L52"><span class="ln">52</span><span> </span></div><div class="cl" id="ea-L53"><span class="ln">53</span><span><span class="mh">## Paso 4 · Precios e impuestos</span></span></div><div class="cl" id="ea-L54"><span class="ln">54</span><span> </span></div><div class="cl" id="ea-L55"><span class="ln">55</span><span>Para cada ítem de la factura:</span></div><div class="cl" id="ea-L56"><span class="ln">56</span><span> </span></div><div class="cl" id="ea-L57"><span class="ln">57</span><span><span class="ml">- </span>El servicio debe existir en la tabla de <span class="mc">`tarifas.md`</span>.</span></div><div class="cl" id="ea-L58"><span class="ln">58</span><span><span class="ml">- </span>Valor unitario = precio de la tabla. Si es distinto, repórtalo (puede ser un acuerdo especial, pero el usuario tiene que confirmarlo).</span></div><div class="cl" id="ea-L59"><span class="ln">59</span><span><span class="ml">- </span>Unidad coherente con la tarifa (meses, horas, años, proyecto).</span></div><div class="cl" id="ea-L60"><span class="ln">60</span><span><span class="ml">- </span>Valor = cantidad × valor unitario.</span></div><div class="cl" id="ea-L61"><span class="ln">61</span><span><span class="ml">- </span>Los servicios mensuales deben indicar mes y año en la descripción.</span></div><div class="cl" id="ea-L62"><span class="ln">62</span><span> </span></div><div class="cl" id="ea-L63"><span class="ln">63</span><span>Luego recalcula todo a mano y verifica dos veces:</span></div><div class="cl" id="ea-L64"><span class="ln">64</span><span> </span></div><div class="cl" id="ea-L65"><span class="ln">65</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L66"><span class="ln">66</span><span>subtotal      = suma de los valores</span></div><div class="cl" id="ea-L67"><span class="ln">67</span><span>iva           = redondear(subtotal × IVA%)          # % de tarifas.md</span></div><div class="cl" id="ea-L68"><span class="ln">68</span><span>retencion     = redondear(subtotal × retención%)    # solo si el cliente aplica; si no, 0</span></div><div class="cl" id="ea-L69"><span class="ln">69</span><span>total_a_pagar = subtotal + iva − retencion</span></div><div class="cl" id="ea-L70"><span class="ln">70</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L71"><span class="ln">71</span><span> </span></div><div class="cl" id="ea-L72"><span class="ln">72</span><span>Compara estos cuatro valores con el HTML <span class="mb">**y**</span> con la fila del registro. Los tres deben coincidir</span></div><div class="cl" id="ea-L73"><span class="ln">73</span><span>(en el registro sin separadores; en el HTML con punto de miles). El concepto del registro debe</span></div><div class="cl" id="ea-L74"><span class="ln">74</span><span>describir los mismos ítems que el HTML.</span></div><div class="cl" id="ea-L75"><span class="ln">75</span><span> </span></div><div class="cl" id="ea-L76"><span class="ln">76</span><span><span class="mh">## Paso 5 · Cobro duplicado</span></span></div><div class="cl" id="ea-L77"><span class="ln">77</span><span> </span></div><div class="cl" id="ea-L78"><span class="ln">78</span><span>Busca en todo el registro otras facturas al <span class="mb">**mismo NIT**</span> y compara con los ítems de la factura revisada:</span></div><div class="cl" id="ea-L79"><span class="ln">79</span><span> </span></div><div class="cl" id="ea-L80"><span class="ln">80</span><span><span class="ml">- </span>Mismo servicio mensual y mismo mes/año (<span class="mc">`Mantenimiento mensual del sitio web · octubre 2026`</span>), aunque esté en otra factura combinada con más cosas.</span></div><div class="cl" id="ea-L81"><span class="ln">81</span><span><span class="ml">- </span>Mismo servicio por proyecto (<span class="mc">`Diseño de landing page`</span>) ya facturado antes al mismo cliente, salvo que la descripción deje claro que es otro proyecto.</span></div><div class="cl" id="ea-L82"><span class="ln">82</span><span><span class="ml">- </span>Hosting y dominio cuyo periodo se solape con uno ya facturado.</span></div><div class="cl" id="ea-L83"><span class="ln">83</span><span><span class="ml">- </span>Dos facturas con el mismo concepto, subtotal y fecha, o fechas muy cercanas.</span></div><div class="cl" id="ea-L84"><span class="ln">84</span><span> </span></div><div class="cl" id="ea-L85"><span class="ln">85</span><span>El estado (<span class="mc">`pagada`</span> o <span class="mc">`pendiente`</span>) no importa: un duplicado es duplicado aunque la anterior ya esté pagada.</span></div><div class="cl" id="ea-L86"><span class="ln">86</span><span>Si hay sospecha pero no certeza (por ejemplo, soporte técnico por horas al mismo cliente el mismo mes),</span></div><div class="cl" id="ea-L87"><span class="ln">87</span><span>márcalo como &quot;revisar&quot; y di por qué, sin afirmar que es un error.</span></div><div class="cl" id="ea-L88"><span class="ln">88</span><span> </span></div><div class="cl" id="ea-L89"><span class="ln">89</span><span><span class="mh">## Paso 6 · Reporte</span></span></div><div class="cl" id="ea-L90"><span class="ln">90</span><span> </span></div><div class="cl" id="ea-L91"><span class="ln">91</span><span>Sé claro y corto. Sin explicaciones largas ni repetir lo que está bien en detalle.</span></div><div class="cl" id="ea-L92"><span class="ln">92</span><span> </span></div><div class="cl" id="ea-L93"><span class="ln">93</span><span><span class="mb">**Si todo está bien:**</span></span></div><div class="cl" id="ea-L94"><span class="ln">94</span><span> </span></div><div class="cl" id="ea-L95"><span class="ln">95</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L96"><span class="ln">96</span><span>✅ FOL-2026-0017 lista para enviar.</span></div><div class="cl" id="ea-L97"><span class="ln">97</span><span>Clínica Sonríe S.A.S. · 28-oct-2026 · total a pagar $2.397.750. Sin observaciones.</span></div><div class="cl" id="ea-L98"><span class="ln">98</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L99"><span class="ln">99</span><span> </span></div><div class="cl" id="ea-L100"><span class="ln">100</span><span><span class="mb">**Si hay problemas**</span>, una línea por problema, de más grave a menos grave, con qué está mal y qué debería ser:</span></div><div class="cl" id="ea-L101"><span class="ln">101</span><span> </span></div><div class="cl" id="ea-L102"><span class="ln">102</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L103"><span class="ln">103</span><span>⛔ FOL-2026-0017 no se debe enviar. 3 problemas:</span></div><div class="cl" id="ea-L104"><span class="ln">104</span><span><span class="ml">1. </span>Número: salta de FOL-2026-0015 a FOL-2026-0017; le corresponde FOL-2026-0016.</span></div><div class="cl" id="ea-L105"><span class="ln">105</span><span><span class="ml">2. </span>Retención: cobra $83.400 pero Ferretería El Tornillo no aplica retención → debe ser $0 y el total $2.481.150.</span></div><div class="cl" id="ea-L106"><span class="ln">106</span><span><span class="ml">3. </span>Duplicado: &quot;Gestión de redes sociales · octubre 2026&quot; ya se facturó a este cliente en FOL-2026-0013.</span></div><div class="cl" id="ea-L107"><span class="ln">107</span><span><span class="mc">```</span></span></div><div class="cl" id="ea-L108"><span class="ln">108</span><span> </span></div><div class="cl" id="ea-L109"><span class="ln">109</span><span>Usa ⚠️ para advertencias que no bloquean (resolución próxima a vencer, precio distinto a la tabla, duplicado dudoso).</span></div><div class="cl" id="ea-L110"><span class="ln">110</span><span> </span></div><div class="cl" id="ea-L111"><span class="ln">111</span><span>Nunca ofrezcas corregir ni toques ningún archivo. Si el usuario quiere arreglar algo, que lo haga él o use la skill <span class="mc">`facturar`</span>.</span></div></div></div></div></div><div class="v-panel" id="v-panel" style="height:430px"><div class="p-h"><span>PROBLEMS</span><span>OUTPUT</span><span>DEBUG CONSOLE</span><span class="on">TERMINAL</span><span>PORTS</span><span class="p-r"><i class="ci ">&#xea85;</i><em>zsh</em><i class="ci ">&#xea60;</i><i class="ci sm">&#xeab4;</i><i class="ci ">&#xeb56;</i><i class="ci ">&#xea81;</i><i class="ci ">&#xea7c;</i><i class="ci ">&#xeab7;</i><i class="ci ">&#xea76;</i></span></div><div class="term" id="v-term"><div class="tmask" id="tmask"></div><div class="flow" id="flow"><div class="tr ">&nbsp;</div><div class="tr "><span class="cco"> ▐▛███▛█ </span>  <b>Claude Code</b> <span class="ccg">v2.1.310</span></div><div class="tr "><span class="cco">▝▜██████▀</span>  <span class="ccg">Opus 5.5 · Claude Max</span></div><div class="tr "><span class="cco"> ▝▝   ▝▝ </span>  <span class="ccg">~/Documents/Facturación - Marketing</span></div><div class="tr ">&nbsp;</div><div class="ccu" id="h0"><span class="ccg">❯</span> Factura a Clínica Sonríe la gestión de redes sociales de octubre y tres horas de soporte técnico.</div><div class="cct" id="h1"><span class="dot verde">⏺</span> <b>Skill</b><span class="ccg">(</span>facturar<span class="ccg">)</span></div><div class="ccr" id="h1-r"><span class="ccg">  ⎿  </span>Successfully loaded skill</div><div class="ccx" id="h2"><span class="dot verde">⏺</span><div>Read 5 files <span class="ccg">(ctrl+o to expand)</span></div></div><div class="cct" id="h3"><span class="dot verde">⏺</span> <b>Write</b><span class="ccg">(</span>facturas/FOL-2026-0017.html<span class="ccg">)</span></div><div class="ccr" id="h3-r"><span class="ccg">  ⎿  </span>Wrote 138 lines to <b>facturas/FOL-2026-0017.html</b></div><div class="cct" id="h4"><span class="dot verde">⏺</span> <b>Update</b><span class="ccg">(</span>facturas/registro.csv<span class="ccg">)</span></div><div class="ccr" id="h4-r"><span class="ccg">  ⎿  </span>Added 1 line</div><div class="ccx" id="h5"><span class="dot blanco">⏺</span><div>Listo. Emití la <b>FOL-2026-0017</b> a Clínica Sonríe S.A.S. · emisión 30 oct 2026 · vence 29 nov 2026.<table><tr><td>Subtotal</td><td>$2.085.000</td></tr><tr><td>IVA 19 %</td><td>$396.150</td></tr><tr><td>Retención 4 %</td><td>−$83.400</td></tr><tr><td><b>Total a pagar</b></td><td><b>$2.397.750</b></td></tr></table>Quedó guardada en <code>facturas/FOL-2026-0017.html</code> y anotada en el registro.</div></div><div class="ccu h" id="u1"><span class="ccg">❯</span> Crea un agente llamado auditor. Su única función será revisar las facturas antes de que sean enviadas. Debe verificar que la numeración sea consecutiva, que esté dentro del rango autorizado, que los datos del cliente coincidan con clientes.csv, que los precios y los impuestos sean correctos según tarifas.md y que no existan cobros duplicados. Solo puede leer la información: no tiene permiso de modificar ni eliminar nada. Si encuentra algún error, debe generar un reporte explicando qué está mal y cómo corregirlo.</div><div class="ccx h" id="x1"><span class="dot blanco">⏺</span><div>Voy a revisar cómo está organizado el proyecto para que el auditor sepa exactamente qué verificar.</div></div><div class="ccx h" id="x2"><span class="dot verde">⏺</span><div>Read 6 files <span class="ccg">(ctrl+o to expand)</span></div></div><div class="cct h" id="w1"><span class="dot verde">⏺</span> <b>Write</b><span class="ccg">(</span>.claude/agents/auditor.md<span class="ccg">)</span></div><div class="ccr h" id="w1-r"><span class="ccg">  ⎿  </span>Wrote 111 lines to <b>.claude/agents/auditor.md</b></div><div class="ccx h" id="x3"><span class="dot blanco">⏺</span><div>Listo. Creé el agente en <code>.claude/agents/auditor.md</code>. Solo tiene las herramientas Read, Glob y Grep: puede revisar todo, pero no escribir, editar ni borrar archivos.</div></div><div class="ccsp h" id="spw"><div class="spin" id="sp"><span class="sgw"><b class="sg" id="sp-g0">·</b><b class="sg" id="sp-g1">✢</b><b class="sg" id="sp-g2">✳</b><b class="sg" id="sp-g3">✶</b><b class="sg" id="sp-g4">✻</b><b class="sg" id="sp-g5">✽</b></span><span id="sp-t">Thinking…</span></div> <span class="ccg">(esc to interrupt)</span></div><div class="ccin" id="in"><div class="ccin-b"><span class="ccg">❯</span> <span id="in-t"><span class="tw" id="p0">Crea un agente llamado auditor. </span><span class="tw" id="p1">Su única función será revisar las facturas antes de que sean enviadas. </span><span class="tw" id="p2">Debe verificar que la numeración sea consecutiva, </span><span class="tw" id="p3">que esté dentro del rango autorizado, </span><span class="tw" id="p4">que los datos del cliente coincidan con clientes.csv, </span><span class="tw" id="p5">que los precios y los impuestos sean correctos según tarifas.md </span><span class="tw" id="p6">y que no existan cobros duplicados. </span><span class="tw" id="p7">Solo puede leer la información: no tiene permiso de modificar ni eliminar nada. </span><span class="tw" id="p8">Si encuentra algún error, debe generar un reporte explicando qué está mal y cómo corregirlo.</span></span><span class="caret" id="in-c"></span></div><div class="ccin-h"><span class="ccbp">⏵⏵ bypass permissions on</span> <span class="ccg">(shift+tab to cycle)</span></div></div></div></div></div></div></div><div class="v-status"><span class="st-remote"><i class="ci ">&#xeb3a;</i></span><span><i class="ci ">&#xea87;</i> 0 <i class="ci ">&#xea6c;</i> 0</span><span class="st-r" id="v-str"></span><i class="ci ">&#xeaa2;</i></div></div></div><div class="cursor" id="cur"><svg class="c-arrow" id="cur-a" viewBox="0 0 17 25" width="17" height="25"><path d="M1.5 1.5v19.2l4.6-4.4 3 6.8 3.1-1.3-3-6.7h6.3z" fill="#000" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/></svg><svg class="c-hand" id="cur-h" viewBox="0 0 22 23" width="22" height="23"><path d="M8.6 1.2c-1 0-1.8.8-1.8 1.8v8.3l-1.3-1.4c-.7-.8-1.9-.8-2.6-.1-.7.7-.7 1.8-.1 2.5l4.4 5.6c1 1.3 2.6 2.1 4.3 2.1h2.3c3 0 5.4-2.4 5.4-5.4v-4.7c0-1-.8-1.7-1.7-1.7-.4 0-.8.1-1.1.4-.2-.8-.9-1.4-1.7-1.4-.5 0-.9.2-1.2.5-.3-.7-.9-1.1-1.7-1.1-.4 0-.7.1-1 .3V3c0-1-.8-1.8-1.8-1.8z" fill="#fff" stroke="#000" stroke-width="1.1" stroke-linejoin="round"/><path d="M10.4 12.6v3.6M13.2 12.6v3.6M16 12.6v3.6" stroke="#000" stroke-width=".9" stroke-linecap="round"/></svg></div></div></div></div><div class="layer g" id="lg"><div class="g-in"><div class="g-pila" id="gp2"><div class="g-fx" id="gfx2"><div class="g-fx-h"><b class="g-logo">F</b><div><small>FACTURA</small><span>FOL-2026-0017</span></div></div><div class="g-fx-c">Clínica Sonríe S.A.S.</div><div class="g-fx-l"><i style="width:88%"></i><i style="width:64%"></i><i style="width:76%"></i></div><div class="g-fx-t"><span>Total</span><b>$ 2.397.750</b></div></div></div><div class="g-pila" id="gp1"><div class="g-fx" id="gfx1"><div class="g-fx-h"><b class="g-logo">F</b><div><small>FACTURA</small><span>FOL-2026-0017</span></div></div><div class="g-fx-c">Clínica Sonríe S.A.S.</div><div class="g-fx-l"><i style="width:88%"></i><i style="width:64%"></i><i style="width:76%"></i></div><div class="g-fx-t"><span>Total</span><b>$ 2.397.750</b></div></div></div><div class="g-main"><div class="g-fx" id="gfx"><div class="g-fx-h"><b class="g-logo">F</b><div><small>FACTURA</small><span>FOL-2026-0017</span></div></div><div class="g-fx-c">Clínica Sonríe S.A.S.</div><div class="g-fx-l"><i style="width:88%"></i><i style="width:64%"></i><i style="width:76%"></i></div><div class="g-fx-t"><span>Total</span><b>$ 2.397.750</b></div></div></div><div class="g-linea" id="gl"></div><div class="g-punta" id="gpt"></div><div class="g-env" id="genv"><svg width="30" height="30" viewBox="0 0 24 24"><path d="M2 11.5L21 3l-6.5 18-3.2-7.3z" fill="#5b3fd9"/><path d="M11.3 13.7L21 3" stroke="#fff" stroke-width="1.4"/></svg><span>Enviar</span></div><div class="g-slot" id="gslot"><div class="g-q" id="gq">?</div><div class="g-ag" id="gag"><div class="g-cl" id="gclw"><svg class="clawd" id="gcl" width="143" height="104" viewBox="0 0 11 8" shape-rendering="crispEdges"><g id="gcl-b" fill="#d77757"><rect x="1" y="0" width="9" height="2"/><rect x="0" y="2" width="2" height="1"/><rect x="3" y="2" width="5" height="1"/><rect x="9" y="2" width="2" height="1"/><rect x="0" y="3" width="11" height="1"/><rect x="1" y="4" width="9" height="2"/></g><g id="gcl-e" fill="#1e2229"><rect x="2" y="2" width="1" height="1"/><rect x="8" y="2" width="1" height="1"/></g><g id="gcl-la" fill="#d77757"><rect x="1" y="6" width="1" height="2"/><rect x="7" y="6" width="1" height="2"/></g><g id="gcl-lb" fill="#d77757"><rect x="3" y="6" width="1" height="2"/><rect x="9" y="6" width="1" height="2"/></g></svg></div><div class="g-lupa" id="glupa"><svg width="70" height="70" viewBox="0 0 40 40"><circle cx="16" cy="16" r="11" fill="rgba(255,255,255,.65)" stroke="#1e2229" stroke-width="3.4"/><path d="M24.5 24.5L36 36" stroke="#1e2229" stroke-width="5" stroke-linecap="round"/></svg></div></div><div class="g-lab" id="glab">Agente</div></div><div class="g-cli" id="gcli"><svg width="64" height="48" viewBox="0 0 64 48"><rect x="2" y="2" width="60" height="44" rx="8" fill="#ece8ff" stroke="#5b3fd9" stroke-width="3"/><path d="M6 8l26 20 26-20" fill="none" stroke="#5b3fd9" stroke-width="3" stroke-linejoin="round"/></svg><b>Clínica Sonríe</b><span>cliente</span></div></div></div></section>
+</div>
+<script>
+/* Motor de animación del kit (GSAP 3, determinista, compatible con HyperFrames y con render.js).
+ *
+ * Uso en el timeline.js de un día:
+ *   Motor.iniciar("main", (M) => {
+ *     const pt = M.medir({ boton: "#vss-btn", term: ["#v6-term", 0.3, 0.2] });   // mide ANTES de animar
+ *     M.curIn("cur4", 35.2, { x: 1100, y: 640 });
+ *     M.cam("cam4", 35.4, 1.5, pt.boton);            // zoom suave a un punto
+ *     M.curTo("cur4", 35.8, pt.boton); M.clic("cur4", 36.9);
+ *   });
+ *
+ * Coordenadas: dentro de una .screen (apps de Mac) son lógicas (1536x864); en escenas gráficas, píxeles de 1920x1080.
+ * Tiempos: siempre absolutos (segundos desde el inicio de la composición).
+ */
+const Motor = (() => {
+  const SC = 1.25;
+
+  function partirTexto() {
+    document.querySelectorAll(".tw").forEach((el) => {
+      const txt = el.textContent;
+      el.textContent = "";
+      for (const ch of txt) {
+        const s = document.createElement("span");
+        s.className = "c";
+        s.textContent = ch;
+        el.appendChild(s);
+      }
+    });
+  }
+
+  function crear(opciones = {}) {
+    const tl = gsap.timeline({ paused: true });
+    const E = "power3.out";
+    // ---------- sonido: cada acción deja su EVENTO con el tiempo exacto (render.js --audio los mezcla) ----------
+    // Los helpers emiten eventos SEMÁNTICOS ("clic", "dialogo", "linea", "clawd_salta"…), también los que van en silencio
+    // ("menu", "spinner", "arrastre"): qué suena en cada uno lo decide PRESETS en kit/sonido/motor_sonido.py, así se
+    // cambia un sonido para todos los videos sin tocar escenas. Tabla: motor_sonido.py eventos.
+    const sonidos = [];
+    const auto = opciones.sonido !== false;
+    const silenciar = new Set(opciones.silenciar || []);   // p. ej. { silenciar: ["zoom", "linea"] } en una escena
+    /** Evento manual: M.sonido(t, "pop", { db: -3, tono: 2, pan: 0.3 }). Sirve un evento semántico o un tipo del banco:
+     *  clic tecla linea tic pop ventana icono archivo envio copiar aceptar listo exito error zap agarrar soltar
+     *  whip (movimiento corto) whoosh (transición grande) salto pose aterriza · teclado (con { dur }: tramo de tecleo real).
+     *  Una serie diseñada (cascada, contador) lleva { serie: true } para que el raleo no la toque. */
+    const sonido = (t, tipo, extra = {}) => { sonidos.push({ t: +t.toFixed(4), tipo, ...extra }); };
+    const sAuto = (t, tipo, extra) => { if (auto && !silenciar.has(tipo)) sonido(t, tipo, extra); };
+    const escalaCam = {};
+    const root = document.querySelector("[data-composition-id]");
+
+    // ---------- medición ----------
+    const P = (sel, ax = 0.5, ay = 0.5) => {
+      const el = document.querySelector(sel);
+      if (!el) throw new Error("Motor.P: no existe " + sel);
+      const r = el.getBoundingClientRect();
+      const scr = el.closest(".screen");
+      if (scr) {
+        const s = scr.getBoundingClientRect();
+        return { x: (r.left - s.left + r.width * ax) / SC, y: (r.top - s.top + r.height * ay) / SC };
+      }
+      const R = root.getBoundingClientRect();
+      return { x: r.left - R.left + r.width * ax, y: r.top - R.top + r.height * ay };
+    };
+    /** Mide varios puntos con todas las escenas visibles. mapa: {nombre: "#sel" | ["#sel", ax, ay]}.
+     *  opciones.mostrar: selectores ocultos (.h) que deben mostrarse un instante para medirlos.
+     *  opciones.antes: función que acomoda layout (p. ej. posicionarJunto) antes de medir. */
+    const medir = (mapa, opciones = {}) => {
+      const scenes = [...document.querySelectorAll(".scene")];
+      const saved = scenes.map((s) => s.getAttribute("style"));
+      scenes.forEach((s) => { s.style.display = "block"; s.style.visibility = "visible"; s.style.opacity = "1"; });
+      const mostrados = (opciones.mostrar || []).map((sel) => { const el = document.querySelector(sel); const prev = el.style.display; el.style.display = "block"; return [el, prev]; });
+      if (opciones.antes) opciones.antes(P);
+      const out = {};
+      for (const [k, v] of Object.entries(mapa)) {
+        const [sel, ax = 0.5, ay = 0.5] = Array.isArray(v) ? v : [v];
+        out[k] = P(sel, ax, ay);
+      }
+      mostrados.forEach(([el, prev]) => { el.style.display = prev; });
+      scenes.forEach((s, i) => (saved[i] === null ? s.removeAttribute("style") : s.setAttribute("style", saved[i])));
+      return out;
+    };
+    /** Ubica un elemento absoluto (menú contextual, popover) junto a otro, en coordenadas lógicas. Usar dentro de medir({...}, {antes}). */
+    const posicionarJunto = (sel, objetivo, dx = 60, dy = 14) => {
+      const el = document.querySelector(sel), t = document.querySelector(objetivo);
+      const scr = t.closest(".screen").getBoundingClientRect(), r = t.getBoundingClientRect();
+      el.style.left = (r.left - scr.left) / SC + dx + "px";
+      el.style.top = (r.top - scr.top) / SC + dy + "px";
+    };
+
+    // ---------- aparición ----------
+    const fin = (sel, t, d = 0.3) => tl.fromTo(sel, { opacity: 0 }, { opacity: 1, duration: d }, t);
+    const fout = (sel, t, d = 0.3) => tl.to(sel, { opacity: 0, duration: d }, t);
+    const up = (sel, t, extra = {}) => tl.fromTo(sel, { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: 0.6, ease: E, ...extra }, t);
+    const pop = (sel, t, d = 0.35) => { sAuto(t + 0.03, "pop"); return tl.fromTo(sel, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: d, ease: E }, t); };
+    const ocultar = (sels, t) => tl.set(sels, { opacity: 0 }, t);          // estado inicial oculto (por opacidad)
+    const on = (sel, t, disp = "block") => tl.set(sel, { display: disp }, t);   // mostrar algo con clase .h
+    const off = (sel, t) => tl.set(sel, { display: "none" }, t);
+    const clase = (sel, t, cls) => tl.set(sel, { attr: { class: cls } }, t);   // GSAP 3 no tiene className
+    /** Escribe un texto .tw letra por letra (ritmo humano). Devuelve el tiempo en que termina. */
+    const type = (sel, t, step = 0.045) => {
+      const cs = document.querySelectorAll(sel + " .c");
+      cs.forEach((c, i) => tl.set(c, { display: "inline" }, t + i * step + ((i * 7) % 5) * 0.006));
+      if (cs.length) sAuto(t, "escribir", { dur: cs.length * step + 0.08 });   // tecleo real continuo durante todo el tramo
+      return t + cs.length * step;
+    };
+    /** Pegado instantáneo (⌘V): el elemento empieza con display:none y aparece entero. Suenan ⌘ y V (dos teclas reales). */
+    const pegar = (sel, t, disp = "inline") => { sAuto(t, "atajo"); return on(sel, t, disp); };
+    /** Enter (ejecutar un comando, mandar un prompt): una tecla real algo más presente. Solo sonido. */
+    const enter = (t) => sAuto(t, "enter");
+
+    // ---------- cursor ----------
+    const curIn = (c, t, p) => tl.fromTo(`#${c}`, { x: p.x, y: p.y, opacity: 0 }, { x: p.x, y: p.y, opacity: 1, duration: 0.2 }, t);
+    const curTo = (c, t, p, d = 0.7) => tl.to(`#${c}`, { x: p.x, y: p.y, duration: d, ease: "power2.inOut" }, t);
+    const presion = (c, t) => tl.to(`#${c}`, { scale: 0.86, transformOrigin: "0 0", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const clic = (c, t) => { sAuto(t, "clic"); return presion(c, t); };
+    const dobleClic = (c, t) => { sAuto(t, "doble_clic"); presion(c, t); presion(c, t + 0.2); };   // el segundo clic suena 2 dB más bajo
+    /** Clic derecho (abre un menú contextual): mismo gesto, clic apenas más suave. */
+    const clicDerecho = (c, t) => { sAuto(t, "clic_derecho"); return presion(c, t); };
+    /** Flecha ↔ mano (sobre enlaces y botones de páginas web). */
+    const mano = (c, t, siMano = true) => {
+      sAuto(t, "mano");
+      tl.set(`#${c}-a`, { display: siMano ? "none" : "block" }, t);
+      tl.set(`#${c}-h`, { display: siMano ? "block" : "none" }, t);
+    };
+    /** Arrastra un "fantasma" (copia del ícono) junto con el cursor. */
+    const arrastrar = (ghost, c, desde, hasta, t, d = 1.0, off = { x: -36, y: -52 }) => {
+      tl.fromTo(ghost, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0 }, { x: desde.x + off.x, y: desde.y + off.y, opacity: 0.75, duration: 0.1 }, t);
+      tl.to(ghost, { x: hasta.x + off.x, y: hasta.y - 40, duration: d, ease: "power2.inOut" }, t + 0.1);
+      sAuto(t + 0.05, "agarrar");                       // se toma el ícono
+      sAuto(t + 0.1, "arrastre", { dur: d });           // el trayecto va en silencio (un whoosh sonaba a arrastre)
+      sAuto(t + 0.1 + d, "soltar");                     // llega a su destino
+      curTo(c, t + 0.1, hasta, d);
+    };
+
+    // ---------- cámara (zoom tipo ScreenFlow) ----------
+    const encuadre = (s, fx, fy) => {
+      let x = 960 - fx * SC * s, y = 540 - fy * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      return { x, y };
+    };
+    /** Zoom centrado en un punto lógico. Escalas recomendadas: 1.3 (contexto) · 1.5 (botón/diálogo) · 1.7 (menú, texto pequeño). */
+    const zoomSonido = (id, t, s, d) => {
+      const a = escalaCam[id] || 1;
+      sAuto(t + d * 0.5, Math.abs(s - a) >= 0.3 ? "zoom" : "zoom_suave", { tono: s > a ? 0.5 : -0.5 });   // solo los grandes suenan
+      escalaCam[id] = s;
+    };
+    const cam = (id, t, s, p, d = 0.9) => { zoomSonido(id, t, s, d); return tl.to(`#${id}`, { scale: s, ...encuadre(s, p.x, p.y), duration: d, ease: "power2.inOut" }, t); };
+    /** Zoom que deja el borde izquierdo de un bloque a la vista (terminal, código): left lógico, yc centro vertical. */
+    const camL = (id, t, s, left, yc, d = 0.9) => {
+      let x = 36 - left * SC * s, y = 540 - yc * SC * s;
+      x = Math.min(0, Math.max(1920 - 1920 * s, x));
+      y = Math.min(0, Math.max(1080 - 1080 * s, y));
+      zoomSonido(id, t, s, d);
+      tl.to(`#${id}`, { scale: s, x, y, duration: d, ease: "power2.inOut" }, t);
+    };
+    const camReset = (id, t, d = 0.8) => { zoomSonido(id, t, 1, d); return tl.to(`#${id}`, { scale: 1, x: 0, y: 0, duration: d, ease: "power2.inOut" }, t); };
+
+    // ---------- apps ----------
+    /** Cambia de app: oculta menubar/app de salida y muestra los de entrada (como ⌘Tab o abrir una app). */
+    const cambiarApp = (t, sale, entra, d = 0.3) => {
+      sAuto(t + d * 0.5, "cambiar_app");
+      (sale.menubar ? [sale.menubar] : []).forEach((m) => tl.set(m, { opacity: 0 }, t));
+      (entra.menubar ? [entra.menubar] : []).forEach((m) => tl.set(m, { opacity: 1 }, t));
+      if (sale.app) tl.to(sale.app, { opacity: 0, duration: d }, t);
+      if (entra.app) tl.fromTo(entra.app, { opacity: 0, scale: 0.97 }, { opacity: 1, scale: 1, duration: d, ease: E }, t);
+    };
+    /** Barra de carga azul de Safari (#<sid>-load) al navegar. */
+    const cargar = (sid, t, d = 0.8) => {
+      sAuto(t, "carga", { dur: d });   // silencio: el clic en el enlace ya sonó
+      tl.fromTo(`#${sid}-load`, { opacity: 1, scaleX: 0 }, { scaleX: 1, duration: d, ease: "power1.inOut" }, t);
+      tl.to(`#${sid}-load`, { opacity: 0, duration: 0.2 }, t + d);
+    };
+    /** Anillo de progreso del botón de descargas de Safari. */
+    const descarga = (sid, t, d = 2.4) => {
+      sAuto(t, "descarga"); sAuto(t + 0.1 + d, "descarga_lista");   // empieza en silencio, suena al completarse
+      fin(`#${sid}-dl`, t, 0.2);
+      tl.fromTo(`#${sid}-ring`, { attr: { "stroke-dashoffset": 59.7 } }, { attr: { "stroke-dashoffset": 0 }, duration: d, ease: "power1.inOut" }, t + 0.1);
+    };
+
+    // ---------- Claude Code ----------
+    /** Spinner real (· ✢ ✳ ✶ ✻ ✽) del componente spinner(sid, texto). */
+    const spin = (sid, t0, t1) => {
+      sAuto(t0, "spinner", { dur: t1 - t0 });   // pensando: silencio; suena lo que llega después
+      let k = 0;
+      for (let t = t0; t < t1 - 0.01; t += 0.12, k++) {
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 1 }, t);
+        tl.set(`#${sid}-g${k % 6}`, { opacity: 0 }, t + 0.12);
+      }
+    };
+
+    // ---------- Clawd ----------
+    const blink = (id, t) => (sAuto(t, "clawd_parpadea"), tl).to(`#${id}-e`, { scaleY: 0.1, transformOrigin: "50% 50%", duration: 0.07, yoyo: true, repeat: 1 }, t);
+    const walk = (id, t0, t1, step = 0.14) => {
+      sAuto(t0, "clawd_camina", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}-la`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0);
+      tl.to(`#${id}-lb`, { y: -0.6, duration: step, yoyo: true, repeat: n, ease: "none" }, t0 + step);
+    };
+    const bob = (id, t0, t1, amp = -5, step = 0.32) => {
+      sAuto(t0, "clawd_flota", { dur: t1 - t0 });
+      const n = Math.max(1, Math.floor((t1 - t0) / step));
+      tl.to(`#${id}`, { y: amp, duration: step, yoyo: true, repeat: n % 2 ? n : n - 1, ease: "sine.inOut" }, t0);
+    };
+    const aterriza = (wrap, svg, t, alto = -560) => {
+      sAuto(t + 0.55, "clawd_aterriza");   // cae en silencio y se apoya (un whoosh en la caída sonaba a raspado)
+      tl.fromTo(wrap, { y: alto }, { y: 0, duration: 0.55, ease: "power2.in" }, t);
+      tl.to(svg, { scaleY: 0.82, scaleX: 1.08, transformOrigin: "50% 100%", duration: 0.09, yoyo: true, repeat: 1 }, t + 0.55);
+    };
+    const salta = (wrap, t, alto = -70) => { sAuto(t, "clawd_salta"); sAuto(t + 0.5, "clawd_apoya"); return tl.to(wrap, { y: alto, duration: 0.25, ease: "power2.out", yoyo: true, repeat: 1 }, t); };
+
+    /** Contador que acelera (1 → n): elementos #<prefijo>1..n apilados. Devuelve el tiempo final. */
+    const contador = (prefijo, n, t0, gap = 0.36, factor = 0.86, min = 0.075) => {
+      let t = t0;
+      for (let k = 1; k <= n; k++) {
+        tl.set(`#${prefijo}${k}`, { opacity: 1 }, t);
+        sAuto(t, "contador", { tono: (k / n) * 4 });   // serie: el raleo la respeta
+        if (k > 1) tl.set(`#${prefijo}${k - 1}`, { opacity: 0 }, t);
+        t += gap; gap = Math.max(min, gap * factor);
+      }
+      return t;
+    };
+
+    // ---------- interfaz con su sonido (menús, diálogos, terminal, Claude Code, resultados) ----------
+    /** Abre un menú (de la barra o contextual), ya posicionado y oculto por opacidad. Silencio: lo carga el clic. */
+    const menu = (sel, t) => { sAuto(t, "menu"); return tl.set(sel, { opacity: 1 }, t); };
+    /** Resalta un ítem de menú en azul de macOS (hover). Silencio por diseño. */
+    const resaltar = (sel, t) => { sAuto(t, "menu_item"); return tl.set(sel, { backgroundColor: "#0a7aff", color: "#ffffff" }, t); };
+    /** Selecciona una fila o un ícono cambiando su clase (p. ej. "fd-item sel"). Silencio: lo carga el clic. */
+    const seleccionar = (sel, t, cls) => { sAuto(t, "seleccion"); return clase(sel, t, cls); };
+    /** Aparece un diálogo u hoja de macOS/VS Code (baja 12 px y aparece). Suena la "ventana" suave, sin whoosh. */
+    const dialogo = (sel, t, d = 0.3) => { sAuto(t + 0.03, "dialogo"); return tl.fromTo(sel, { opacity: 0, y: -12 }, { opacity: 1, y: 0, duration: d, ease: E }, t); };
+    /** Cierra un diálogo, menú o popover. Silencio: lo carga el clic del botón. */
+    const cerrar = (sel, t, d = 0.15) => { sAuto(t, "cerrar"); return d ? fout(sel, t, d) : tl.set(sel, { opacity: 0 }, t); };
+    /** Salida de terminal por líneas: lineas(["#o0", "#o1"], t0, gap) o lineas([["#o0", 72.1], ["#o1", 72.6]]).
+     *  Cada línea deja un tic muy bajo; el raleo evita la ametralladora. Devuelve el tiempo de la última línea. */
+    const lineas = (sels, t0 = 0, gap = 0.5, disp = "block") => {
+      let t = t0;
+      sels.forEach((x, i) => {
+        const [s, tt] = Array.isArray(x) ? x : [x, t0 + i * gap];
+        on(s, tt, disp); sAuto(tt, "linea"); t = tt;
+      });
+      return t;
+    };
+    /** Acepta un permiso de Claude Code (Enter sobre "Yes"): oculta el cuadro y suena la confirmación. */
+    const permiso = (sel, t) => { sAuto(t, "permiso"); if (sel) off(sel, t); };
+    /** Aparece un archivo nuevo (explorador de VS Code, Finder). */
+    const archivo = (sel, t, d = 0.2) => { sAuto(t, "archivo"); return fin(sel, t, d); };
+    /** Llega la respuesta de Claude (bloque de texto que aparece). */
+    const respuesta = (sel, t, disp = "block") => { sAuto(t, "respuesta"); return on(sel, t, disp); };
+    /** Resultado: logro grande o algo que salió mal (solo sonido; la animación va aparte). */
+    const exito = (t) => sAuto(t, "exito");
+    const error = (t) => sAuto(t, "error");
+
+    return { tl, E, SC, P, medir, posicionarJunto, fin, fout, up, pop, ocultar, on, off, clase, type, pegar, enter,
+      curIn, curTo, clic, dobleClic, clicDerecho, mano, arrastrar, cam, camL, camReset, cambiarApp, cargar, descarga, spin,
+      menu, resaltar, seleccionar, dialogo, cerrar, lineas, permiso, archivo, respuesta, exito, error,
+      blink, walk, bob, aterriza, salta, contador, sonido, sonidos };
+  }
+
+  /** Arranca la composición: parte textos, espera fuentes, construye y registra el timeline. */
+  /** opciones.sonido = false desactiva los sonidos automáticos (los manuales con M.sonido siguen). */
+  function iniciar(id, construir, opciones = {}) {
+    partirTexto();
+    document.fonts.ready.then(() => {
+      const M = crear(opciones);
+      construir(M);
+      window.__sonidos = M.sonidos.sort((a, b) => a.t - b.t);
+      window.__timelines[id] = M.tl;
+      M.tl.seek(0);
+    });
+  }
+
+  return { iniciar };
+})();
+
+// v2_16 · ¿Quién revisa? → crear el agente auditor. Tiempos desde 0, sincronizados con beats/v2_16.txt.
+Motor.iniciar("escena", (M) => {
+  const { tl } = M;
+  const CAM = "c1", CUR = "cur", SC = M.SC;
+
+  // ---------- medición ----------
+  const p = M.medir({
+    inL: ["#in", 0, 0], inR: ["#in", 1, 0],
+    tabs: ["#tb-reg", 0, 0],
+    ed1: ["#ea-L1", 0, 0],
+    au: ["#v-au span", 0.5, 0.5],
+    l9: ["#ea-L9 span:last-child", 1, 0], l10: ["#ea-L10 span:last-child", 1, 0], pnl: ["#v-panel .p-h", 0, 1],
+  }, { mostrar: ["#ed-au", "#v-ag", "#v-au"] });
+  const sIn = (1920 - 36 - 14) / ((p.inR.x - p.inL.x) * SC);      // la caja del prompt entera a lo ancho
+  // la línea 10 ("Solo lees…") entera a lo ancho; el borde inferior del encuadre cae justo bajo la cabecera del panel
+  const sEd = Math.min(2.2, (1920 - 36 - 24) / ((Math.max(p.l9.x, p.l10.x) - p.ed1.x) * SC));
+  const ycEd = p.pnl.y + 7 - 540 / (SC * sEd);   // 7 px lógicos: ni la caja del título arriba ni texto cortado abajo
+
+  // ================= 0–10.55 · gráfica: ¿quién revisa antes de enviar? =================
+  M.ocultar("#gclw, #gag", 0);
+  // 1.0 "nos falta algo": aparece el hueco en el camino factura → cliente
+  tl.fromTo("#gslot", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(1.6)" }, 0.95);
+  M.sonido(0.98, "pop");
+  // 2.56 "¿quién va a revisar…"
+  tl.fromTo("#gq", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 2.5);
+  M.sonido(2.53, "pop");
+  // 4.16 "esas facturas": la pila de facturas
+  tl.to("#gp1", { x: -22, y: -20, rotation: -4, duration: 0.6, ease: M.E }, 3.95);
+  tl.to("#gp2", { x: -44, y: -40, rotation: -8, duration: 0.6, ease: M.E }, 4.1);
+  // 6.0 "antes de que nosotros las enviemos"
+  M.up("#genv", 5.95);
+  tl.to("#genv svg", { x: 10, y: -4, duration: 0.5, yoyo: true, repeat: 3, ease: "sine.inOut" }, 6.3);
+  // 7.3 "Ahí es donde vamos a crear…" → 9.11 "agente": Clawd cae en el hueco
+  tl.to("#gq", { opacity: 0, scale: 0.6, duration: 0.3, ease: "power2.in" }, 7.35);
+  M.clase("#gslot", 8.5, "g-slot lleno");
+  tl.fromTo("#gslot", { scale: 1 }, { scale: 1.04, duration: 0.18, yoyo: true, repeat: 1 }, 8.5);
+  M.on("#gag", 8.55); tl.set("#gag", { opacity: 1 }, 8.55);
+  tl.set("#gclw", { opacity: 1 }, 8.6);
+  M.aterriza("#gclw", "#gcl", 8.6, -420);
+  M.up("#glab", 9.2);
+  tl.fromTo("#glupa", { opacity: 0, scale: 0.6, rotation: -20 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2)" }, 9.45);
+  M.blink("gcl", 10.05);
+  // corte directo a VS Code en "Vamos a pedir a [Claude]"
+  tl.set("#lg", { opacity: 0 }, 10.55);
+
+  // ================= 10.55 · VS Code: se escribe el prompt al ritmo de su voz =================
+  M.ocultar(`#${CUR}`, 0);
+  M.camL(CAM, 10.75, sIn, p.inL.x, 864, 0.85);
+  const tramos = [
+    [11.72, 13.55], [14.05, 17.2], [17.8, 19.9], [20.6, 21.9], [22.35, 24.95],
+    [26.15, 29.2], [29.95, 31.2], [32.08, 33.55], [33.6, 34.75],
+  ];
+  // eventos de la terminal: se registran para ocultar las filas que el borde superior del panel cortaría
+  const evs = [];
+  const reg = (t, sel, disp) => (typeof sel === "string" ? [...document.querySelectorAll(sel)] : [sel]).forEach((el) => evs.push({ t, el, disp }));
+  tramos.forEach(([a, b], k) => {
+    const cs = [...document.querySelectorAll(`#p${k} .c`)], step = (b - a) / cs.length;
+    M.type(`#p${k}`, a, step);
+    cs.forEach((c, i) => reg(a + i * step + ((i * 7) % 5) * 0.006, c, "inline"));
+  });
+  const tEnter = 34.95;
+  M.enter(tEnter);
+  M.off("#in-t", tEnter); reg(tEnter, "#in-t", "none");
+  M.respuesta("#u1", tEnter); reg(tEnter, "#u1", "block");
+  M.on("#spw", tEnter + 0.05); reg(tEnter + 0.05, "#spw", "block");
+  M.spin("sp", tEnter + 0.05, 37.4);
+
+  // Claude revisa el proyecto y escribe el agente
+  M.respuesta("#x1", 35.35, "flex"); reg(35.35, "#x1", "flex");
+  M.lineas(["#x2"], 35.65, 0.5, "flex"); reg(35.65, "#x2", "flex");
+  M.lineas(["#w1"], 35.95); reg(35.95, "#w1", "block");
+  M.lineas(["#w1-r"], 36.1); reg(36.1, "#w1-r", "block");
+  // VS Code ve la carpeta nueva
+  M.on("#v-ag, #v-au", 36.1, "flex");
+  M.clase("#v-ag", 36.1, "ar-f dir nuevo");
+  M.clase("#v-au", 36.1, "ar-f nuevo");
+  M.archivo("#v-au", 36.1, 0.2);
+
+  // zoom fuera → clic en auditor.md → se abre
+  M.camReset(CAM, 35.9, 0.6);
+  M.curIn(CUR, 36.0, { x: p.au.x + 300, y: p.au.y + 190 });
+  M.curTo(CUR, 36.1, p.au, 0.55);
+  M.clic(CUR, 36.75);
+  const tOpen = 36.8;
+  M.clase("#v-ag", tOpen, "ar-f dir");
+  M.seleccionar("#v-au", tOpen, "ar-f sel");
+  M.clase("#tb-reg", tOpen, "v-tab");
+  M.on("#tb-au", tOpen, "flex");
+  M.off("#ed-reg", tOpen); M.on("#ed-au", tOpen);
+  M.fout(`#${CUR}`, 37.0, 0.3);
+  // resumen de Claude (abajo, fuera del encuadre)
+  M.off("#spw", 37.4); reg(37.4, "#spw", "none");
+  M.respuesta("#x3", 37.4, "flex"); reg(37.4, "#x3", "flex");
+
+  // zoom sostenido: name / description / tools: Read, Glob, Grep … "Solo lees; no creas, editas ni borras nada."
+  M.camL(CAM, 36.95, sEd, p.ed1.x, ycEd, 0.9);
+
+  // ---------- filas cortadas por el borde superior del panel: se ocultan (una terminal no muestra media fila: una franja del fondo tapa la fila cortada) ----------
+  evs.sort((a, b) => a.t - b.t);
+  const term = document.querySelector("#v-term"), hijos = [...document.querySelector("#flow").children], tocados = new Set();
+  const rgT = document.createRange();
+  let hPrev = 0;
+  const revisa = (t) => {
+    const top = term.getBoundingClientRect().top;
+    let corte = top;
+    hijos.forEach((h) => {
+      const r = h.getBoundingClientRect();
+      if (!(r.height > 0 && r.top < top && r.bottom > top)) return;
+      const w = document.createTreeWalker(h, NodeFilter.SHOW_TEXT);
+      for (let n = w.nextNode(); n; n = w.nextNode()) {
+        rgT.selectNodeContents(n);
+        for (const q of rgT.getClientRects()) if (q.top < top && q.bottom > top) corte = Math.max(corte, q.bottom);
+      }
+    });
+    const hh = Math.round((corte - top) / 1.25 * 10) / 10;   // px de CSS de la terminal
+    if (hh !== hPrev) { tl.set("#tmask", { height: hh }, t); hPrev = hh; }
+  };
+  revisa(0);
+  for (let i = 0; i < evs.length;) {
+    const t = evs[i].t;
+    while (i < evs.length && evs[i].t - t < 0.001) { evs[i].el.style.display = evs[i].disp; tocados.add(evs[i].el); i++; }
+    revisa(t);
+  }
+  tocados.forEach((el) => { el.style.display = ""; });
+});
+
+</script>
+</body>
+</html>

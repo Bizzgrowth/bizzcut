@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta comercial · Casa Marea Hotel Boutique · Nodo Digital</title>
+<style>
+  :root {
+    --petroleo: #0f4c5c;
+    --petroleo-oscuro: #0a3540;
+    --arena: #e8dcc6;
+    --arena-clara: #f6f1e7;
+    --texto: #23302f;
+    --gris: #5f6b6a;
+    --linea: #d9cdb6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--arena-clara);
+    color: var(--texto);
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+  }
+  .hoja {
+    max-width: 820px;
+    margin: 40px auto;
+    background: #fff;
+    box-shadow: 0 2px 18px rgba(15, 76, 92, 0.08);
+  }
+  header {
+    background: var(--petroleo);
+    color: #fff;
+    padding: 40px 56px 32px;
+  }
+  .marca {
+    font-size: 15px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--arena);
+    font-weight: 600;
+  }
+  header h1 {
+    margin: 28px 0 6px;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    font-size: 34px;
+    line-height: 1.2;
+  }
+  header .sub { color: var(--arena); font-size: 17px; }
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 36px;
+    background: var(--arena);
+    padding: 16px 56px;
+    font-size: 14.5px;
+  }
+  .meta b { color: var(--petroleo-oscuro); }
+  main { padding: 16px 56px 40px; }
+  h2 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: normal;
+    color: var(--petroleo);
+    font-size: 23px;
+    margin: 36px 0 12px;
+    padding-bottom: 6px;
+    border-bottom: 2px solid var(--arena);
+  }
+  h2 .num { color: #b39c74; margin-right: 8px; }
+  h3 { font-size: 16px; color: var(--petroleo-oscuro); margin: 22px 0 6px; }
+  ul, ol { padding-left: 22px; margin: 8px 0; }
+  li { margin: 5px 0; }
+  .cita {
+    border-left: 3px solid var(--petroleo);
+    background: var(--arena-clara);
+    padding: 10px 16px;
+    margin: 14px 0;
+    font-style: italic;
+  }
+  .no-incluye li::marker { color: #b39c74; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 6px; font-size: 15px; }
+  th {
+    background: var(--petroleo);
+    color: #fff;
+    text-align: left;
+    font-weight: 600;
+    padding: 9px 12px;
+  }
+  th:last-child, td:last-child { text-align: right; white-space: nowrap; }
+  td { padding: 8px 12px; border-bottom: 1px solid var(--linea); }
+  tr.total td {
+    background: var(--arena);
+    font-weight: 700;
+    color: var(--petroleo-oscuro);
+    border-bottom: none;
+  }
+  .nota { font-size: 14px; color: var(--gris); margin: 4px 0 0; }
+  .cronograma { display: grid; grid-template-columns: 130px 1fr; gap: 0; margin: 10px 0; }
+  .cronograma div { padding: 9px 12px; border-bottom: 1px solid var(--linea); }
+  .cronograma .sem { font-weight: 700; color: var(--petroleo); background: var(--arena-clara); }
+  .destacado {
+    background: var(--petroleo);
+    color: #fff;
+    padding: 14px 18px;
+    margin: 14px 0;
+  }
+  .destacado b { color: var(--arena); }
+  footer {
+    background: var(--petroleo-oscuro);
+    color: var(--arena);
+    padding: 22px 56px;
+    font-size: 13.5px;
+    line-height: 1.7;
+  }
+  footer .marca { font-size: 13px; margin-bottom: 6px; }
+  @media (max-width: 640px) {
+    .hoja { margin: 0; }
+    header, main, footer, .meta { padding-left: 22px; padding-right: 22px; }
+    header h1 { font-size: 27px; }
+    .cronograma { grid-template-columns: 1fr; }
+    .cronograma .sem { border-bottom: none; }
+  }
+  @media print {
+    body { background: #fff; }
+    .hoja { margin: 0; box-shadow: none; max-width: none; }
+    header, .meta, th, tr.total td, .destacado, footer, .cronograma .sem, .cita {
+      -webkit-print-color-adjust: exact; print-color-adjust: exact;
+    }
+    h2 { break-after: avoid; }
+    table, .cronograma { break-inside: avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="hoja">
+
+  <header>
+    <div class="marca">Nodo Digital</div>
+    <h1>Propuesta comercial<br>Casa Marea Hotel Boutique</h1>
+    <div class="sub">Web nueva para recibir reservas directas, gestión de Instagram y mantenimiento mensual</div>
+  </header>
+
+  <div class="meta">
+    <span><b>Para:</b> Valentina Ríos, gerente general</span>
+    <span><b>De:</b> Nodo Digital S.A.S.</span>
+    <span><b>Fecha:</b> 30 de octubre de 2026</span>
+  </div>
+
+  <main>
+
+    <h2><span class="num">1.</span>Resumen</h2>
+    <p>Valentina, gracias por la conversación del 29 de octubre (y a Mariana Torres, de Café Origen, por presentarnos).</p>
+    <p>Proponemos una web nueva para Casa Marea, rápida en celular, con un botón para reservar directo con el hotel y otro para escribir por WhatsApp. La tendríamos lista antes del 15 de diciembre, cuando empieza la temporada alta. Después del lanzamiento nos encargamos del mantenimiento mensual de la web y de manejar su Instagram.</p>
+
+    <h2><span class="num">2.</span>Diagnóstico</h2>
+    <ul>
+      <li>La web actual tiene unos 6 años: carga lento en celular y se ve mal en pantallas pequeñas.</li>
+      <li>No hay reservas directas: el botón "Reservar" lleva a Booking.</li>
+      <li>Cerca del 70 % de las reservas llegan por Booking, con una comisión de alrededor del 18 %.</li>
+      <li>Muchos huéspedes preguntan precios por WhatsApp, y eso lo atiende recepción.</li>
+      <li>El Instagram tiene 3.200 seguidores, pero lleva dos meses sin publicaciones porque la persona que lo manejaba se fue.</li>
+    </ul>
+    <div class="cita">"Es la plata que más me duele." Valentina, sobre la comisión de Booking.</div>
+
+    <h2><span class="num">3.</span>Alcance</h2>
+    <h3>Incluye</h3>
+    <ul>
+      <li><b>Web nueva (landing page):</b> diseño de hasta 5 secciones, pensada primero para celular y para cargar rápido.</li>
+      <li><b>Botón "Reservar"</b> enlazado al motor de reservas directas que el hotel contrate.</li>
+      <li><b>Botón de WhatsApp</b> para que los huéspedes escriban directo a recepción.</li>
+      <li><b>Mantenimiento mensual de la web</b> desde el lanzamiento.</li>
+      <li><b>Gestión de Instagram</b> desde el lanzamiento.</li>
+    </ul>
+    <h3>Opcional</h3>
+    <ul>
+      <li><b>Hosting y dominio</b> por un año. Lo confirmamos cuando sepamos quién los maneja hoy (ver sección 5).</li>
+    </ul>
+    <h3>No incluye</h3>
+    <ul class="no-incluye">
+      <li>El motor de reservas: lo contrata el hotel por su cuenta. Nosotros conectamos el botón "Reservar" a ese sistema.</li>
+      <li>Fotografía profesional.</li>
+      <li>Textos o versión de la web en otros idiomas.</li>
+      <li>Publicidad pagada en redes o buscadores.</li>
+    </ul>
+
+    <h2><span class="num">4.</span>Cronograma</h2>
+    <div class="cronograma">
+      <div class="sem">Semana 1</div><div>Reunión de arranque, estructura de la página y definición del motor de reservas que va a usar el hotel.</div>
+      <div class="sem">Semana 2</div><div>Diseño y primera revisión con ustedes.</div>
+      <div class="sem">Semana 3</div><div>Ajustes, conexión de los botones de reserva y WhatsApp, pruebas y publicación.</div>
+    </div>
+    <div class="destacado">Si aprueban en noviembre, la web queda publicada <b>antes del 15 de diciembre</b>, a tiempo para la temporada alta. El mantenimiento y la gestión de Instagram empiezan desde el lanzamiento.</div>
+
+    <h2><span class="num">5.</span>Inversión</h2>
+    <p>Valores en pesos colombianos. El IVA va aparte en cada concepto.</p>
+
+    <h3>Pago único · web nueva</h3>
+    <table>
+      <tr><th>Concepto</th><th>Valor</th></tr>
+      <tr><td>Diseño de landing page</td><td>$2.500.000</td></tr>
+      <tr><td>IVA (19 %)</td><td>$475.000</td></tr>
+      <tr class="total"><td>Total</td><td>$2.975.000</td></tr>
+    </table>
+    <p class="nota">Forma de pago: 50 % al aprobar ($1.487.500) y 50 % al publicar ($1.487.500).</p>
+
+    <h3>Mensualidad · desde el lanzamiento</h3>
+    <table>
+      <tr><th>Concepto</th><th>Valor mensual</th></tr>
+      <tr><td>Mantenimiento mensual del sitio web</td><td>$1.200.000</td></tr>
+      <tr><td>Gestión de redes sociales (Instagram)</td><td>$1.800.000</td></tr>
+      <tr><td>Subtotal</td><td>$3.000.000</td></tr>
+      <tr><td>IVA (19 %)</td><td>$570.000</td></tr>
+      <tr class="total"><td>Total mensual</td><td>$3.570.000</td></tr>
+    </table>
+    <p class="nota">Se factura cada mes, indicando el mes correspondiente.</p>
+
+    <h3>Opcional · hosting y dominio</h3>
+    <table>
+      <tr><th>Concepto</th><th>Valor anual</th></tr>
+      <tr><td>Hosting y dominio</td><td>$650.000</td></tr>
+      <tr><td>IVA (19 %)</td><td>$123.500</td></tr>
+      <tr class="total"><td>Total anual</td><td>$773.500</td></tr>
+    </table>
+    <p class="nota">Solo aplica si deciden que nosotros manejemos el hosting y el dominio. Si ya los tienen con otro proveedor, trabajamos sobre lo que tengan.</p>
+
+    <h2><span class="num">6.</span>Condiciones</h2>
+    <ul>
+      <li>Precios en pesos colombianos, sin incluir IVA (19 %). Validez de la propuesta: 15 días.</li>
+      <li>La web incluye dos rondas de ajustes.</li>
+      <li>Los servicios mensuales empiezan a facturarse desde el lanzamiento de la web.</li>
+      <li>Pago por transferencia a Bancolombia, cuenta de ahorros 245-873190-12, a nombre de Nodo Digital S.A.S. El soporte de pago se envía a facturacion@nododigital.co.</li>
+    </ul>
+
+    <h2><span class="num">7.</span>Siguientes pasos</h2>
+    <ol>
+      <li>Revisión de la propuesta con su socio y aprobación por correo.</li>
+      <li>Confirmarnos quién les maneja hoy el dominio y el hosting.</li>
+      <li>Reunión de arranque.</li>
+      <li>Primera revisión del diseño en la semana 2.</li>
+    </ol>
+    <p>Quedamos atentos a sus preguntas. Con gusto nos conectamos de nuevo con ustedes dos si quieren revisarla juntos.</p>
+
+  </main>
+
+  <footer>
+    <div class="marca">Nodo Digital S.A.S.</div>
+    NIT 901.458.372-1 · Calle 72 # 10-34, oficina 502, Bogotá D.C.<br>
+    +57 601 745 2210 · facturacion@nododigital.co
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+== a09 (579.7 → 660.4, dur 80.7)
+[  0.19] Y mientras él va leyendo este prompt,
+[  3.21] yo lo voy mandando mi siguiente prompt, que es la
+[  5.35] manera en la que yo empiezo a crear los archivos
+[  7.49] y los archivos de documentación. Básicamente,
+[ 10.78] los tres que siempre hablo, que son mi bitácora, el
+[ 13.70] tablero y las reglas. Prásicamente en el bitácora responde
+[ 17.20] qué se hizo y qué se ha hecho. Aquí lo
+[ 19.58] que le digo es cómo mantiene actualizado el contexto real
+[ 22.06] del proyecto, registrar los cambios importantes, decisiones técnicas,
+[ 25.30] los errores, las correcciones. En el tablero, esto es básicamente
+[ 28.51] un archivo con todas las fases y sus tareas ordenadas
+[ 31.73] según las dependencias, marca el estado de cada tarea y
+[ 34.24] los criterios de aceptación. Y el último que es crear
+[ 36.78] un archivo de reglas para centralizar las reglas permanentes del
+[ 40.04] proyecto. Y que no convierta cada instrucción puntual
+[ 43.11] del usuario en una regla permanente. Lo que pasa es
+[ 45.47] que cuando yo pronto le mando otro prompt o le
+[ 47.49] mando una instrucción, puede que me ensucie un poco el
+[ 49.37] contexto y empiece a coger esa regla como una regla
+[ 51.73] permanente. pues, yo siempre mantengo como estos prompts así
+[ 55.21] estructurados con una base para empezar a arrancar mis proyectos.
+[ 58.06] Lo otro que le digo es que mantenga sincronizada la
+[ 60.08] bitácora y el tablero. Cada vez que completes o modifiques
+[ 62.96] una tarea, actualiza ambos según corresponda. Y
+[ 66.07] antes de retomar trabajo, consulta sus archivos y los últimos
+[ 69.17] cambios que se han realizado y no avances ni
+[ 72.40] marques tareas como terminadas sin evidencia. Esto,
+[ 75.61] como yo les digo, es una regla de oro marcar
+[ 78.21] la y la estructura en la que a mí me
+[ 79.91] gusta trabajar.

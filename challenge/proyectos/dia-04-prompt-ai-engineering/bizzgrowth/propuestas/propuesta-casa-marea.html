@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Propuesta comercial · Casa Marea Hotel Boutique · BizzGrowth</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --tinta: #1e2229;
+    --peri: #5a63e8;
+    --peri-claro: #e9ebff;
+    --crema: #f6f3ec;
+    --gris: #5d6370;
+    --linea: #e3e4e8;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--crema);
+    color: var(--tinta);
+    font-family: "Geist", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.65;
+  }
+  .hoja {
+    max-width: 880px;
+    margin: 48px auto;
+    background: #fff;
+    padding: 64px 72px 56px;
+    border-radius: 6px;
+    box-shadow: 0 1px 3px rgba(30, 34, 41, .06), 0 8px 24px rgba(30, 34, 41, .05);
+  }
+
+  /* Encabezado */
+  .marca { display: flex; align-items: center; gap: 12px; }
+  .logo {
+    width: 40px; height: 40px; border-radius: 9px;
+    background: var(--peri); color: #fff;
+    display: grid; place-items: center;
+    font-weight: 700; font-size: 22px; letter-spacing: -.02em;
+  }
+  .marca-nombre { font-weight: 700; font-size: 19px; letter-spacing: -.01em; }
+  .tipo-doc {
+    margin: 44px 0 6px;
+    font-size: 13px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--peri);
+  }
+  h1 {
+    margin: 0; font-size: 40px; line-height: 1.15; font-weight: 700; letter-spacing: -.025em;
+  }
+  .subtitulo { margin: 10px 0 0; color: var(--gris); font-size: 17px; }
+  .franja {
+    margin-top: 32px;
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--linea); border-bottom: 1px solid var(--linea);
+  }
+  .franja div { padding: 14px 16px 14px 0; }
+  .franja div + div { padding-left: 16px; border-left: 1px solid var(--linea); }
+  .franja dt { font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--gris); }
+  .franja dd { margin: 2px 0 0; font-size: 15px; font-weight: 500; }
+
+  /* Secciones */
+  section { margin-top: 52px; }
+  h2 {
+    display: flex; align-items: baseline; gap: 14px;
+    margin: 0 0 18px; font-size: 23px; font-weight: 700; letter-spacing: -.015em;
+    color: var(--peri);
+  }
+  h2 .num {
+    font-size: 14px; font-weight: 600; color: var(--peri);
+    border: 1.5px solid var(--peri); border-radius: 999px;
+    min-width: 28px; height: 28px; display: inline-grid; place-items: center;
+    transform: translateY(-3px);
+  }
+  h3 { margin: 26px 0 8px; font-size: 17px; font-weight: 600; }
+  p { margin: 0 0 14px; }
+  ul, ol { margin: 0 0 14px; padding-left: 22px; }
+  li { margin-bottom: 7px; }
+  li::marker { color: var(--gris); }
+  strong { font-weight: 600; }
+  .nota { color: var(--gris); font-size: 14.5px; }
+
+  .cifras { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 20px 0 22px; }
+  .cifra { background: var(--peri-claro); border-radius: 8px; padding: 16px 16px 14px; }
+  .cifra b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -.02em; line-height: 1.1; }
+  .cifra span { display: block; margin-top: 6px; font-size: 13.5px; line-height: 1.4; color: var(--gris); }
+
+  blockquote {
+    margin: 18px 0; padding: 4px 0 4px 18px;
+    border-left: 3px solid var(--peri);
+    font-size: 17px; font-style: italic;
+  }
+  blockquote cite { display: block; margin-top: 4px; font-style: normal; font-size: 14px; color: var(--gris); }
+
+  .servicio {
+    display: grid; grid-template-columns: 40px 1fr; gap: 16px;
+    padding: 20px 0; border-top: 1px solid var(--linea);
+  }
+  .servicio:last-child { border-bottom: 1px solid var(--linea); }
+  .icono {
+    width: 40px; height: 40px; border-radius: 8px; background: var(--peri-claro);
+    display: grid; place-items: center;
+  }
+  .icono svg { width: 21px; height: 21px; stroke: var(--peri); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .servicio h3 { margin: 0 0 4px; }
+  .servicio p { margin: 0; }
+  .servicio ul { margin: 8px 0 0; }
+  .etiqueta { font-size: 12.5px; font-weight: 500; color: var(--gris); margin-left: 6px; }
+
+  .dos-col { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .dos-col h3 { margin-top: 0; }
+
+  /* Tablas */
+  table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 6px 0 16px; }
+  th {
+    text-align: left; font-weight: 600; font-size: 12.5px; text-transform: uppercase; letter-spacing: .06em;
+    color: var(--gris); padding: 10px 12px 10px 0; border-bottom: 1.5px solid var(--tinta);
+  }
+  td { padding: 12px 12px 12px 0; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th:last-child, td:last-child { padding-right: 0; }
+  .num-col { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .crono td:first-child { white-space: nowrap; font-weight: 600; width: 150px; }
+  .crono .fechas { display: block; font-weight: 400; font-size: 13.5px; color: var(--gris); }
+  .crono .revision { display: block; margin-top: 4px; font-size: 13.5px; color: var(--gris); }
+  .crono tr.hito td { background: var(--peri-claro); }
+  .crono tr.hito td:first-child { padding-left: 12px; }
+  .subtotal td { font-weight: 600; border-bottom: 1.5px solid var(--tinta); }
+  .grupo td { padding-top: 22px; font-size: 12.5px; font-weight: 600; text-transform: uppercase; letter-spacing: .06em; color: var(--gris); border-bottom: 1px solid var(--linea); }
+  .concepto small { display: block; color: var(--gris); font-size: 13.5px; }
+
+  .total {
+    margin: 28px 0 10px; padding: 22px 24px;
+    border: 1.5px solid var(--peri); border-radius: 8px;
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 24px; align-items: baseline;
+  }
+  .total .rotulo { font-weight: 600; }
+  .total .rotulo small { display: block; font-weight: 400; color: var(--gris); font-size: 14px; }
+  .total .valor { font-size: 28px; font-weight: 700; color: var(--peri); letter-spacing: -.02em; text-align: right; font-variant-numeric: tabular-nums; }
+  .total .valor.sec { font-size: 21px; }
+  .total hr { grid-column: 1 / -1; border: 0; border-top: 1px solid var(--linea); margin: 10px 0; width: 100%; }
+
+  .opcional { background: #fafafb; border: 1px dashed #c9ccd6; border-radius: 8px; padding: 16px 20px; margin-top: 18px; }
+  .opcional table { margin: 8px 0 4px; }
+  .opcional p { margin: 0; }
+
+  /* Aceptación */
+  .firmas { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 34px; }
+  .firma .linea { border-bottom: 1px solid var(--tinta); height: 56px; }
+  .firma dl { margin: 10px 0 0; font-size: 14px; }
+  .firma dt { color: var(--gris); display: inline; }
+  .firma dd { display: inline; margin: 0; }
+  .firma dd::after { content: ""; display: block; margin-bottom: 6px; }
+  .campo { display: inline-block; min-width: 150px; border-bottom: 1px solid var(--linea); }
+
+  .cierre { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--linea); }
+  .cierre .firma-equipo { font-weight: 600; margin-top: 12px; }
+  .pie { margin-top: 40px; display: flex; justify-content: space-between; font-size: 12.5px; color: var(--gris); }
+
+  @media (max-width: 720px) {
+    .hoja { margin: 0; padding: 36px 22px; border-radius: 0; }
+    h1 { font-size: 31px; }
+    .franja { grid-template-columns: 1fr 1fr; }
+    .franja div:nth-child(3) { padding-left: 0; border-left: 0; }
+    .franja div:nth-child(n+3) { border-top: 1px solid var(--linea); }
+    .cifras { grid-template-columns: 1fr 1fr; }
+    .dos-col, .firmas { grid-template-columns: 1fr; gap: 20px; }
+    table { font-size: 13.5px; }
+    .crono td:first-child { width: auto; white-space: normal; }
+  }
+
+  @media print {
+    @page { size: letter; margin: 16mm 14mm; }
+    body { background: #fff; font-size: 11pt; }
+    .hoja { max-width: none; margin: 0; padding: 0; box-shadow: none; border-radius: 0; }
+    section { break-inside: auto; }
+    h2, h3 { break-after: avoid; }
+    table, tr, .servicio, .cifra, .total, .opcional, .firmas, blockquote { break-inside: avoid; }
+    #aceptacion { break-before: page; }
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+</head>
+<body>
+<main class="hoja">
+
+  <header>
+    <div class="marca">
+      <div class="logo" aria-hidden="true">B</div>
+      <span class="marca-nombre">BizzGrowth</span>
+    </div>
+    <p class="tipo-doc">Propuesta comercial</p>
+    <h1>Casa Marea Hotel Boutique</h1>
+    <p class="subtitulo">Sitio web con reservas directas y agente de IA para Instagram y WhatsApp</p>
+    <dl class="franja">
+      <div><dt>Para</dt><dd>Valentina Ríos, gerente general</dd></div>
+      <div><dt>De</dt><dd>Equipo BizzGrowth</dd></div>
+      <div><dt>Fecha</dt><dd>30 de octubre de 2026</dd></div>
+      <div><dt>Validez</dt><dd>Hasta el 14 de noviembre de 2026</dd></div>
+    </dl>
+  </header>
+
+  <section id="resumen">
+    <h2><span class="num">1</span>Resumen</h2>
+    <p>Proponemos dos cosas para Casa Marea: un <strong>sitio web nuevo</strong>, rápido en celular y con botones para reservar directo y escribir por WhatsApp, y un <strong>agente de IA</strong> que conteste Instagram y WhatsApp a cualquier hora y lleve a cada persona a reservar en el sitio del hotel.</p>
+    <p>El objetivo es simple: que las personas que hoy preguntan y terminan reservando por Booking reserven directo con ustedes. Todo quedaría funcionando el <strong>11 de diciembre de 2026</strong>, antes de que arranque la temporada alta el 15 de diciembre.</p>
+  </section>
+
+  <section id="diagnostico">
+    <h2><span class="num">2</span>Diagnóstico</h2>
+    <p>Esto es lo que nos contaste en la llamada del 29 de octubre:</p>
+    <div class="cifras">
+      <div class="cifra"><b>14</b><span>habitaciones en Getsemaní, Cartagena</span></div>
+      <div class="cifra"><b>~70 %</b><span>de las reservas llegan por Booking</span></div>
+      <div class="cifra"><b>~18 %</b><span>de comisión en cada una de esas reservas</span></div>
+      <div class="cifra"><b>~6 años</b><span>tiene el sitio web actual</span></div>
+    </div>
+    <ul>
+      <li><strong>El sitio no deja reservar directo.</strong> El botón “Reservar” lleva a Booking, así que incluso quien llega por su cuenta al sitio del hotel termina pagando comisión.</li>
+      <li><strong>El sitio es lento en celular y se ve mal en pantallas pequeñas</strong>, justo donde buscan y reservan la mayoría de los huéspedes.</li>
+      <li><strong>Las preguntas de Instagram y WhatsApp se responden cuando se puede.</strong> Recepción contesta precios y disponibilidad entre otras tareas, y de noche nadie responde. Esas personas terminan reservando por Booking.</li>
+      <li><strong>Hay una fecha clave:</strong> la temporada alta empieza el 15 de diciembre.</li>
+    </ul>
+    <blockquote>“Es la plata que más me duele.”<cite>Valentina Ríos, sobre las comisiones de Booking</cite></blockquote>
+  </section>
+
+  <section id="servicios">
+    <h2><span class="num">3</span>Servicios que proponemos</h2>
+
+    <div class="servicio">
+      <div class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8M12 18v3"/></svg>
+      </div>
+      <div>
+        <h3>Sitio web adaptado a celular <span class="etiqueta">Proyecto · pago único</span></h3>
+        <p>Un sitio nuevo, rápido y pensado primero para celular, de hasta 6 secciones (por ejemplo: inicio, habitaciones, el hotel, ubicación en Getsemaní, preguntas frecuentes y contacto).</p>
+        <ul>
+          <li>Botón <strong>“Reservar”</strong> conectado al motor de reservas que contrate el hotel, en lugar de enviar a Booking.</li>
+          <li>Botón de <strong>WhatsApp</strong> visible en todo el sitio.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="servicio">
+      <div class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 11h.01M12 11h.01M15.5 11h.01"/></svg>
+      </div>
+      <div>
+        <h3>Agente de IA para Instagram y WhatsApp <span class="etiqueta">Proyecto · pago único</span></h3>
+        <p>Un asistente que contesta mensajes las 24 horas con la información de Casa Marea y lleva a cada persona a reservar directo.</p>
+        <ul>
+          <li>Configuración en Instagram y WhatsApp.</li>
+          <li>Base de conocimiento armada con ustedes: habitaciones, tarifas, políticas, servicios, ubicación y preguntas frecuentes.</li>
+          <li>Pruebas con conversaciones reales antes de dejarlo funcionando solo.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="servicio">
+      <div class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/><circle cx="12" cy="12" r="5"/></svg>
+      </div>
+      <div>
+        <h3>Operación del agente de IA <span class="etiqueta">Servicio mensual</span></h3>
+        <p>Monitoreamos el agente, lo ajustamos cuando cambien tarifas, temporadas o preguntas frecuentes, e incluye hasta 3.000 conversaciones al mes.</p>
+      </div>
+    </div>
+
+    <div class="servicio">
+      <div class="icono" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L4 17l3 3 5.3-5.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4 2.5-2.5z"/></svg>
+      </div>
+      <div>
+        <h3>Mantenimiento del sitio web <span class="etiqueta">Servicio mensual</span></h3>
+        <p>Mantenemos el sitio funcionando y al día después del lanzamiento.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="alcance">
+    <h2><span class="num">4</span>Alcance</h2>
+    <div class="dos-col">
+      <div>
+        <h3>Incluye</h3>
+        <ul>
+          <li>Diseño y desarrollo del sitio web adaptado a celular, de hasta 6 secciones.</li>
+          <li>Botón de reservas directas conectado al motor de reservas del hotel.</li>
+          <li>Botón de WhatsApp en todo el sitio.</li>
+          <li>Agente de IA para Instagram y WhatsApp: configuración, base de conocimiento y pruebas.</li>
+          <li>Desde el lanzamiento: operación mensual del agente (hasta 3.000 conversaciones al mes) y mantenimiento mensual del sitio.</li>
+          <li>Una revisión de Casa Marea al cierre de cada fase.</li>
+          <li>Soporte directo de los socios de BizzGrowth, en español.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>No incluye</h3>
+        <ul>
+          <li><strong>Motor de reservas.</strong> Lo contrata el hotel y nosotros lo conectamos al sitio y al agente.</li>
+          <li>Pasarela de pagos.</li>
+          <li>Consulta de disponibilidad en tiempo real dentro del chat. El agente lleva a la persona al motor de reservas para ver fechas y reservar.</li>
+          <li>Hosting y dominio. Se ofrecen aparte como opción (ver sección 6).</li>
+          <li>Fotografía, publicidad pagada y manejo de redes sociales.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="nota">Todavía tenemos que confirmar quién maneja hoy el dominio y el hosting del sitio actual. Lo revisamos en la reunión de arranque.</p>
+  </section>
+
+  <section id="cronograma">
+    <h2><span class="num">5</span>Cronograma</h2>
+    <p>Cinco semanas de trabajo, cada una cerrada con una revisión de ustedes. Para llegar a tiempo, necesitamos la aprobación a más tardar el <strong>viernes 6 de noviembre</strong>.</p>
+    <table class="crono">
+      <thead><tr><th>Semana</th><th>Qué hacemos</th></tr></thead>
+      <tbody>
+        <tr>
+          <td>Antes de empezar<span class="fechas">2 – 6 nov</span></td>
+          <td>Aprobación de la propuesta y pago del anticipo. Casa Marea empieza a elegir y contratar su motor de reservas.</td>
+        </tr>
+        <tr>
+          <td>Semana 1<span class="fechas">9 – 13 nov</span></td>
+          <td>Reunión de arranque. Definimos las secciones del sitio, recibimos textos y fotos existentes y revisamos el dominio y el hosting actuales. Empezamos a recoger la información para el agente.
+            <span class="revision">Revisión: estructura del sitio.</span></td>
+        </tr>
+        <tr>
+          <td>Semana 2<span class="fechas">16 – 20 nov</span></td>
+          <td>Diseño del sitio y armado de la base de conocimiento del agente.
+            <span class="revision">Revisión: diseño y contenido del agente. Motor de reservas contratado a más tardar el 20 de noviembre.</span></td>
+        </tr>
+        <tr>
+          <td>Semana 3<span class="fechas">23 – 27 nov</span></td>
+          <td>Desarrollo del sitio. Configuración del agente en Instagram y WhatsApp y pruebas internas.
+            <span class="revision">Revisión: primera versión del sitio.</span></td>
+        </tr>
+        <tr>
+          <td>Semana 4<span class="fechas">30 nov – 4 dic</span></td>
+          <td>Conexión del motor de reservas al sitio y al agente. Agente en pruebas con conversaciones reales.
+            <span class="revision">Revisión: sitio completo y respuestas del agente.</span></td>
+        </tr>
+        <tr>
+          <td>Semana 5<span class="fechas">7 – 11 dic</span></td>
+          <td>Ajustes finales, publicación del sitio, agente atendiendo solo y entrega.</td>
+        </tr>
+        <tr class="hito">
+          <td>Lanzamiento<span class="fechas">11 dic</span></td>
+          <td><strong>Todo funcionando cuatro días antes del inicio de la temporada alta (15 de diciembre).</strong></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="inversion">
+    <h2><span class="num">6</span>Inversión</h2>
+    <p>Valores en pesos colombianos. El IVA (19 %) va aparte.</p>
+    <table>
+      <thead>
+        <tr><th>Concepto</th><th class="num-col">Antes de IVA</th><th class="num-col">IVA 19 %</th><th class="num-col">Total</th></tr>
+      </thead>
+      <tbody>
+        <tr class="grupo"><td colspan="4">Proyecto · pago único</td></tr>
+        <tr>
+          <td class="concepto">Sitio web adaptado a celular<small>Hasta 6 secciones, con botones de reservas y WhatsApp</small></td>
+          <td class="num-col">$4.200.000</td><td class="num-col">$798.000</td><td class="num-col">$4.998.000</td>
+        </tr>
+        <tr>
+          <td class="concepto">Agente de IA para Instagram y WhatsApp<small>Configuración, base de conocimiento y pruebas</small></td>
+          <td class="num-col">$3.800.000</td><td class="num-col">$722.000</td><td class="num-col">$4.522.000</td>
+        </tr>
+        <tr class="subtotal">
+          <td>Total proyecto</td>
+          <td class="num-col">$8.000.000</td><td class="num-col">$1.520.000</td><td class="num-col">$9.520.000</td>
+        </tr>
+
+        <tr class="grupo"><td colspan="4">Servicios mensuales · desde el lanzamiento</td></tr>
+        <tr>
+          <td class="concepto">Operación del agente de IA<small>Monitoreo, ajustes y hasta 3.000 conversaciones al mes</small></td>
+          <td class="num-col">$1.400.000</td><td class="num-col">$266.000</td><td class="num-col">$1.666.000</td>
+        </tr>
+        <tr>
+          <td class="concepto">Mantenimiento del sitio web</td>
+          <td class="num-col">$900.000</td><td class="num-col">$171.000</td><td class="num-col">$1.071.000</td>
+        </tr>
+        <tr class="subtotal">
+          <td>Total mensual</td>
+          <td class="num-col">$2.300.000</td><td class="num-col">$437.000</td><td class="num-col">$2.737.000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="total">
+      <div class="rotulo">Inversión del proyecto<small>Pago único, IVA incluido</small></div>
+      <div class="valor">$9.520.000</div>
+      <hr>
+      <div class="rotulo">Servicios mensuales<small>Desde el lanzamiento, IVA incluido</small></div>
+      <div class="valor sec">$2.737.000 al mes</div>
+    </div>
+
+    <div class="opcional">
+      <p><strong>Opcional: hosting y dominio.</strong> Si el hotel prefiere que nosotros manejemos el hosting y el dominio, este servicio se suma a lo anterior. Lo confirmamos cuando sepamos quién los maneja hoy.</p>
+      <table>
+        <tbody>
+          <tr>
+            <td>Hosting y dominio (anual)</td>
+            <td class="num-col">$650.000</td><td class="num-col">$123.500</td><td class="num-col">$773.500 al año</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="condiciones">
+    <h2><span class="num">7</span>Condiciones</h2>
+    <ul>
+      <li><strong>Forma de pago del proyecto:</strong> 50 % al aprobar ($4.760.000 con IVA) y 50 % al entregar ($4.760.000 con IVA).</li>
+      <li><strong>Servicios mensuales:</strong> se cobran mes vencido a partir del lanzamiento.</li>
+      <li><strong>Fechas:</strong> el lanzamiento del 11 de diciembre depende de recibir la aprobación a más tardar el 6 de noviembre, de que el motor de reservas esté contratado a más tardar el 20 de noviembre y de las revisiones semanales a tiempo.</li>
+      <li><strong>Trabajo fuera del alcance:</strong> se cotiza aparte. El soporte técnico adicional tiene un valor de $120.000 por hora antes de IVA.</li>
+      <li><strong>Validez de esta propuesta:</strong> 15 días, hasta el 14 de noviembre de 2026.</li>
+    </ul>
+  </section>
+
+  <section id="siguientes-pasos">
+    <h2><span class="num">8</span>Siguientes pasos</h2>
+    <ol>
+      <li>Revisar la propuesta con tu socio y resolver dudas en una llamada de 20 minutos.</li>
+      <li>Aprobar por correo y firmar la aceptación, a más tardar el viernes 6 de noviembre.</li>
+      <li>Empezar a elegir y contratar el motor de reservas.</li>
+      <li>Hacer la reunión de arranque la semana del 9 de noviembre.</li>
+    </ol>
+  </section>
+
+  <section id="aceptacion">
+    <h2>Aceptación</h2>
+    <p>Con la firma de este documento, Casa Marea Hotel Boutique acepta la propuesta, con el alcance, el cronograma, la inversión y las condiciones descritos arriba.</p>
+    <div class="firmas">
+      <div class="firma">
+        <div class="linea"></div>
+        <dl>
+          <dt>Nombre: </dt><dd>Valentina Ríos</dd>
+          <dt>Cargo: </dt><dd>Gerente general, Casa Marea Hotel Boutique</dd>
+          <dt>Fecha: </dt><dd><span class="campo">&nbsp;</span></dd>
+        </dl>
+      </div>
+      <div class="firma">
+        <div class="linea"></div>
+        <dl>
+          <dt>Nombre: </dt><dd><span class="campo">&nbsp;</span></dd>
+          <dt>Cargo: </dt><dd><span class="campo">&nbsp;</span></dd>
+          <dt>Fecha: </dt><dd><span class="campo">&nbsp;</span></dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="cierre">
+      <p>Gracias por la confianza, Valentina, y gracias a Café Origen por presentarnos. Queremos que esta temporada alta Casa Marea reciba más reservas directas.</p>
+      <p class="firma-equipo">Equipo BizzGrowth</p>
+    </div>
+  </section>
+
+  <footer class="pie">
+    <span>BizzGrowth · Propuesta comercial para Casa Marea Hotel Boutique</span>
+    <span>30 de octubre de 2026</span>
+  </footer>
+
+</main>
+</body>
+</html>

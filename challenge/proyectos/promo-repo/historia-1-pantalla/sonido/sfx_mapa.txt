@@ -1,0 +1,80 @@
+  0.100  escribir        cc0/typing_bed.flac (1.08 s)
+  1.395  enter           cc0/key_3.flac
+  1.515  linea           bank/tick_1.wav
+  2.105  escribir        cc0/typing_bed.flac (1.45 s)
+  3.771  enter           cc0/key_4.flac
+  3.921  linea           bank/tick_2.wav
+  4.531  linea           bank/tick_3.wav
+  6.062  ventana_entra   bank/whoosh_2.wav
+  6.812  clic            cc0ui/glass/press.mp3
+  6.962  escribir        cc0/typing_bed.flac (0.49 s)
+  7.525  enter           cc0/key_3.flac
+  8.762  ventana_entra   bank/whoosh_2.wav
+ 10.167  codigo          cc0/typing_bed.flac (1.05 s)
+ 11.810  rebobinar       bank/glitch_1.wav
+ 12.630  wire            bank/scan_1.wav
+ 13.416  levantar        bank/swoosh_up_1.wav
+ 14.241  aparece         bank/reveal_1.wav
+ 17.246  obturador       cc0/shutter_1.flac
+ 18.542  voz             bank/swell_1.wav
+ 21.932  llamada         cc0ui/glass/connect.mp3
+ 22.577  mover           bank/swish_1.wav
+ 23.809  pildora         bank/whip_1.wav
+ 25.631  pantalla        cc0ui/glass/expand.mp3
+ 26.217  escribir        cc0/typing_bed.flac (0.72 s)
+ 27.155  enter           cc0/key_4.flac
+ 27.441  pildora         bank/whip_2.wav
+ 27.605  escribir        cc0/typing_bed.flac (0.37 s)
+ 28.193  enter           cc0/key_3.flac
+ 29.187  escribir        cc0/typing_bed.flac (0.46 s)
+ 29.745  enter           cc0/key_4.flac
+ 30.403  codigo          cc0/typing_bed.flac (1.58 s)
+ 32.490  pildora         bank/whip_3.wav
+ 33.827  pantalla        cc0ui/glass/expand.mp3
+ 34.875  clic            cc0ui/glass/press.mp3
+ 35.095  autofill        cc0ui/glass/select.mp3
+ 35.295  autofill        cc0ui/glass/select.mp3
+ 35.495  autofill        cc0ui/glass/select.mp3
+ 35.975  clic            cc0ui/glass/press.mp3
+ 36.435  respuesta       cc0ui/glass/success.mp3
+ 36.895  pildora         bank/whip_4.wav
+ 38.095  enter           cc0/key_3.flac
+ 38.515  listo           cc0ui/glass/check.mp3
+ 39.221  clic            cc0ui/glass/press.mp3
+ 39.341  escribir        cc0/typing_bed.flac (0.46 s)
+ 39.840  enter           cc0/key_4.flac
+ 40.220  en_linea        cc0ui/glass/success.mp3
+ 42.483  tarjeta         bank/card_1.wav
+ 42.770  tarjeta         bank/card_2.wav
+ 43.252  tarjeta         bank/card_3.wav
+ 43.825  tarjeta         bank/card_4.wav
+ 44.560  vuela           bank/swish_2.wav
+ 44.640  vuela           bank/swish_3.wav
+ 44.720  vuela           bank/swish_4.wav
+ 44.800  vuela           bank/swish_5.wav
+ 45.710  encaje          cc0ui/glass/snap.mp3
+ 46.640  editor          bank/whoosh_thump_1.wav
+ 49.095  esquina         cc0ui/glass/collapse.mp3
+ 51.863  corte           bank/cut_hit_1.wav
+ 51.933  corte           bank/cut_hit_2.wav
+ 52.003  corte           bank/cut_hit_3.wav
+ 52.101  ripple          cc0ui/glass/swipe.mp3
+ 54.080  entra_pantalla  cc0ui/glass/forward.mp3
+ 54.562  entra_pantalla  cc0ui/glass/forward.mp3
+ 55.642  entra_pantalla  cc0ui/glass/forward.mp3
+ 56.137  entra_pantalla  cc0ui/glass/forward.mp3
+ 56.840  tarjeta         bank/card_1.wav
+ 57.834  tachar          bank/swish_3.wav
+ 59.147  tarjeta         bank/card_2.wav
+ 60.336  tachar          bank/swish_3.wav
+ 61.660  tarjeta         bank/card_3.wav
+ 63.227  tachar          bank/swish_3.wav
+ 63.897  aparece         bank/reveal_1.wav
+ 65.182  vuela           bank/swish_2.wav
+ 65.312  vuela           bank/swish_3.wav
+ 65.442  vuela           bank/swish_4.wav
+ 65.572  vuela           bank/swish_5.wav
+ 66.220  golpe           bank/impact_2.wav
+ 66.220  golpe           bank/sub_drop_1.wav
+ 67.250  tarjeta_final   bank/reveal_2.wav
+ 70.005  dm              cc0ui/glass/send.mp3

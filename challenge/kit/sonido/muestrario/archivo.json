@@ -1,0 +1,23 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "archivo_1",
+  "tipo": "archivo",
+  "origen": "Puzzle_Game_Item_Select_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "archivo_2",
+  "tipo": "archivo",
+  "origen": "Puzzle_Game_Item_Select_03.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "archivo_3",
+  "tipo": "archivo",
+  "origen": "Puzzle_Game_Select_Bubble_03.wav · variación 1"
+ }
+]

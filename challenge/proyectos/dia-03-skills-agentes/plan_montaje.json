@@ -1,0 +1,200 @@
+{
+ "fuente": "Dia_03/Dia_03.fcproj",
+ "destino": "/tmp/claude-1000/-home-dikay-Documentos-ai-challenge/4daadc4d-e72a-47a2-ad38-43af01517f9f/scratchpad/dia3/prueba_skill.fcproj",
+ "apoyos_dir": "Dia_03/apoyos_v2",
+ "linea": "proyectos/dia-03-skills-agentes/beats/linea.json",
+ "camaras": {
+  "900011": 1060,
+  "900012": 1000
+ },
+ "pantallas": {
+  "900013": [
+   20,
+   703,
+   380,
+   1063
+  ],
+  "900014": [
+   20,
+   703,
+   380,
+   1063
+  ],
+  "900015": [
+   20,
+   703,
+   380,
+   1063
+  ]
+ },
+ "apoyos": [
+  {
+   "mp4": "v2_01_gancho.mp4",
+   "a": 5.3,
+   "b": 42.0,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_02_bienvenida.mp4",
+   "a": 42.0,
+   "b": 77.07,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_03_cocina.mp4",
+   "a": 77.07,
+   "b": 134.6,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_04_agencia.mp4",
+   "a": 134.6,
+   "b": 166.13,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_05_archivos.mp4",
+   "a": 166.13,
+   "b": 193.3,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_06_comando.mp4",
+   "a": 216.0,
+   "b": 232.2,
+   "esq": "BL",
+   "a_fijo": true
+  },
+  {
+   "mp4": "v2_07_reglas_oro.mp4",
+   "a": 277.4,
+   "b": 316.6,
+   "esq": "BL"
+  },
+  {
+   "mp4": "v2_08_research.mp4",
+   "a": 511.5,
+   "b": 552.4,
+   "esq": "BL"
+  },
+  {
+   "mp4": "v2_09_tres_archivos.mp4",
+   "a": 579.7,
+   "b": 661.0,
+   "b_fijo": true,
+   "esq": "BL"
+  },
+  {
+   "mp4": "v2_10_orquestar.mp4",
+   "a": 661.0,
+   "a_fijo": true,
+   "b": 701.5,
+   "esq": "BL"
+  },
+  {
+   "mp4": "v2_12_crear_skill.mp4",
+   "a": 750.4,
+   "b": 806.83,
+   "tramos": [
+    [
+     750.4,
+     "BR"
+    ],
+    [
+     754.0,
+     "TR"
+    ]
+   ]
+  },
+  {
+   "mp4": "v2_13_usos.mp4",
+   "a": 806.83,
+   "b": 820.07,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_14_probar.mp4",
+   "a": 820.07,
+   "b": 852.07,
+   "tramos": [
+    [
+     820.07,
+     "TR"
+    ],
+    [
+     847.12,
+     "TL"
+    ],
+    [
+     849.6,
+     "BL"
+    ]
+   ]
+  },
+  {
+   "mp4": "v2_15_procesos.mp4",
+   "a": 852.07,
+   "b": 865.63,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_16_auditor.mp4",
+   "a": 865.63,
+   "b": 906.03,
+   "tramos": [
+    [
+     865.63,
+     "BR"
+    ],
+    [
+     876.18,
+     "TR"
+    ]
+   ]
+  },
+  {
+   "mp4": "v2_17_rasgos.mp4",
+   "a": 906.03,
+   "b": 932.7,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_18_wow.mp4",
+   "a": 932.7,
+   "b": 980.57,
+   "tramos": [
+    [
+     932.7,
+     "TR"
+    ],
+    [
+     956.4,
+     "BR"
+    ],
+    [
+     961.9,
+     "TR"
+    ]
+   ]
+  },
+  {
+   "mp4": "v2_19_mini_equipo.mp4",
+   "a": 980.57,
+   "b": 997.2,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_20_reto.mp4",
+   "a": 997.2,
+   "b": 1027.67,
+   "esq": "BR"
+  },
+  {
+   "mp4": "v2_21_dia4.mp4",
+   "a": 1027.67,
+   "b": 1051.67,
+   "esq": "BR",
+   "b_fijo": true
+  }
+ ]
+}

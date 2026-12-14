@@ -1,0 +1,8 @@
+# v2_09_piezas_prompt · montaje 297.6–315.3 (17.70 s). Tiempos relativos al inicio de la escena.
+[  0.21] mira cómo literalmente nosotros construimos el prompt. Le dimos un
+[  3.47] rol, director comercial, le dimos un contexto, toda la formación
+[  6.27] del negocio y del cliente, le dimos la tarea que
+[  8.41] fue básicamente crear la propuesta, le damos un formato
+[ 11.54] que es una página profesional con nuestra marca y los
+[ 14.14] límites que es no inventar precios ni ofrecer servicios que
+[ 16.98] no vendamos.

@@ -1,0 +1,23 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "icono_1",
+  "tipo": "icono",
+  "origen": "UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "icono_2",
+  "tipo": "icono",
+  "origen": "UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "icono_3",
+  "tipo": "icono",
+  "origen": "UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 4"
+ }
+]

@@ -1,0 +1,61 @@
+{
+"texto": "¿Sabes explicar, pero te da miedo grabar pantalla? Escríbenos por DM.",
+"tts": "¿Sabes explicar, pero te da miedo grabar pantalla? Escríbenos por DM.",
+"palabras": [
+{
+"w": "Sabes",
+"t0": 0.153041,
+"t1": 0.369874
+},
+{
+"w": "explicar",
+"t0": 0.420916,
+"t1": 1.007666
+},
+{
+"w": "pero",
+"t0": 1.415833,
+"t1": 1.607124
+},
+{
+"w": "te",
+"t0": 1.607125,
+"t1": 1.696416
+},
+{
+"w": "da",
+"t0": 1.696416,
+"t1": 1.836707
+},
+{
+"w": "miedo",
+"t0": 1.83675,
+"t1": 2.091833
+},
+{
+"w": "grabar",
+"t0": 2.104583,
+"t1": 2.397958
+},
+{
+"w": "pantalla",
+"t0": 2.397958,
+"t1": 2.971958
+},
+{
+"w": "Escríbenos",
+"t0": 3.380083,
+"t1": 3.979583
+},
+{
+"w": "por",
+"t0": 3.992333,
+"t1": 4.221916
+},
+{
+"w": "DM",
+"t0": 4.221958,
+"t1": 4.681124
+}
+]
+}

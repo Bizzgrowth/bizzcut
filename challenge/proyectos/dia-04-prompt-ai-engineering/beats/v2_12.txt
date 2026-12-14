@@ -1,0 +1,9 @@
+# v2_12_comparar · montaje 351.4–372.63 (21.23 s). Tiempos relativos al inicio de la escena.
+[  0.11] Y viste que no tuvimos que hacerlo todo desde cero.
+[  2.43] A esta IA no tuvo que estar adivinando, sino que
+[  5.65] le estuvimos dando todo el contexto y le estuvimos dando
+[  8.35] un buen prompt. Entonces a veces no trata de tener
+[ 10.80] el acceso a los mejores modelos de inteligencia artificial, sino
+[ 13.73] se trata de darles la información, un buen
+[ 16.93] prompt para que realmente produzcan el resultado útil
+[ 19.97] que nos sirva a nuestro negocio.

@@ -1,0 +1,16 @@
+Muestrario «candidatos_aceptar» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  aceptar alt 1     UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 1
+   2    1.35 s  aceptar alt 2     UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 2
+   3    2.35 s  aceptar alt 3     UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 3
+   4    3.35 s  aceptar alt 4     UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 4
+   5    4.35 s  aceptar alt 5     UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 1
+   6    5.35 s  aceptar alt 6     UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 2
+   7    6.35 s  aceptar alt 7     UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 3
+   8    7.35 s  aceptar alt 8     UIClick_CONFIRM-Bubble Shot_B00M_CUDS.wav · variación 4
+   9    8.35 s  aceptar alt 9     UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 1
+  10    9.35 s  aceptar alt 10    UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 2
+  11   10.35 s  aceptar alt 11    UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 3
+  12   11.35 s  aceptar alt 12    UIClick_CONFIRM-Cheers My Dears_B00M_CUDS.wav · variación 4

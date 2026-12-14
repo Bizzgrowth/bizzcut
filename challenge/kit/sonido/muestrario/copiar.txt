@@ -1,0 +1,5 @@
+Muestrario «copiar» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  copiar_1          Puzzle_Game_Accent_Bubble_01.wav · variación 1

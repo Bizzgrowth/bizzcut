@@ -1,0 +1,72 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "pop alt 1",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "pop alt 2",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_02.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "pop alt 3",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_03.wav · variación 1"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "pop alt 4",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_04.wav · variación 1"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "pop alt 5",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_05.wav · variación 1"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "pop alt 6",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_06.wav · variación 1"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "pop alt 7",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_04.wav · variación 1"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "pop alt 8",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_Menu_Bubble_02.wav · variación 1"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "pop alt 9",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_Menu_Bubble_03.wav · variación 1"
+ },
+ {
+  "n": 10,
+  "segundo": 9.35,
+  "sonido": "pop alt 10",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_Select_Bubble_03.wav · variación 1"
+ }
+]

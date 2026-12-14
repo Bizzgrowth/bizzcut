@@ -1,0 +1,12 @@
+== a14 (820.07 → 852.07, dur 32.0)
+[  0.06] Y ahora vamos a probarla. Le voy a factura a
+[  3.62] Clínica Sonrié, la gestión redes sociales de octubre y tres
+[  6.80] horas de soporte técnico. Y mira esto. No tuve que
+[  9.30] explicarle nuevamente cuáles son mis tarifas, cuál es el link
+[ 11.64] de mi cliente o cómo se deben calcular los impuestos.
+[ 14.48] Nuestra IA identificó qué skill debía utilizar,
+[ 17.99] la que acabamos de crear, consultó los archivos, recuperó
+[ 21.22] los datos del cliente, calculó los valores y generó la
+[ 24.26] factura. O sea, lo más importante aquí es que mantiene
+[ 26.56] las mismas instrucciones y el mismo formato cada
+[ 29.62] vez que nosotros estamos utilizando ese skill.

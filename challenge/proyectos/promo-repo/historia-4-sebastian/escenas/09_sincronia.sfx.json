@@ -1,0 +1,101 @@
+{
+ "t0": 58.2,
+ "dur": 6.733333333333333,
+ "sfx": [
+  {
+   "t": 0.088,
+   "f": "bank:whoosh_1",
+   "db": -30
+  },
+  {
+   "t": 0.43,
+   "f": "bank:tick_1",
+   "db": -28
+  },
+  {
+   "t": 1.493,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 0.49,
+   "f": "bank:tick_2",
+   "db": -28
+  },
+  {
+   "t": 1.75,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 0.55,
+   "f": "bank:tick_3",
+   "db": -28
+  },
+  {
+   "t": 2.006,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 0.61,
+   "f": "bank:tick_4",
+   "db": -28
+  },
+  {
+   "t": 2.263,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 0.67,
+   "f": "bank:tick_5",
+   "db": -28
+  },
+  {
+   "t": 2.519,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 0.73,
+   "f": "bank:tick_1",
+   "db": -28
+  },
+  {
+   "t": 2.776,
+   "f": "ui:minimal/snap",
+   "db": -28
+  },
+  {
+   "t": 3.396,
+   "f": "bank:cut_hit_1",
+   "db": -30
+  },
+  {
+   "t": 3.476,
+   "f": "bank:cut_hit_2",
+   "db": -30
+  },
+  {
+   "t": 3.556,
+   "f": "bank:cut_hit_3",
+   "db": -30
+  },
+  {
+   "t": 3.636,
+   "f": "bank:cut_hit_4",
+   "db": -30
+  },
+  {
+   "t": 3.716,
+   "f": "bank:cut_hit_5",
+   "db": -30
+  },
+  {
+   "t": 4.864,
+   "f": "ui:minimal/info",
+   "db": -26
+  }
+ ]
+}

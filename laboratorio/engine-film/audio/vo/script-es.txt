@@ -1,0 +1,10 @@
+Cada juego de planos tiene miles de marcas.
+Bid Flow las lee todas, tal como están impresas, y sabe exactamente dónde está cada una.
+Luego las conecta: cada etiqueta, cada referencia, cada elevación, en todo el juego.
+Muros, puertas y espacios se reconstruyen directo desde las líneas.
+Los agentes de IA proponen el alcance… y cada línea tiene que mostrar su prueba.
+El motor revisa cada afirmación contra la hoja. Solo se confirma lo que está impreso.
+Lo confirmado, sobre todo lo afirmado. Ese es el número.
+Lo dudoso recibe una segunda revisión… y el motor también revisa al revisor.
+Lo que queda es un alcance en el que todo tu equipo puede confiar.
+Bid Flow. Lee cada hoja. Prueba cada línea.

@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>BidFlow · From bid request to Scope of Work</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #e9e6df; overflow: hidden; }
+  canvas { position: absolute; inset: 0; margin: auto; width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<script>
+// BidFlow: from bid request to Scope of Work.
+// problem → intake (email / upload) → reading the drawings → SOW → evidence → Bizz, the assistant → review & Excel → brand.
+// Look taken from the dashboard: paper surface, blueprint indigo, Archivo / Hanken Grotesk / JetBrains Mono.
+// The sheets in assets/ are real drawing pages with the title block cropped out.
+// Everything is drawn as a function of time: renderAt(t) always produces the same frame.
+// Space = pause · ?t=12.5 freezes that instant.
+
+const ctx = document.getElementById('c').getContext('2d');
+const W = 1920, H = 1080, DUR = 60.5, TAU = Math.PI * 2;
+const C = {
+  paper: '#f7f6f3', card: '#ffffff', line: '#e3e0d9', lineS: '#cfcbc2', ink: '#15181c', ink2: '#434a52', ink3: '#6a7179',
+  brand: '#1b4d8f', tint: '#e6edf7', light: '#7fa8dd', amber: '#8a5a0b', amberT: '#f6ecd6', clay: '#9e3b2e', clayT: '#f3ddd8',
+  ok: '#1f6f45', okT: '#e2efe8', slate: '#4f6070', slateT: '#e3e8ec',
+};
+const DISPLAY = '"BF Display", Arial, sans-serif', BODY = '"BF Body", "Segoe UI", sans-serif', MONO = '"BF Mono", Consolas, monospace';
+const PROJECT = 'MIDTOWN RESTAURANT', SHEETS = 124;
+
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const lerp = (a, b, t) => a + (b - a) * t;
+const prog = (t, a, b) => clamp((t - a) / (b - a));
+const outExpo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);
+const inOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const outBack = x => 1 + 2.70158 * Math.pow(x - 1, 3) + 1.70158 * Math.pow(x - 1, 2);
+const hash = n => { const s = Math.sin(n * 127.1) * 43758.5453; return s - Math.floor(s); };
+const typed = (s, t, t0, cps) => s.slice(0, clamp(Math.floor((t - t0) * cps), 0, s.length));
+
+// ── primitives ─────────────────────────────────────────────────────────────
+function withAlpha(a, fn) {
+  if (a <= 0) return;
+  const prev = ctx.globalAlpha;
+  ctx.globalAlpha = prev * Math.min(1, a); fn(); ctx.globalAlpha = prev;
+}
+function text(s, x, y, font, color, align = 'left', spacing = 0) {
+  ctx.font = font; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle';
+  ctx.letterSpacing = spacing + 'px';
+  ctx.fillText(s, x, y);
+  ctx.letterSpacing = '0px';
+}
+const widthOf = (s, font) => { ctx.font = font; return ctx.measureText(s).width; };
+function rise(s, x, y, font, color, t, t0, align = 'left', spacing = 0) {
+  const p = prog(t, t0, t0 + .5);
+  withAlpha(p, () => text(s, x, y + (1 - outExpo(p)) * 36, font, color, align, spacing));
+}
+// body text with **bold** runs, wrapped to maxW; draws the first `shown` words and returns the block height
+function rich(s, x, y, maxW, size, color, shown = Infinity) {
+  let cx = x, cy = y, bold = false, n = 0;
+  for (let word of s.split(' ')) {
+    if (word.startsWith('**')) { bold = true; word = word.slice(2); }
+    const closes = word.endsWith('**');
+    if (closes) word = word.slice(0, -2);
+    const font = `${bold ? 700 : 500} ${size}px ${BODY}`, w = widthOf(word, font);
+    if (cx + w > x + maxW && cx > x) { cx = x; cy += size * 1.5; }
+    if (n++ < shown) text(word, cx, cy, font, color);
+    cx += w + size * .28;
+    if (closes) bold = false;
+  }
+  return cy - y + size * 1.5;
+}
+const wordsIn = s => s.split(' ').length;
+function box(x, y, w, h, r, fill, stroke, lw = 1.5) {
+  ctx.beginPath(); ctx.roundRect(x, y, w, h, r);
+  if (fill) { ctx.fillStyle = fill; ctx.fill(); }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); }
+}
+function card(x, y, w, h, r = 10) {
+  ctx.save();
+  ctx.shadowColor = 'rgba(20,22,26,.13)'; ctx.shadowBlur = 34; ctx.shadowOffsetY = 12;
+  box(x, y, w, h, r, C.card);
+  ctx.restore();
+  box(x, y, w, h, r, null, C.line);
+}
+// status pill; returns its width. align 'right' anchors it by its right edge
+function pill(s, x, y, fg, bg, align = 'left', font = `600 17px ${MONO}`) {
+  const w = widthOf(s, font) + 28, x0 = align === 'right' ? x - w : x;
+  box(x0, y - 17, w, 34, 17, bg);
+  text(s, x0 + 14, y + 1, font, fg);
+  return w;
+}
+function seg(x1, y1, x2, y2, q = 1) {
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(lerp(x1, x2, q), lerp(y1, y2, q)); ctx.stroke();
+}
+const dot = (x, y, r, color) => { ctx.fillStyle = color; ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); ctx.fill(); };
+function check(x, y, s, color, q = 1) {
+  ctx.strokeStyle = color; ctx.lineWidth = s * .22; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const a = clamp(q / .4), b = clamp((q - .4) / .6);
+  ctx.beginPath(); ctx.moveTo(x - s * .45, y); ctx.lineTo(lerp(x - s * .45, x - s * .1, a), lerp(y, y + s * .35, a));
+  if (b > 0) ctx.lineTo(lerp(x - s * .1, x + s * .5, b), lerp(y + s * .35, y - s * .35, b));
+  ctx.stroke(); ctx.lineCap = 'butt';
+}
+
+// pointer: keys are [time, x, y]; it eases between consecutive keys and rests in between
+function along(keys, t) {
+  let i = 0;
+  while (i < keys.length - 2 && t > keys[i + 1][0]) i++;
+  const [t0, x0, y0] = keys[i], [t1, x1, y1] = keys[i + 1], u = inOut(prog(t, t0, t1));
+  return [lerp(x0, x1, u), lerp(y0, y1, u)];
+}
+const pressAt = (t, clicks) => Math.max(...clicks.map(c => prog(t, c, c + .08) * (1 - prog(t, c + .08, c + .25))));
+function cursor([x, y], press = 0) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(1.7 - .2 * press, 1.7 - .2 * press);
+  ctx.beginPath(); [[0, 0], [0, 22], [6, 17], [10, 26], [14, 24], [10, 15], [18, 15]].forEach(([px, py]) => ctx.lineTo(px, py)); ctx.closePath();
+  ctx.fillStyle = C.ink; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.lineJoin = 'round'; ctx.stroke(); ctx.fill();
+  ctx.restore();
+}
+function ripple(x, y, t, t0) {
+  const p = prog(t, t0, t0 + .5);
+  if (p <= 0 || p >= 1) return;
+  ctx.strokeStyle = `rgba(27,77,143,${1 - p})`; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(x, y, 10 + p * 46, 0, TAU); ctx.stroke();
+}
+
+// ── brand (geometry from components/brand/Logo.tsx) ────────────────────────
+const WIN_L = [
+  'M10.03 14.66 7.86 15.07 7.83 17.93 10.02 17.76ZM6.29 15.37 4.12 15.78 4.06 18.22 6.25 18.05Z',
+  'M10.05 10.1 7.9 10.87 7.88 13.39 10.04 12.84ZM6.34 11.42 4.2 12.18 4.15 14.34 6.31 13.79Z',
+  'M10.07 5.91 7.94 7 7.92 9.19 10.06 8.28ZM6.4 7.79 4.27 8.88 4.23 10.75 6.37 9.84Z',
+];
+const WIN_R = [
+  'M13.97 14.66 16.14 15.07 16.17 17.93 13.98 17.76ZM17.71 15.37 19.88 15.78 19.94 18.22 17.75 18.05Z',
+  'M13.95 10.1 16.1 10.87 16.12 13.39 13.96 12.84ZM17.66 11.42 19.8 12.18 19.85 14.34 17.69 13.79Z',
+  'M13.93 5.91 16.06 7 16.08 9.19 13.94 8.28ZM17.6 7.79 19.73 8.88 19.77 10.75 17.63 9.84Z',
+];
+const FACADE_L = new Path2D('M12 2 2.4 7.9 2 21 12 21.5Z' + WIN_L.join(''));
+const FACADE_R = new Path2D('M12 2 21.6 7.9 22 21 12 21.5Z' + WIN_R.join(''));
+const FLOORS = WIN_L.map((d, i) => new Path2D(d + WIN_R[i]));
+const TYPE_BID = new Path2D('M0 700V14h392q55 0 98 21t69 59q25 38 25 89 0 41-15 73-16 32-41 53-26 21-58 31v4q38 8 68 30t47 57q17 34 17 81 0 62-28 104t-75 63-105 21Zm150-122h214q37 0 61-21t24-65q0-26-10-45t-31-29q-20-11-50-11H150Zm0-287h197q27 0 46-10 18-11 28-28 9-18 9-41 0-39-21-59-22-20-56-20H150Zm506-180V14h139v97Zm0 589V174h139v526Zm405 12q-65 0-113-29-48-30-73-91-26-61-26-156t26-155q26-61 73-90 47-27 107-27 35 0 64 6 29 7 52 23t39 39h6V14h139v686h-115l-10-71h-7q-26 42-68 62-43 21-94 21m43-114q40 0 64-18 25-18 37-52 11-34 11-81v-18q0-35-6-64-7-29-20-48-14-20-35-31-22-10-51-10-42 0-67 16-25 17-35 50-11 34-11 84v23q0 50 11 83 10 33 35 49 25 17 67 17');
+const TYPE_FLOW = new Path2D('M1377 700V14h489v96h-378v203h342v95h-342v292Zm497 0V14h104v686Zm404 12q-82 0-139-30-56-29-85-90-28-61-28-155 0-95 28-155 29-61 85-90 57-30 139-30 84 0 140 30 55 29 84 90 28 60 28 155 0 94-28 155-29 61-84 90-56 30-140 30m0-86q50 0 82-19 32-20 47-60 16-40 16-101v-18q0-61-16-101-15-40-47-60-32-19-82-19t-81 19q-32 20-48 60-15 40-15 101v18q0 61 15 101 16 40 48 60 31 19 81 19m392 74-158-526h108l77 288q6 21 11 44 4 23 8 41 5 18 7 25h5q5-18 9-41 5-23 9-42l6-30 70-285h112l72 286 9 36q4 21 8 41 5 20 8 35h5q3-14 8-33 4-20 9-40t9-37l76-288h100l-158 526h-108l-64-262q-4-19-10-44t-11-50-8-44h-6q-2 11-5 32-4 21-10 48t-14 58l-65 262Z');
+const TYPE_W = 3238, TYPE_H = 714;
+
+// mark: lit[i] = how lit floor i is (0 = ground floor)
+function logoMark(x, y, size, lit = [0, 0, 0]) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(size / 24, size / 24);
+  ctx.fillStyle = C.ink; ctx.fill(FACADE_L, 'evenodd');
+  ctx.fillStyle = C.brand; ctx.fill(FACADE_R, 'evenodd');
+  FLOORS.forEach((p, i) => withAlpha(lit[i], () => { ctx.fillStyle = C.light; ctx.fill(p); }));
+  ctx.restore();
+}
+function logoType(x, y, h) {
+  ctx.save(); ctx.translate(x, y); ctx.scale(h / TYPE_H, h / TYPE_H);
+  ctx.fillStyle = C.ink; ctx.fill(TYPE_BID);
+  ctx.fillStyle = C.brand; ctx.fill(TYPE_FLOW);
+  ctx.restore();
+}
+const floorsAt = (t, t0, gap = .4) => [0, 1, 2].map(i => prog(t, t0 + i * gap, t0 + i * gap + .3));
+
+// ── Bizz, the assistant (drawing from components/AvatarArchitect.tsx) ──────
+const HELMET = new Path2D('M 82,164 A 78,78 0 0 1 238,164 Z');
+// head centred on (x, y); look = where the eyes point, talk 0..1 opens the mouth
+function bizz(x, y, size, look = [0, 0], talk = 0, t = 0) {
+  const s = size / 320, d = Math.hypot(look[0] - x, look[1] - y) || 1, px = (look[0] - x) / d * 6, py = (look[1] - y) / d * 6;
+  const blink = (t % 3.4) > 3.25 ? .15 : 1;
+  ctx.save(); ctx.translate(x - 160 * s, y - 166 * s); ctx.scale(s, s);
+  dot(90, 196, 11, '#e6b183'); dot(230, 196, 11, '#e6b183');
+  const skin = ctx.createRadialGradient(134, 134, 0, 160, 172, 110);
+  skin.addColorStop(0, '#ffdcbb'); skin.addColorStop(.52, '#f6c69a'); skin.addColorStop(1, '#dfa273');
+  dot(160, 172, 74, skin);
+  ctx.strokeStyle = '#5d3a24'; ctx.lineWidth = 5.5; ctx.lineCap = 'round';
+  [[116, 148], [172, 204]].forEach(([a, b]) => { ctx.beginPath(); ctx.moveTo(a, 183); ctx.quadraticCurveTo((a + b) / 2, 173, b, 183); ctx.stroke(); });
+  [132, 188].forEach(ex => {
+    ctx.save(); ctx.translate(ex, 200); ctx.scale(1, blink);
+    dot(0, 0, 17, '#fff'); dot(px, py, 8.5, '#2a2f45'); dot(px - 3, py - 3, 2.7, '#fff');
+    ctx.restore();
+  });
+  if (talk > .25) { ctx.fillStyle = '#7d3b2c'; ctx.beginPath(); ctx.ellipse(160, 232, 13, 3 + 8 * talk, 0, 0, TAU); ctx.fill(); }
+  else { ctx.strokeStyle = '#8a4a35'; ctx.lineWidth = 4.5; ctx.beginPath(); ctx.moveTo(149, 229); ctx.quadraticCurveTo(160, 236, 171, 229); ctx.stroke(); }
+  ctx.lineCap = 'butt';
+  const helm = ctx.createLinearGradient(0, 86, 0, 164);
+  helm.addColorStop(0, '#ffe98f'); helm.addColorStop(.42, '#f9cb3f'); helm.addColorStop(1, '#d59410');
+  ctx.fillStyle = helm; ctx.fill(HELMET);
+  box(152, 86, 16, 78, 8, '#ffd95c'); box(66, 155, 188, 16, 8, '#e0a014');
+  ctx.restore();
+}
+
+// ── page: paper and a quiet footer ─────────────────────────────────────────
+function page(t, n) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(60, H - 92, W - 60, H - 92);
+  logoMark(60, H - 74, 30, floorsAt(t % 4.5, .4));
+  text('BIDFLOW — QUOTE INTAKE', 106, H - 58, `500 17px ${MONO}`, C.ink3, 'left', 3);
+  text(`0${n} / 08`, W - 62, H - 58, `500 17px ${MONO}`, C.ink3, 'right', 3);
+}
+const EYEBROW = ['THE PROBLEM', '01 · INTAKE', '02 · READING THE DRAWINGS', '03 · SCOPE OF WORK', '04 · EVIDENCE', '05 · BIZZ, YOUR ASSISTANT', '06 · REVIEW & EXPORT'];
+function caption(i, s, lt, t0 = .25) {
+  rise(EYEBROW[i], 122, 846, `600 20px ${MONO}`, C.brand, lt, t0 - .1, 'left', 4);
+  rise(s, 118, 914, `600 52px ${DISPLAY}`, C.ink, lt, t0);
+}
+// two captions in one scene: the first gives way to the second at `swap`
+function captions(i, a, b, lt, swap) {
+  withAlpha(1 - prog(lt, swap - .3, swap), () => caption(i, a, lt));
+  if (lt > swap - .1) { text(EYEBROW[i], 122, 846, `600 20px ${MONO}`, C.brand, 'left', 4); rise(b, 118, 914, `600 52px ${DISPLAY}`, C.ink, lt, swap); }
+}
+
+// ── the real sheets and what gets found on them (boxes in image pixels) ────
+const IMG = {};
+const KIND = { door: [C.clay, 'rgba(158,59,46,.14)'], mw: [C.amber, 'rgba(138,90,11,.16)'], fin: [C.ok, 'rgba(31,111,69,.16)'] };
+const PLAN_FOUND = [
+  { id: 'MW-01', kind: 'mw', boxes: [[78, 56, 310, 74], [40, 110, 74, 300]] },
+  { id: 'MW-02', kind: 'mw', boxes: [[360, 228, 98, 160]] },
+  { id: 'D-01', kind: 'door', boxes: [[440, 118, 66, 76]] },
+  { id: 'MW-04', kind: 'mw', boxes: [[502, 252, 30, 130], [658, 146, 32, 216], [588, 386, 100, 48]] },
+  { id: 'MW-03', kind: 'mw', boxes: [[550, 178, 94, 148]] },
+  { id: 'D-02', kind: 'door', boxes: [[742, 194, 50, 42]] },
+  { id: 'D-03', kind: 'door', boxes: [[922, 310, 82, 44]] },
+  { id: 'D-04', kind: 'door', boxes: [[1008, 104, 56, 48]] },
+];
+const ELEV_FOUND = [
+  { id: 'MW-05', kind: 'mw', boxes: [[240, 148, 228, 210], [940, 148, 230, 210], [202, 620, 192, 212], [426, 620, 194, 212], [650, 620, 192, 212]] },
+  { id: 'SP1', kind: 'fin', boxes: [[217, 20, 54, 20], [1036, 20, 54, 20], [218, 482, 54, 20]] },
+  { id: 'MW-06', kind: 'mw', boxes: [[390, 750, 262, 82]] },
+  { id: 'WD3', kind: 'fin', boxes: [[638, 10, 52, 28], [846, 10, 54, 28], [344, 474, 52, 26], [519, 474, 52, 26], [734, 474, 52, 26]] },
+  { id: 'TL1', kind: 'fin', boxes: [[547, 20, 54, 20], [1165, 20, 54, 20], [608, 482, 54, 20]] },
+  { id: 'D-05', kind: 'door', boxes: [[1193, 205, 82, 152]] },
+];
+const byId = (found, ids) => found.filter(f => ids.includes(f.id));
+const centre = b => b[0] + b[2] / 2;
+
+// marks drawn over a sheet placed at (ox, oy) with scale sc; pop(f, b, k) says how far each box has popped in
+function marks(found, ox, oy, sc, pop, { tag = true, fill = true, number = false } = {}) {
+  found.forEach(f => f.boxes.forEach((b, k) => {
+    const p = pop(f, b, k);
+    if (p <= 0) return;
+    const [stroke, tint] = KIND[f.kind], w = b[2] * sc + 6, h = b[3] * sc + 6, s = outBack(Math.min(1, p));
+    ctx.save(); ctx.translate(ox + centre(b) * sc, oy + (b[1] + b[3] / 2) * sc); ctx.scale(s, s);
+    box(-w / 2, -h / 2, w, h, 4, fill ? tint : null, stroke, 2.5);
+    // finish call-outs sit at the top edge of the sheet, so their tag hangs below the box
+    if (tag && k === 0) { const tw = widthOf(f.id, `600 13px ${MONO}`) + 14, ty = f.kind === 'fin' ? h / 2 + 2 : -h / 2 - 24; box(-w / 2, ty, tw, 22, 3, stroke); text(f.id, -w / 2 + 7, ty + 12, `600 13px ${MONO}`, '#fff'); }
+    if (number) { dot(-w / 2, -h / 2, 15, stroke); text(String(k + 1), -w / 2, -h / 2 + 1, `600 16px ${MONO}`, '#fff', 'center'); }
+    ctx.restore();
+  }));
+}
+// the sweep that reads a sheet: x is in image pixels
+function sweep(img, ox, oy, sc, x) {
+  if (x <= 0 || x >= img.width) return;
+  const sx = ox + x * sc, g = ctx.createLinearGradient(sx - 130, 0, sx, 0);
+  g.addColorStop(0, 'rgba(27,77,143,0)'); g.addColorStop(1, 'rgba(27,77,143,.22)');
+  ctx.fillStyle = g; ctx.fillRect(Math.max(ox, sx - 130), oy, Math.min(130, sx - ox), img.height * sc);
+  ctx.strokeStyle = C.brand; ctx.lineWidth = 2.5; seg(sx, oy - 6, sx, oy + img.height * sc + 6);
+}
+// viewer window: card + sheet label; returns where a sheet fitted inside it goes
+function viewer(x, y, w, h, label, right, img) {
+  card(x, y, w, h, 8);
+  text(label, x + 30, y + 37, `600 17px ${MONO}`, C.ink, 'left', 2);
+  if (right) text(right, x + w - 30, y + 37, `500 16px ${MONO}`, C.ink3, 'right', 2);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(x, y + 68, x + w, y + 68);
+  const sc = Math.min((w - 28) / img.width, (h - 96) / img.height);
+  return { sc, ox: x + (w - img.width * sc) / 2, oy: y + 68 + (h - 68 - img.height * sc) / 2 };
+}
+const sheetAt = (img, v) => ctx.drawImage(img, v.ox, v.oy, img.width * v.sc, img.height * v.sc);
+
+// ── 1 · the problem ────────────────────────────────────────────────────────
+function sceneProblem(lt) {
+  for (let i = 0; i < 15; i++) {
+    const p = prog(lt, .2 + i * .11, .65 + i * .11);
+    if (p <= 0) continue;
+    ctx.save();
+    ctx.translate(300 + (i % 5) * 330, 180 + Math.floor(i / 5) * 225);
+    ctx.rotate((hash(i + 3) - .5) * .09); ctx.scale(outBack(p), outBack(p));
+    ctx.save(); ctx.shadowColor = 'rgba(20,22,26,.16)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 6;
+    box(-150, -98, 300, 196, 3, C.card); ctx.restore();
+    ctx.drawImage(IMG.thumbs[i], -140, -88, 280, 176);
+    box(-150, -98, 300, 196, 3, null, C.lineS, 1);
+    ctx.restore();
+  }
+  const c = prog(lt, 2.6, 3.1);
+  withAlpha(c * .6, () => { ctx.fillStyle = C.paper; ctx.fillRect(0, 40, W, 760); });
+  if (c > 0) {
+    ctx.save(); ctx.translate(960, 405); ctx.scale(outBack(c), outBack(c));
+    ctx.shadowColor = 'rgba(20,22,26,.2)'; ctx.shadowBlur = 40; ctx.shadowOffsetY = 14;
+    dot(0, 0, 150, C.card);
+    ctx.shadowColor = 'transparent';
+    ctx.strokeStyle = C.clay; ctx.lineWidth = 9; ctx.beginPath(); ctx.arc(0, 0, 150, 0, TAU); ctx.stroke();
+    ctx.lineWidth = 4;
+    for (let k = 0; k < 12; k++) { const a = k / 12 * TAU; seg(Math.cos(a) * 118, Math.sin(a) * 118, Math.cos(a) * 134, Math.sin(a) * 134); }
+    const m = -Math.PI / 2 + (lt - 2.6) * 6.5, hr = -Math.PI / 2 + (lt - 2.6) * 1.1;
+    ctx.lineCap = 'round'; ctx.strokeStyle = C.ink; ctx.lineWidth = 9; seg(0, 0, Math.cos(hr) * 70, Math.sin(hr) * 70);
+    ctx.lineWidth = 6; seg(0, 0, Math.cos(m) * 106, Math.sin(m) * 106);
+    ctx.lineCap = 'butt'; dot(0, 0, 10, C.clay);
+    ctx.restore();
+  }
+  captions(0, 'Every bid request comes with dozens of drawings.', 'Reading them by hand takes hours.', lt, 2.8);
+  text(`${Math.round(SHEETS * outExpo(prog(lt, .2, 2.4)))} sheets`, W - 120, 914, `500 40px ${MONO}`, C.brand, 'right');
+}
+
+// ── 2 · intake ─────────────────────────────────────────────────────────────
+const bez = (p0, p1, u) => {
+  const c1 = [p0[0] + 250, p0[1]], c2 = [p1[0] - 250, p1[1]], v = 1 - u;
+  return [0, 1].map(k => v * v * v * p0[k] + 3 * v * v * u * c1[k] + 3 * v * u * u * c2[k] + u * u * u * p1[k]);
+};
+function pdfChip(x, y, w, name, meta) {
+  box(x, y, w, 68, 8, C.tint);
+  box(x + 14, y + 14, 46, 40, 5, C.clay); text('PDF', x + 37, y + 35, `600 14px ${MONO}`, '#fff', 'center');
+  text(name, x + 76, y + (meta ? 24 : 35), `600 20px ${BODY}`, C.ink);
+  if (meta) text(meta, x + 76, y + 50, `500 15px ${MONO}`, C.ink3);
+}
+
+function sceneIntake(lt) {
+  const e = prog(lt, .3, .9), ex = 140 - (1 - outExpo(e)) * 80;
+  withAlpha(e, () => {
+    text('BY EMAIL', ex + 4, 118, `600 18px ${MONO}`, C.ink3, 'left', 4);
+    card(ex, 142, 640, 250);
+    box(ex + 34, 176, 48, 34, 4, null, C.brand, 2.5);
+    ctx.beginPath(); ctx.moveTo(ex + 34, 178); ctx.lineTo(ex + 58, 196); ctx.lineTo(ex + 82, 178); ctx.stroke();
+    text('Bid request — Millwork & doors', ex + 104, 184, `600 28px ${BODY}`, C.ink);
+    text(`RFQ · ${PROJECT} · INTERIOR FIT-OUT`, ex + 104, 222, `500 16px ${MONO}`, C.ink3, 'left', 2);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(ex + 34, 258, ex + 606, 258);
+    pdfChip(ex + 34, 288, 420, 'Interior_CD_set.pdf', `${SHEETS} sheets · 62 MB`);
+  });
+
+  const u = prog(lt, .7, 1.3), ux = 140 - (1 - outExpo(u)) * 80;
+  withAlpha(u, () => {
+    text('BY DIRECT UPLOAD', ux + 4, 438, `600 18px ${MONO}`, C.ink3, 'left', 4);
+    card(ux, 462, 640, 250);
+    ctx.setLineDash([10, 8]); box(ux + 24, 486, 592, 202, 8, null, C.lineS, 2); ctx.setLineDash([]);
+    const drop = prog(lt, 1.3, 1.9), up = prog(lt, 1.9, 3);
+    withAlpha(1 - drop, () => text('Drop drawings here', ux + 320, 587, `600 26px ${BODY}`, C.ink3, 'center'));
+    withAlpha(drop, () => {
+      pdfChip(ux + 60, 526 + (1 - outBack(drop)) * -90, 520, 'Midtown_Restaurant_CD_set.pdf');
+      box(ux + 60, 630, 440, 8, 4, C.line); box(ux + 60, 630, Math.max(8, 440 * inOut(up)), 8, 4, C.brand);
+      text(`${Math.round(inOut(up) * 100)}%`, ux + 580, 634, `600 18px ${MONO}`, C.brand, 'right');
+    });
+  });
+
+  const m = prog(lt, .9, 1.5);
+  if (m > 0) {
+    ctx.save(); ctx.translate(1460, 400); ctx.scale(outBack(m), outBack(m));
+    card(-180, -180, 360, 360, 28);
+    logoMark(-110, -116, 220, floorsAt(lt, 2.1, .5));
+    ctx.restore();
+    withAlpha(prog(lt, 1.4, 1.9), () => logoType(1460 - 58 * TYPE_W / TYPE_H / 2, 624, 58));
+  }
+  [[[780, 267], [1280, 360]], [[780, 587], [1280, 440]]].forEach(([p0, p1], k) => {
+    const d = prog(lt, 1.3 + k * .2, 2 + k * .2);
+    if (d <= 0) return;
+    ctx.strokeStyle = C.brand; ctx.lineWidth = 3; ctx.beginPath();
+    for (let s = 0; s <= 40 * d; s++) ctx.lineTo(...bez(p0, p1, s / 40));
+    ctx.stroke();
+    if (d >= 1) for (let j = 0; j < 3; j++) dot(...bez(p0, p1, (lt * .55 + j / 3 + k * .15) % 1), 7, C.brand);
+  });
+  caption(1, 'It comes in by email or direct upload.', lt);
+}
+
+// ── 3 · reading the drawings ───────────────────────────────────────────────
+function sceneRead(lt) {
+  const second = lt >= 5.05, scanP = lerp(-40, 1200, prog(lt, .8, 4.3)), scanE = lerp(-40, 1390, prog(lt, 5.7, 9.2));
+  const img = second ? IMG.elevation : IMG.plan;
+  const v = viewer(140, 60, 1100, 730, second ? 'ID-701 · BAR ELEVATIONS' : 'ID-101 · GENERAL LAYOUT PLAN', `SHEET ${second ? 58 : 37} / ${SHEETS}`, img);
+  withAlpha(second ? prog(lt, 5.05, 5.35) : 1 - prog(lt, 4.8, 5.05), () => {
+    sheetAt(img, v);
+    sweep(img, v.ox, v.oy, v.sc, second ? scanE : scanP);
+    marks(second ? ELEV_FOUND : PLAN_FOUND, v.ox, v.oy, v.sc, (f, b) => prog(second ? scanE : scanP, centre(b), centre(b) + 90));
+  });
+
+  card(1290, 60, 490, 730);
+  text('READING DRAWINGS', 1326, 112, `600 18px ${MONO}`, C.brand, 'left', 3);
+  const read = Math.round(SHEETS * prog(lt, .3, 9.7));
+  text(String(read), 1322, 204, `700 96px ${DISPLAY}`, C.ink);
+  text('/ ' + SHEETS, 1332 + widthOf(String(read), `700 96px ${DISPLAY}`), 220, `600 34px ${DISPLAY}`, C.ink3);
+  text('sheets read', 1326, 278, `500 20px ${BODY}`, C.ink3);
+  box(1326, 310, 418, 8, 4, C.line); box(1326, 310, Math.max(8, 418 * read / SHEETS), 8, 4, C.brand);
+  const seen = k => PLAN_FOUND.filter(f => f.kind === k && scanP > centre(f.boxes[0])).length + ELEV_FOUND.filter(f => f.kind === k && scanE > centre(f.boxes[0])).length;
+  [['Millwork', 'mw'], ['Doors', 'door'], ['Finish codes', 'fin']].forEach(([name, k], i) => {
+    const y = 420 + i * 116, n = seen(k);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(1326, y - 58, 1744, y - 58);
+    box(1326, y - 11, 22, 22, 4, KIND[k][0]);
+    text(name, 1366, y, `600 28px ${BODY}`, C.ink);
+    text(String(n).padStart(2, '0'), 1744, y, `600 40px ${MONO}`, n ? C.ink : C.lineS, 'right');
+  });
+  captions(2, 'It reads every sheet and locates millwork and doors.', 'Elevations give it finishes and material codes.', lt, 5.2);
+}
+
+// ── 4 · scope of work ──────────────────────────────────────────────────────
+const ROWS = [
+  { desc: 'Banquette seating, built-in', short: 'Banquette seating', spec: 'WD4 · Upholstered', qty: '8', unit: 'EA', sheet: 'ID-101', ids: ['MW-01'] },
+  { desc: 'Service bar with back bar', short: 'Service bar + back bar', spec: 'WD3', qty: '1', unit: 'EA', sheet: 'ID-101', ids: ['MW-02'] },
+  { desc: `Members' club bar, curved`, short: `Members' club bar`, spec: 'WD3', qty: '1', unit: 'EA', sheet: 'ID-101', ids: ['MW-03'] },
+  { desc: 'Wine lockers and wine displays', short: 'Wine lockers + displays', spec: 'WD4', qty: '5', unit: 'EA', sheet: 'ID-101', ids: ['MW-04'] },
+  { desc: 'Wood portals, arched', short: 'Wood portals, arched', spec: 'WD3 / WD4', qty: '5', unit: 'EA', sheet: 'ID-701', ids: ['MW-05'] },
+  { desc: 'Fire exit door', short: 'Fire exit door', spec: 'Finish TBA', qty: '1', unit: 'EA', sheet: 'ID-701', ids: ['D-05'], review: true },
+];
+const SOURCES = [['ID-101', 'General layout plan'], ['ID-701', 'Bar elevations'], ['ID-801', 'Millwork details']];
+const rowAt = i => .6 + i * .55;
+
+function thumb(y, img, found, ids, label) {
+  card(140, y, 400, 236, 6);
+  const sc = Math.min(360 / img.width, 170 / img.height), ox = 340 - img.width * sc / 2, oy = y + 16 + (170 - img.height * sc) / 2;
+  ctx.drawImage(img, ox, oy, img.width * sc, img.height * sc);
+  marks(byId(found, ids), ox, oy, sc, () => 1, { tag: false });
+  text(label, 164, y + 210, `500 14px ${MONO}`, C.ink3, 'left', 2);
+}
+
+function sceneSow(lt) {
+  const active = ROWS.reduce((a, _, i) => lt >= rowAt(i) ? i : a, -1), ids = active < 0 ? [] : ROWS[active].ids;
+  thumb(60, IMG.plan, PLAN_FOUND, ids, 'ID-101 · GENERAL LAYOUT PLAN');
+  thumb(312, IMG.elevation, ELEV_FOUND, ids, 'ID-701 · BAR ELEVATIONS');
+  card(140, 564, 400, 226);
+  text('SOURCES', 172, 604, `600 18px ${MONO}`, C.brand, 'left', 3);
+  SOURCES.forEach(([code, name], i) => {
+    const y = 656 + i * 48, p = prog(lt, .5 + i * .5, .9 + i * .5);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(172, y - 24, 508, y - 24);
+    text(code, 172, y, `600 18px ${MONO}`, C.ink); text(name, 258, y, `500 18px ${BODY}`, C.ink2);
+    if (p > 0) check(494, y, 20, C.ok, p);
+  });
+
+  card(590, 60, 1190, 730);
+  text('Scope of Work', 626, 112, `600 38px ${DISPLAY}`, C.ink);
+  pill('v3', 626 + widthOf('Scope of Work', `600 38px ${DISPLAY}`) + 18, 114, C.brand, C.tint);
+  text(PROJECT + ' · MILLWORK & DOORS', 1744, 114, `500 16px ${MONO}`, C.ink3, 'right', 2);
+  ROWS.forEach((r, i) => {
+    const y = 158 + i * 104, p = prog(lt, rowAt(i), rowAt(i) + .45);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(626, y, 1744, y);
+    withAlpha(p, () => {
+      ctx.save(); ctx.translate((1 - outExpo(p)) * 50, 0);
+      text(String(i + 1).padStart(2, '0'), 628, y + 36, `600 22px ${MONO}`, C.ink3);
+      text(r.desc, 690, y + 36, `600 27px ${BODY}`, C.ink);
+      const sw = pill(r.spec, 690, y + 76, C.ink2, C.slateT, 'left', `500 16px ${MONO}`), qw = widthOf(r.qty, `600 21px ${MONO}`);
+      text(r.qty, 690 + sw + 22, y + 77, `600 21px ${MONO}`, C.ink);
+      text(r.unit, 690 + sw + 28 + qw, y + 78, `500 15px ${MONO}`, C.ink3);
+      text(r.sheet + ' ↗', 690 + sw + 84 + qw, y + 77, `600 19px ${BODY}`, C.brand);
+      const done = lt >= rowAt(i) + .9;
+      if (!done) pill('Checking…', 1744, y + 36, C.slate, C.slateT, 'right');
+      else if (r.review) pill('Needs review', 1744, y + 36, C.amber, C.amberT, 'right');
+      else pill('Verified', 1744, y + 36, C.ok, C.okT, 'right');
+      for (let k = 0; k < 3; k++) box(1744 - 22 - k * 28, y + 66, 22, 22, 4, !done ? C.line : r.review && k === 0 ? C.amber : C.ok);
+      ctx.restore();
+    });
+  });
+  caption(3, 'It builds the Scope of Work and cites the sheet behind every line.', lt);
+}
+
+// ── 5 · evidence ───────────────────────────────────────────────────────────
+function sceneEvidence(lt) {
+  const r = ROWS[4], opened = lt >= 1.45;
+  card(140, 60, 560, 730);
+  text('LINE 05', 176, 110, `600 18px ${MONO}`, C.ink3, 'left', 3);
+  pill('Verified', 664, 110, C.ok, C.okT, 'right');
+  text(r.desc, 174, 176, `600 40px ${DISPLAY}`, C.ink);
+  const sw = pill(r.spec, 176, 238, C.ink2, C.slateT, 'left', `500 18px ${MONO}`);
+  text(r.qty, 176 + sw + 26, 239, `600 26px ${MONO}`, C.ink); text(r.unit, 176 + sw + 52, 240, `500 17px ${MONO}`, C.ink3);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(176, 290, 664, 290);
+  text('WHERE TO LOOK', 176, 332, `600 18px ${MONO}`, C.brand, 'left', 3);
+  text('Elevation', 176, 396, `500 20px ${BODY}`, C.ink3);
+  box(330, 372, 150, 48, 8, opened ? C.brand : C.tint, C.brand, 2);
+  text('ID-701 ↗', 405, 397, `600 20px ${BODY}`, opened ? '#fff' : C.brand, 'center');
+  text('Evidence', 176, 470, `500 20px ${BODY}`, C.ink3);
+  box(330, 446, 334, 48, 6, C.slateT); text('"WD3 / WD4  WOOD PORTAL"', 346, 471, `500 17px ${MONO}`, C.ink2);
+  text('Count', 176, 544, `500 20px ${BODY}`, C.ink3);
+  text('1 north · 1 south · 3 east', 330, 544, `600 20px ${BODY}`, C.ink);
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(176, 600, 664, 600);
+  for (let k = 0; k < 3; k++) box(176 + k * 30, 632, 22, 22, 4, C.ok);
+  text('Plan, elevation and schedule agree', 282, 644, `500 19px ${BODY}`, C.ink2);
+
+  const open = prog(lt, 1.45, 2);
+  withAlpha(open, () => {
+    ctx.save(); ctx.translate((1 - outExpo(open)) * 90, 0);
+    const found = Math.min(5, Math.floor(prog(lt, 2.3, 4.6) * 5.99));
+    const v = viewer(740, 60, 1040, 730, 'ID-701 · BAR ELEVATIONS', `${found} OF 5 LOCATED`, IMG.elevation);
+    sheetAt(IMG.elevation, v);
+    marks(byId(ELEV_FOUND, ['MW-05']), v.ox, v.oy, v.sc, (f, b, k) => prog(lt, 2.3 + k * .46, 2.6 + k * .46), { tag: false, number: true });
+    marks(byId(ELEV_FOUND, ['WD3']), v.ox, v.oy, v.sc, (f, b, k) => prog(lt, 2.45 + k * .46, 2.75 + k * .46), { tag: false });
+    ctx.restore();
+  });
+  ripple(405, 397, lt, 1.4);
+  cursor(along([[.7, 560, 720], [1.3, 420, 404], [2.4, 420, 404], [3.2, 620, 700]], lt), pressAt(lt, [1.35]));
+  caption(4, 'Every line points to the exact spot on the drawing.', lt);
+}
+
+// ── 6 · Bizz ───────────────────────────────────────────────────────────────
+const STARTERS = ['What still needs review here?', 'What do we need from the client?', 'Where does a material code appear in the plans?'];
+const Q1 = STARTERS[0], A1 = 'One line still needs review: **06 · Fire exit door.** The south elevation marks its finish as TBA, so the finish is not priced yet.';
+const Q2 = 'Where does WD3 appear in the plans?', A2 = '**WD3** is the wood portal finish. It is called out on 2 sheets:';
+const CITED = [['ID-701', 'Bar elevations', '5 call-outs'], ['ID-801', 'Millwork details', '2 call-outs']];
+const PX = 1180, LOG_TOP = 196;
+
+function bubble(s, y) {
+  const font = `600 19px ${BODY}`, w = widthOf(s, font) + 40;
+  box(PX + 576 - w, y, w, 50, 14, C.brand); text(s, PX + 596 - w, y + 26, font, '#fff');
+}
+function working(y, lt) {
+  for (let k = 0; k < 3; k++) dot(PX + 34 + k * 18, y + 4 - Math.max(0, Math.sin(lt * 7 - k * .9)) * 7, 5, C.light);
+  text('Working on it…', PX + 96, y + 2, `500 18px ${BODY}`, C.ink3);
+}
+
+function sceneBizz(lt) {
+  // layout of the conversation, before any scrolling
+  const hA1 = rich(A1, 0, 0, 540, 20, C.ink, 0), yA1 = LOG_TOP + 92, yLink = yA1 + hA1 + 4;
+  const yQ2 = yLink + 62, scroll = (yQ2 - LOG_TOP) * inOut(prog(lt, 7.8, 8.3));
+  const hA2 = rich(A2, 0, 0, 540, 20, C.ink, 0), yA2 = yQ2 + 92, yList = yA2 + hA2 + 2, yShow = yList + CITED.length * 58 + 12;
+  const showBtn = [PX + 24, yShow - scroll, 260, 50], shown = lt >= 12;
+  const pointer = along([[1.7, 1560, 880], [2.25, 1420, 262], [5.8, 1420, 262], [6.2, 1400, 742], [7.35, 1400, 742], [7.7, 1734, 742], [11.3, 1734, 742], [11.9, showBtn[0] + 150, showBtn[1] + 30], [12.6, showBtn[0] + 150, showBtn[1] + 30], [13.3, 1060, 700]], lt);
+  const answering = (lt > 3.7 && lt < 5.5) || (lt > 9 && lt < 10.4), busy = (lt > 2.5 && lt < 3.7) || (lt > 8 && lt < 9);
+
+  // the request stays open on the left; "Show me" marks the sheet
+  const v = viewer(140, 60, 1000, 730, 'ID-701 · BAR ELEVATIONS', shown ? 'WD3 · 5 CALL-OUTS ON THIS SHEET' : `SHEET 58 / ${SHEETS}`, IMG.elevation);
+  sheetAt(IMG.elevation, v);
+  if (shown) {
+    sweep(IMG.elevation, v.ox, v.oy, v.sc, lerp(0, 1340, prog(lt, 12.05, 12.8)));
+    marks(byId(ELEV_FOUND, ['WD3']), v.ox, v.oy, v.sc, (f, b) => prog(lt, 12.05 + centre(b) / 1340 * .75, 12.35 + centre(b) / 1340 * .75), { number: true, tag: false });
+    marks(byId(ELEV_FOUND, ['MW-05']), v.ox, v.oy, v.sc, (f, b) => prog(lt, 12.2 + centre(b) / 1340 * .75, 12.5 + centre(b) / 1340 * .75), { tag: false });
+  }
+
+  const enter = prog(lt, .25, .8);
+  withAlpha(enter, () => {
+    ctx.save(); ctx.translate((1 - outExpo(enter)) * 70, 0);
+    card(PX, 60, 600, 730, 12);
+    bizz(PX + 66, 118, 124, pointer, answering ? .5 + .5 * Math.sin(lt * 16) : 0, lt);
+    text('Bizz', PX + 122, 104, `600 30px ${DISPLAY}`, C.ink);
+    text(busy ? 'Working on it…' : 'Your BidFlow assistant', PX + 122, 138, `500 17px ${BODY}`, C.ink3);
+    pill('this request', PX + 576, 120, C.brand, C.tint, 'right', `500 15px ${MONO}`);
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5; seg(PX, 172, PX + 600, 172);
+
+    ctx.save(); ctx.beginPath(); ctx.rect(PX, 174, 600, 516); ctx.clip();
+    withAlpha(prog(lt, .8, 1.2) * (1 - prog(lt, 2.35, 2.5)), () => {
+      text('I can see the request you have open. Try:', PX + 24, LOG_TOP + 14, `500 19px ${BODY}`, C.ink2);
+      STARTERS.forEach((s, i) => withAlpha(prog(lt, 1 + i * .15, 1.3 + i * .15), () => {
+        const w = widthOf(s, `600 18px ${BODY}`) + 36, y = LOG_TOP + 44 + i * 58, hit = i === 0 && lt >= 2.3;
+        box(PX + 24, y, w, 46, 23, hit ? C.brand : C.tint, C.brand, 1.5);
+        text(s, PX + 42, y + 24, `600 18px ${BODY}`, hit ? '#fff' : C.brand);
+      }));
+    });
+    ctx.translate(0, -scroll);
+    if (lt >= 2.45) bubble(Q1, LOG_TOP);
+    if (lt > 2.6 && lt < 3.7) working(yA1, lt);
+    if (lt >= 3.7) {
+      rich(A1, PX + 24, yA1, 540, 20, C.ink, Math.floor((lt - 3.7) * 13));
+      withAlpha(prog(lt, 5.5, 5.8), () => { box(PX + 24, yLink - 4, 126, 40, 8, C.tint, C.brand, 1.5); text('ID-701 ↗', PX + 87, yLink + 17, `600 18px ${BODY}`, C.brand, 'center'); });
+    }
+    if (lt >= 7.75) bubble(Q2, yQ2);
+    if (lt > 8 && lt < 9) working(yA2, lt);
+    if (lt >= 9) {
+      rich(A2, PX + 24, yA2, 540, 20, C.ink, Math.floor((lt - 9) * 13));
+      CITED.forEach(([code, name, n], i) => withAlpha(prog(lt, 10.2 + i * .25, 10.5 + i * .25), () => {
+        const y = yList + i * 58;
+        box(PX + 24, y, 552, 48, 6, C.paper, C.line);
+        text(code, PX + 42, y + 25, `600 17px ${MONO}`, C.brand); text(name, PX + 132, y + 25, `600 18px ${BODY}`, C.ink);
+        text(n, PX + 558, y + 25, `500 15px ${MONO}`, C.ink3, 'right');
+      }));
+      withAlpha(prog(lt, 10.8, 11.1), () => {
+        box(...showBtn.slice(0, 1), yShow, 260, 50, 8, shown ? C.brand : C.card, C.brand, 2);
+        text('Show me on ID-701', PX + 154, yShow + 26, `600 19px ${BODY}`, shown ? '#fff' : C.brand, 'center');
+      });
+    }
+    ctx.restore();
+
+    const typing = lt >= 6.2 && lt < 7.75, draft = typing ? typed(Q2, lt, 6.3, 34) : '';
+    box(PX + 24, 708, 552, 64, 8, C.card, typing ? C.brand : C.lineS, typing ? 2 : 1.5);
+    text(draft || 'Ask about this request…', PX + 44, 741, `500 19px ${BODY}`, draft ? C.ink : C.ink3);
+    if (typing && Math.floor(lt * 2.5) % 2 === 0) { ctx.fillStyle = C.brand; ctx.fillRect(PX + 46 + widthOf(draft, `500 19px ${BODY}`), 727, 2, 28); }
+    box(PX + 524, 716, 48, 48, 8, C.brand);
+    ctx.strokeStyle = '#fff'; ctx.lineWidth = 3.5; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+    ctx.beginPath(); ctx.moveTo(PX + 548, 752); ctx.lineTo(PX + 548, 730); ctx.moveTo(PX + 538, 740); ctx.lineTo(PX + 548, 729); ctx.lineTo(PX + 558, 740); ctx.stroke();
+    ctx.lineCap = 'butt';
+    ctx.restore();
+  });
+
+  ripple(1420, 262, lt, 2.3); ripple(1734, 742, lt, 7.72); ripple(showBtn[0] + 150, showBtn[1] + 30, lt, 11.98);
+  cursor(pointer, pressAt(lt, [2.28, 6.22, 7.7, 11.95]));
+  captions(5, 'Ask Bizz, the built-in assistant, about any request.', 'It answers from your drawings and shows you where.', lt, 8.6);
+}
+
+// ── 7 · review & export ────────────────────────────────────────────────────
+const COLS = [[0, '#'], [62, 'Description'], [340, 'Spec'], [560, 'Qty'], [628, 'Unit'], [704, 'Sheet']];
+const NOTE = 'Finish confirmed with the GC: PT-2 paint.';
+
+function sceneReview(lt) {
+  const fixed = lt >= 2.55, r = ROWS[5], note = typed(NOTE, lt, .9, 38);
+  card(140, 60, 760, 520);
+  text('LINE 06', 176, 110, `600 18px ${MONO}`, C.ink3, 'left', 3);
+  fixed ? pill('Verified', 864, 110, C.ok, C.okT, 'right') : pill('Needs review', 864, 110, C.amber, C.amberT, 'right');
+  text(r.desc, 174, 174, `600 40px ${DISPLAY}`, C.ink);
+  const sw = fixed ? pill('PT-2 Paint', 176, 236, C.ok, C.okT, 'left', `500 18px ${MONO}`) : pill(r.spec, 176, 236, C.amber, C.amberT, 'left', `500 18px ${MONO}`);
+  text(r.qty, 176 + sw + 26, 237, `600 26px ${MONO}`, C.ink); text(r.unit, 176 + sw + 52, 238, `500 17px ${MONO}`, C.ink3);
+  box(176, 276, 688, 84, 8, fixed ? C.okT : C.amberT);
+  text(fixed ? 'Finish set by the estimator.' : 'The south elevation marks the finish as TBA.', 200, 306, `600 21px ${BODY}`, fixed ? C.ok : C.amber);
+  text(fixed ? 'Saved as a new version of the scope.' : 'Where to look: ID-701 Bar elevations ↗', 200, 336, `500 18px ${BODY}`, C.ink2);
+  text('REVIEW NOTE', 176, 396, `600 16px ${MONO}`, C.ink3, 'left', 3);
+  const focus = lt >= .8 && !fixed;
+  box(176, 416, 688, 58, 8, C.card, focus ? C.brand : C.lineS, focus ? 2 : 1.5);
+  text(note || 'Add a note for the next estimator…', 196, 446, `500 20px ${BODY}`, note ? C.ink : C.ink3);
+  if (focus && Math.floor(lt * 2.5) % 2 === 0) { ctx.fillStyle = C.brand; ctx.fillRect(198 + widthOf(note, `500 20px ${BODY}`), 432, 2, 28); }
+  box(176, 496, 270, 60, 8, fixed ? C.okT : C.brand);
+  text(fixed ? 'Reviewed' : 'Mark as reviewed', 311, 527, `600 21px ${BODY}`, fixed ? C.ok : '#fff', 'center');
+  pill(fixed ? 'v4' : 'v3', 864, 527, C.brand, C.tint, 'right');
+
+  const pressed = lt >= 3.6;
+  box(140, 620, 330, 70, 8, pressed ? C.ok : C.card, C.ok, 2.5);
+  box(170, 638, 34, 34, 5, pressed ? '#fff' : C.ok); text('X', 187, 656, `700 20px ${DISPLAY}`, pressed ? C.ok : '#fff', 'center');
+  text('Export to Excel', 224, 656, `600 23px ${BODY}`, pressed ? '#fff' : C.ok);
+
+  const s = prog(lt, 3.7, 4.3);
+  withAlpha(s, () => {
+    const x = 960 + (1 - outExpo(s)) * 120, y = 60;
+    card(x, y, 820, 730, 8);
+    ctx.save(); ctx.beginPath(); ctx.roundRect(x, y, 820, 730, 8); ctx.clip();
+    ctx.fillStyle = C.ok; ctx.fillRect(x, y, 820, 60);
+    text('Midtown_Restaurant_SOW_v4.xlsx', x + 28, y + 31, `500 19px ${MONO}`, '#fff');
+    ctx.fillStyle = C.okT; ctx.fillRect(x, y + 60, 820, 48);
+    COLS.forEach(([cx, name]) => text(name, x + 20 + cx, y + 85, `600 15px ${MONO}`, C.ok, 'left', 1));
+    ctx.strokeStyle = C.line; ctx.lineWidth = 1.5;
+    COLS.slice(1).forEach(([cx]) => seg(x + 8 + cx, y + 60, x + 8 + cx, y + 730));
+    for (let i = 0; i < 9; i++) seg(x, y + 108 + (i + 1) * 66, x + 820, y + 108 + (i + 1) * 66);
+    ROWS.forEach((row, i) => withAlpha(prog(lt, 4.2 + i * .2, 4.45 + i * .2), () => {
+      const ry = y + 142 + i * 66, cells = [String(i + 1), row.short, i === 5 ? 'PT-2 Paint' : row.spec.split(' · ')[0], row.qty, row.unit, row.sheet];
+      cells.forEach((c, k) => text(c, x + 20 + COLS[k][0], ry, k === 1 ? `600 19px ${BODY}` : `500 17px ${MONO}`, k === 5 ? C.brand : C.ink));
+    }));
+    ctx.restore();
+  });
+
+  ripple(420, 446, lt, .78); ripple(311, 527, lt, 2.5); ripple(305, 656, lt, 3.55);
+  cursor(along([[.3, 640, 760], [.75, 420, 452], [2.05, 420, 452], [2.45, 320, 534], [3.05, 320, 534], [3.5, 315, 664]], lt), pressAt(lt, [.76, 2.48, 3.53]));
+  caption(6, 'The estimator reviews, corrects and exports to Excel.', lt);
+}
+
+// ── 8 · brand ──────────────────────────────────────────────────────────────
+function sceneBrand(lt) {
+  const size = 240, th = size / 1.12 * TYPE_H / 686, tw = th * TYPE_W / TYPE_H, x0 = (W - size - 48 - tw) / 2, m = prog(lt, .2, .8);
+  if (m > 0) {
+    ctx.save(); ctx.translate(x0 + size / 2, 390); ctx.scale(outBack(m), outBack(m));
+    logoMark(-size / 2, -size / 2 - 6, size, floorsAt(lt, 1));
+    ctx.restore();
+  }
+  ctx.save(); ctx.beginPath(); ctx.rect(x0 + size + 30, 240, (tw + 40) * outExpo(prog(lt, .6, 1.6)), 300); ctx.clip();
+  logoType(x0 + size + 48, 390 - th / 2, th);
+  ctx.restore();
+  rise('From bid request to Scope of Work.', W / 2, 650, `600 64px ${DISPLAY}`, C.ink, lt, 1.8, 'center');
+  rise('QUOTE INTAKE FOR CONTRACTORS', W / 2, 738, `600 22px ${MONO}`, C.brand, lt, 2.2, 'center', 6);
+}
+
+// ── timeline ───────────────────────────────────────────────────────────────
+const SCENES = [[0, sceneProblem], [5, sceneIntake], [10, sceneRead], [20.5, sceneSow], [28, sceneEvidence], [34.5, sceneBizz], [49, sceneReview], [55.5, sceneBrand], [DUR + 1, null]];
+
+function renderAt(t) {
+  t = ((t % DUR) + DUR) % DUR;
+  const k = SCENES.findIndex((s, i) => t >= s[0] && t < SCENES[i + 1][0]), [start, draw] = SCENES[k], end = SCENES[k + 1][0];
+  ctx.save();
+  page(t, k + 1);
+  // each scene comes in from the right and leaves to the left
+  const enter = prog(t, start, start + .45), leave = prog(t, end - .3, end);
+  ctx.globalAlpha = Math.min(enter, 1 - leave);
+  ctx.translate((1 - outExpo(enter)) * 60 - leave * leave * 60, 0);
+  draw(t - start);
+  ctx.restore();
+  ctx.fillStyle = C.paper; ctx.globalAlpha = Math.max(1 - prog(t, 0, .4), prog(t, DUR - .5, DUR)); ctx.fillRect(0, 0, W, H); ctx.globalAlpha = 1;
+}
+window.renderAt = renderAt;
+window.DURATION = DUR;
+
+// brand fonts and sheets have to be in before the first frame
+const font = ([family, file]) => new FontFace(family, `url(fonts/${file}-latin.woff2)`, { weight: '400 700' }).load().then(f => document.fonts.add(f), () => {});
+const image = src => new Promise((ok, fail) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => fail(new Error('missing ' + src)); i.src = 'assets/' + src; });
+window.READY = Promise.all([
+  ...[['BF Display', 'archivo'], ['BF Body', 'hanken-grotesk'], ['BF Mono', 'jetbrains-mono']].map(font),
+  image('plan.png').then(i => IMG.plan = i), image('elevation.png').then(i => IMG.elevation = i),
+  Promise.all(Array.from({ length: 15 }, (_, i) => image(`thumb-${String(i + 1).padStart(2, '0')}.png`))).then(a => IMG.thumbs = a),
+]).then(() => {
+  const fixed = new URLSearchParams(location.search).get('t');
+  if (fixed !== null) return renderAt(parseFloat(fixed));
+  let offset = 0, last = performance.now(), paused = false;
+  addEventListener('keydown', e => { if (e.code === 'Space') paused = !paused; });
+  (function loop(now) {
+    if (!paused) offset += (now - last) / 1000;
+    last = now;
+    renderAt(offset);
+    requestAnimationFrame(loop);
+  })(last);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+== a08 (511.5 → 552.4, dur 40.9)
+[  0.14] algo que voy a hacer yo pedirle a mi cloud
+[  2.84] que vaya y haga como un research, una investigación,
+[  6.04] que vaya y lea a las leches de Colombia, que
+[  8.25] mire otros proyectos. Y lo que quiero que haga es
+[ 11.19] que él mismo estudie y tome esas decisiones por
+[ 14.53] pero yo quiero mandarlo a investigar y que él empieza
+[ 16.40] a desarrollar el proyecto y ya con base a un
+[ 18.52] proyecto ya, un MVP ya desarrollado, yo puedo empezar a
+[ 21.40] hacerle mejoras. Pero en este caso yo quiero que él
+[ 23.62] vaya a investigar que él empiece a tomar las Hazme
+[ 26.72] un favor, con base a las preguntas que tú tienes,
+[ 29.38] haz un research proyectos que ya existen de
+[ 32.44] facturación, leyes de Colombia sobre la facturación, necesito
+[ 35.70] que tú te empapes sobre todo ese contexto que tomes
+[ 38.52] las mejores decisiones para desarrollar este proyecto.

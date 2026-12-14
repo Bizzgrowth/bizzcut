@@ -1,0 +1,570 @@
+{
+ "language": "en",
+ "segments": [
+  {
+   "start": 0.0,
+   "end": 4.68,
+   "text": "The mistake that costs a construction project the most money isn't one big thing.",
+   "words": [
+    {
+     "w": "The",
+     "start": 0.0,
+     "end": 0.76,
+     "p": 0.834
+    },
+    {
+     "w": "mistake",
+     "start": 0.76,
+     "end": 1.1,
+     "p": 0.986
+    },
+    {
+     "w": "that",
+     "start": 1.1,
+     "end": 1.34,
+     "p": 0.994
+    },
+    {
+     "w": "costs",
+     "start": 1.34,
+     "end": 1.52,
+     "p": 0.105
+    },
+    {
+     "w": "a",
+     "start": 1.52,
+     "end": 1.76,
+     "p": 0.928
+    },
+    {
+     "w": "construction",
+     "start": 1.76,
+     "end": 2.12,
+     "p": 0.995
+    },
+    {
+     "w": "project",
+     "start": 2.12,
+     "end": 2.54,
+     "p": 0.987
+    },
+    {
+     "w": "the",
+     "start": 2.54,
+     "end": 2.76,
+     "p": 0.778
+    },
+    {
+     "w": "most",
+     "start": 2.76,
+     "end": 2.98,
+     "p": 0.983
+    },
+    {
+     "w": "money",
+     "start": 2.98,
+     "end": 3.36,
+     "p": 0.996
+    },
+    {
+     "w": "isn't",
+     "start": 3.36,
+     "end": 3.72,
+     "p": 0.936
+    },
+    {
+     "w": "one",
+     "start": 3.72,
+     "end": 4.04,
+     "p": 0.949
+    },
+    {
+     "w": "big",
+     "start": 4.04,
+     "end": 4.3,
+     "p": 0.997
+    },
+    {
+     "w": "thing.",
+     "start": 4.3,
+     "end": 4.68,
+     "p": 0.988
+    }
+   ]
+  },
+  {
+   "start": 5.18,
+   "end": 7.64,
+   "text": "It's decisions made too late.",
+   "words": [
+    {
+     "w": "It's",
+     "start": 5.18,
+     "end": 5.32,
+     "p": 0.87
+    },
+    {
+     "w": "decisions",
+     "start": 5.32,
+     "end": 5.76,
+     "p": 0.927
+    },
+    {
+     "w": "made",
+     "start": 5.76,
+     "end": 6.12,
+     "p": 0.982
+    },
+    {
+     "w": "too",
+     "start": 6.12,
+     "end": 6.46,
+     "p": 0.985
+    },
+    {
+     "w": "late.",
+     "start": 6.46,
+     "end": 7.64,
+     "p": 0.999
+    }
+   ]
+  },
+  {
+   "start": 8.18,
+   "end": 12.48,
+   "text": "Delays push everything back and every extra day costs money.",
+   "words": [
+    {
+     "w": "Delays",
+     "start": 8.18,
+     "end": 8.5,
+     "p": 0.954
+    },
+    {
+     "w": "push",
+     "start": 8.5,
+     "end": 8.88,
+     "p": 0.982
+    },
+    {
+     "w": "everything",
+     "start": 8.88,
+     "end": 9.28,
+     "p": 0.993
+    },
+    {
+     "w": "back",
+     "start": 9.28,
+     "end": 9.66,
+     "p": 0.998
+    },
+    {
+     "w": "and",
+     "start": 9.66,
+     "end": 10.1,
+     "p": 0.86
+    },
+    {
+     "w": "every",
+     "start": 10.1,
+     "end": 10.54,
+     "p": 0.989
+    },
+    {
+     "w": "extra",
+     "start": 10.54,
+     "end": 10.98,
+     "p": 0.985
+    },
+    {
+     "w": "day",
+     "start": 10.98,
+     "end": 11.2,
+     "p": 0.992
+    },
+    {
+     "w": "costs",
+     "start": 11.2,
+     "end": 11.6,
+     "p": 0.773
+    },
+    {
+     "w": "money.",
+     "start": 11.6,
+     "end": 12.48,
+     "p": 0.993
+    }
+   ]
+  },
+  {
+   "start": 13.16,
+   "end": 17.8,
+   "text": "Design changes after work starts mean redoing work.",
+   "words": [
+    {
+     "w": "Design",
+     "start": 13.16,
+     "end": 13.48,
+     "p": 0.931
+    },
+    {
+     "w": "changes",
+     "start": 13.48,
+     "end": 14.18,
+     "p": 0.976
+    },
+    {
+     "w": "after",
+     "start": 14.18,
+     "end": 14.74,
+     "p": 0.974
+    },
+    {
+     "w": "work",
+     "start": 14.74,
+     "end": 15.14,
+     "p": 0.987
+    },
+    {
+     "w": "starts",
+     "start": 15.14,
+     "end": 15.84,
+     "p": 0.948
+    },
+    {
+     "w": "mean",
+     "start": 15.84,
+     "end": 16.48,
+     "p": 0.619
+    },
+    {
+     "w": "redoing",
+     "start": 16.48,
+     "end": 17.14,
+     "p": 0.967
+    },
+    {
+     "w": "work.",
+     "start": 17.14,
+     "end": 17.8,
+     "p": 0.997
+    }
+   ]
+  },
+  {
+   "start": 18.76,
+   "end": 22.46,
+   "text": "Last minute purchase, you pay more and you wait longer.",
+   "words": [
+    {
+     "w": "Last",
+     "start": 18.76,
+     "end": 18.94,
+     "p": 0.906
+    },
+    {
+     "w": "minute",
+     "start": 18.94,
+     "end": 19.3,
+     "p": 0.885
+    },
+    {
+     "w": "purchase,",
+     "start": 19.3,
+     "end": 19.98,
+     "p": 0.429
+    },
+    {
+     "w": "you",
+     "start": 20.28,
+     "end": 20.56,
+     "p": 0.989
+    },
+    {
+     "w": "pay",
+     "start": 20.56,
+     "end": 20.7,
+     "p": 0.977
+    },
+    {
+     "w": "more",
+     "start": 20.7,
+     "end": 21.1,
+     "p": 0.997
+    },
+    {
+     "w": "and",
+     "start": 21.1,
+     "end": 21.34,
+     "p": 0.933
+    },
+    {
+     "w": "you",
+     "start": 21.34,
+     "end": 21.52,
+     "p": 0.966
+    },
+    {
+     "w": "wait",
+     "start": 21.52,
+     "end": 21.68,
+     "p": 0.932
+    },
+    {
+     "w": "longer.",
+     "start": 21.68,
+     "end": 22.46,
+     "p": 0.998
+    }
+   ]
+  },
+  {
+   "start": 23.42,
+   "end": 28.48,
+   "text": "Same with bids. A Russia estimate either lose the job or wins it at the wrong price.",
+   "words": [
+    {
+     "w": "Same",
+     "start": 23.42,
+     "end": 23.6,
+     "p": 0.988
+    },
+    {
+     "w": "with",
+     "start": 23.6,
+     "end": 23.82,
+     "p": 0.992
+    },
+    {
+     "w": "bids.",
+     "start": 23.82,
+     "end": 24.16,
+     "p": 0.786
+    },
+    {
+     "w": "A",
+     "start": 24.5,
+     "end": 24.64,
+     "p": 0.719
+    },
+    {
+     "w": "Russia",
+     "start": 24.64,
+     "end": 24.84,
+     "p": 0.112
+    },
+    {
+     "w": "estimate",
+     "start": 24.84,
+     "end": 25.44,
+     "p": 0.785
+    },
+    {
+     "w": "either",
+     "start": 25.44,
+     "end": 25.84,
+     "p": 0.969
+    },
+    {
+     "w": "lose",
+     "start": 25.84,
+     "end": 26.12,
+     "p": 0.761
+    },
+    {
+     "w": "the",
+     "start": 26.12,
+     "end": 26.32,
+     "p": 0.926
+    },
+    {
+     "w": "job",
+     "start": 26.32,
+     "end": 26.58,
+     "p": 0.999
+    },
+    {
+     "w": "or",
+     "start": 26.58,
+     "end": 26.98,
+     "p": 0.947
+    },
+    {
+     "w": "wins",
+     "start": 26.98,
+     "end": 27.2,
+     "p": 0.831
+    },
+    {
+     "w": "it",
+     "start": 27.2,
+     "end": 27.44,
+     "p": 0.959
+    },
+    {
+     "w": "at",
+     "start": 27.44,
+     "end": 27.64,
+     "p": 0.988
+    },
+    {
+     "w": "the",
+     "start": 27.64,
+     "end": 27.8,
+     "p": 0.96
+    },
+    {
+     "w": "wrong",
+     "start": 27.8,
+     "end": 27.94,
+     "p": 0.985
+    },
+    {
+     "w": "price.",
+     "start": 27.94,
+     "end": 28.48,
+     "p": 0.996
+    }
+   ]
+  },
+  {
+   "start": 28.48,
+   "end": 37.84,
+   "text": "My tip? Decide early, order long lead items ahead of time and get every change approved with writing before anyone bills it.",
+   "words": [
+    {
+     "w": "My",
+     "start": 28.48,
+     "end": 29.36,
+     "p": 0.848
+    },
+    {
+     "w": "tip?",
+     "start": 29.36,
+     "end": 29.72,
+     "p": 0.92
+    },
+    {
+     "w": "Decide",
+     "start": 30.3,
+     "end": 30.66,
+     "p": 0.95
+    },
+    {
+     "w": "early,",
+     "start": 30.66,
+     "end": 31.14,
+     "p": 0.98
+    },
+    {
+     "w": "order",
+     "start": 31.5,
+     "end": 31.64,
+     "p": 0.961
+    },
+    {
+     "w": "long",
+     "start": 31.64,
+     "end": 32.04,
+     "p": 0.902
+    },
+    {
+     "w": "lead",
+     "start": 32.04,
+     "end": 32.36,
+     "p": 0.61
+    },
+    {
+     "w": "items",
+     "start": 32.36,
+     "end": 32.68,
+     "p": 0.991
+    },
+    {
+     "w": "ahead",
+     "start": 32.68,
+     "end": 32.92,
+     "p": 0.996
+    },
+    {
+     "w": "of",
+     "start": 32.92,
+     "end": 33.22,
+     "p": 0.997
+    },
+    {
+     "w": "time",
+     "start": 33.22,
+     "end": 33.48,
+     "p": 0.998
+    },
+    {
+     "w": "and",
+     "start": 33.48,
+     "end": 34.08,
+     "p": 0.655
+    },
+    {
+     "w": "get",
+     "start": 34.08,
+     "end": 34.44,
+     "p": 0.994
+    },
+    {
+     "w": "every",
+     "start": 34.44,
+     "end": 34.92,
+     "p": 0.873
+    },
+    {
+     "w": "change",
+     "start": 34.92,
+     "end": 35.22,
+     "p": 0.954
+    },
+    {
+     "w": "approved",
+     "start": 35.22,
+     "end": 35.58,
+     "p": 0.74
+    },
+    {
+     "w": "with",
+     "start": 35.58,
+     "end": 35.84,
+     "p": 0.52
+    },
+    {
+     "w": "writing",
+     "start": 35.84,
+     "end": 36.08,
+     "p": 0.918
+    },
+    {
+     "w": "before",
+     "start": 36.08,
+     "end": 36.66,
+     "p": 0.964
+    },
+    {
+     "w": "anyone",
+     "start": 36.66,
+     "end": 37.2,
+     "p": 0.98
+    },
+    {
+     "w": "bills",
+     "start": 37.2,
+     "end": 37.5,
+     "p": 0.157
+    },
+    {
+     "w": "it.",
+     "start": 37.5,
+     "end": 37.84,
+     "p": 0.993
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+Every drawing set holds thousands of marks.
+BidFlow reads every single one — exactly as it's printed, and exactly where it sits.
+Then it connects them: every tag, every reference, every elevation, across the whole set.
+Walls, doors and rooms are rebuilt straight from the lines.
+AI agents propose the scope… and every line has to point to its proof.
+The engine checks each claim against the page. Only what's printed gets confirmed.
+Confirmed, over everything claimed. That's the number.
+Doubtful links get a second look — and the engine checks the checker, too.
+What's left is a scope your whole team can trust.
+BidFlow. Read every sheet. Prove every line.

@@ -1,0 +1,100 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "listo alt 1",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "listo alt 2",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "listo alt 3",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "listo alt 4",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 5,
+  "segundo": 4.35,
+  "sonido": "listo alt 5",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 6,
+  "segundo": 5.35,
+  "sonido": "listo alt 6",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 7,
+  "segundo": 6.35,
+  "sonido": "listo alt 7",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 8,
+  "segundo": 7.35,
+  "sonido": "listo alt 8",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Pair Ping_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 9,
+  "segundo": 8.35,
+  "sonido": "listo alt 9",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 1"
+ },
+ {
+  "n": 10,
+  "segundo": 9.35,
+  "sonido": "listo alt 10",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 2"
+ },
+ {
+  "n": 11,
+  "segundo": 10.35,
+  "sonido": "listo alt 11",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 3"
+ },
+ {
+  "n": 12,
+  "segundo": 11.35,
+  "sonido": "listo alt 12",
+  "tipo": "listo",
+  "origen": "UIMisc_MATCH-Heads or Tails_B00M_CUDS.wav · variación 4"
+ },
+ {
+  "n": 13,
+  "segundo": 12.35,
+  "sonido": "listo alt 13",
+  "tipo": "listo",
+  "origen": "Puzzle_Game_Notification_01.wav · variación 1"
+ },
+ {
+  "n": 14,
+  "segundo": 13.35,
+  "sonido": "listo alt 14",
+  "tipo": "listo",
+  "origen": "Puzzle_Game_Notification_03.wav · variación 1"
+ }
+]

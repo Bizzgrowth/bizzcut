@@ -1,0 +1,14 @@
+== a07 (277.4 → 316.6, dur 39.2)
+[  0.34] vamos a pasar a enviarle todos estos pasos que son
+[  3.46] para mí las reglas de oro, que es analiza los
+[  5.64] documentos disponibles de su proyecto, lee la transcripción de la
+[  8.64] reunión del cliente. Bueno, en este caso es lee el
+[ 10.96] contexto o la idea negocio. Identifica el proceso actual,
+[ 14.24] los actores involucrados, las entradas, las salidas, las
+[ 17.26] herramientas y las reglas de negocio. No inventes
+[ 20.54] requisitos que no están respaldados por la información disponible.
+[ 23.58] Identifica dudas que realmente bloquean decisiones
+[ 26.64] importantes, es decir, como si no tienes algo, pregúntame
+[ 29.87] y prepara el contexto inicial del proyecto y actualiza
+[ 33.07] la documentación medida que comprendas mejor el
+[ 36.20] proceso, implementar código. Vamos

@@ -1,0 +1,30 @@
+[
+ {
+  "n": 1,
+  "segundo": 0.35,
+  "sonido": "pop_1",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_01.wav · variación 1"
+ },
+ {
+  "n": 2,
+  "segundo": 1.35,
+  "sonido": "pop_2",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_03.wav · variación 1"
+ },
+ {
+  "n": 3,
+  "segundo": 2.35,
+  "sonido": "pop_3",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_B_04.wav · variación 1"
+ },
+ {
+  "n": 4,
+  "segundo": 3.35,
+  "sonido": "pop_4",
+  "tipo": "pop",
+  "origen": "Puzzle_Game_UI_Pop_04.wav · variación 1"
+ }
+]

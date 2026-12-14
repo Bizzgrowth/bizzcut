@@ -1,0 +1,21 @@
+== v2_12 (750.4 → 806.83, dur 56.43)
+[  0.27] Ahora viene la parte súper importante. Vamos a crear nuestra
+[  3.67] primera skill. Y no la vamos a empezar desde cero.
+[  6.51] Simplemente se la vamos a pedir a Cloud. Le vamos
+[  9.05] a decir, crea una skill llamada facturar. Cuando
+[ 12.21] te pida generar una factura para un cliente, consulta sus
+[ 15.43] datos en clientes .csv. Utiliza los
+[ 18.47] precios, las reglas tarifas y los datos de mi empresa.
+[ 22.14] Verifica cuál es el siguiente número de factura, calcula los
+[ 24.93] impuestos correspondientes y genera una factura profesional con
+[ 27.99] todos los datos. facturas
+[ 31.33] y actualiza el registro histórico. Básicamente,
+[ 34.63] esa es mi skill que yo le voy a dar
+[ 36.57] a mi cloud. Y mira lo que acaba de pasar.
+[ 38.62] Cloud nos creó una carpeta con las instrucciones de nuestra
+[ 41.22] skill. Y quiero que prestes atención a esto. Una skill
+[ 44.13] tiene instrucciones específicas que les permiten a la
+[ 47.14] inteligencia artificial saber qué ejecutar o cómo ejecutar
+[ 50.32] en ese procedimiento. Es como documentar el proceso
+[ 53.39] de tu empresa para que no tengas que explicarlo una
+[ 55.75] y otra

@@ -1,0 +1,6 @@
+Muestrario «agarrar» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  agarrar_1         Builder_Game_Item_Pick_Up_Down_Small_1.wav · variación 1
+   2    1.35 s  agarrar_2         Builder_Game_Item_Pick_Up_Down_Small_3.wav · variación 1

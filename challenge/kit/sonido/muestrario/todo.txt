@@ -1,0 +1,71 @@
+Muestrario «todo» · cada sonido en su casillero de 1 s · ganancia fija del máster (+20 dB)
+Para descartar uno: kit/sonido/.venv/bin/python kit/sonido/motor_sonido.py vetar <sonido>
+
+  nº  segundo  sonido            origen
+   1    0.35 s  clic_1            UIClick_CLICK-Shutter Pop_B00M_CUDS.wav · variación 1
+   2    1.35 s  clic_2            UIClick_CLICK-Shutter Pop_B00M_CUDS.wav · variación 2
+   3    2.35 s  clic_3            UIClick_CLICK-Shutter Pop_B00M_CUDS.wav · variación 3
+   4    3.35 s  clic_4            UIClick_CLICK-Shutter Pop_B00M_CUDS.wav · variación 4
+   5    4.35 s  clic_5            UIClick_CLICK-Tacky_B00M_CUDS.wav · variación 1
+   6    5.35 s  clic_6            Builder_Game_Item_Click_2.wav · variación 1
+   7    6.35 s  tecla_1           tecla_3.mp3 · tecla aislada 1
+   8    7.35 s  tecla_2           tecla_3.mp3 · tecla aislada 2
+   9    8.35 s  tecla_3           tecla_3.mp3 · tecla aislada 3
+  10    9.35 s  tecla_4           tecla_3.mp3 · tecla aislada 4
+  11   10.35 s  tecla_5           tecla_3.mp3 · tecla aislada 5
+  12   11.35 s  linea_1           Puzzle_Game_Accent_Small_C_01.wav · variación 1
+  13   12.35 s  linea_2           Puzzle_Game_Accent_Small_C_02.wav · variación 1
+  14   13.35 s  linea_3           Puzzle_Game_Accent_Small_B_03.wav · variación 1
+  15   14.35 s  tic_1             Puzzle_Game_Button_01.wav · variación 1
+  16   15.35 s  tic_2             Puzzle_Game_Button_02.wav · variación 1
+  17   16.35 s  tic_3             Builder_Game_Item_Click_1.wav · variación 1
+  18   17.35 s  pop_1             Puzzle_Game_UI_Pop_B_01.wav · variación 1
+  19   18.35 s  pop_2             Puzzle_Game_UI_Pop_B_03.wav · variación 1
+  20   19.35 s  pop_3             Puzzle_Game_UI_Pop_B_04.wav · variación 1
+  21   20.35 s  pop_4             Puzzle_Game_UI_Pop_04.wav · variación 1
+  22   21.35 s  ventana_1         Puzzle_Game_UI_Bubble_02.wav · variación 1
+  23   22.35 s  icono_1           UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 1
+  24   23.35 s  icono_2           UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 2
+  25   24.35 s  icono_3           UIMvmt_POP UP-Classic Call_B00M_CUDS.wav · variación 4
+  26   25.35 s  archivo_1         Puzzle_Game_Item_Select_01.wav · variación 1
+  27   26.35 s  archivo_2         Puzzle_Game_Item_Select_03.wav · variación 1
+  28   27.35 s  archivo_3         Puzzle_Game_Select_Bubble_03.wav · variación 1
+  29   28.35 s  envio_1           UIMisc_MATCH-Bubble Blop_B00M_CUDS.wav · variación 2
+  30   29.35 s  envio_2           UIMisc_MATCH-Bubble Blop_B00M_CUDS.wav · variación 3
+  31   30.35 s  copiar_1          Puzzle_Game_Accent_Bubble_01.wav · variación 1
+  32   31.35 s  aceptar_1         UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 1
+  33   32.35 s  aceptar_2         UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 2
+  34   33.35 s  aceptar_3         UIClick_CONFIRM-I Like_B00M_CUDS.wav · variación 3
+  35   34.35 s  listo_1           UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 2
+  36   35.35 s  listo_2           UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 3
+  37   36.35 s  listo_3           UIMisc_MATCH-Crystal Drop_B00M_CUDS.wav · variación 4
+  38   37.35 s  exito_1           Puzzle_Game_Affirmation_Positive_UI_Button_1.wav · variación 1
+  39   38.35 s  exito_2           Puzzle_Game_Affirmation_Dry_Metal_UI_Button_1.wav · variación 1
+  40   39.35 s  error_1           Puzzle_Game_Affirmation_Negative_UI_Button_1.wav · variación 1
+  41   40.35 s  error_2           UIMisc_DENY-No Way_B00M_CUDS.wav · variación 1
+  42   41.35 s  error_3           UIMisc_DENY-No Way_B00M_CUDS.wav · variación 2
+  43   42.35 s  error_4           UIMisc_DENY-Nobody Home_B00M_CUDS.wav · variación 3
+  44   43.35 s  zap_1             UIMisc_ZAP-Power Up_B00M_CUDS.wav · variación 1
+  45   44.35 s  zap_2             UIMisc_ZAP-Power Up_B00M_CUDS.wav · variación 3
+  46   45.35 s  agarrar_1         Builder_Game_Item_Pick_Up_Down_Small_1.wav · variación 1
+  47   46.35 s  agarrar_2         Builder_Game_Item_Pick_Up_Down_Small_3.wav · variación 1
+  48   47.35 s  soltar_1          Puzzle_Game_Lock_Small_01.wav · variación 1
+  49   48.35 s  soltar_2          Puzzle_Game_Lock_Small_02.wav · variación 1
+  50   49.35 s  soltar_3          Puzzle_Game_Lock_Medium_01.wav · variación 1
+  51   50.35 s  whip_1            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 1
+  52   51.35 s  whip_2            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 2
+  53   52.35 s  whip_3            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 3
+  54   53.35 s  whip_4            UIMvmt_WHOOSH NEUTRAL-Swiftrush_B00M_CUDS.wav · variación 4
+  55   54.35 s  whoosh_1          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 1
+  56   55.35 s  whoosh_2          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 2
+  57   56.35 s  whoosh_3          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 3
+  58   57.35 s  whoosh_4          UIMvmt_WHOOSH NEUTRAL-Rush Ripple_B00M_CUDS.wav · variación 4
+  59   58.35 s  whoosh_5          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 1
+  60   59.35 s  whoosh_6          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 2
+  61   60.35 s  whoosh_7          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 3
+  62   61.35 s  whoosh_8          UIMvmt_WHOOSH NEUTRAL-Wind Slash_B00M_CUDS.wav · variación 4
+  63   62.35 s  salto_1           UIClick_CLICK-Plop Star_B00M_CUDS.wav · variación 3
+  64   63.35 s  pose_1            Builder_Game_Item_Pick_Up_Down_Small_2.wav · variación 1
+  65   64.35 s  pose_2            Builder_Game_Item_Pick_Up_Down_Medium_3.wav · variación 1
+  66   65.35 s  aterriza_1        Puzzle_Game_Menu_Impact_01.wav · variación 1
+  67   66.35 s  aterriza_2        Puzzle_Game_Menu_Impact_02.wav · variación 1
