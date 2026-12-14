@@ -1,0 +1,82 @@
+[
+ {
+  "escena": "01_github",
+  "inicio": 0.0,
+  "fin": 17.9667,
+  "voz": [
+   0.2,
+   17.66
+  ],
+  "texto": "¿Cuántas consultas le llegan a tu clínica por WhatsApp en la noche y se quedan sin respuesta? ¿Y cuántas citas se pierden porque la clienta no llegó? Esto es Bizzgrowth Estética: un CRM para clínicas estéticas, con una asistente de IA que convierte cada consulta en una cita con seña."
+ },
+ {
+  "escena": "02_panel",
+  "inicio": 17.9667,
+  "fin": 29.5667,
+  "voz": [
+   18.17,
+   29.27
+  ],
+  "texto": "Este es el panel de la clínica. La dueña empieza el día con sus tareas, las citas de hoy y lo más urgente. Y todo habla como la clínica: clientas, tratamientos con sus precios y paquetes de sesiones."
+ },
+ {
+  "escena": "03_consulta",
+  "inicio": 29.5667,
+  "fin": 43.2,
+  "voz": [
+   29.77,
+   42.91
+  ],
+  "texto": "Es domingo en la noche y escribe una clienta: «¿Cuánto sale el láser de axilas? ¿Tienen turno el sábado?». Clara, la asistente, le responde en segundos con el precio por sesión, el del paquete y tres horarios libres de la agenda real."
+ },
+ {
+  "escena": "04_sena",
+  "inicio": 43.2,
+  "fin": 53.3,
+  "voz": [
+   43.4,
+   53.01
+  ],
+  "texto": "Ella elige uno. Clara aparta el cupo y le pide una seña de cincuenta mil pesos para confirmar. La clienta manda la foto del comprobante y, en el panel, recepción la valida."
+ },
+ {
+  "escena": "05_recordatorios",
+  "inicio": 53.3,
+  "fin": 62.3333,
+  "voz": [
+   53.5,
+   62.04
+  ],
+  "texto": "La reserva queda confirmada, con la seña recibida. Y la agenda programa recordatorios veinticuatro y dos horas antes. Así bajan las inasistencias."
+ },
+ {
+  "escena": "06_medico",
+  "inicio": 62.3333,
+  "fin": 73.6666,
+  "voz": [
+   62.53,
+   73.35
+  ],
+  "texto": "Y lo médico no lo responde la IA. Si alguien pregunta «estoy embarazada, ¿puedo hacerme el láser?», Clara no da consejos: pasa la conversación a la profesional, que la recibe en la bandeja del equipo."
+ },
+ {
+  "escena": "07_vuelvan",
+  "inicio": 73.6666,
+  "fin": 80.9333,
+  "voz": [
+   73.87,
+   80.65
+  ],
+  "texto": "Además, sigue cada tratamiento: avisa cuándo toca la próxima sesión del paquete y prepara campañas para que vuelva quien lo dejó a medias."
+ },
+ {
+  "escena": "08_cierre",
+  "inicio": 80.9333,
+  "fin": 88.8333,
+  "voz": [
+   81.13,
+   86.85
+  ],
+  "texto": "Bizzgrowth Estética. Tu clínica responde, agenda y cobra la seña, incluso mientras duermes."
+ }
+]

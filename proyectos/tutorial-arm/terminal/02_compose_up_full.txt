@@ -1,0 +1,374 @@
+time="2026-12-12T19:35:58-05:00" level=warning msg="Docker Compose is configured to build using Bake, but buildx isn't installed"
+#0 building with "default" instance using docker driver
+
+#1 [deps internal] load build definition from Dockerfile.dev
+#1 transferring dockerfile: 282B done
+#1 DONE 0.0s
+
+#2 [ai internal] load build definition from Dockerfile.ai
+#2 transferring dockerfile: 2.95kB done
+#2 DONE 0.0s
+
+#3 [deps internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#4 [deps internal] load .dockerignore
+#4 transferring context: 2B done
+#4 DONE 0.0s
+
+#5 [deps 1/3] FROM docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8
+#5 resolve docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 0.0s done
+#5 DONE 0.0s
+
+#6 [deps 2/3] WORKDIR /app
+#6 CACHED
+
+#7 [deps 3/3] RUN apk add --no-cache wget
+#7 CACHED
+
+#8 [deps] exporting to image
+#8 exporting layers done
+#8 exporting manifest sha256:aec0d23d4f09769f7d92d9b56219d1e596928dd0244d6ef6847e2199282777d5 done
+#8 exporting config sha256:6d0ebd3fcaec2b2807d31df67a9e3fbc2c90e4afa1466e686e89f4352da411a4 done
+#8 exporting attestation manifest sha256:1830c0091b1c289940058ba5f106dcc4ca7719f88cb337afcd0804fbed46532f 0.0s done
+#8 exporting manifest list sha256:35166eedff26dcc43a5047d7fa40b74b71657a2dbe18d2c1ec5216a57f351ab3 done
+#8 naming to docker.io/library/armtut-dev-node:latest done
+#8 unpacking to docker.io/library/armtut-dev-node:latest done
+#8 DONE 0.1s
+
+#9 [ai] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#9 DONE 0.2s
+
+#10 [ai] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#10 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#10 CACHED
+
+#11 [deps] resolving provenance for metadata file
+#11 DONE 0.0s
+
+#12 [migrate internal] load build definition from Dockerfile.dev
+#12 transferring dockerfile: 282B done
+#12 DONE 0.0s
+
+#3 [migrate internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.0s
+
+#13 [web internal] load build definition from Dockerfile.dev
+#13 transferring dockerfile: 282B done
+#13 DONE 0.0s
+
+#14 [migrate internal] load .dockerignore
+#14 transferring context: 2B done
+#14 DONE 0.0s
+
+#15 [web internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.0s
+
+#5 [migrate 1/3] FROM docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8
+#5 resolve docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 0.0s done
+#5 DONE 0.0s
+
+#6 [migrate 2/3] WORKDIR /app
+#6 CACHED
+
+#7 [migrate 3/3] RUN apk add --no-cache wget
+#7 CACHED
+
+#16 [migrate] exporting to image
+#16 exporting layers done
+#16 exporting manifest sha256:1c43d18abdbda7acbf77b7fe5690d928cadd67f5bd9db492565fc75cd57e5c7f done
+#16 exporting config sha256:06adfa48112c4c368f097aa4a69574efd67f46c0ad8bd149946a68f91077ca90 done
+#16 exporting attestation manifest sha256:a57b9b48203113ff832a87dd066ca7d52732266997840c35b9013f0f39a0d748 0.0s done
+#16 exporting manifest list sha256:7475eb344767ae013c8dbb4926824744144e5d4e295ecf459447a70b2f9a651a
+#16 exporting manifest list sha256:7475eb344767ae013c8dbb4926824744144e5d4e295ecf459447a70b2f9a651a 0.0s done
+#16 naming to docker.io/library/armtut-dev-node:latest done
+#16 unpacking to docker.io/library/armtut-dev-node:latest done
+#16 DONE 0.1s
+
+#17 [web] exporting to image
+#17 exporting layers done
+#17 exporting manifest sha256:b0ef8ee17669d073f3ad948ef82c9111ca688695e0783a6c3a86242a21ae4c22 done
+#17 exporting config sha256:22c298428b5051f47777f5ddfcc835e03d822fedbc1c2b140e2eb44bbb123e3b done
+#17 exporting attestation manifest sha256:e0f2d37e03249d092480b296d2c0f67b0f770e6ce8cb94daa0a5c8de17c0c9fe 0.0s done
+#17 exporting manifest list sha256:2b404e3e582e60574c7d9397aa0acacef871cee8dc0fceb72110b1afd32c094a 0.0s done
+#17 naming to docker.io/library/armtut-dev-node:latest done
+#17 unpacking to docker.io/library/armtut-dev-node:latest done
+#17 DONE 0.1s
+
+#18 [ai internal] load metadata for docker.io/library/python:3.13-slim
+#18 DONE 0.2s
+
+#19 [ai internal] load metadata for ghcr.io/astral-sh/uv:0.12
+#19 DONE 0.2s
+
+#20 [ai internal] load .dockerignore
+#20 transferring context: 293B done
+#20 DONE 0.0s
+
+#21 [migrate] resolving provenance for metadata file
+#21 DONE 0.0s
+
+#22 [web] resolving provenance for metadata file
+#22 DONE 0.0s
+
+#23 [ai internal] load build context
+#23 DONE 0.0s
+
+#24 [ai base 1/3] FROM docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7
+#24 resolve docker.io/library/python:3.13-slim@sha256:168d3a5d10f2152f8e8d77b6843ac82c22a846cfefeef7afdf9aa630404e82a7 0.0s done
+#24 DONE 0.0s
+
+#25 [ai uv 1/1] FROM ghcr.io/astral-sh/uv:0.12@sha256:3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a
+#25 resolve ghcr.io/astral-sh/uv:0.12@sha256:3af4716e991d6956a41e573eab705d0ee08500cd829ed30293eb8472f372c65a 0.0s done
+#25 DONE 0.0s
+
+#23 [ai internal] load build context
+#23 transferring context: 173B done
+#23 DONE 0.0s
+
+#26 [api internal] load build definition from Dockerfile.dev
+#26 transferring dockerfile: 282B done
+#26 DONE 0.0s
+
+#27 [ai base 3/3] WORKDIR /app
+#27 CACHED
+
+#28 [ai base 2/3] COPY --from=uv /uv /uvx /usr/local/bin/
+#28 CACHED
+
+#29 [ai dev 1/2] COPY apps/ai/pyproject.toml apps/ai/uv.lock apps/ai/.python-version ./
+#29 CACHED
+
+#30 [ai dev 2/2] RUN --mount=type=cache,target=/root/.cache/uv uv sync --frozen
+#30 CACHED
+
+#3 [api internal] load metadata for docker.io/library/node:24-alpine
+#3 DONE 0.1s
+
+#31 [api internal] load .dockerignore
+#31 transferring context: 2B done
+#31 DONE 0.0s
+
+#32 [ai] exporting to image
+#32 exporting layers done
+#32 exporting manifest sha256:dae9e4a7be95adc90073d556bf614ffcc19f71a36568057898ed716cb0bea138 done
+#32 exporting config sha256:4ee186af734fac0dfe1575cdfc6f014e348504fc52ced1030884a8791e65ad1b done
+#32 exporting attestation manifest sha256:aa5bb9d749cf5ef90fd0f2b348b0a6d9cebac6d153d992d9c89922a492b12bfe 0.1s done
+#32 exporting manifest list sha256:77d95fd0686e7b329d3f92be236849faf20f7ce3dd96e9adcf4f81c72527c302
+#32 ...
+
+#5 [api 1/3] FROM docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8
+#5 resolve docker.io/library/node:24-alpine@sha256:a34ab6d7f6f4813f4d0c5469d74685604b962fbdbf5793a7bc7b4998ecb867c8 0.1s done
+#5 DONE 0.2s
+
+#6 [api 2/3] WORKDIR /app
+#6 CACHED
+
+#7 [api 3/3] RUN apk add --no-cache wget
+#7 CACHED
+
+#32 [ai] exporting to image
+#32 exporting manifest list sha256:77d95fd0686e7b329d3f92be236849faf20f7ce3dd96e9adcf4f81c72527c302 0.1s done
+#32 naming to docker.io/library/armtut-ai-dev:latest done
+#32 unpacking to docker.io/library/armtut-ai-dev:latest 0.0s done
+#32 DONE 0.2s
+
+#33 [api] exporting to image
+#33 exporting layers done
+#33 exporting manifest sha256:157b2e76674e5864c0c062e7b03957f919628c4b772e73face4ce5d3d94fe3e0 done
+#33 exporting config sha256:b402f52eaa7806377a916227648399c132eab960497e9d1dcb365ef750524c2e done
+#33 exporting attestation manifest sha256:90d946bb9b7fc989e4c53a97739ca1f58337dbe5e9c277cc7c4801567eb23b4e 0.0s done
+#33 exporting manifest list sha256:c097d96a18b677028254fc4423d0ac7df258e90478ab74fead70cebd8156c737 0.0s done
+#33 naming to docker.io/library/armtut-dev-node:latest done
+#33 unpacking to docker.io/library/armtut-dev-node:latest done
+#33 DONE 0.1s
+
+#34 [ai] resolving provenance for metadata file
+#34 DONE 0.0s
+
+#35 [api] resolving provenance for metadata file
+#35 DONE 0.0s
+
+#36 [media internal] load build definition from Dockerfile.media
+#36 transferring dockerfile: 11.54kB done
+#36 DONE 0.0s
+
+#9 [media] resolve image config for docker-image://docker.io/docker/dockerfile:1
+#9 DONE 0.3s
+
+#10 [media] docker-image://docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183
+#10 resolve docker.io/docker/dockerfile:1@sha256:572cebbc2b15e6f84c077742952674889cb63cd5e9b80abdffcbe587b6f19183 0.0s done
+#10 CACHED
+
+#37 [media internal] load metadata for docker.io/library/node:24-alpine3.24
+#37 DONE 0.2s
+
+#38 [media internal] load metadata for docker.io/library/alpine:3.24
+#38 DONE 0.2s
+
+#39 [media internal] load .dockerignore
+#39 transferring context: 293B done
+#39 DONE 0.0s
+
+#40 [media dev 1/7] FROM docker.io/library/node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0
+#40 resolve docker.io/library/node:24-alpine3.24@sha256:0a86784c21bbebb1d901d01fcfb06659da580c0d7e81a712d93e4fa2fb3a89f0 0.0s done
+#40 DONE 0.0s
+
+#41 [media fonts 1/4] FROM docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf
+#41 resolve docker.io/library/alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf 0.0s done
+#41 DONE 0.0s
+
+#42 [media fonts 2/4] RUN apk add --no-cache curl
+#42 CACHED
+
+#43 [media model 4/4] RUN base="https://huggingface.co/KanariKanaru/nsfw-image-detection-384-onnx/resolve/8edc47eedf74b30fd379673bc202fe3b754b1538"  && curl -fsSL --retry 5 --retry-all-errors -o model.onnx "${base}/model.onnx"  && curl -fsSL --retry 5 --retry-all-errors -o LICENSE-APACHE-2.0.txt "${base}/LICENSE-APACHE-2.0.txt"  && echo "e9350e576608afe4b57a089ffeb0ebafa1389cdcea4882dd61df28c45f1c24d2  model.onnx" | sha256sum -c -  && echo "b4123048cb9e96f48ec9ab9e0ec5fe34b6c5a2eb648e88550cc7a630763134c3  LICENSE-APACHE-2.0.txt" | sha256sum -c -  && printf 'Marqo/nsfw-image-detection-384 (Apache-2.0), conversión ONNX %s@%s\n'       "KanariKanaru/nsfw-image-detection-384-onnx" "8edc47eedf74b30fd379673bc202fe3b754b1538" > NOTICE
+#43 CACHED
+
+#44 [media tools 8/9] RUN tar -xJf vips.tar.xz && cd "vips-8.18.2"  && meson setup build --prefix=/usr/local --libdir=lib --buildtype=release       -Dauto_features=disabled -Dmodules=disabled -Ddeprecated=false -Dexamples=false       -Dcplusplus=false -Dintrospection=disabled -Dvapi=false -Ddocs=false -Dcpp-docs=false       -Djpeg=enabled -Dpng=enabled -Dwebp=enabled -Dheif=enabled -Dlcms=enabled       -Dexif=enabled -Dhighway=enabled -Dzlib=enabled -Dnsgif=true       -Dtiff=enabled  && nice -n 19 meson compile -C build && meson install -C build --destdir /out  && cd /src && rm -rf "vips-8.18.2"
+#44 CACHED
+
+#45 [media fonts 4/4] RUN base="https://raw.githubusercontent.com/tokotype/PlusJakartaSans/18d1cd2f7ea10481919d2f05c1f7064b7307fc26"  && for w in Bold SemiBold ExtraBold; do       curl -fsSL --retry 5 --retry-all-errors -o "PlusJakartaSans-${w}.ttf"         "${base}/fonts/ttf/PlusJakartaSans-${w}.ttf";     done  && curl -fsSL --retry 5 --retry-all-errors -o OFL.txt "${base}/OFL.txt"  && echo "5f5342ef76862b5b5365d1dff1a667629dfa484e388dd602552f647219c3870f  PlusJakartaSans-Bold.ttf" | sha256sum -c -  && echo "65dbcedb6596a41c30869729eb31cb57d1f5edfe365684314bba8a1994eaa4cb  PlusJakartaSans-SemiBold.ttf" | sha256sum -c -  && echo "7d60d21b5dec501c77437e80aabd539f1d7a7b0ac7d4ada361d4d42abc7c55ea  PlusJakartaSans-ExtraBold.ttf" | sha256sum -c -  && echo "995c7199cab65954f545996326755daee7b63cc6b42b06c13da1f9502ab08a99  OFL.txt" | sha256sum -c -
+#45 CACHED
+
+#46 [media fonts 3/4] WORKDIR /out/fonts
+#46 CACHED
+
+#47 [media tools 5/9] RUN apk add --no-cache freetype-dev harfbuzz-dev
+#47 CACHED
+
+#48 [media model 3/4] WORKDIR /out/nsfw-384
+#48 CACHED
+
+#49 [media tools 4/9] RUN curl -fsSL --retry 5 --retry-all-errors -o ffmpeg.tar.xz       "https://ffmpeg.org/releases/ffmpeg-8.1.3.tar.xz"  && curl -fsSL --retry 5 --retry-all-errors -o vips.tar.xz       "https://github.com/libvips/libvips/releases/download/v8.18.2/vips-8.18.2.tar.xz"  && echo "7138d28c96d9d3e3af4ee3d8cad72741f8ffb40da90c1112235dea3ecd3178a3  ffmpeg.tar.xz" | sha256sum -c -  && echo "a30d4aede16f1c2899c1a2241870f8a7409feafa38484bcdcdac113d6d6f8ff5  vips.tar.xz" | sha256sum -c -
+#49 CACHED
+
+#50 [media tools 7/9] RUN apk add --no-cache tiff-dev
+#50 CACHED
+
+#51 [media dev 5/7] COPY --from=model /out/ /opt/models/
+#51 CACHED
+
+#52 [media tools 3/9] WORKDIR /src
+#52 CACHED
+
+#53 [media dev 6/7] COPY --from=fonts /out/fonts/ /opt/fonts/
+#53 CACHED
+
+#54 [media dev 4/7] COPY --from=tools /out/usr/local/ /usr/local/
+#54 CACHED
+
+#55 [media tools 2/9] RUN apk add --no-cache build-base curl nasm pkgconf meson pax-utils       x264-dev libwebp-dev zimg-dev dav1d-dev zlib-dev bzip2-dev       glib-dev expat-dev libjpeg-turbo-dev libpng-dev libheif-dev lcms2-dev libexif-dev highway-dev       opus-dev
+#55 CACHED
+
+#56 [media tools 9/9] RUN rm -rf /out/usr/local/include /out/usr/local/share /out/usr/local/lib/pkgconfig       /out/usr/local/bin/vipsedit /out/usr/local/bin/vipsprofile  && find /out/usr/local -type f \( -name '*.so*' -o -perm -u+x \) -exec strip --strip-unneeded {} + 2>/dev/null;     own="$(find /out/usr/local/lib -name '*.so.*' -exec basename {} \; | tr '\n' ' ')"  && scanelf --needed --nobanner --format '%n#p' --recursive /out/usr/local       | tr ',' '\n' | sort -u       | while read -r so; do case " $own " in *" $so "*) ;; *) echo "so:$so" ;; esac; done       > /out/runtime-deps.txt  && cat /out/runtime-deps.txt
+#56 CACHED
+
+#57 [media tools 6/9] RUN tar -xJf ffmpeg.tar.xz && cd "ffmpeg-8.1.3"  && ./configure --prefix=/usr/local --enable-gpl --enable-shared --disable-static       --disable-autodetect --enable-pthreads --enable-zlib --enable-bzlib       --enable-libx264 --enable-libwebp --enable-libzimg --enable-libdav1d --enable-libopus       --enable-libfreetype --enable-libharfbuzz       --disable-ffplay --disable-avdevice --disable-network --disable-doc --disable-debug  && nice -n 19 make -j"$(nproc)" && make install DESTDIR=/out  && cd /src && rm -rf "ffmpeg-8.1.3"
+#57 CACHED
+
+#58 [media dev 2/7] COPY --from=tools /out/runtime-deps.txt /tmp/runtime-deps.txt
+#58 CACHED
+
+#59 [media dev 3/7] RUN apk add --no-cache $(cat /tmp/runtime-deps.txt) && rm /tmp/runtime-deps.txt
+#59 CACHED
+
+#60 [media dev 7/7] WORKDIR /app
+#60 CACHED
+
+#61 [media] exporting to image
+#61 exporting layers done
+#61 exporting manifest sha256:816c5d9a741b7c416ffb47316189b93ad2fa465bf4b3a634741fcca2e971019a done
+#61 exporting config sha256:11b978bf1f6f7fa78dba8a90cd8ba6ef3aa4d5439d781e2125253ab40a420e3a done
+#61 exporting attestation manifest sha256:337963fd2f71bd85ef84345994bcebaa8dd8b46987bda7641c3cf697c4af7d87 0.0s done
+#61 exporting manifest list sha256:872af88006da6ce8c1869666651077a724264fd0d7773880afc26004eea2b89b done
+#61 naming to docker.io/library/armtut-media-dev:latest done
+#61 unpacking to docker.io/library/armtut-media-dev:latest 0.0s done
+#61 DONE 0.1s
+
+#62 [media] resolving provenance for metadata file
+#62 DONE 0.0s
+ ai  Built
+ api  Built
+ deps  Built
+ media  Built
+ migrate  Built
+ web  Built
+ Network arm-tutorial_default  Creating
+ Network arm-tutorial_default  Created
+ Volume arm-tutorial_storage  Creating
+ Volume arm-tutorial_storage  Created
+ Volume arm-tutorial_pgdata  Creating
+ Volume arm-tutorial_pgdata  Created
+ Volume arm-tutorial_ai_venv  Creating
+ Volume arm-tutorial_ai_venv  Created
+ Volume arm-tutorial_ai_uv_cache  Creating
+ Volume arm-tutorial_ai_uv_cache  Created
+ Volume arm-tutorial_nm_root  Creating
+ Volume arm-tutorial_nm_root  Created
+ Volume arm-tutorial_nm_api  Creating
+ Volume arm-tutorial_nm_api  Created
+ Volume arm-tutorial_nm_web  Creating
+ Volume arm-tutorial_nm_web  Created
+ Volume arm-tutorial_nm_contracts  Creating
+ Volume arm-tutorial_nm_contracts  Created
+ Container arm-tutorial-ai-1  Creating
+ Container arm-tutorial-mailpit-1  Creating
+ Container arm-tutorial-deps-1  Creating
+ Container arm-tutorial-db-1  Creating
+ Container arm-tutorial-redis-1  Creating
+ Container arm-tutorial-mailpit-1  Created
+ Container arm-tutorial-deps-1  Created
+ Container arm-tutorial-web-1  Creating
+ Container arm-tutorial-db-1  Created
+ Container arm-tutorial-migrate-1  Creating
+ Container arm-tutorial-redis-1  Created
+ Container arm-tutorial-migrate-1  Created
+ Container arm-tutorial-web-1  Created
+ Container arm-tutorial-api-1  Creating
+ Container arm-tutorial-api-1  Created
+ Container arm-tutorial-media-1  Creating
+ Container arm-tutorial-media-1  Created
+ Container arm-tutorial-ai-1  Created
+ Container arm-tutorial-redis-1  Starting
+ Container arm-tutorial-mailpit-1  Starting
+ Container arm-tutorial-db-1  Starting
+ Container arm-tutorial-ai-1  Starting
+ Container arm-tutorial-deps-1  Starting
+ Container arm-tutorial-redis-1  Started
+ Container arm-tutorial-mailpit-1  Started
+ Container arm-tutorial-db-1  Started
+ Container arm-tutorial-ai-1  Started
+ Container arm-tutorial-deps-1  Started
+ Container arm-tutorial-db-1  Waiting
+ Container arm-tutorial-deps-1  Waiting
+ Container arm-tutorial-deps-1  Waiting
+ Container arm-tutorial-db-1  Healthy
+ Container arm-tutorial-deps-1  Exited
+ Container arm-tutorial-migrate-1  Starting
+ Container arm-tutorial-deps-1  Exited
+ Container arm-tutorial-web-1  Starting
+ Container arm-tutorial-web-1  Started
+ Container arm-tutorial-migrate-1  Started
+ Container arm-tutorial-deps-1  Waiting
+ Container arm-tutorial-migrate-1  Waiting
+ Container arm-tutorial-db-1  Waiting
+ Container arm-tutorial-db-1  Healthy
+ Container arm-tutorial-deps-1  Exited
+ Container arm-tutorial-migrate-1  Exited
+ Container arm-tutorial-api-1  Starting
+ Container arm-tutorial-api-1  Started
+ Container arm-tutorial-db-1  Waiting
+ Container arm-tutorial-deps-1  Waiting
+ Container arm-tutorial-migrate-1  Waiting
+ Container arm-tutorial-api-1  Waiting
+ Container arm-tutorial-db-1  Healthy
+ Container arm-tutorial-migrate-1  Exited
+ Container arm-tutorial-deps-1  Exited
+ Container arm-tutorial-api-1  Healthy
+ Container arm-tutorial-media-1  Starting
+ Container arm-tutorial-media-1  Started
+
+real	2m21,705s
+user	0m0,594s
+sys	0m0,291s

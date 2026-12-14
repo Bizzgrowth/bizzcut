@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Reel "8 términos de IA para negocios" (15 s, 1080×1920, BizzGrowth). Primera prueba del formato "lista rápida de términos".
+     Idea: un recorrido de cámara por un camino de 8 tarjetas. Cada término es un golpe: la cámara llega con un whip pan
+     (con desenfoque de movimiento en la dirección del giro), la tarjeta aterriza con física y las letras caen justo
+     cuando la voz dice el término. Al final la cámara se aleja y se ve el camino completo.
+     Tiempos: tiempos.js (lo genera armar_voz.py desde el JSON por carácter de ElevenLabs).
+     Render: GPU_VULKAN=1 node kit/herramientas/render.js proyectos/lista-terminos-ia reel.html <salida.mp4> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  :root { --peri: #8f9dff; --cel: #5bd0ff; --ros: #ffa3dc; --tinta: #0f0f17; --gris: #4a4a5c; --crema: #f7f3ec; }
+  html, body { margin: 0; background: var(--crema); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); font-family: "Geist", sans-serif;
+    color: var(--tinta); perspective: 1900px; perspective-origin: 540px 960px; }
+  .capa { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .abs { position: absolute; }
+
+  /* ---------- fondo: luces de los tres acentos (parallax lento) ---------- */
+  .luz { position: absolute; border-radius: 50%; }
+  /* ---------- capa media: formas pequeñas ---------- */
+  .forma { position: absolute; }
+  /* ---------- capa cercana: manchas grandes desenfocadas que pasan en los whips ---------- */
+  .mancha { position: absolute; border-radius: 50%; filter: blur(22px); opacity: .75; }
+
+  /* ---------- mundo de tarjetas ---------- */
+  #orb, #cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 960px; }
+  #rail { position: absolute; left: 0; top: 0; width: 1px; height: 1px; }
+  .tramo { position: absolute; border-radius: 12px; background: linear-gradient(90deg, #8f9dff, #5bd0ff); opacity: .75; }
+  .celda { position: absolute; width: 1080px; height: 1920px; }
+  .tarjeta { position: absolute; left: 64px; top: 440px; width: 876px; height: 960px; border-radius: 64px; box-sizing: border-box;
+    border: 4px solid var(--borde); background: linear-gradient(165deg, #ffffff 0%, #ffffff 38%, var(--tinte) 100%);
+    box-shadow: 0 60px 120px -40px rgba(40, 40, 90, .35), 0 18px 40px -18px rgba(40, 40, 90, .25); }
+  .cab { position: absolute; left: 48px; right: 48px; top: 44px; height: 72px; display: flex; align-items: center; gap: 18px; }
+  .num { height: 72px; padding: 0 26px; border-radius: 22px; background: var(--tinta); color: #fff; font-weight: 800; font-size: 44px;
+    letter-spacing: -0.02em; display: flex; align-items: center; font-variant-numeric: tabular-nums; }
+  .nivel { margin-left: auto; height: 60px; padding: 0 24px 0 20px; border-radius: 999px; background: #fff; border: 3px solid var(--borde);
+    display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 30px; letter-spacing: 0.06em; color: var(--tinta); }
+  .barras { display: flex; gap: 5px; align-items: flex-end; }
+  .barras i { display: block; width: 9px; border-radius: 3px; background: rgba(15, 15, 23, .16); }
+  .barras i.on { background: var(--tinta); }
+  .termino { position: absolute; left: 40px; right: 40px; top: 140px; height: 230px; display: flex; align-items: center; justify-content: center;
+    font-weight: 800; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+  .termino .l { display: inline-block; }
+  .def { position: absolute; left: 40px; right: 40px; top: 376px; height: 76px; display: flex; align-items: center; justify-content: center;
+    font-weight: 600; letter-spacing: -0.025em; color: var(--gris); white-space: nowrap; }
+  .def b { color: var(--tinta); font-weight: 800; position: relative; }
+  .def b .marca { position: absolute; left: -6px; right: -6px; bottom: 2px; height: 26px; border-radius: 8px; background: var(--acento);
+    z-index: -1; transform-origin: 0 50%; }
+  .def .in { position: relative; z-index: 0; display: inline-block; }
+  .panel { position: absolute; left: 48px; top: 488px; width: 780px; height: 420px; border-radius: 44px; background: #fff;
+    box-shadow: inset 0 0 0 3px rgba(15, 15, 23, .06); overflow: hidden; }
+
+  /* piezas de las ilustraciones */
+  .burbuja { position: absolute; border-radius: 34px; padding: 22px 30px; font-weight: 600; font-size: 36px; letter-spacing: -0.02em;
+    line-height: 1.18; box-sizing: border-box; white-space: nowrap; }
+  .ia { background: #f1f2ff; color: var(--tinta); border-bottom-left-radius: 10px; }
+  .yo { background: var(--tinta); color: #fff; border-bottom-right-radius: 10px; }
+  .chip { position: absolute; height: 64px; padding: 0 26px; border-radius: 999px; display: flex; align-items: center; font-weight: 700;
+    font-size: 32px; letter-spacing: -0.01em; white-space: nowrap; box-sizing: border-box; }
+  .renglon { position: absolute; height: 22px; border-radius: 11px; background: #d9dcff; transform-origin: 0 50%; }
+  .punto { position: absolute; width: 20px; height: 20px; border-radius: 50%; background: var(--peri); }
+  .avia { position: absolute; width: 76px; height: 76px; border-radius: 24px; background: linear-gradient(135deg, var(--peri), var(--cel));
+    display: grid; place-items: center; }
+
+  /* ---------- gancho ---------- */
+  #gancho { perspective: 1400px; perspective-origin: 540px 900px; }
+  #nube { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-style: preserve-3d; transform-origin: 540px 950px; }
+  .ficha { position: absolute; height: 92px; padding: 0 38px; border-radius: 999px; display: flex; align-items: center; font-weight: 800;
+    font-size: 46px; letter-spacing: -0.03em; white-space: nowrap; color: var(--tinta); box-shadow: 0 24px 50px -20px rgba(40, 40, 90, .4); }
+  #gcam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 502px 940px; }
+  .linea { position: absolute; left: 64px; width: 876px; display: flex; justify-content: center; align-items: center; gap: .22em;
+    font-weight: 800; letter-spacing: -0.055em; line-height: 1; white-space: nowrap; }
+  .linea .p { display: inline-block; position: relative; }
+  .pildora { background: linear-gradient(120deg, var(--peri), var(--cel)); border-radius: .2em; padding: .02em .16em .08em; }
+  .subrayado { position: absolute; left: -.04em; right: -.04em; bottom: .02em; height: .32em; background: var(--ros); border-radius: .08em;
+    z-index: -1; transform-origin: 0 50%; }
+
+  /* ---------- HUD ---------- */
+  .logo { position: absolute; width: 72px; height: 72px; border-radius: 22px; background: linear-gradient(135deg, #8f9dff, #5bd0ff);
+    display: grid; place-items: center; font-weight: 900; font-size: 46px; color: #000; letter-spacing: -0.04em;
+    box-shadow: 0 10px 24px -10px rgba(60, 70, 160, .55); }
+  .marca-nombre { position: absolute; font-weight: 800; font-size: 38px; letter-spacing: -0.035em; }
+  #contador { position: absolute; right: 140px; top: 286px; height: 80px; display: flex; align-items: baseline; font-weight: 800;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.04em; }
+  #cnum { display: inline-block; position: relative; font-size: 76px; width: 92px; height: 76px; }
+  .cn { line-height: 1; bottom: -6px; }
+  #ctot { font-size: 44px; color: rgba(15, 15, 23, .42); margin-left: 2px; }
+  #reto { position: absolute; left: 502px; top: 1250px; height: 112px; padding: 0 48px; border-radius: 999px; background: var(--ros);
+    display: flex; align-items: center; font-weight: 800; font-size: 60px; letter-spacing: -0.035em; white-space: nowrap;
+    box-shadow: 0 26px 50px -20px rgba(200, 60, 150, .55); }
+  #barra { position: absolute; left: 64px; top: 392px; width: 876px; height: 14px; display: flex; gap: 10px; }
+  #barra .seg { flex: 1; height: 14px; border-radius: 7px; background: rgba(15, 15, 23, .10); overflow: hidden; }
+  #barra .seg i { display: block; height: 100%; width: 100%; border-radius: 7px; background: linear-gradient(90deg, var(--peri), var(--cel));
+    transform-origin: 0 50%; transform: scaleX(0); }
+
+  /* ---------- cierre ---------- */
+  #flood { background: radial-gradient(circle at 50% 42%, #a9b3ff 0%, #8f9dff 55%, #7f8ef7 100%); }
+  .titulo { position: absolute; left: 64px; width: 876px; text-align: center; font-weight: 800; letter-spacing: -0.06em; line-height: .98; }
+  .titulo .p { display: inline-block; }
+  #comentario { position: absolute; left: 132px; top: 892px; width: 740px; height: 190px; border-radius: 48px; background: #fff;
+    box-shadow: 0 40px 80px -30px rgba(30, 30, 90, .5); display: flex; align-items: center; gap: 26px; padding: 0 40px; box-sizing: border-box; }
+  #comentario .av { width: 96px; height: 96px; border-radius: 50%; background: linear-gradient(135deg, var(--ros), var(--peri)); flex: none; }
+  #comentario .txt { font-weight: 700; font-size: 60px; letter-spacing: -0.035em; white-space: nowrap; display: flex; align-items: baseline; }
+  #dig { display: inline-block; width: 52px; text-align: center; color: #5a67f2; font-weight: 900; }
+  #cursor { display: inline-block; width: 6px; height: 64px; background: var(--tinta); margin-left: 8px; align-self: center; border-radius: 3px; }
+  #cta { position: absolute; left: 502px; top: 1150px; height: 124px; padding: 0 56px; border-radius: 999px; background: var(--tinta); color: #fff;
+    display: flex; align-items: center; gap: 22px; font-weight: 800; font-size: 60px; letter-spacing: -0.035em; white-space: nowrap;
+    box-shadow: 0 30px 60px -24px rgba(15, 15, 40, .6); }
+  #guarda { position: absolute; left: 502px; top: 1318px; height: 76px; padding: 0 32px; border-radius: 999px; background: rgba(255, 255, 255, .72);
+    display: flex; align-items: center; gap: 14px; font-weight: 700; font-size: 38px; letter-spacing: -0.02em; white-space: nowrap; }
+
+  #viñeta { position: absolute; inset: 0; pointer-events: none;
+    background: radial-gradient(ellipse 80% 62% at 50% 46%, rgba(0,0,0,0) 62%, rgba(60, 45, 30, .14) 100%); }
+</style>
+<script src="tiempos.js"></script>
+<script src="vendor/gsap-3.14.2.min.js"></script>   <!-- copia local: el equipo no siempre tiene red -->
+</head><body>
+<svg width="0" height="0" style="position:absolute">
+  <!-- desenfoque de movimiento direccional (solo durante los whips) -->
+  <filter id="mbx" x="-30%" y="-10%" width="160%" height="120%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbxb" stdDeviation="0 0"/></filter>
+  <filter id="mby" x="-10%" y="-30%" width="120%" height="160%" color-interpolation-filters="sRGB"><feGaussianBlur id="mbyb" stdDeviation="0 0"/></filter>
+</svg>
+<div id="raiz" data-composition-id="lista-ia" data-width="1080" data-height="1920" data-duration="15">
+  <div class="capa" id="fondo"></div>
+  <div class="capa" id="flood" style="clip-path:circle(0px at 540px 960px)"></div>
+  <div class="capa" id="medio"></div>
+  <div id="orb"><div id="cam"><div id="rail"></div></div></div>
+  <div class="capa" id="cerca"></div>
+
+  <!-- gancho -->
+  <div class="capa" id="gancho">
+    <div id="nube"></div>
+    <div id="gcam">
+      <div class="linea" id="g1" style="top:610px;font-size:104px"><span class="p">Si</span><span class="p">tu</span><span class="p">negocio</span></div>
+      <div class="linea" id="g2" style="top:740px;font-size:230px"><span class="p">usa</span><span class="p pildora">IA,</span></div>
+      <div class="linea" id="g3" style="top:1000px;font-size:92px"><span class="p">tienes</span><span class="p">que</span><span class="p">conocer</span></div>
+      <div class="linea" id="g4" style="top:1112px;font-size:118px"><span class="p">estas</span><span class="p">palabras<span class="subrayado" id="subr"></span></span></div>
+    </div>
+  </div>
+
+  <!-- cierre -->
+  <div class="capa" id="cierre" style="visibility:hidden">
+    <div class="titulo" id="c1" style="top:500px;font-size:150px"><span class="p">¿Cuántas</span></div>
+    <div class="titulo" id="c2" style="top:650px;font-size:190px"><span class="p">sabías?</span></div>
+    <div id="comentario"><div class="av"></div><div class="txt">Yo sabía&nbsp;<span id="dig">?</span>/8<span id="cursor"></span></div></div>
+    <div id="cta">Comenta tu número
+      <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.4 8.4 0 0 1-12.3 7.5L3 21l2-5.4A8.4 8.4 0 1 1 21 11.5z"/></svg></div>
+    <div id="guarda"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f0f17" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12v18l-6-4-6 4z"/></svg>y guárdalo</div>
+  </div>
+
+  <!-- HUD -->
+  <div class="capa" id="hud">
+    <div class="logo" id="logo" style="left:64px;top:290px">B</div>
+    <div class="marca-nombre" id="mnombre" style="left:152px;top:304px">BizzGrowth</div>
+    <div id="contador"><span id="cnum"><span class="cn" style="position:absolute;right:0">00</span></span><span id="ctot">/08</span></div>
+    <div id="barra"></div>
+    <div id="reto">¿Cuántas conoces?</div>
+  </div>
+  <div id="viñeta"></div>
+</div>
+
+<script>
+(async () => {
+await document.fonts.load('800 100px "Geist"'); await document.fonts.load('600 100px "Geist"');
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const mk = (cls, padre, html = "", estilo = {}) => { const e = document.createElement("div"); if (cls) e.className = cls; e.innerHTML = html;
+  Object.assign(e.style, estilo); padre.appendChild(e); return e; };
+const tl = gsap.timeline({ paused: true });
+const TI = window.TIEMPOS;
+const ACENTO = { peri: ["#8f9dff", "#e8eaff", "#b9c1ff"], cel: ["#5bd0ff", "#ddf4ff", "#9fe2ff"], ros: ["#ffa3dc", "#ffe8f6", "#ffc6ea"] };
+const CHECK = c => `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>`;
+const DESTELLO = (c, s = 40) => `<svg width="${s}" height="${s}" viewBox="0 0 24 24"><path d="M12 1.5c.7 5.6 4.9 9.8 10.5 10.5-5.6.7-9.8 4.9-10.5 10.5C11.3 16.9 7.1 12.7 1.5 12 7.1 11.3 11.3 7.1 12 1.5z" fill="${c}"/></svg>`;
+const DOC = c => `<svg width="64" height="78" viewBox="0 0 32 39"><path d="M3 1h18l8 8v27a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2z" fill="#fff" stroke="#0f0f17" stroke-width="2"/><path d="M21 1v8h8" fill="${c}" stroke="#0f0f17" stroke-width="2" stroke-linejoin="round"/><path d="M7 17h16M7 23h16M7 29h10" stroke="${c}" stroke-width="3" stroke-linecap="round"/></svg>`;
+
+// =====================================================================================================================
+// Datos: 8 términos, de básico a avanzado. Una línea mínima por término (lo marcado con *…* lleva resaltador).
+// =====================================================================================================================
+const TERMS = [
+  { id: "LLM", txt: "LLM", def: "El *cerebro* detrás del chat", ac: "peri", nivel: "BÁSICO", n: 1 },
+  { id: "Prompt", txt: "Prompt", def: "La *instrucción* que le das", ac: "cel", nivel: "BÁSICO", n: 1 },
+  { id: "Token", txt: "Token", def: "Pedacitos de texto que *pagas*", ac: "ros", nivel: "BÁSICO", n: 1 },
+  { id: "Contexto", txt: "Contexto", def: "La *memoria* de la conversación", ac: "peri", nivel: "INTERMEDIO", n: 2 },
+  { id: "Alucinación", txt: "Alucinación", def: "Cuando *inventa* con seguridad", ac: "ros", nivel: "INTERMEDIO", n: 2 },
+  { id: "RAG", txt: "RAG", def: "Responde con *tus documentos*", ac: "cel", nivel: "INTERMEDIO", n: 2 },
+  { id: "Agente", txt: "Agente de IA", def: "IA que *actúa* por ti", ac: "peri", nivel: "AVANZADO", n: 3 },
+  { id: "MCP", txt: "MCP", def: "El *enchufe* a tus herramientas", ac: "cel", nivel: "AVANZADO", n: 3 },
+];
+const T = TERMS.map(t => TI[t.id]);                 // segundo exacto en que la voz empieza cada término
+// camino en zigzag: derecha, abajo, derecha, abajo… (whips horizontales y verticales alternados)
+const CELDAS = [[0, 0], [1200, 0], [1200, 2000], [2400, 2000], [2400, 4000], [3600, 4000], [3600, 6000], [4800, 6000]];
+const CX = 502, CY = 920;                           // centro de la tarjeta dentro de su celda
+const WHIP = 0.30;                                  // duración del whip pan
+
+// =====================================================================================================================
+// Fondo (parallax 0,1): luces grandes de los tres acentos sobre crema
+// =====================================================================================================================
+const LUCES = [["peri", -260, 120, 1100, .55], ["cel", 620, 760, 1000, .45], ["ros", -120, 1350, 1000, .45], ["peri", 820, -320, 900, .35],
+  ["ros", 900, 1700, 900, .4], ["cel", -300, 2300, 1000, .4], ["peri", 500, 2600, 1100, .45], ["ros", 1300, 900, 1000, .4]];
+LUCES.forEach(([c, x, y, s, a]) => mk("luz", $("#fondo"), "", { left: x + "px", top: y + "px", width: s + "px", height: s + "px",
+  background: `radial-gradient(circle, ${ACENTO[c][0]} 0%, ${ACENTO[c][0]}00 68%)`, opacity: a }));
+
+// =====================================================================================================================
+// Capa media (parallax 0,45): formas pequeñas repartidas con la secuencia áurea (determinista, sin azar)
+// =====================================================================================================================
+const FORMAS = [];
+for (let i = 0; i < 46; i++) {
+  const fx = (i * 0.6180339887) % 1, fy = (i * 0.7548776662) % 1;
+  const x = -500 + fx * 3400, y = -300 + fy * 4300, tipo = i % 4, c = ["peri", "cel", "ros"][i % 3], s = 26 + (i * 37) % 40;
+  const html = tipo === 0 ? DESTELLO(ACENTO[c][0], s) : "";
+  const est = { left: x + "px", top: y + "px", width: s + "px", height: s + "px" };
+  if (tipo === 1) Object.assign(est, { borderRadius: "50%", border: `${Math.round(s / 6)}px solid ${ACENTO[c][0]}`, boxSizing: "border-box" });
+  if (tipo === 2) Object.assign(est, { borderRadius: Math.round(s / 4) + "px", background: ACENTO[c][2] });
+  if (tipo === 3) Object.assign(est, { width: s * 0.6 + "px", height: s * 0.6 + "px", borderRadius: "50%", background: ACENTO[c][0], opacity: .7 });
+  const f = mk("forma", $("#medio"), html, est);
+  tl.fromTo(f, { rotation: (i * 47) % 360 }, { rotation: (i * 47) % 360 + (i % 2 ? 140 : -140), duration: 15, ease: "none", immediateRender: false }, 0);
+  FORMAS.push(f);
+}
+
+// =====================================================================================================================
+// Mundo: tarjetas y el camino que las une
+// =====================================================================================================================
+const TRAMOS = [];
+for (let i = 1; i < CELDAS.length; i++) {
+  const [x0, y0] = CELDAS[i - 1], [x1, y1] = CELDAS[i];
+  const h = y0 === y1;
+  const tr = mk("tramo", $("#rail"), "", h ? { left: x0 + CX + "px", top: y0 + CY - 9 + "px", width: x1 - x0 + "px", height: "18px", transformOrigin: "0 50%" }
+                                           : { left: x0 + CX - 9 + "px", top: y0 + CY + "px", width: "18px", height: y1 - y0 + "px", transformOrigin: "50% 0" });
+  gsap.set(tr, h ? { scaleX: 0 } : { scaleY: 0 });
+  TRAMOS.push({ el: tr, h });
+}
+function ajustar(el, max, ancho, alto = 1e9) {     // tamaño de letra que entra en el ancho (medido, determinista)
+  el.style.fontSize = max + "px";
+  const k = Math.min(1, ancho / el.scrollWidth, alto / el.scrollHeight);
+  el.style.fontSize = Math.floor(max * k) + "px";
+}
+const CARDS = TERMS.map((t, i) => {
+  const [x, y] = CELDAS[i], [ac, tinte, borde] = ACENTO[t.ac];
+  const celda = mk("celda", $("#rail"), "", { left: x + "px", top: y + "px" });
+  const card = mk("tarjeta", celda, "", { "--acento": ac, "--tinte": tinte, "--borde": borde });
+  card.style.setProperty("--acento", ac); card.style.setProperty("--tinte", tinte); card.style.setProperty("--borde", borde);
+  const barras = [1, 2, 3].map(k => `<i class="${k <= t.n ? "on" : ""}" style="height:${10 + k * 8}px"></i>`).join("");
+  mk("cab", card, `<div class="num">${String(i + 1).padStart(2, "0")}</div><div class="nivel"><span class="barras">${barras}</span>${t.nivel}</div>`);
+  const term = mk("termino", card, [...t.txt].map(c => c === " " ? `<span class="l">&nbsp;</span>` : `<span class="l">${c}</span>`).join(""));
+  ajustar(term, 210, 720, 230);
+  const defHtml = t.def.replace(/\*([^*]+)\*/, `<b><span class="marca"></span><span class="in">$1</span></b>`);
+  const def = mk("def", card, `<span class="in">${defHtml}</span>`);
+  ajustar(def, 56, 780);
+  const panel = mk("panel", card);
+  return { celda, card, term, letras: [...term.querySelectorAll(".l")], def, marca: def.querySelector(".marca"), panel, t };
+});
+
+// =====================================================================================================================
+// Capa cercana (parallax 1,6): manchas que cruzan la pantalla a mitad de cada whip, por los bordes
+// =====================================================================================================================
+const CERCA = 1.6, MEDIO = 0.45, FONDO = 0.1;
+for (let i = 1; i < CELDAS.length; i++) {
+  const mx = (CELDAS[i - 1][0] + CELDAS[i][0]) / 2, my = (CELDAS[i - 1][1] + CELDAS[i][1]) / 2;
+  const lado = i % 2 ? 1 : -1, c = ["ros", "cel", "peri"][i % 3], s = 300 + (i % 3) * 70;
+  mk("mancha", $("#cerca"), "", { left: mx * CERCA + (lado > 0 ? 930 : -130) - s / 2 + "px", top: my * CERCA + 960 + lado * 520 - s / 2 + "px",
+    width: s + "px", height: s + "px", background: ACENTO[c][0] });
+}
+
+// =====================================================================================================================
+// Cámara del mundo: #orb (inclinación 3D) > #cam (zoom y giro) > #rail (posición). Las capas siguen al rail con su factor.
+// =====================================================================================================================
+const capas = [["#rail", 1], ["#medio", MEDIO], ["#fondo", FONDO], ["#cerca", CERCA]];
+capas.forEach(([s, f]) => gsap.set(s, { x: 0, y: 0 }));
+function moverCamara(x, y, t, dur, ease) { capas.forEach(([s, f]) => tl.to(s, { x: -x * f, y: -y * f, duration: dur, ease }, t)); }
+
+gsap.set(["#orb", "#cam", "#medio", "#cerca"], { autoAlpha: 0 });
+gsap.set("#orb", { transformPerspective: 1900, rotationY: 4, rotationX: 2 });
+
+// =====================================================================================================================
+// 1 · GANCHO (0 – 3,3 s): la frase cae palabra por palabra con la voz; detrás, los 8 términos flotan en 3D
+// =====================================================================================================================
+const NUBE = [["LLM", "peri", 560, 330, -60], ["Prompt", "cel", 860, 455, -40], ["Token", "ros", 830, 1450, -60], ["RAG", "cel", 160, 1470, -320],
+  ["MCP", "peri", 990, 1640, -520], ["Contexto", "ros", 300, 1680, -500], ["Agente de IA", "cel", 700, 1760, -300], ["Alucinación", "peri", 250, 470, -120]];
+NUBE.forEach(([txt, c, x, y, z], i) => {
+  const f = mk("ficha", $("#nube"), txt, { left: x + "px", top: y + "px", background: ACENTO[c][2] });
+  gsap.set(f, { xPercent: -50, z, filter: `blur(${Math.max(0, (-z - 100) / 120).toFixed(2)}px)`, rotation: (i % 2 ? 6 : -7) });
+  tl.fromTo(f, { autoAlpha: 0.9, scale: 0.72 }, { autoAlpha: 0.9, scale: 1, duration: 0.6, ease: "back.out(2)", immediateRender: true }, i * 0.05);   // visibles desde el primer fotograma
+  tl.to(f, { y: (i % 2 ? -1 : 1) * 40, duration: 3.3, ease: "sine.inOut" }, 0);
+});
+tl.fromTo("#nube", { rotationY: 26, rotationX: 8 }, { rotationY: -18, rotationX: -4, duration: 3.4, ease: "sine.inOut", immediateRender: true }, 0);
+tl.fromTo("#gcam", { scale: 1.18 }, { scale: 1, duration: 1.2, ease: "expo.out", immediateRender: true }, 0);
+tl.to("#gcam", { scale: 1.07, duration: 2.1, ease: "none" }, 1.2);
+const golpe = (el, t, rot = 2, s = 1.06) => tl.fromTo(el, { rotation: rot, scale: `+=${s - 1}` }, { rotation: 0, scale: `-=${s - 1}`, duration: 0.45, ease: "expo.out", immediateRender: false }, t);
+
+const W = window.PALABRAS;
+const tPal = (p, desde = 0) => W.find(w => w.p.replace(/[^\wáéíóúñ]/gi, "") === p && w.t >= desde).t;
+const palabrasGancho = $$("#gancho .linea .p");
+const textosGancho = ["Si", "tu", "negocio", "usa", "IA", "tienes", "que", "conocer", "estas", "palabras"];
+gsap.set(palabrasGancho, { autoAlpha: 0 });
+palabrasGancho.forEach((el, i) => {
+  const t = tPal(textosGancho[i]) - 0.03;          // la palabra cae un fotograma antes de oírse
+  const grande = el.classList.contains("pildora") || textosGancho[i] === "palabras" || textosGancho[i] === "usa";
+  tl.fromTo(el, { autoAlpha: 0, yPercent: 70, scale: grande ? 0.4 : 0.6, rotationX: -80, transformPerspective: 900, transformOrigin: "50% 100%" },
+    { autoAlpha: 1, yPercent: 0, scale: 1, rotationX: 0, duration: grande ? 0.55 : 0.4, ease: grande ? "back.out(2.4)" : "back.out(1.8)", immediateRender: false }, t);
+});
+gsap.set("#subr", { scaleX: 0 });
+tl.to("#subr", { scaleX: 1, duration: 0.35, ease: "power3.out" }, tPal("palabras") + 0.12);
+golpe("#gcam", tPal("IA") - 0.03, -2.5, 1.07);
+golpe("#gcam", tPal("palabras") - 0.03, 2, 1.05);
+tl.fromTo(".pildora", { backgroundPosition: "0% 0%" }, { rotation: -3, duration: 0.5, ease: "back.out(3)", immediateRender: false }, tPal("IA"));
+
+// reto: "¿Cuántas conoces?" + contador 00/08 (solo en pantalla)
+const T_RETO = tPal("palabras") + 0.18;
+gsap.set("#reto", { xPercent: -50, autoAlpha: 0 });
+tl.fromTo("#reto", { autoAlpha: 0, scale: 0.3, rotation: -14 }, { autoAlpha: 1, scale: 1, rotation: -4, duration: 0.5, ease: "back.out(2.6)", immediateRender: false }, T_RETO);
+gsap.set(["#contador", "#barra"], { autoAlpha: 0 });
+tl.fromTo("#contador", { autoAlpha: 0, y: -30 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "back.out(2)", immediateRender: false }, T_RETO + 0.06);
+tl.fromTo("#barra", { autoAlpha: 0, scaleX: 0.6 }, { autoAlpha: 1, scaleX: 1, duration: 0.45, ease: "expo.out", immediateRender: false }, T_RETO + 0.1);
+// el reto sube y se queda chico junto al contador mientras dura la lista
+tl.to("#reto", { top: 270, left: 860, scale: 0.15, rotation: 8, duration: 0.36, ease: "power3.in" }, T[0] - 0.36);
+tl.to("#reto", { autoAlpha: 0, duration: 0.08 }, T[0] - 0.06);
+tl.fromTo("#contador", { scale: 1 }, { scale: 1.25, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false, transformOrigin: "100% 50%" }, T[0] - 0.04);
+// segmentos de la barra
+for (let i = 0; i < 8; i++) mk("seg", $("#barra"), "<i></i>");
+
+// transición: la cámara atraviesa la frase y llega a la primera tarjeta
+const T_ATR = T[0] - 0.3;
+tl.to("#gcam", { scale: 3.4, duration: 0.3, ease: "power3.in" }, T_ATR);
+tl.to("#nube", { z: 900, duration: 0.3, ease: "power3.in" }, T_ATR);
+tl.to("#gancho", { autoAlpha: 0, filter: "blur(14px)", duration: 0.24, ease: "power2.in" }, T_ATR + 0.06);
+tl.set("#gancho", { visibility: "hidden" }, T[0] + 0.05);
+tl.set(["#orb", "#cam", "#medio", "#cerca"], { autoAlpha: 1 }, T_ATR + 0.08);
+tl.fromTo("#cam", { scale: 0.35, rotation: -8 }, { scale: 1, rotation: 0, duration: 0.42, ease: "expo.out", immediateRender: false }, T_ATR + 0.08);
+tl.fromTo("#medio", { scale: 0.6, transformOrigin: "540px 960px" }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, T_ATR + 0.08);
+
+// =====================================================================================================================
+// 2 · LISTA (3,55 – 12,8 s): un término cada 1,2 s. Whip pan → la tarjeta aterriza → las letras caen con la voz
+// =====================================================================================================================
+const segs = $$("#barra .seg i");
+function lista() { TERMS.forEach((t, i) => {
+  const ti = T[i], c = CARDS[i], [x, y] = CELDAS[i];
+  const sig = i < 7 ? T[i + 1] : 12.52;              // cuándo se va la cámara de esta tarjeta
+  const dir = i === 0 ? 1 : (CELDAS[i][1] === CELDAS[i - 1][1] ? 1 : -1);   // 1 = llegó en horizontal, -1 = en vertical
+
+  // --- llegada: whip pan con desenfoque de movimiento en la dirección del giro ---
+  if (i > 0) {
+    const t0 = ti - WHIP - 0.02, h = TRAMOS[i - 1].h, prev = CARDS[i - 1];
+    moverCamara(x, y, t0, WHIP, "expo.inOut");
+    tl.to(TRAMOS[i - 1].el, h ? { scaleX: 1, duration: WHIP * 0.85, ease: "power2.inOut" } : { scaleY: 1, duration: WHIP * 0.85, ease: "power2.inOut" }, t0);
+    // giro de cámara (roll) y un leve alejamiento durante el whip
+    const roll = h ? (i % 4 === 1 ? -7 : 7) : (i % 4 === 2 ? 6 : -6);
+    tl.to("#cam", { rotation: roll, scale: 0.9, duration: WHIP / 2, ease: "power2.in" }, t0);
+    tl.to("#cam", { rotation: 0, scale: 1, duration: 0.5, ease: "back.out(1.6)" }, t0 + WHIP / 2);
+    // motion blur: las dos tarjetas que se ven durante el whip
+    const fil = h ? "#mbx" : "#mby", nodo = h ? "#mbxb" : "#mbyb", sd = h ? ["90 0", "0 0"] : ["0 90", "0 0"];
+    tl.set([prev.card, c.card], { filter: `url(${fil})` }, t0);
+    tl.fromTo(nodo, { attr: { stdDeviation: "0 0" } }, { attr: { stdDeviation: sd[0] }, duration: WHIP / 2, ease: "power2.in", immediateRender: false }, t0);
+    tl.to(nodo, { attr: { stdDeviation: sd[1] }, duration: WHIP / 2, ease: "power2.out" }, t0 + WHIP / 2);
+    tl.set([prev.card, c.card], { filter: "none" }, t0 + WHIP + 0.01);
+  }
+  // --- la tarjeta aterriza con física (escala + rebote + giro 3D que se asienta) ---
+  const tAt = i === 0 ? T_ATR + 0.1 : ti - 0.16;
+  tl.fromTo(c.card, { scale: 0.84, rotationY: dir * -22, rotationX: dir > 0 ? 6 : 16, transformPerspective: 1400, transformOrigin: "50% 50%" },
+    { scale: 1, rotationY: 0, rotationX: 0, duration: 0.75, ease: "back.out(1.9)", immediateRender: i === 0 }, tAt);
+
+  // --- las letras del término caen justo con la voz ---
+  gsap.set(c.letras, { autoAlpha: 0 });
+  tl.fromTo(c.letras, { autoAlpha: 0, yPercent: -90, scaleY: 1.5, scaleX: 0.7, rotation: k => (k % 2 ? 14 : -14) },
+    { autoAlpha: 1, yPercent: 0, scaleY: 1, scaleX: 1, rotation: 0, duration: 0.5, ease: "back.out(2.8)", stagger: Math.min(0.035, 0.28 / c.letras.length), immediateRender: false }, ti - 0.02);
+  tl.fromTo(c.term, { scaleY: 1 }, { scaleY: 0.86, duration: 0.07, ease: "power2.out", yoyo: true, repeat: 1, immediateRender: false, transformOrigin: "50% 100%" }, ti + 0.2);
+
+  // --- línea mínima: sube y el resaltador se pinta debajo de la palabra clave ---
+  gsap.set(c.def, { autoAlpha: 0 }); gsap.set(c.marca, { scaleX: 0 });
+  tl.fromTo(c.def, { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, ti + 0.1);
+  tl.to(c.marca, { scaleX: 1, duration: 0.3, ease: "power3.inOut" }, ti + 0.24);
+
+  // --- cámara mientras se queda: push-in y órbita 3D suave ---
+  const finQuieta = i < 7 ? sig - WHIP - 0.02 : sig;   // hasta que arranca el siguiente movimiento
+  tl.to("#cam", { scale: 1.05, duration: finQuieta - (ti + 0.33), ease: "none" }, ti + 0.33);
+  // órbita: la cámara gira alrededor de la tarjeta, hacia un lado en los whips horizontales y hacia el otro en los verticales
+  tl.to("#orb", { rotationY: (i % 2 ? 3.5 : -3.5), rotationX: (i % 2 ? -2 : 2.5), duration: finQuieta - ti + 0.3, ease: "sine.inOut" }, ti - 0.3);
+
+  // --- contador y barra de progreso viva ---
+  const cn = mk("cn", $("#cnum"), String(i + 1).padStart(2, "0"), { position: "absolute", right: "0" });
+  gsap.set(cn, { autoAlpha: 0 });
+  tl.set($$("#cnum .cn"), { autoAlpha: 0 }, ti - 0.02); tl.set(cn, { autoAlpha: 1 }, ti - 0.02);
+  tl.fromTo(cn, { yPercent: 60, scale: 1.5, color: ACENTO[t.ac][0] }, { yPercent: 0, scale: 1, color: "#0f0f17", duration: 0.4, ease: "back.out(2.5)", immediateRender: false }, ti - 0.02);
+  tl.to(segs[i], { scaleX: 1, duration: (i < 7 ? T[i + 1] : 12.85) - ti, ease: "none" }, ti - 0.02);
+
+  ILUS[i](c.panel, ti + 0.04, t);
+}); }
+
+// =====================================================================================================================
+// Ilustraciones: una mini escena por término (todo en ~0,8 s)
+// =====================================================================================================================
+function ILUS_LLM(p, t) {
+  const av = mk("avia", p, DESTELLO("#0f0f17", 42), { left: "44px", top: "52px" });
+  const b = mk("burbuja ia", p, "", { left: "140px", top: "40px", width: "596px", height: "170px" });
+  const dots = [0, 1, 2].map(k => mk("punto", b, "", { left: 40 + k * 34 + "px", top: "40px" }));
+  const ren = [[520, 40], [440, 82], [300, 124]].map(([w, top]) => mk("renglon", b, "", { left: "32px", top: top + "px", width: w + "px" }));
+  gsap.set(ren, { scaleX: 0 });
+  tl.fromTo([av, b], { scale: 0, transformOrigin: "0% 100%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.06, immediateRender: true }, t);
+  dots.forEach((d, k) => tl.fromTo(d, { y: 0 }, { y: -14, duration: 0.11, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: true }, t + 0.12 + k * 0.07));
+  tl.to(dots, { autoAlpha: 0, duration: 0.08 }, t + 0.38);
+  tl.to(ren, { scaleX: 1, duration: 0.3, ease: "power2.out", stagger: 0.08 }, t + 0.4);
+  [["GPT", 44, "peri"], ["Claude", 222, "cel"], ["Gemini", 452, "ros"]].forEach(([n, x, c], k) => {
+    const ch = mk("chip", p, n, { left: x + "px", top: "300px", background: ACENTO[c][1], border: `3px solid ${ACENTO[c][2]}` });
+    tl.fromTo(ch, { autoAlpha: 0, y: 40, scale: 0.6 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.4, ease: "back.out(2.4)", immediateRender: true }, t + 0.22 + k * 0.09);
+  });
+  mk("", p, "ejemplos:", { position: "absolute", left: "44px", top: "252px", font: "600 26px Geist", color: "#7a7a8c", letterSpacing: "0.02em" });
+}
+function ILUS_Prompt(p, t) {
+  const caja = mk("", p, "", { position: "absolute", left: "40px", top: "130px", width: "700px", height: "150px", borderRadius: "40px",
+    background: "#fff", border: "4px solid #0f0f17", boxSizing: "border-box", display: "flex", alignItems: "center", padding: "0 24px 0 34px", gap: "6px" });
+  const FR = "Resume este correo en 3 puntos";
+  const txt = mk("", caja, [...FR].map(c => `<span style="opacity:0">${c === " " ? "&nbsp;" : c}</span>`).join(""), { font: "600 36px Geist", letterSpacing: "-0.02em", whiteSpace: "nowrap", display: "flex" });
+  const car = mk("", caja, "", { width: "5px", height: "48px", background: "#5bd0ff", borderRadius: "3px", flex: "none" });
+  const env = mk("", caja, `<svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#0f0f17" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>`,
+    { marginLeft: "auto", width: "84px", height: "84px", borderRadius: "50%", background: "#5bd0ff", display: "grid", placeItems: "center", flex: "none" });
+  mk("", p, "tú escribes:", { position: "absolute", left: "48px", top: "70px", font: "600 26px Geist", color: "#7a7a8c", letterSpacing: "0.02em" });
+  tl.fromTo(caja, { autoAlpha: 0, y: 40, rotationX: 40, transformPerspective: 900 }, { autoAlpha: 1, y: 0, rotationX: 0, duration: 0.4, ease: "expo.out", immediateRender: true }, t);
+  const letras = [...txt.children];
+  letras.forEach((l, k) => tl.set(l, { opacity: 1 }, t + 0.12 + k * 0.017));
+  const tFin = t + 0.12 + letras.length * 0.017;
+  tl.fromTo(env, { scale: 1 }, { scale: 0.8, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: true }, tFin + 0.02);
+  tl.fromTo(env, { backgroundColor: "#5bd0ff" }, { backgroundColor: "#8f9dff", duration: 0.15, immediateRender: true }, tFin + 0.02);
+  const ok = mk("chip", p, `${CHECK("#0f0f17")}&nbsp;enviado`, { left: "466px", top: "306px", background: "#ddf4ff", border: "3px solid #9fe2ff" });
+  tl.fromTo(ok, { autoAlpha: 0, scale: 0.5 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)", immediateRender: true }, tFin + 0.08);
+}
+function ILUS_Token(p, t) {
+  const PZ = [["intel", "#8f9dff", "#e8eaff"], ["igen", "#5bd0ff", "#ddf4ff"], ["cia", "#ffa3dc", "#ffe8f6"]];
+  const fila = mk("", p, "", { position: "absolute", left: "0", top: "86px", width: "780px", display: "flex", justifyContent: "center" });
+  const pz = PZ.map(([s, c, f]) => mk("", fila, s, { font: "800 82px Geist", letterSpacing: "-0.04em", padding: "10px 0", borderRadius: "22px",
+    border: "4px solid transparent", "--c": c, "--f": f }));
+  tl.fromTo(fila, { autoAlpha: 0, scale: 0.7 }, { autoAlpha: 1, scale: 1, duration: 0.3, ease: "back.out(2)", immediateRender: true }, t);
+  // la palabra se parte en pedazos: cada uno toma su color y se separa
+  pz.forEach((e, k) => {
+    tl.to(e, { x: (k - 1) * 46, padding: "10px 18px", backgroundColor: PZ[k][2], borderColor: PZ[k][1], duration: 0.32, ease: "back.out(2.2)" }, t + 0.22 + k * 0.05);
+    tl.fromTo(e, { rotation: 0 }, { rotation: (k - 1) * 4, duration: 0.32, ease: "back.out(3)", immediateRender: true }, t + 0.22 + k * 0.05);
+  });
+  const cuenta = mk("chip", p, "= 3 tokens", { left: "248px", top: "270px", background: "#0f0f17", color: "#fff", fontSize: "38px", height: "76px" });
+  tl.fromTo(cuenta, { autoAlpha: 0, y: 30, scale: 0.6 }, { autoAlpha: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2.4)", immediateRender: true }, t + 0.45);
+}
+function ILUS_Contexto(p, t) {
+  const ven = mk("", p, "", { position: "absolute", left: "40px", top: "40px", width: "700px", height: "340px", borderRadius: "34px",
+    border: "5px solid #8f9dff", boxSizing: "border-box", overflow: "hidden", background: "#f6f7ff" });
+  const eti = mk("chip", p, "lo que recuerda", { left: "430px", top: "16px", height: "52px", fontSize: "26px", background: "#8f9dff", color: "#0f0f17", padding: "0 20px" });
+  const MS = [["Hola, soy Ana", "ia"], ["Quiero 2 cajas", "yo"], ["¿Envían a Cali?", "yo"], ["Sí, llega en 2 días", "ia"], ["¡Perfecto, gracias!", "yo"]];
+  const pila = mk("", ven, "", { position: "absolute", left: "0", top: "0", width: "690px" });
+  MS.forEach(([s, q], k) => mk("burbuja " + q, pila, s, { position: "absolute", top: 24 + k * 70 + "px", height: "58px", padding: "0 26px", fontSize: "32px",
+    display: "flex", alignItems: "center", ...(q === "yo" ? { right: "26px" } : { left: "26px" }) }));
+  gsap.set(pila.children[4], { autoAlpha: 0 });
+  tl.fromTo(ven, { autoAlpha: 0, scale: 0.85 }, { autoAlpha: 1, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: true }, t);
+  tl.fromTo(eti, { autoAlpha: 0, y: 14 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2)", immediateRender: true }, t + 0.1);
+  // llega un mensaje nuevo: todo sube y el más viejo se sale de la memoria
+  tl.set(pila.children[4], { autoAlpha: 1 }, t + 0.38);
+  tl.fromTo(pila.children[4], { scale: 0.4, transformOrigin: "100% 100%" }, { scale: 1, duration: 0.3, ease: "back.out(2.4)", immediateRender: true }, t + 0.38);
+  tl.to(pila, { y: -70, duration: 0.35, ease: "power3.inOut" }, t + 0.38);
+  tl.to(pila.children[0], { autoAlpha: 0.15, duration: 0.3 }, t + 0.42);
+}
+function ILUS_Alucinacion(p, t) {
+  const av = mk("avia", p, DESTELLO("#0f0f17", 42), { left: "44px", top: "80px" });
+  const b = mk("burbuja ia", p, "Claro: tu garantía<br>cubre 5 años.", { left: "140px", top: "60px", fontSize: "44px", padding: "26px 34px", background: "#ffe8f6" });
+  const sello = mk("", p, "INVENTADO", { position: "absolute", left: "250px", top: "246px", font: "900 56px Geist", letterSpacing: "0.04em",
+    color: "#e0399b", border: "7px solid #e0399b", borderRadius: "18px", padding: "4px 24px", background: "rgba(255,255,255,.85)" });
+  tl.fromTo([av, b], { scale: 0, transformOrigin: "0% 100%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", stagger: 0.06, immediateRender: true }, t);
+  tl.fromTo(sello, { autoAlpha: 0, scale: 2.6, rotation: -2 }, { autoAlpha: 1, scale: 1, rotation: -9, duration: 0.3, ease: "power4.in", immediateRender: true }, t + 0.34);
+  tl.fromTo(p, { x: 0 }, { x: 10, duration: 0.05, yoyo: true, repeat: 3, ease: "sine.inOut", immediateRender: true }, t + 0.64);
+}
+function ILUS_RAG(p, t) {
+  const docs = [["precios.pdf", "#5bd0ff", 40, 70], ["políticas.pdf", "#ffa3dc", 40, 220]].map(([n, c, x, y]) => {
+    const d = mk("", p, `${DOC(c)}<span style="font:700 28px Geist;letter-spacing:-0.01em">${n}</span>`, { position: "absolute", left: x + "px", top: y + "px",
+      display: "flex", alignItems: "center", gap: "14px" });
+    return d;
+  });
+  const fl = mk("", p, `<svg width="70" height="40" viewBox="0 0 70 40"><path d="M4 20h56M44 6l16 14-16 14" fill="none" stroke="#0f0f17" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    { position: "absolute", left: "330px", top: "170px" });
+  const b = mk("burbuja ia", p, "El envío es gratis<br>desde 2 cajas.", { left: "420px", top: "96px", fontSize: "34px", background: "#ddf4ff", whiteSpace: "nowrap" });
+  const fu = mk("chip", p, `${DOC("#5bd0ff").replace('width="64" height="78"', 'width="26" height="32"')}&nbsp;fuente: precios.pdf`, { left: "420px", top: "262px", height: "56px", fontSize: "26px",
+    background: "#fff", border: "3px solid #9fe2ff", padding: "0 20px" });
+  tl.fromTo(docs, { autoAlpha: 0, x: -60, rotation: -8 }, { autoAlpha: 1, x: 0, rotation: 0, duration: 0.35, ease: "back.out(2)", stagger: 0.07, immediateRender: true }, t);
+  tl.fromTo(fl, { autoAlpha: 0, x: -30 }, { autoAlpha: 1, x: 0, duration: 0.25, ease: "power3.out", immediateRender: true }, t + 0.2);
+  tl.fromTo(b, { scale: 0, transformOrigin: "0% 50%" }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: true }, t + 0.3);
+  tl.fromTo(fu, { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "back.out(2.4)", immediateRender: true }, t + 0.5);
+}
+function ILUS_Agente(p, t) {
+  const TAREAS = ["Responde al cliente", "Agenda la cita", "Envía la factura"];
+  TAREAS.forEach((s, k) => {
+    const f = mk("", p, "", { position: "absolute", left: "40px", top: 34 + k * 122 + "px", width: "700px", height: "104px", borderRadius: "28px",
+      background: "#f3f4ff", display: "flex", alignItems: "center", gap: "26px", padding: "0 30px", boxSizing: "border-box", font: "700 38px Geist", letterSpacing: "-0.02em" });
+    const caja = mk("", f, "", { width: "60px", height: "60px", borderRadius: "18px", border: "4px solid #0f0f17", boxSizing: "border-box", display: "grid", placeItems: "center", flex: "none", background: "#fff" });
+    const ck = mk("", caja, CHECK("#0f0f17"));
+    mk("", f, s, { whiteSpace: "nowrap" });
+    gsap.set(ck, { scale: 0 });
+    tl.fromTo(f, { autoAlpha: 0, x: 80 }, { autoAlpha: 1, x: 0, duration: 0.3, ease: "expo.out", immediateRender: true }, t + k * 0.06);
+    const tc = t + 0.28 + k * 0.15;
+    tl.to(caja, { backgroundColor: "#8f9dff", duration: 0.1 }, tc);
+    tl.fromTo(ck, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: true }, tc);
+    tl.to(f, { backgroundColor: "#e8eaff", duration: 0.15 }, tc);
+  });
+}
+function ILUS_MCP(p, t) {
+  const C = [390, 210];
+  const lin = mk("", p, `<svg width="780" height="420" viewBox="0 0 780 420" style="position:absolute;left:0;top:0">
+    ${[[130, 92], [650, 92], [390, 360]].map(([x, y], k) => `<path id="mcpl${k}" d="M${C[0]} ${C[1]} L${x} ${y}" stroke="#0f0f17" stroke-width="7" stroke-linecap="round" fill="none" stroke-dasharray="400" stroke-dashoffset="400"/>`).join("")}
+    </svg>`, { position: "absolute", left: "0", top: "0" });
+  const nodo = mk("avia", p, DESTELLO("#0f0f17", 56), { left: C[0] - 60 + "px", top: C[1] - 60 + "px", width: "120px", height: "120px", borderRadius: "36px" });
+  const APPS = [["CRM", 130, 92, "#e8eaff", "#8f9dff"], ["Correo", 650, 92, "#ddf4ff", "#5bd0ff"], ["Agenda", 390, 360, "#ffe8f6", "#ffa3dc"]];
+  const tiles = APPS.map(([n, x, y, f, b]) => mk("chip", p, n, { left: x + "px", top: y - 38 + "px", height: "76px", background: f, border: `4px solid ${b}`, fontSize: "34px" }));
+  gsap.set(tiles, { xPercent: -50 });
+  tl.fromTo(nodo, { scale: 0, rotation: -40 }, { scale: 1, rotation: 0, duration: 0.4, ease: "back.out(2.2)", immediateRender: true }, t);
+  [0, 1, 2].forEach(k => tl.to(`#mcpl${k}`, { attr: { "stroke-dashoffset": 0 }, duration: 0.22, ease: "power2.out" }, t + 0.1 + k * 0.05));
+  tl.fromTo(tiles, { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(2.6)", stagger: 0.05, immediateRender: true }, t + 0.24);
+  tl.fromTo(nodo, { scale: 1 }, { scale: 1.15, duration: 0.09, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, t + 0.42);
+}
+// el orden coincide con TERMS
+const ILUS = [ILUS_LLM, ILUS_Prompt, ILUS_Token, ILUS_Contexto, ILUS_Alucinacion, ILUS_RAG, ILUS_Agente, ILUS_MCP];
+lista();
+
+// =====================================================================================================================
+// 3 · CIERRE (12,5 – 15 s): la cámara se aleja y se ve el camino completo; "¿Cuántas sabías?" y la llamada a comentar
+// =====================================================================================================================
+const T_ALEJA = 12.5;
+tl.to("#rail", { x: -2362, y: -1498, duration: 0.6, ease: "expo.inOut" }, T_ALEJA);
+tl.to("#cam", { scale: 0.13, rotation: -5, duration: 0.6, ease: "expo.inOut" }, T_ALEJA);
+tl.to("#orb", { rotationX: 14, rotationY: 0, duration: 0.6, ease: "expo.inOut" }, T_ALEJA);
+tl.to(["#medio", "#cerca"], { autoAlpha: 0, duration: 0.25 }, T_ALEJA + 0.05);
+tl.to("#flood", { clipPath: "circle(1400px at 540px 960px)", duration: 0.6, ease: "expo.out" }, T_ALEJA + 0.18);
+tl.to("#cam", { rotation: 4, scale: 0.12, duration: 1.9, ease: "sine.inOut" }, T_ALEJA + 0.6);
+tl.to("#orb", { autoAlpha: 0.3, duration: 0.4 }, T_ALEJA + 0.45);
+tl.set("#cierre", { visibility: "visible" }, 12.6);
+const tC = tPal("Cuántas", 12), tS = tPal("sabías"), tCo = tPal("Comenta"), tN = tPal("número");
+gsap.set(["#c1 .p", "#c2 .p", "#comentario", "#cta", "#guarda"], { autoAlpha: 0 });
+gsap.set(["#cta", "#guarda"], { xPercent: -50 });
+tl.fromTo("#c1 .p", { autoAlpha: 0, scale: 2.4, rotation: -6 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(1.8)", immediateRender: false }, tC - 0.03);
+tl.fromTo("#c2 .p", { autoAlpha: 0, scale: 2.4, rotation: 6 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.42, ease: "back.out(1.8)", immediateRender: false }, tS - 0.03);
+tl.fromTo("#cierre", { y: 0 }, { y: -12, duration: 0.06, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, tS + 0.12);
+tl.fromTo("#comentario", { autoAlpha: 0, scale: 0.5, rotation: 4, y: 60 }, { autoAlpha: 1, scale: 1, rotation: -2, y: 0, duration: 0.5, ease: "back.out(2)", immediateRender: false }, tS + 0.2);
+// el número "se escribe": pasa por 1…8 y vuelve a "?" (la respuesta la pone quien comenta)
+"12345678".split("").forEach((d, k) => tl.set("#dig", { innerText: d }, tS + 0.4 + k * 0.06));
+tl.set("#dig", { innerText: "?" }, tS + 0.4 + 8 * 0.06);
+tl.fromTo("#dig", { scale: 1.6 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, tS + 0.4 + 8 * 0.06);
+[0, 1, 2, 3].forEach(k => tl.set("#cursor", { autoAlpha: k % 2 ? 1 : 0 }, 14.05 + k * 0.24));
+tl.fromTo("#cta", { autoAlpha: 0, scale: 0.4, rotation: -5 }, { autoAlpha: 1, scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)", immediateRender: false }, tCo - 0.03);
+tl.fromTo("#cta", { scale: 1 }, { scale: 1.08, duration: 0.14, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, tN);
+tl.fromTo("#guarda", { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "back.out(2)", immediateRender: false }, tN + 0.12);
+tl.fromTo("#cierre", { scale: 1 }, { scale: 1.035, duration: 2.2, ease: "none", immediateRender: false, transformOrigin: "502px 960px" }, 12.8);
+tl.set({}, {}, 15);
+window.__timelines["lista-ia"] = tl;
+})();
+</script>
+</body></html>

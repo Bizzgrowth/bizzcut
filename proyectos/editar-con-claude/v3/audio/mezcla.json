@@ -1,0 +1,237 @@
+[
+ {
+  "t": 0.0,
+  "sfx": "obturador.mp3",
+  "pico_db": -17
+ },
+ {
+  "t": 1.5,
+  "sfx": "grave.mp3",
+  "pico_db": -15
+ },
+ {
+  "t": 1.74,
+  "sfx": "whip_2.wav",
+  "pico_db": -19
+ },
+ {
+  "t": 2.48,
+  "sfx": "pop_2.wav",
+  "pico_db": -22
+ },
+ {
+  "t": 3.33,
+  "sfx": "soltar_1.wav",
+  "pico_db": -20
+ },
+ {
+  "t": 4.82,
+  "sfx": "teclado_cama.wav",
+  "pico_db": -30
+ },
+ {
+  "t": 5.58,
+  "sfx": "envio_1.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 6.24,
+  "sfx": "listo_1.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 6.7,
+  "sfx": "whoosh_3.wav",
+  "pico_db": -20
+ },
+ {
+  "t": 7.4,
+  "sfx": "tijera.mp3",
+  "pico_db": -19
+ },
+ {
+  "t": 7.5,
+  "sfx": "tijera.mp3",
+  "pico_db": -22
+ },
+ {
+  "t": 8.1,
+  "sfx": "pop_1.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 9.03,
+  "sfx": "grave.mp3",
+  "pico_db": -17
+ },
+ {
+  "t": 9.86,
+  "sfx": "whoosh_5.wav",
+  "pico_db": -18
+ },
+ {
+  "t": 10.64,
+  "sfx": "whoosh_1.wav",
+  "pico_db": -23
+ },
+ {
+  "t": 11.13,
+  "sfx": "pop_3.wav",
+  "pico_db": -22
+ },
+ {
+  "t": 12.31,
+  "sfx": "whip_1.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 12.48,
+  "sfx": "clic_1.wav",
+  "pico_db": -24
+ },
+ {
+  "t": 12.62,
+  "sfx": "clic_1.wav",
+  "pico_db": -24
+ },
+ {
+  "t": 12.76,
+  "sfx": "clic_1.wav",
+  "pico_db": -24
+ },
+ {
+  "t": 12.94,
+  "sfx": "aceptar_1.wav",
+  "pico_db": -22
+ },
+ {
+  "t": 13.38,
+  "sfx": "whoosh_2.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 14.22,
+  "sfx": "grave.mp3",
+  "pico_db": -16
+ },
+ {
+  "t": 14.97,
+  "sfx": "whoosh_4.wav",
+  "pico_db": -19
+ },
+ {
+  "t": 15.2,
+  "sfx": "pose_1.wav",
+  "pico_db": -25
+ },
+ {
+  "t": 16.54,
+  "sfx": "glitch.mp3",
+  "pico_db": -20
+ },
+ {
+  "t": 17.0,
+  "sfx": "zap_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 20.3,
+  "sfx": "sello.mp3",
+  "pico_db": -16
+ },
+ {
+  "t": 20.7,
+  "sfx": "whip_3.wav",
+  "pico_db": -22
+ },
+ {
+  "t": 21.1,
+  "sfx": "pop_2.wav",
+  "pico_db": -20
+ },
+ {
+  "t": 22.0,
+  "sfx": "pop_4.wav",
+  "pico_db": -21
+ },
+ {
+  "t": 13.56,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.626000000000001,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.692,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.758000000000001,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.824,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.89,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 13.956000000000001,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 14.022,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 14.088000000000001,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 14.154,
+  "sfx": "tic_1.wav",
+  "pico_db": -27
+ },
+ {
+  "t": 19.4,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ },
+ {
+  "t": 19.54,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ },
+ {
+  "t": 19.68,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ },
+ {
+  "t": 19.82,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ },
+ {
+  "t": 19.96,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ },
+ {
+  "t": 20.1,
+  "sfx": "tic_2.wav",
+  "pico_db": -26
+ }
+]

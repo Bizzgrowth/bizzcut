@@ -1,0 +1,27 @@
+{
+ "_cabecera": "Guion final del video salida/constructora.mp4 (16:9, mudo, 96,7 s). Cada bloque **Voz** es el texto exacto para pegar en ElevenLabs (voz de Dayanne); la ventana entre paréntesis es donde cae su voz en el video, medida al ritmo de su voz final (≈2,6 palabras/s). Entre bloques quedan 0,6 s de aire. El repo se muestra tal cual viene (Constructora Horizonte y sus datos de ejemplo ficticios).",
+ "01_github": {
+  "titulo": "01 · GitHub: el problema y qué es",
+  "pantalla": "Safari a pantalla completa en github.com/Bizzgrowth/bizzgrowth-constructora. Scroll lento a la tabla «Qué resuelve» con la fila «El prospecto escribe y nadie responde: el dueño está en obra…» resaltada y un zoom suave; sube al título y lema del README; baja a las capturas reales del producto."
+ },
+ "02_visita": {
+  "titulo": "02 · La visita técnica, agendada sola",
+  "pantalla": "iPhone con WhatsApp a la izquierda, sobre el panel real de Constructora Horizonte (Visitas técnicas, semana del maestro Julio Quispe). Gabriela escribe por su baño en Cumbayá; el agente responde con un rango orientativo y los horarios libres reales del martes; ella elige las 10:00 (resaltado en la semana). Clic en «Lo que agenda la IA»: la reserva real «15 de dic, 10:00 · Apartada por la IA · Remodelación de baño». Sale el teléfono; clic en Confirmar y pasa a «Confirmada»."
+ },
+ "03_presupuesto": {
+  "titulo": "03 · El presupuesto sale de una nota de voz",
+  "pantalla": "iPhone del maestro con el WhatsApp de la empresa: nota de voz + 2 fotos del baño → la respuesta real del cotizador (borrador P-0133 por partidas, total $1672.10 y las 2 preguntas) → él contesta → «Aprobar» → «Listo, presupuesto P-0133 por $2149.35 creado (orden #7)». Detrás, Presupuesto por audio: las partidas con su precio unitario, el recuadro «Falta información» y luego «Aprobado · Folio P-0133 · Orden N.º 7». Clic en Ver PDF: el PDF real con logo, subtotal, IVA 15 % y total $2,149.35."
+ },
+ "04_seguimiento": {
+  "titulo": "04 · Seguimiento automático",
+  "pantalla": "Pipeline «Remodelación»: la tarjeta de Gabriela López en «Presupuesto enviado» (resaltada). Clic en «3 reglas» de esa etapa: aviso al dueño, seguimiento a los 2 días y segundo seguimiento a los 5 días (resaltados uno tras otro)."
+ },
+ "05_obra": {
+  "titulo": "05 · Avance de obra con fotos",
+  "pantalla": "iPhone del maestro: manda 3 fotos y el parte del día. Obras › Casa Los Pinos: «70 % · va 1 punto atrasada» frente al 71 % del plan, scroll a «Hoy en obra» (el parte y sus fotos) y a la alerta abierta «Falta cemento», con un zoom suave."
+ },
+ "06_cierre": {
+  "titulo": "06 · Cierre",
+  "pantalla": "De vuelta al README real en GitHub: se resaltan las filas de «Qué resuelve» (responder, presupuestos, obras) y después el título «Bizzgrowth Constructora» con su lema."
+ }
+}

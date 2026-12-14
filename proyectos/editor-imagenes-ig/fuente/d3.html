@@ -1,0 +1,73 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#A9B8FF;--apagado:#3a4470}
+body{background:linear-gradient(180deg,#090E22 0%,#111A3C 55%,#1B2152 100%);color:#EEF1FF}
+.halo{position:absolute;left:60px;top:700px;width:960px;height:960px;background:radial-gradient(closest-side,rgba(150,165,255,.22),transparent 72%)}
+.marca{color:#EEF1FF}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:500 24px Inter;color:#9AA4D0;border:1.5px solid rgba(255,255,255,.16);border-radius:30px;padding:10px 20px}
+.claude svg{width:24px;height:24px;color:#E8A07D}
+.h1{position:absolute;top:214px;left:80px;font:800 122px/1.0 Jakarta;letter-spacing:-5px}
+.h1 span{background:linear-gradient(90deg,#B9C6FF,#DCC9FF);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;top:478px;left:84px;width:880px;font:400 33px/1.38 Inter;color:#9AA4D0}
+.esc{position:absolute;left:0;top:690px;width:1080px;height:1180px;perspective:2600px}
+.pila{position:absolute;left:250px;top:330px;width:330px;height:587px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(-38deg)}
+.capa{position:absolute;inset:0;border-radius:26px;transform-style:preserve-3d}
+.c0{transform:translateZ(0);background:#141B3A;border:2px solid rgba(169,184,255,.35);display:flex;align-items:center;justify-content:center}
+.c1{transform:translateZ(130px);overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+.c1 img{width:100%;height:100%;object-fit:cover}
+.c2{transform:translateZ(260px);border:2px dashed rgba(169,184,255,.7);background:rgba(169,184,255,.06)}
+.c3{transform:translateZ(390px);border:2px solid rgba(220,201,255,.55);background:rgba(220,201,255,.06)}
+.c4{transform:translateZ(520px);border:2px solid rgba(255,190,150,.6);background:rgba(255,190,150,.05)}
+.ondav{display:flex;flex-direction:column;align-items:center;gap:5px;width:100%}
+.ondav u{display:block;height:6px;border-radius:3px;background:var(--ac);text-decoration:none}
+.corte{position:absolute;left:0;right:0;border-top:3px dashed #A9B8FF}
+.corte i{position:absolute;right:-20px;top:-22px;width:40px;height:40px;border-radius:50%;background:#A9B8FF;color:#0E1430;display:grid;place-items:center}
+.corte i svg{width:24px;height:24px}
+.txt{position:absolute;left:0;right:0;bottom:60px;text-align:center;font:800 54px/1 Jakarta;color:#fff;text-transform:uppercase;letter-spacing:-1.5px}
+.txt b{display:block;color:#DCC9FF;font-size:84px}
+.esq{position:absolute;width:60px;height:60px;border-color:#FFBE96;border-style:solid;border-width:0}
+.e1{left:40px;top:120px;border-left-width:5px;border-top-width:5px}.e2{right:40px;top:120px;border-right-width:5px;border-top-width:5px}
+.e3{left:40px;bottom:200px;border-left-width:5px;border-bottom-width:5px}.e4{right:40px;bottom:200px;border-right-width:5px;border-bottom-width:5px}
+.zt{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font:800 40px Jakarta;color:#FFBE96}
+.etqs{position:absolute;right:40px;top:0;width:330px;height:100%}
+.et{position:absolute;right:0;width:330px;display:flex;align-items:center;gap:16px}
+.et .n{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font:700 22px Mono;color:#0E1430}
+.et b{display:block;font:700 30px Inter}
+.et span{font:400 22px Inter;color:#9AA4D0}
+.linea{position:absolute;height:2px;background:linear-gradient(90deg,transparent,rgba(169,184,255,.6))}
+.chip{position:absolute;padding:12px 20px;border-radius:30px;font:600 24px Inter;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.16);backdrop-filter:blur(10px)}
+.res{position:absolute;left:90px;right:90px;top:1600px;transform:rotate(-3deg);display:flex;align-items:center;gap:22px;background:linear-gradient(135deg,#A9B8FF,#DCC9FF);color:#0E1430;border-radius:28px;padding:22px 26px;box-shadow:0 30px 70px rgba(3,6,20,.5)}
+.res .play{flex:none;width:76px;height:76px;border-radius:20px;background:#fff;display:grid;place-items:center}.res .play svg{width:32px;height:32px}
+.res b{display:block;font:800 34px Jakarta;letter-spacing:-.8px}.res span{font:500 22px Inter;color:#2A3260}.res .t{margin-left:auto;font:800 50px Jakarta;letter-spacing:-2px}
+.pie{position:absolute;bottom:62px;left:0;right:0;text-align:center;font:500 25px Inter;color:#8E98C4}
+</style></head><body>
+<div class="halo"></div>
+<div class="marca" id="marca"></div>
+<div class="claude" id="cl"></div>
+<div class="h1">Capa por capa,<br><span>editado con IA.</span></div>
+<div class="sub">BizzCut escucha, recorta, subtitula y le pone efectos a tu video.</div>
+<div class="esc">
+ <div class="pila">
+  <div class="capa c0"><div class="ondav" id="ov"></div></div>
+  <div class="capa c1"><img src="t21.jpg"></div>
+  <div class="capa c2"><div class="corte" style="top:170px"><i id="k1"></i></div><div class="corte" style="top:400px"><i id="k2"></i></div></div>
+  <div class="capa c3"><div class="txt">edito con<b>IA</b></div></div>
+  <div class="capa c4"><div class="esq e1"></div><div class="esq e2"></div><div class="esq e3"></div><div class="esq e4"></div></div>
+ </div>
+ <div class="etqs">
+  <div class="et" style="top:112px"><div class="n" style="background:#FFBE96">05</div><div><b>Efectos</b><span>zooms y transiciones</span></div></div>
+  <div class="et" style="top:252px"><div class="n" style="background:#DCC9FF">04</div><div><b>Subtítulos</b><span>con tu estilo</span></div></div>
+  <div class="et" style="top:372px"><div class="n" style="background:#A9B8FF">03</div><div><b>Cortes</b><span>silencios y errores fuera</span></div></div>
+  <div class="et" style="top:512px"><div class="n" style="background:#fff">02</div><div><b>Mejor toma</b><span>analiza las 14 tomas</span></div></div>
+  <div class="et" style="top:662px"><div class="n" style="background:#7F8FE0">01</div><div><b>Audio</b><span>escucha cada palabra</span></div></div>
+ </div>
+</div>
+<div class="res"><div class="play"><svg viewBox="0 0 24 24" fill="#0E1430"><path d="M8 5v14l11-7z"/></svg></div><div><b>reel_final.mp4</b><span>todas las capas · listo para publicar</span></div><div class="t">0:23</div></div>
+<div class="pie">Reels · Clases · Tutoriales · Promos</div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#A9B8FF','#090E22')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+document.getElementById('k1').innerHTML=TIJERA;document.getElementById('k2').innerHTML=TIJERA;
+const o=document.getElementById('ov');let s=3;for(let k=0;k<52;k++){s=(s*9301+49297)%233280;const r=s/233280;const u=document.createElement('u');u.style.width=(30+300*r*(.4+.6*Math.abs(Math.sin(k/5))))+'px';o.appendChild(u)}
+</script>
+</body></html>

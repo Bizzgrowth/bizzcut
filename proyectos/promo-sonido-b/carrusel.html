@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Carrusel de Instagram BizzSound (versión B): 9 láminas de 1080×1350, el mismo mundo del reel (sampler, cobalto, Geist).
+     Datos reales: datos.js (reel), ondas.js (pistas) y banco/BizzFX/catalogo.json. Captura: herr/carrusel_cpu.js (CPU). -->
+<style>
+  @font-face { font-family: "Geist B"; font-weight: 100 900; src: url("fuentes/geist-latin-var.woff2") format("woff2"); }
+  @font-face { font-family: "Mono B"; font-weight: 500; src: url("fuentes/mono-medium.woff2") format("woff2"); }
+  html, body { margin: 0; background: #eeede8; }
+  .lam { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: #eeede8; font-family: "Geist B", sans-serif; color: #1f2128; }
+  .az { color: #2a55ff; }
+  .mono { font-family: "Mono B", monospace; }
+  .sup { position: absolute; left: 80px; top: 96px; font: 500 30px "Mono B"; letter-spacing: .14em; color: #8a8c95; }
+  .tit { position: absolute; left: 76px; font-weight: 700; letter-spacing: -0.055em; line-height: .98; }
+  .carta { position: absolute; background: #fbfbfa; border-radius: 34px; box-shadow: 0 34px 60px -26px rgba(40,38,30,.32), 0 0 0 1.5px rgba(0,0,0,.04); }
+  .pie { z-index: 20; position: absolute; left: 80px; right: 80px; bottom: 64px; height: 44px; display: flex; justify-content: space-between; align-items: center; }
+  .marca { font: 700 34px "Geist B"; letter-spacing: -0.03em; }
+  .num { font: 500 30px "Mono B"; color: #8a8c95; letter-spacing: .08em; }
+  .desliza { font: 600 32px "Geist B"; color: #2a55ff; display: flex; align-items: center; gap: 14px; }
+  .p3 { transform-style: preserve-3d; }
+</style>
+<script src="datos.js"></script>
+<script src="ondas.js"></script>
+</head><body>
+<div id="raiz"></div>
+<script>
+const NS = "http://www.w3.org/2000/svg", N = 9;
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const div = (css, parent, html, cls) => { const e = document.createElement("div"); e.style.cssText = "position:absolute;" + css; if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+function camino(o, w, h, esc = 1) {
+  const n = o.max.length, sx = w / (n - 1); let a = "M0," + (h / 2).toFixed(1), b = "";
+  for (let i = 0; i < n; i++) a += " L" + (i * sx).toFixed(1) + "," + (h / 2 - Math.max(.8, o.max[i] * esc * h * .48)).toFixed(1);
+  for (let i = n - 1; i >= 0; i--) b += " L" + (i * sx).toFixed(1) + "," + (h / 2 - Math.min(-.8, o.min[i] * esc * h * .48)).toFixed(1);
+  return a + b + " Z";
+}
+const pico = (o) => ({ max: o, min: o.map(v => -v) });
+const onda = (parent, o, w, h, x, y, color, esc = 1) => { const v = el("svg", { width: w, height: h }, parent); v.style.cssText = `position:absolute;left:${x}px;top:${y}px;overflow:visible`;
+  el("line", { x1: 0, y1: h / 2, x2: w, y2: h / 2, stroke: "#e4e3de", "stroke-width": 2 }, v); el("path", { d: camino(o, w, h, esc), fill: color }, v); return v; };
+const fmt = (n, d = 1) => n.toFixed(d).replace(".", ",").replace("-", "−");
+const FLECHA = `<svg width="44" height="24" viewBox="0 0 44 24"><path d="M2 12 H38 M28 3 L40 12 L28 21" fill="none" stroke="#2a55ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+function lamina(k) {
+  const L = div("", document.getElementById("raiz"), "", "lam"); L.style.position = "relative";
+  div("", L, `<div class="marca">Bizz<span class="az">Sound</span></div>` + (k <= 3 ? `<div class="desliza">Desliza ${FLECHA}</div>` : `<div class="num">${k} / ${N}</div>`), "pie");
+  return L;
+}
+const burbuja = (L, txt, top) => div(`left:80px;top:${top}px;height:116px;padding:0 44px 0 114px;border-radius:32px;background:#fff;box-shadow:0 20px 44px -20px rgba(40,38,30,.45), 0 0 0 1.5px rgba(0,0,0,.05);white-space:nowrap`, L,
+  `<div style="position:absolute;left:20px;top:22px;width:72px;height:72px;border-radius:20px;background:#2a55ff;color:#fff;text-align:center;font:700 46px/66px 'Geist B'">›</div>
+   <div class="mono" style="font-size:30px;letter-spacing:.14em;color:#8a8c95;margin-top:6px;visibility:hidden;height:0">.</div>
+   <div style="font:600 50px/116px 'Geist B';letter-spacing:-0.025em">${txt}</div>`);
+
+// ---------------------------------------------------------------- el aparato (mismo diseño que en el reel), estático
+function aparato(L, o) {
+  const esc = div(`inset:0;perspective:2600px;perspective-origin:${o.x}px ${o.y}px`, L);
+  div(`left:${o.x - 330 * o.s}px;top:${o.y - 360 * o.s}px;width:${660 * o.s}px;height:${900 * o.s}px;border-radius:50%;background:rgba(40,38,30,.22);filter:blur(${60 * o.s}px);transform:translate(${o.sx || 40}px,${o.sy || 60}px)`, L).style.zIndex = 0;
+  const AP = div(`left:${o.x - 410}px;top:${o.y - 700}px;width:820px;height:1400px;transform-style:preserve-3d;transform:scale(${o.s}) rotateX(${o.rx}deg) rotateZ(${o.rz}deg)`, esc);
+  for (let i = 16; i >= 1; i--) div(`inset:0;border-radius:64px;background:${i > 13 ? "#cfccc4" : "#dedcd5"};transform:translateZ(${-i * 2.4}px)`, AP);
+  const tapa = div(`inset:0;border-radius:64px;background:#f6f5f1;box-shadow:inset 0 0 0 2px rgba(255,255,255,.9)`, AP, undefined, "p3");
+  const PX = 60, PY = 96, PW = 700, PH = 330;
+  div(`left:${PX - 10}px;top:${PY - 10}px;width:${PW + 20}px;height:${PH + 20}px;border-radius:30px;background:#e2e0da`, tapa);
+  const pant = div(`left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:22px;background:#fbfbfa;box-shadow:inset 0 3px 10px rgba(0,0,0,.10);overflow:hidden`, tapa);
+  div("inset:0;display:flex;align-items:center;justify-content:center;font:700 118px 'Geist B';letter-spacing:-0.06em", pant, 'Bizz<span style="color:#2a55ff">Sound</span>');
+  div(`left:${PX}px;top:44px;font:700 30px 'Geist B';letter-spacing:-0.03em`, tapa, 'Bizz<span style="color:#2a55ff">Sound</span>');
+  for (let k = 0; k < 16; k++) { const x = PX + 10 + k * (PW - 20) / 15; div(`left:${x - 7}px;top:466px;width:14px;height:14px;border-radius:50%;background:${k % 4 ? "#d6d4cd" : "#2a55ff"}`, tapa); }
+  ["REVERSE", "PITCH", "TONO", "CAPAS"].forEach((n, k) => {
+    const cx = PX + 90 + k * (PW - 180) / 3, cy = 590, r = 54, fr = [.85, .3, .7, 1][k], L2 = 2 * Math.PI * (r + 14);
+    const an = el("svg", { width: 2 * r + 44, height: 2 * r + 44 }, tapa); an.style.cssText = `position:absolute;left:${cx - r - 22}px;top:${cy - r - 22}px`;
+    el("circle", { cx: r + 22, cy: r + 22, r: r + 14, fill: "none", stroke: "#dcdad3", "stroke-width": 6 }, an);
+    el("circle", { cx: r + 22, cy: r + 22, r: r + 14, fill: "none", stroke: "#2a55ff", "stroke-width": 6, "stroke-linecap": "round", "stroke-dasharray": `${L2 * .75 * fr} ${L2}`, transform: `rotate(135 ${r + 22} ${r + 22})` }, an);
+    const base = div(`left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`, tapa, undefined, "p3");
+    for (let i = 1; i <= 9; i++) div(`inset:0;border-radius:50%;background:${i < 9 ? "#d3d1ca" : "#e9e8e3"};transform:translateZ(${i * 3}px)`, base);
+    const cap = div(`inset:0;border-radius:50%;background:#fbfaf7;transform:translateZ(28px) rotate(${-135 + 270 * fr}deg)`, base);
+    div(`left:${r - 3}px;top:10px;width:6px;height:30px;border-radius:3px;background:#1f2128`, cap);
+  });
+  for (let k = 0; k < 16; k++) {
+    const x = PX + (k % 4) * 180, y = 700 + Math.floor(k / 4) * 180, on = (o.luz || []).includes(k);
+    div(`left:${x - 4}px;top:${y - 4}px;width:168px;height:168px;border-radius:30px;background:#dddbd4`, tapa);
+    if (on) div(`left:${x - 30}px;top:${y - 30}px;width:220px;height:220px;border-radius:50px;background:rgba(42,85,255,.55);filter:blur(26px);transform:translateZ(1px)`, tapa);
+    div(`left:${x}px;top:${y}px;width:160px;height:160px;border-radius:26px;background:#cfcdc6;transform:translateZ(5px)`, tapa);
+    div(`left:${x}px;top:${y}px;width:160px;height:160px;border-radius:26px;background:${on ? "#2a55ff" : "#e4e3de"};transform:translateZ(${on ? 6 : 12}px)`, tapa);
+  }
+  if (o.toque !== undefined) { const k = o.toque, x = PX + (k % 4) * 180 + 80, y = 700 + Math.floor(k / 4) * 180 + 80;
+    div(`left:${x - 38}px;top:${y - 38}px;width:76px;height:76px;transform:translateZ(70px)`, tapa,
+      `<div style="position:absolute;inset:0;border-radius:50%;border:6px solid #2a55ff;background:rgba(255,255,255,.7);box-sizing:border-box"></div><div style="position:absolute;left:27px;top:27px;width:22px;height:22px;border-radius:50%;background:#2a55ff"></div><div style="position:absolute;left:86px;top:12px;padding:6px 16px 9px;border-radius:999px;background:#2a55ff;color:#fff;font:600 30px 'Geist B';white-space:nowrap">Claude</div>`); }
+}
+
+fetch("banco/BizzFX/catalogo.json").then(r => r.json()).then(CAT => Promise.all(['700 100px "Geist B"', '600 100px "Geist B"', '500 30px "Mono B"'].map(f => document.fonts.load(f))).then(() => {
+  const S = CAT.sonidos, por = Object.entries(CAT.por_categoria).sort((a, b) => b[1] - a[1]);
+  const NOMC = { whooshes: "Whooshes", impactos: "Impactos", ui: "Clics y UI", risers: "Risers", organicos: "Foley", transiciones: "Transiciones", glitch: "Glitch", ambientes: "Ambientes", tonos: "Tonos", ritmo: "Ritmo" };
+  const ondaDe = (s) => pico(s.onda);
+  const primero = (c) => S.find(s => s.categoria === c);
+
+  // 1 · gancho
+  { const L = lamina(1);
+    div("", L, "BIZZSOUND · BANCO DE SONIDOS", "sup");
+    div("top:150px;font-size:112px", L, 'Claude ya <span class="az">oye,</span><br><span class="az">edita</span> y <span class="az">acomoda</span><br>tus sonidos.', "tit");
+    aparato(L, { x: 660, y: 845, rx: 52, rz: -22, s: .64, luz: [5, 10, 13] });
+    const c = div("left:80px;top:540px;width:560px;height:230px;z-index:5", L, "", "carta");
+    div("left:32px;top:24px;font:500 30px 'Mono B';letter-spacing:.08em;color:#8a8c95", c, "IMPACTO TONAL 01");
+    onda(c, D.edita.original, 496, 130, 32, 78, "#2a55ff"); }
+
+  // 2 · qué es
+  { const L = lamina(2);
+    div("", L, "QUÉ ES", "sup");
+    div("top:150px;font-size:170px", L, 'Bizz<span class="az">Sound</span>', "tit");
+    div("left:80px;top:350px;width:900px;font:500 50px 'Geist B';letter-spacing:-0.025em;line-height:1.18;color:#3d4050", L, `Un banco de <b style="color:#1f2128">${CAT.total} sonidos</b> para tus reels, tutoriales y promos.`);
+    const c = div("left:80px;top:560px;width:920px;height:600px", L, "", "carta");
+    ["Whoosh Aire 03", "Impacto Tonal 01", "Click Seco 01", "Riser Ascendente 03", "Golpe Palmas 05"].map(n => S.find(s => s.nombre === n) || S[0]).forEach((s, i) => {
+      const y = 30 + i * 112;
+      if (i) div(`left:36px;right:36px;top:${y - 2}px;height:2px;background:#efeee9`, c);
+      div(`left:40px;top:${y + 30}px;font:600 38px 'Geist B';letter-spacing:-0.02em;white-space:nowrap`, c, s.nombre);
+      onda(c, ondaDe(s), 330, 70, 550, y + 20, "#2a55ff"); }); }
+
+  // 3 · lo que trae
+  { const L = lamina(3);
+    div("", L, "LO QUE TRAE", "sup");
+    div("top:150px;font-size:120px", L, `${CAT.total} sonidos.`, "tit");
+    div("left:80px;top:285px;font:500 48px 'Geist B';letter-spacing:-0.02em;color:#3d4050", L, "En 10 categorías, cada una con su onda real.");
+    por.forEach(([c, n], k) => { const x = 80 + (k % 2) * 468, y = 380 + Math.floor(k / 2) * 162;
+      const t = div(`left:${x}px;top:${y}px;width:452px;height:146px`, L, "", "carta"); t.style.borderRadius = "26px";
+      div("left:28px;top:20px;font:600 38px 'Geist B';letter-spacing:-0.02em;white-space:nowrap", t, NOMC[c]);
+      div("right:28px;top:24px;font:500 34px 'Mono B';color:#2a55ff", t, String(n));
+      onda(t, ondaDe(primero(c)), 396, 52, 28, 78, "#3a3c44"); }); }
+
+  // 4 · Claude lo oye
+  { const L = lamina(4), A = D.analisis;
+    div("", L, "01 · ESCUCHA", "sup");
+    div("top:150px;font-size:120px", L, 'Claude lo <span class="az">oye.</span>', "tit");
+    burbuja(L, "Busca un impacto con cuerpo", 310);
+    const c = div("left:80px;top:470px;width:920px;height:380px", L, "", "carta");
+    div("left:36px;top:28px;font:600 40px 'Geist B';letter-spacing:-0.02em", c, D.banco.elegido.nombre);
+    div("right:36px;top:34px;font:500 30px 'Mono B';color:#8a8c95", c, "1 de 475");
+    onda(c, D.edita.original, 848, 250, 36, 104, "#1f2128");
+    [["PICO", `${fmt(A.pico_dbfs)} dB`], ["ATAQUE", `${Math.round(A.ataque_ms)} ms`], ["DURACIÓN", `${fmt(A.duracion, 2)} s`], ["NOTA", `${A.nota} · ${Math.round(A.f0)} Hz`]].forEach(([k, v], i) => {
+      div(`left:${80 + (i % 2) * 468}px;top:${880 + Math.floor(i / 2) * 150}px;width:452px;height:134px;border-radius:26px;background:#e4e9ff`, L,
+        `<div class="mono" style="position:absolute;left:30px;top:18px;font-size:30px;letter-spacing:.12em;color:#4a62d8">${k}</div><div style="position:absolute;left:30px;top:56px;font:700 56px 'Geist B';letter-spacing:-0.03em;white-space:nowrap">${v}</div>`); }); }
+
+  // 5 · Claude lo edita (misma escala de tiempo: 2,3 s)
+  { const L = lamina(5), E = D.edita, SX = 840 / 2.3;
+    div("", L, "02 · EDITA", "sup");
+    div("top:150px;font-size:120px", L, 'Claude lo <span class="az">edita.</span>', "tit");
+    const c = div("left:80px;top:310px;width:920px;height:880px", L, "", "carta");
+    [["ANTES · ORIGINAL", "original", "#b3b5bd"], ["REVERSE", "v_reverse"], ["PITCH −7", "v_pitch"], ["MENOS AGUDOS + SALA", "v_reverb"], ["3 CAPAS", "v_capas"]].forEach(([n, s, col], i) => {
+      const y = 30 + i * 168;
+      if (i) div(`left:36px;right:36px;top:${y - 8}px;height:2px;background:#efeee9`, c);
+      div(`left:40px;top:${y + 4}px;font:500 30px 'Mono B';letter-spacing:.1em;color:${col ? "#8a8c95" : "#2a55ff"}`, c, n);
+      onda(c, E[s], E[s].dur * SX, 104, 40, y + 46, col || "#2a55ff"); }); }
+
+  // 6 · Claude lo acomoda (los cortes reales de este reel y su mezcla)
+  { const L = lamina(6), TW = 840;
+    div("", L, "03 · ACOMODA", "sup");
+    div("top:150px;font-size:104px", L, 'Claude lo <span class="az">acomoda</span><br>al fotograma.', "tit");
+    burbuja(L, "Acomódalo todo al pulso", 400);
+    const c = div("left:80px;top:556px;width:920px;height:330px", L, "", "carta");
+    const cortes = [0, 4.0, 8.55, 12.55, 18.0, 24.667, 30], x = (t) => 40 + TW * t / 30;
+    div("left:40px;top:26px;font:500 30px 'Mono B';letter-spacing:.1em;color:#8a8c95", c, "VIDEO");
+    cortes.slice(0, -1).forEach((t, i) => div(`left:${x(t) + 2}px;top:74px;width:${x(cortes[i + 1]) - x(t) - 4}px;height:64px;border-radius:12px;background:${i % 2 ? "#c9d5ff" : "#2a55ff"};color:${i % 2 ? "#2a55ff" : "#fff"};font:700 32px/64px 'Geist B';text-align:center`, c, String(i + 1)));
+    div("left:40px;top:160px;font:500 30px 'Mono B';letter-spacing:.1em;color:#8a8c95", c, "SONIDO");
+    onda(c, D.mezcla, TW, 110, 40, 204, "#1f2128");
+    cortes.slice(1, -1).forEach(t => { div(`left:${x(t) - 1.5}px;top:66px;width:3px;height:80px;background:#1f2128`, c); div(`left:${x(t) - 1.5}px;top:200px;width:3px;height:118px;background:#2a55ff`, c); });
+    const TC = (t) => { const f = Math.round(t * 30); return `00:${String(Math.floor(f / 30)).padStart(2, "0")}:${String(f % 30).padStart(2, "0")}`; };
+    [[4.0, "Entra el banco", "whoosh"], [8.55, "Elige el sonido", "swoop"], [24.667, "El drop", "impacto en 3 capas"]].forEach(([t, a, b], i) => {
+      const y = 922 + i * 96;
+      div(`left:80px;top:${y}px;width:920px;height:80px;border-radius:22px;background:#fbfbfa;box-shadow:0 0 0 1.5px rgba(0,0,0,.05)`, L,
+        `<div class="mono" style="position:absolute;left:28px;top:22px;font-size:32px;color:#2a55ff">${TC(t)}</div><div style="position:absolute;left:230px;top:17px;font:600 38px 'Geist B';letter-spacing:-0.02em;white-space:nowrap">${a} <span style="color:#8a8c95;font-weight:500">→ ${b}</span></div>`); }); }
+
+  // 7 · para qué sirve
+  { const L = lamina(7);
+    div("", L, "PARA QUÉ SIRVE", "sup");
+    div("top:150px;font-size:120px", L, 'Para qué <span class="az">sirve.</span>', "tit");
+    [["Reels", "Un whoosh en cada corte y un impacto en el remate.", "whooshes"], ["Tutoriales", "Un clic en cada paso que muestras en pantalla.", "ui"],
+     ["Promos", "Un riser que sube y un golpe cuando entra el logo.", "risers"], ["Videos con música", "Golpes que caen justo en el pulso.", "ritmo"]].forEach(([t, d, c], i) => {
+      const y = 330 + i * 214, k = div(`left:80px;top:${y}px;width:920px;height:196px`, L, "", "carta"); k.style.borderRadius = "28px";
+      div("left:36px;top:28px;font:700 48px 'Geist B';letter-spacing:-0.03em", k, t);
+      div("left:36px;top:92px;width:560px;font:500 34px 'Geist B';letter-spacing:-0.015em;line-height:1.25;color:#4a4d5a", k, d);
+      onda(k, ondaDe(primero(c)), 230, 110, 650, 44, "#2a55ff"); }); }
+
+  // 8 · qué recibes
+  { const L = lamina(8), PC = CAT.por_carpeta;
+    div("", L, "QUÉ RECIBES", "sup");
+    div("top:150px;font-size:120px", L, 'Qué <span class="az">recibes.</span>', "tit");
+    div("left:80px;top:300px;width:920px;height:150px;border-radius:30px;background:#2a55ff;color:#fff", L,
+      `<div style="position:absolute;left:40px;top:28px;font:700 64px 'Geist B';letter-spacing:-0.03em">WAV · 48 kHz · 24 bit</div><div style="position:absolute;left:40px;top:98px;font:500 30px 'Mono B';opacity:.85">estéreo · recortados · mismo pico</div>`);
+    const c = div("left:80px;top:480px;width:920px;height:520px", L, "", "carta");
+    div("left:40px;top:28px;font:700 44px 'Geist B';letter-spacing:-0.02em", c, `${Object.keys(PC).length} carpetas por caso de uso`);
+    const bonito = (k) => k.replace(/^\d+_/, "").replace("Organicos_Foley", "Orgánicos y foley").replace("Ritmo_OneShots", "Ritmo").replace("Clicks_UI", "Clics y UI").replace("Pops_Texto", "Pops de texto").replace(/_/g, " ");
+    Object.entries(PC).forEach(([k, n], i) => { const x = 40 + (i % 2) * 430, y = 106 + Math.floor(i / 2) * 66;
+      div(`left:${x}px;top:${y}px;width:400px;font:500 34px 'Geist B';letter-spacing:-0.015em;white-space:nowrap`, c, `${bonito(k)} <span class="mono" style="font-size:30px;color:#2a55ff">${n}</span>`); });
+    [["Nombres claros", "cada archivo dice qué es"], ["LEEME + catálogo", "con la onda de cada sonido"]].forEach(([a, b], i) =>
+      div(`left:${80 + i * 468}px;top:1030px;width:452px;height:150px;border-radius:26px;background:#e4e9ff`, L,
+        `<div style="position:absolute;left:30px;top:24px;font:700 44px 'Geist B';letter-spacing:-0.025em">${a}</div><div style="position:absolute;left:30px;top:84px;font:500 32px 'Geist B';color:#4a4d5a">${b}</div>`)); }
+
+  // 9 · CTA
+  { const L = lamina(9);
+    div("", L, "TE LO ENVIAMOS", "sup");
+    div("top:150px;font-size:100px", L, "Comenta", "tit");
+    div("left:80px;top:262px;padding:20px 56px 30px;border-radius:999px;background:#2a55ff;color:#fff;font:800 170px 'Geist B';letter-spacing:-0.045em;line-height:1", L, "SOUND");
+    div("left:80px;top:500px;z-index:5;font:500 60px 'Geist B';letter-spacing:-0.025em;color:#3d4050", L, "y te lo enviamos por DM.");
+    aparato(L, { x: 540, y: 875, rx: 50, rz: -16, s: .64, luz: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] }); }
+
+  window.listo = true;
+}));
+</script>
+</body></html>

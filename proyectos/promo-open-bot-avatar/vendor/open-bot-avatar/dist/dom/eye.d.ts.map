@@ -1,0 +1,1 @@
+{"version":3,"file":"eye.d.ts","sourceRoot":"","sources":["../../src/dom/eye.ts"],"names":[],"mappings":"AAAA,gHAAgH;AAChH,OAAO,KAAK,EAAE,OAAO,EAAE,SAAS,EAAE,MAAM,cAAc,CAAC;AAEvD,wBAAgB,MAAM,CAAC,IAAI,EAAE,OAAO,GAAG,SAAS,CAAC,KAAK,CAAC,CAQtD;AAeD,+DAA+D;AAC/D,wBAAgB,QAAQ,CAAC,GAAG,EAAE,wBAAwB,EAAE,IAAI,EAAE,OAAO,QAuBpE"}

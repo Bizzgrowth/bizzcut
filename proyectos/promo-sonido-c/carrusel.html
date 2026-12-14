@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Carrusel de Instagram de BizzSound (opción C): 9 láminas de 1080x1350, el mismo mundo del reel (app de celular, lima, tinta y blanco).
+     Todos los números y ondas salen de datos/datos.js (mezcla.py) y datos/carrusel.js (banco/catalogo.json).
+     Captura: node carrusel_captura.js (Chrome sin GPU). -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("fuentes/geist-mono-latin-wght.woff2") format("woff2"); }
+  :root { --lima: #d6f25a; --lima2: #c3e43a; --tinta: #121212; --nube: #eef0f3; --gris: #5f636b; }
+  html, body { margin: 0; background: #888; }
+  .lam { position: relative; width: 1080px; height: 1350px; overflow: hidden; background: var(--lima); font-family: "Geist", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; margin-bottom: 20px; }
+  .abs { position: absolute; }
+  .mono { font-family: "Geist Mono", monospace; }
+  .card { position: absolute; background: #fff; border-radius: 48px; box-shadow: 0 30px 60px -34px rgba(40,60,0,.4); overflow: hidden; }
+  .top { position: absolute; left: 80px; top: 64px; width: 920px; height: 64px; display: flex; align-items: center; justify-content: space-between; }
+  .top .m { display: flex; align-items: center; gap: 16px; font: 700 36px Geist; letter-spacing: -.035em; }
+  .top .p { font: 600 30px "Geist Mono"; color: rgba(18,18,18,.55); }
+  h1 { position: absolute; left: 80px; top: 170px; width: 920px; margin: 0; font: 800 92px/1.2 Geist; letter-spacing: -.05em; }
+  h1 b { background: var(--tinta); color: var(--lima); padding: 0 16px 2px; border-radius: 18px; font-weight: 800; }
+  .sub { position: absolute; left: 80px; width: 920px; font: 500 40px/1.25 Geist; letter-spacing: -.025em; }
+  .desliza { position: absolute; right: 80px; bottom: 72px; height: 76px; padding: 0 34px; border-radius: 38px; background: var(--tinta); color: var(--lima); display: flex; align-items: center; gap: 16px; font: 700 32px Geist; letter-spacing: -.02em; }
+  .burb { position: absolute; height: 76px; padding: 0 32px; border-radius: 38px; background: var(--tinta); color: #fff; font: 500 34px Geist; display: flex; align-items: center; letter-spacing: -.015em; white-space: nowrap; }
+  .claude { display: inline-flex; align-items: center; gap: 12px; height: 60px; padding: 0 22px 0 18px; border-radius: 30px; background: var(--tinta); color: #fff; font: 700 30px Geist; }
+  .claude i { width: 16px; height: 16px; border-radius: 8px; background: var(--lima); display: block; }
+  .resp { position: absolute; display: flex; align-items: center; gap: 18px; font: 500 34px Geist; letter-spacing: -.015em; white-space: nowrap; }
+  .chip { display: inline-flex; align-items: center; height: 72px; padding: 0 28px; border-radius: 36px; background: var(--nube); font: 600 32px Geist; letter-spacing: -.015em; white-space: nowrap; }
+  .chip.on { background: var(--tinta); color: var(--lima); }
+  .med { position: absolute; width: 400px; height: 150px; border-radius: 30px; background: var(--nube); }
+  .med small { position: absolute; left: 28px; top: 20px; font: 500 30px Geist; color: var(--gris); }
+  .med b { position: absolute; left: 28px; bottom: 18px; font: 700 60px Geist; letter-spacing: -.035em; white-space: nowrap; }
+  .med b i { font: 500 30px "Geist Mono"; font-style: normal; color: var(--gris); margin-left: 8px; letter-spacing: 0; }
+  .cat { position: absolute; width: 293px; height: 236px; border-radius: 30px; background: #fff; box-shadow: 0 24px 40px -30px rgba(40,60,0,.45); }
+  .cat b { position: absolute; left: 24px; top: 22px; width: 250px; font: 600 30px/1.12 Geist; letter-spacing: -.02em; }
+  .cat span { position: absolute; left: 24px; bottom: 18px; font: 800 72px Geist; letter-spacing: -.045em; }
+  .cat svg { position: absolute; right: 22px; bottom: 34px; }
+  .lbl { position: absolute; padding: 6px 16px; border-radius: 14px; font: 600 30px Geist; }
+</style>
+<script src="datos/datos.js"></script>
+<script src="datos/carrusel.js"></script>
+</head><body>
+<div id="todo"></div>
+<script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg", A = D.analisis, N = 9;
+  const fmt = (v, d = 1) => v.toFixed(d).replace(".", ",").replace("-", "−");
+  const svg = (w, h, inner, extra = "") => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${extra} xmlns="${NS}">${inner}</svg>`;
+  function ondaPath(mm, w, h, g = 1) {
+    const n = mm.length, up = [], dn = [];
+    for (let i = 0; i < n; i++) { const x = (i + 0.5) / n * w; up.push(`${x.toFixed(1)},${(h / 2 - Math.max(mm[i][1] * g, 0.006) * h / 2).toFixed(1)}`); dn.push(`${x.toFixed(1)},${(h / 2 - Math.min(mm[i][0] * g, -0.006) * h / 2).toFixed(1)}`); }
+    return `M0,${h / 2} L${up.join(" L")} L${w},${h / 2} L${dn.reverse().join(" L")} Z`;
+  }
+  function barrasPath(b, w, h, gap = 0.35) {
+    const n = b.length, bw = w / n; let d = "";
+    for (let i = 0; i < n; i++) { const v = Math.max(0.07, b[i]) * h; const x = i * bw + bw * gap / 2; d += `M${x.toFixed(1)},${((h - v) / 2).toFixed(1)}h${(bw * (1 - gap)).toFixed(1)}v${v.toFixed(1)}h${(-bw * (1 - gap)).toFixed(1)}Z`; }
+    return d;
+  }
+  const marca = (s = 56, c = "#121212", f = "#d6f25a") => `<div style="width:${s}px;height:${s}px;border-radius:${s * 0.28}px;background:${c};display:flex;align-items:center;justify-content:center;flex:none">${svg(s * 0.6, s * 0.44, `<path d="M${s * .03} ${s * .22}h${s * .06}M${s * .17} ${s * .11}v${s * .22}M${s * .29} ${s * .03}v${s * .38}M${s * .41} ${s * .14}v${s * .16}M${s * .53} ${s * .22}h${s * .04}" stroke="${f}" stroke-width="${s * 0.075}" stroke-linecap="round"/>`)}</div>`;
+  const flecha = `<svg width="34" height="24" viewBox="0 0 34 24"><path d="M2 12h28M20 3l10 9-10 9" stroke="#d6f25a" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const lam = (i, cuerpo, desliza = false) => {
+    document.getElementById("todo").insertAdjacentHTML("beforeend", `<div class="lam" id="l${i}">
+      <div class="top"><div class="m">${marca(56)}BizzSound</div><div class="p">${String(i).padStart(2, "0")} / ${String(N).padStart(2, "0")}</div></div>
+      ${cuerpo}${desliza ? `<div class="desliza">Desliza ${flecha}</div>` : ""}</div>`);
+  };
+
+  // ---------- 1 · Gancho ----------
+  const HW = 840, HH = 300;
+  lam(1, `<h1>Claude ya <b>oye</b>,<br><b>edita</b> y <b>acomoda</b><br>tus sonidos.</h1>
+    <div class="card" style="left:80px;top:540px;width:920px;height:580px">
+      <div class="abs" style="left:40px;top:36px;font:700 36px Geist;letter-spacing:-.03em">${D.hero.nombre}</div>
+      <div class="abs" style="right:36px;top:30px;height:56px;padding:0 22px;border-radius:28px;background:var(--lima);display:flex;align-items:center;font:600 30px Geist">Escuchando</div>
+      <div class="abs" style="left:40px;top:118px;width:${HW}px;height:${HH}px;border-radius:28px;background:var(--nube);overflow:hidden">
+        ${svg(HW, HH, `<defs><clipPath id="c1"><rect width="${HW * 0.46}" height="${HH}"/></clipPath></defs>
+          <path d="${ondaPath(D.hero.mm, HW, HH - 50, 0.95)}" transform="translate(0,25)" fill="#c4c8cf"/>
+          <path d="${ondaPath(D.hero.mm, HW, HH - 50, 0.95)}" transform="translate(0,25)" fill="#121212" clip-path="url(#c1)"/>
+          <rect x="${HW * 0.46 - 2}" y="0" width="5" height="${HH}" fill="#121212"/>`)}</div>
+      <div class="resp" style="left:40px;top:460px"><span class="claude"><i></i>Claude</span>Pico ${fmt(A.pico_db)} dB · ${A.nota.replace("#", "♯")} · ${fmt(A.dur_s, 1)} s</div>
+    </div>`, true);
+
+  // ---------- 2 · Qué es ----------
+  lam(2, `<div class="abs" style="left:80px;top:250px;display:flex;align-items:center;gap:30px">${marca(150)}<div style="font:800 128px Geist;letter-spacing:-.055em">BizzSound</div></div>
+    <div class="sub" style="top:470px;font-size:58px;line-height:1.12;font-weight:600;letter-spacing:-.035em">Un banco de sonidos<br>para reels, tutoriales<br>y promos.</div>
+    <div class="abs" style="left:80px;top:760px;width:920px;display:flex;gap:20px">
+      ${[[C.total, "sonidos"], [C.cats.length, "carpetas"], ["48 kHz", "24 bit · WAV"]].map(([a, b]) => `<div style="flex:1;height:250px;border-radius:40px;background:#fff;position:relative;box-shadow:0 24px 40px -30px rgba(40,60,0,.45)">
+        <div class="abs" style="left:32px;top:40px;font:800 ${String(a).length > 4 ? 72 : 96}px Geist;letter-spacing:-.05em">${a}</div>
+        <div class="abs" style="left:32px;bottom:34px;font:500 32px Geist;color:var(--gris)">${b}</div></div>`).join("")}</div>
+    <div class="sub" style="top:1050px;font-size:36px;color:rgba(18,18,18,.7)">Y Claude los oye, los edita y los pone en tu video.</div>`, true);
+
+  // ---------- 3 · Lo que trae ----------
+  lam(3, `<h1><b>${C.total}</b> sonidos<br>en ${C.cats.length} carpetas.</h1>
+    ${C.cats.map((c, i) => `<div class="cat" style="left:${80 + (i % 3) * 313.5}px;top:${410 + Math.floor(i / 3) * 256}px"><b>${c.n}</b><span>${c.k}</span>
+      ${svg(112, 56, `<path d="${barrasPath(c.onda, 112, 56, 0.3)}" fill="#121212"/>`)}</div>`).join("")}`, true);
+
+  // ---------- 4 · Claude lo oye ----------
+  const OW = 840, OH = 290, xa = 0.012 * OW;
+  lam(4, `<h1>Claude lo <b>oye</b>.</h1>
+    <div class="sub" style="top:290px">Y te dice cómo es cada sonido.</div>
+    <div class="card" style="left:80px;top:400px;width:920px;height:820px">
+      <div class="abs" style="left:40px;top:38px;font:700 38px Geist;letter-spacing:-.03em">${D.hero.nombre}</div>
+      <div class="abs" style="right:36px;top:32px;height:56px;padding:0 22px;border-radius:28px;background:var(--tinta);color:var(--lima);display:flex;align-items:center;font:600 30px Geist">Analizado</div>
+      <div class="abs" style="left:40px;top:120px;width:${OW}px;height:${OH}px;border-radius:28px;background:var(--nube);overflow:hidden">
+        ${svg(OW, OH, `<path d="${ondaPath(D.hero.mm, OW, OH - 60, 0.95)}" transform="translate(0,40)" fill="#121212"/><path d="M${xa} 0V${OH}" stroke="#121212" stroke-width="3" stroke-dasharray="8 8"/>`)}
+        <div class="lbl" style="left:22px;top:16px;background:var(--tinta);color:var(--lima)">ataque · ${A.ataque_ms} ms</div></div>
+      ${[["Pico", fmt(A.pico_db), "dB"], ["Ataque", String(A.ataque_ms), "ms"], ["Tono", A.nota.replace("#", "♯"), `${A.tono_hz} Hz`], ["Cola", fmt(A.dur_s, 2), "s"]]
+        .map(([l, v, u], i) => `<div class="med" style="left:${40 + (i % 2) * 440}px;top:${450 + Math.floor(i / 2) * 170}px"><small>${l}</small><b>${v}<i>${u}</i></b></div>`).join("")}
+    </div>`);
+
+  // ---------- 5 · Claude lo edita ----------
+  const EW = 840;
+  lam(5, `<h1>Lo <b>edita</b> por ti.</h1>
+    <div class="burb" style="right:80px;top:310px">Hazlo reverse, sin agudos</div>
+    <div class="card" style="left:80px;top:420px;width:920px;height:800px">
+      <div class="abs" style="left:40px;top:36px;display:flex;gap:14px"><span class="chip on">Reverse</span><span class="chip">Pitch −5</span><span class="chip">EQ 900 Hz</span><span class="chip">Capas</span></div>
+      <div class="abs" style="left:40px;top:140px;width:${EW}px;height:200px;border-radius:28px;background:var(--nube)">
+        <div class="lbl" style="left:18px;top:14px;color:var(--gris)">Antes</div>
+        ${svg(EW, 120, `<path d="${ondaPath(D.edit.original, EW, 120, 0.9)}" fill="#a9aeb6"/>`, `class="abs" style="left:0;top:66px"`)}</div>
+      <div class="abs" style="left:40px;top:362px;width:${EW}px;height:310px;border-radius:28px;background:var(--nube)">
+        <div class="lbl" style="left:18px;top:14px;background:var(--tinta);color:var(--lima)">Después</div>
+        ${svg(EW, 220, `<path d="${ondaPath(D.edit.reverse, EW, 220, 0.92)}" fill="#121212"/>`, `class="abs" style="left:0;top:72px"`)}</div>
+      <div class="resp" style="left:40px;top:704px"><span class="claude"><i></i>Claude</span>Listo: crece hasta el corte, sin agudos.</div>
+    </div>`);
+
+  // ---------- 6 · Claude lo acomoda ----------
+  const TW = 830, X0 = 50, PPS = TW / 5.86;
+  const TOMAS = [[0, 1.0, "3 trucos", "#eef0f3", "#121212"], [1.0, 2.2, "Edición", "#c3e43a", "#121212"], [2.2, 3.0, "Título", "#121212", "#fff"],
+                 [3.0, 4.2, "Zoom", "#eef0f3", "#121212"], [4.2, 5.4, "Cambio", "#c3e43a", "#121212"], [5.4, 5.86, "", "#121212", "#fff"]];
+  const LUGAR = [[1.0, 0], [2.2, 1], [3.0, 0], [4.2, 1], [4.2, 2], [5.4, 2]];
+  const clipsH = D.clips.map((c, i) => { const [r, p] = LUGAR[i]; const ini = i === 5 ? r - c.d : r - c.a; const w = Math.max(c.d * PPS, 100);
+    return `<div class="abs" style="left:${X0 + ini * PPS}px;top:${232 + p * 112}px;width:${w}px;height:96px;border-radius:16px;background:${i === 2 ? "var(--lima)" : "#fff"};box-shadow:inset 0 0 0 3px #121212">
+      ${svg(w - 20, 60, `<path d="${barrasPath(c.b, w - 20, 60, 0.3)}" fill="#121212"/>`, `class="abs" style="left:10px;top:18px"`)}</div>`; }).join("");
+  lam(6, `<h1>Y lo pone<br><b>al fotograma</b>.</h1>
+    <div class="burb" style="right:80px;top:410px">Ponle sonido a los cortes</div>
+    <div class="card" style="left:80px;top:520px;width:920px;height:600px">
+      ${TOMAS.map(([a, b, w, bg, fg]) => `<div class="abs" style="left:${X0 + a * PPS + 3}px;top:100px;width:${(b - a) * PPS - 6}px;height:110px;border-radius:16px;background:${bg};color:${fg};display:flex;align-items:center;justify-content:center;font:800 30px Geist;letter-spacing:-.02em">${w}</div>`).join("")}
+      ${[0, 1, 2].map(p => `<div class="abs" style="left:${X0}px;top:${232 + p * 112}px;width:${TW}px;height:96px;border-radius:16px;background:var(--nube)"></div>`).join("")}
+      ${clipsH}
+      <div class="abs" style="left:${X0 + 3.0 * PPS - 2}px;top:90px;width:5px;height:490px;background:#121212"></div>
+      <div class="abs" style="left:${X0 + 3.0 * PPS}px;top:24px;transform:translateX(-50%);height:56px;padding:0 20px;border-radius:28px;background:#121212;color:#fff;display:flex;align-items:center;gap:12px;font:600 30px Geist;white-space:nowrap">Swish <span class="mono" style="color:var(--lima);font-weight:700">00:03:00</span></div>
+    </div>
+    <div class="resp" style="left:80px;top:1160px"><span class="claude"><i></i>Claude</span>6 sonidos, cada uno en su corte ✓</div>`);
+
+  // ---------- 7 · Para qué sirve ----------
+  const U = C.usos, USOS = [["Reels", "Un swish en cada zoom o cambio de plano.", U["BP-0100"]], ["Tutoriales", "Un clic cuando aparece cada paso.", U["BP-0183"]],
+    ["Promos", "Un golpe suave para aterrizar el logo.", U["BP-0315"]], ["Videos con música", "Un riser corto que anticipa el drop.", U["BP-0172"]]];
+  lam(7, `<h1>Para qué<br>te sirve.</h1>
+    ${USOS.map(([t, e, s], i) => `<div class="card" style="left:80px;top:${420 + i * 210}px;width:920px;height:186px;border-radius:40px">
+      <div class="abs" style="left:40px;top:30px;font:800 48px Geist;letter-spacing:-.035em">${t}</div>
+      <div class="abs" style="left:40px;top:100px;width:640px;font:500 32px/1.2 Geist;color:var(--gris)">${e}</div>
+      <div class="abs" style="right:36px;top:36px;width:150px;height:114px;border-radius:26px;background:${i % 2 ? "var(--nube)" : "var(--lima)"}">${svg(118, 70, `<path d="${barrasPath(s.onda, 118, 70, 0.3)}" fill="#121212"/>`, `class="abs" style="left:16px;top:22px"`)}</div>
+    </div>`).join("")}`);
+
+  // ---------- 8 · Qué recibes ----------
+  lam(8, `<h1>Qué recibes.</h1>
+    <div class="abs" style="left:80px;top:300px;width:920px;display:flex;flex-wrap:wrap;gap:16px">
+      <span class="chip" style="background:#fff">WAV · 48 kHz · 24 bit</span><span class="chip" style="background:#fff">Nombres que dicen cómo suena</span><span class="chip" style="background:#fff">Un LEEME con todo</span></div>
+    <div class="card" style="left:80px;top:490px;width:920px;height:780px">
+      <div class="abs" style="left:40px;top:34px;display:flex;align-items:center;gap:16px;font:700 38px Geist;letter-spacing:-.03em">${marca(52)}BizzSound</div>
+      ${C.cats.map((c, i) => `<div class="abs" style="left:40px;top:${118 + i * 62}px;width:840px;height:54px;display:flex;align-items:center;justify-content:space-between;border-bottom:${i < 8 ? "2px solid #eef0f3" : "none"}">
+        <span style="display:flex;align-items:center;gap:16px;font:500 30px 'Geist Mono'">${svg(34, 26, `<path d="M2 4a2 2 0 0 1 2-2h8l3 3h15a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2z" fill="#121212"/>`)}${c.carpeta}</span>
+        <span style="font:700 32px Geist">${c.k}</span></div>`).join("")}
+      <div class="abs" style="left:40px;top:${118 + 9 * 62 + 8}px;display:flex;align-items:center;gap:16px;font:500 30px 'Geist Mono'">${svg(34, 30, `<rect x="5" y="1" width="24" height="28" rx="4" fill="none" stroke="#121212" stroke-width="3"/><path d="M10 10h14M10 16h14M10 22h9" stroke="#121212" stroke-width="3"/>`)}LEEME.md</div>
+    </div>`);
+
+  // ---------- 9 · CTA ----------
+  lam(9, `<div class="abs" style="left:80px;top:220px;display:flex;align-items:center;gap:26px">${marca(110)}<div style="font:800 100px Geist;letter-spacing:-.055em">BizzSound</div></div>
+    <div class="card" style="left:80px;top:420px;width:920px;height:760px">
+      <div class="abs" style="left:0;top:110px;width:920px;text-align:center;font:800 130px Geist;letter-spacing:-.055em">Comenta</div>
+      <div class="abs" style="left:150px;top:290px;width:620px;height:200px;border-radius:40px;background:var(--tinta);display:flex;align-items:center;justify-content:center;font:800 130px Geist;letter-spacing:-.04em;color:var(--lima)">SOUND</div>
+      <div class="abs" style="left:0;top:540px;width:920px;text-align:center;font:600 58px Geist;letter-spacing:-.035em">y te lo enviamos por DM.</div>
+      <div class="abs" style="left:0;top:650px;width:920px;text-align:center;font:500 32px Geist;color:var(--gris)">${C.total} sonidos · Claude los oye, edita y acomoda</div>
+    </div>`);
+})();
+</script>
+</body></html>

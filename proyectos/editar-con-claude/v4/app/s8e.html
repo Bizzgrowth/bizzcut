@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="app.css">
+<script src="lib/gsap-3.14.2.min.js"></script>
+<style>
+  html, body { background: #0e0e11; }
+  #root { background: radial-gradient(120% 70% at 50% 40%, #1c1c24 0%, #0e0e11 70%); }
+  #win { position: absolute; left: 20px; top: 330px; width: 1040px; height: 1240px; border-radius: 28px; overflow: hidden; background: #0e0e11;
+         box-shadow: 0 0 0 2px #2a2a33, 0 40px 90px rgba(0,0,0,.6); transform-origin: 50% 40%; }
+  .bar { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: flex; align-items: center; gap: 14px; padding: 0 26px; border-bottom: 2px solid #2a2a33; background: #141418; }
+  .bar img { width: 46px; height: 46px; border-radius: 10px; }
+  .wm { display: inline-flex; gap: .24em; font-size: 34px; letter-spacing: -.03em; }
+  .wm b { font-weight: 700; color: #e8e8ee; } .wm i { font-style: normal; font-weight: 500; color: #ffd60a; }
+  .pj { font-size: 24px; color: #80808e; }
+  .shot { position: absolute; left: 0; top: 84px; width: 1040px; height: 1153px; object-fit: cover; object-position: 50% 0; opacity: 0; }
+  #ph { position: absolute; top: 0; width: 3px; height: 330px; background: #ffd60a; box-shadow: 0 0 12px rgba(255,214,10,.7); }
+  #pill { position: absolute; left: 50%; top: 186px; transform: translateX(-50%); display: flex; align-items: center; gap: 16px; padding: 18px 34px; border-radius: 999px;
+          background: rgba(20,20,24,.92); border: 2px solid #ffd60a; color: #e8e8ee; font: 700 40px "UI"; white-space: nowrap; box-shadow: 0 16px 40px rgba(0,0,0,.5); }
+  #pill i { width: 18px; height: 18px; border-radius: 50%; background: #ffd60a; box-shadow: 0 0 14px #ffd60a; }
+  #pill em { font-style: normal; color: #ffd60a; }
+  .pop { position: absolute; padding: 10px 20px; border-radius: 12px; font: 700 28px "UI"; color: #16130a; background: #ffd60a; white-space: nowrap; box-shadow: 0 10px 26px rgba(0,0,0,.45); }
+</style>
+</head><body>
+<!-- S8e · 15,14 → 15,80 s del reel: "y yo no abrí": Reel Studio trabajando solo, sin cursor, Claude edita -->
+<div id="root" data-composition-id="s8e" data-width="1080" data-height="1920" data-duration="0.6667">
+  <div id="win">
+    <div class="bar"><img src="img/isotype.svg"><span class="wm"><b>Reel</b><i>Studio</i></span><span class="pj">tomas_dayanne</span></div>
+    <img class="shot" id="w0" src="img/w_e2.jpg"><img class="shot" id="w1" src="img/w_e3.jpg"><img class="shot" id="w2" src="img/w_e4.jpg">
+    <img class="shot" id="w3" src="img/w_e4_t3.0.jpg"><img class="shot" id="w4" src="img/w_e4_t5.2.jpg">
+    
+  </div>
+  <div class="pop" id="pp0" style="left:640px;top:1300px">+ Captions</div>
+  <div class="pop" id="pp1" style="left:120px;top:1240px">+ Punch-in ×4</div>
+  <div class="pop" id="pp2" style="left:560px;top:1395px">+ Transiciones ×5</div>
+  <div id="pill"><i></i>Claude editando… <em>0 clics</em></div>
+</div>
+<script>
+const D0 = 15.14, T = t => +(t - D0).toFixed(4);
+document.fonts.load('700 30px "UI"').then(() => {
+  const tl = gsap.timeline({ paused: true });
+  // la línea de tiempo de la captura empieza en x = (525-325)/1295*1040 = 161 px y 40 px/s -> 32 px/s aquí; filas desde y≈ 84+(1050-44)*0.803
+  const k = 1040 / 1295, x0 = (525 - 325) * k, ty = 84 + (1080 - 44) * k;
+
+  gsap.set("#win", { scale: 1.0 });
+  tl.to("#win", { scale: 1.05, duration: 0.6667, ease: "none" }, 0);
+  [["#w0", 15.14], ["#w1", 15.30], ["#w2", 15.44], ["#w3", 15.58], ["#w4", 15.70]].forEach(([id, t]) => tl.set(id, { opacity: 1 }, T(t)));
+
+  tl.fromTo("#pill", { y: -40, opacity: 0, scale: 0.85 }, { y: 0, opacity: 1, scale: 1, duration: 0.16, ease: "back.out(2)" }, T(15.16));
+  tl.fromTo("#pill i", { opacity: 1 }, { opacity: 0.3, duration: 0.12, yoyo: true, repeat: 5 }, T(15.16));
+  [["#pp0", 15.20], ["#pp1", 15.32], ["#pp2", 15.46]].forEach(([id, t]) => {
+    tl.fromTo(id, { scale: 0.4, opacity: 0, y: 20 }, { scale: 1, opacity: 1, y: 0, duration: 0.14, ease: "back.out(2.6)" }, T(t));
+    tl.to(id, { opacity: 0, y: -30, duration: 0.14 }, T(t + 0.24));
+  });
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s8e"] = tl;
+});
+</script>
+</body></html>

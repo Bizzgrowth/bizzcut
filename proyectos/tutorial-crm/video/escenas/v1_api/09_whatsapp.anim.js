@@ -1,0 +1,83 @@
+Motor.iniciar("escena", (M) => {
+  const A = AY(M), { tl } = M;
+  const pg = A.pagina("sf");
+  const P = (x, y) => ({ x: pg.x + x, y: pg.y + y });
+  M.ocultar("#cur", 0);
+  A.titulo("tt", 1.2);
+  tl.set("#ph", { x: 520 }, 0);
+  // ---------- Chatwoot: Números por QR → nombre → QR ----------
+  M.cam("cam", 0, 1.0, P(768, 400), 0.01);
+  M.cam("cam", 1.3, 1.3, P(420, 380), 1.4);
+  M.curIn("cur", 1.5, P(400, 520));
+  M.curTo("cur", t(7), P(77, 640), 0.8);
+  M.clic("cur", t(10) + 0.05);
+  A.capa("#c1", t(10) + 0.2, "#c0");
+  M.cam("cam", t(10) + 0.2, 1.45, P(650, 260), 0.7);
+  M.curTo("cur", t(10) + 0.4, P(609, 213), 0.6);
+  M.clic("cur", t(13) - 0.15);
+  A.capa("#c2", t(13), "#c1");
+  tl.set("#tw-nom .c", { display: "none" }, 0);
+  M.type("#tw-nom", t(14), 0.05);
+  M.curTo("cur", t(17), P(609, 294), 0.5);
+  M.clic("cur", t(19) + 0.1);
+  A.capa("#c3", t(19) + 0.45, "#c2");
+  M.fout("#cur", t(20), 0.3);
+  M.cam("cam", t(23), 1.75, P(700, 245), 0.9);
+  A.caja("#q1", t(25), t(41));
+  // ---------- teléfono: Ajustes → Dispositivos vinculados → Vincular → escanear ----------
+  const PH = (t0) => tl.to("#ph", { x: 0, duration: 0.6, ease: "power3.out" }, t0);
+  const fuera = (t0) => tl.to("#ph", { x: 520, duration: 0.45, ease: "power2.in" }, t0);
+  const empuja = (de, a, t0) => { tl.fromTo(a, { opacity: 1, x: 390 }, { x: 0, duration: 0.35, ease: "power2.out" }, t0); tl.to(de, { x: -110, duration: 0.35, ease: "power2.out" }, t0); tl.set(de, { opacity: 0 }, t0 + 0.36); };
+  PH(t(27) - 0.2); M.sonido(t(27) - 0.2, "whoosh", { db: -12 });
+  M.cam("cam", t(27) - 0.2, 1.75, P(820, 245), 0.6);
+  M.clase("#w1-dv", t(34) - 0.2, "io-row on"); M.sonido(t(34) - 0.2, "clic", { db: -10 });
+  empuja("#w1", "#w2", t(34));
+  M.clase("#w2-btn", t(37) - 0.1, "wa-btn on"); M.sonido(t(37) - 0.1, "clic", { db: -10 });
+  tl.to("#w3", { opacity: 1, duration: 0.3 }, t(38) + 0.1);
+  tl.fromTo("#w3-vista", { scale: 1.25, x: 40, y: 30, rotation: -4 }, { scale: 1, x: 0, y: 0, rotation: 0, duration: 1.4, ease: "power2.out" }, t(38) + 0.1);
+  tl.fromTo("#w3-marco", { scale: 1.12 }, { scale: 1, duration: 0.5, yoyo: true, repeat: 2, ease: "sine.inOut" }, t(39));
+  tl.to("#w3-ok", { opacity: 1, duration: 0.25 }, t(41) + 0.2);
+  tl.fromTo("#w3-ok svg", { scale: 0.4 }, { scale: 1, duration: 0.45, ease: "back.out(2)" }, t(41) + 0.2);
+  M.exito(t(41) + 0.25);
+  // ---------- «Listo: la línea queda conectada» ----------
+  A.capa("#c4", t(42) - 0.1, "#c3");
+  M.cam("cam", t(42) - 0.1, 1.6, P(800, 200), 0.6);
+  A.caja("#q2", t(43));
+  tl.to("#w4", { opacity: 1, duration: 0.3 }, t(43)); tl.set("#w3", { opacity: 0 }, t(43) + 0.3);
+  // ---------- Claude activa la IA en esa línea ----------
+  fuera(t(47) - 0.4);
+  const tV = t(47) - 0.1;
+  M.cambiarApp(tV, { app: "#a-sf", menubar: "#mb-s" }, { app: "#a-vs", menubar: "#mb-v" }, 0.35);
+  const L = M.medir({ m: ["#v .v-main", 0, 0] }).m.x + 18;
+  M.camL("cam", tV, 1.6, L, 864 - 22 - (864 / 1.6) / 2 + 6, 0.6);
+  M.off("#in-vacio", tV + 0.3); M.on("#in-tx", tV + 0.3);
+  tl.set("#tw-p", { innerHTML: "" }, 0);
+  const fp = M.type("#tw-p", tV + 0.35, 0.028);
+  M.enter(fp + 0.2);
+  M.off("#in-tx", fp + 0.2); M.on("#in-vacio", fp + 0.2);
+  M.on(["#u1", "#t-spin"], fp + 0.2); M.spin("sp", fp + 0.2, t(55) - 0.1);
+  M.off("#t-spin", t(55) - 0.1);
+  M.respuesta("#x1", t(55) - 0.1);
+  M.on("#b1", t(57)); M.clase("#b1-d", t(61), "dot ok"); M.exito(t(61));
+  // ---------- un cliente escribe y la IA responde: teléfono + bandeja a la vez ----------
+  const tB = t(63) - 0.35;
+  tl.set("#mb-v", { opacity: 0 }, tB); tl.set("#mb-s", { opacity: 1 }, tB);
+  tl.to("#a-vs", { opacity: 0, duration: 0.35 }, tB);
+  tl.fromTo("#a-sf", { opacity: 0 }, { opacity: 1, duration: 0.35, immediateRender: false }, tB);
+  M.sonido(tB + 0.15, "cambiar_app");
+  A.capa("#c5", tB, "#c4");
+  M.camReset("cam", tB, 0.6);
+  tl.set(["#w1", "#w2", "#w4"], { opacity: 0 }, tB); tl.set("#w5", { opacity: 1 }, tB);
+  PH(tB + 0.1);
+  const msg = (k, tt, tapa) => { M.on(`#m${k}`, tt); M.sonido(tt, "envio", { db: -8 }); tl.to(`#tp${tapa}`, { opacity: 0, duration: 0.25 }, tt + 0.15); };
+  msg(1, t(66), 0);
+  M.on("#w5-typ", t(66) + 0.5, "block"); M.off("#w5-typ", t(73) - 0.05);
+  msg(2, t(73) - 0.05, 1);
+  msg(3, t(73) + 0.9, 2);
+  M.on("#w5-typ", t(73) + 1.3, "block"); M.off("#w5-typ", t(77) - 0.1);
+  msg(4, t(77) - 0.1, 3);
+  // «y tu equipo ve toda la conversación en la bandeja»
+  fuera(t(78) + 0.1);
+  M.cam("cam", t(78) + 0.2, 1.38, P(880, 330), 0.8);
+  A.caja("#q3", t(80));
+});

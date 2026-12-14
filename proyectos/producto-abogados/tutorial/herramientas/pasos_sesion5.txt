@@ -1,0 +1,17 @@
+/panel=inicio
+alto:1400=inicio_alto
+/panel/servicios
+clic:Activos
+foto=servicios
+alto:1300=servicios_alto
+mideTxt:Primera asesoría|serv_ases
+mideTxt:Nombre|serv_cab
+/panel/ia/comportamiento=ia_comportamiento
+alto:3600=ia_comportamiento_alto
+mideTxt:Qué nunca hacer|comp_nunca
+mideTxt:Qué le dice al pasarla|comp_pasar
+mideTxt:Mientras nadie del equipo la atiende|comp_mientras
+/panel/conexiones=conexiones
+alto:1500=conexiones_alto
+mideTxt:WhatsApp API oficial|con_meta_t
+mideTxt:WhatsApp por QR|con_qr_t

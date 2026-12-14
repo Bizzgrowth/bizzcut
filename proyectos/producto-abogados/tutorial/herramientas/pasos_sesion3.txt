@@ -1,0 +1,8 @@
+/panel=inicio
+alto:1400=inicio_alto
+/panel/servicios
+clic:Activos
+foto=servicios
+alto:1300=servicios_alto
+mideTxt:Primera asesoría|serv_ases
+mideTxt:Nombre|serv_cab

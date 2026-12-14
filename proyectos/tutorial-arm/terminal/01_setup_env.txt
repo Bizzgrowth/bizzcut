@@ -1,0 +1,10 @@
+
+> bizzgrowth-arm@1.0.0 setup:env
+> node scripts/setup-env.mjs
+
++ infra/docker/.env creado
++ apps/api/.env creado
++ apps/ai/.env creado
++ apps/web/.env creado
+Listo. Siguiente: docker compose -f infra/docker/compose.dev.yaml up -d --build && npm run dev:seed
+Credenciales de proveedores (IA, WhatsApp, correo…): se ponen en el panel o en los .env si se usan.

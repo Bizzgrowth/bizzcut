@@ -1,0 +1,57 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+body{background:radial-gradient(90% 60% at 85% 55%,#FFF27A 0%,rgba(255,242,122,0) 60%),#FFD60A;color:#111}
+.marca{color:#111}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:600 24px Inter;color:#111;border:2px solid #111;border-radius:30px;padding:9px 20px}
+.claude svg{width:24px;height:24px;color:#D9572B}
+.h1{position:absolute;top:210px;left:78px;font:800 128px/1 Jakarta;letter-spacing:-6px;white-space:nowrap}
+.h1 em{font-style:normal;display:inline-block;background:#111;color:#FFD60A;padding:0 26px 14px;border-radius:26px;transform:rotate(-2deg);margin-top:14px;margin-left:-6px}
+.sub{position:absolute;top:545px;left:82px;width:880px;font:500 32px/1.38 Inter;color:#3a3420}
+.tr{position:absolute;left:50px;top:680px;width:600px;transform:rotate(-4deg);background:#fff;border-radius:30px;padding:32px 34px 36px;box-shadow:0 40px 80px rgba(90,60,0,.35);z-index:3}
+.tr .cab{display:flex;align-items:center;gap:12px;font:700 20px Mono;letter-spacing:2px;color:#8a8a8a;margin-bottom:18px}
+.tr .cab i{width:14px;height:14px;border-radius:50%;background:#FF3B30;box-shadow:0 0 0 6px rgba(255,59,48,.18)}
+.tr p{font:500 33px/1.5 Inter;color:#1a1a1a}
+.tr s{color:#E0362C;text-decoration-thickness:4px;background:rgba(224,54,44,.1);border-radius:6px;padding:0 4px}
+.tr .w{background:#FFD60A;border-radius:6px;padding:0 4px;font-weight:700}
+.onda{display:flex;align-items:center;gap:4px;height:70px;margin-top:22px}
+.onda u{flex:1;background:#111;border-radius:3px}
+.onda u.o{background:#E0362C;opacity:.35}
+.tel{position:absolute;left:600px;top:1010px;width:390px;height:690px;transform:rotate(7deg);border-radius:54px;background:#0b0b0e;padding:13px;filter:drop-shadow(0 50px 60px rgba(90,60,0,.4));z-index:2}
+.tel .pan{width:100%;height:100%;border-radius:42px;overflow:hidden;position:relative}
+.tel img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;display:block}
+.tel .isla{position:absolute;top:26px;left:50%;transform:translateX(-50%);width:110px;height:32px;border-radius:20px;background:#0b0b0e;z-index:3}
+.tel .cap{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:800 34px Jakarta;letter-spacing:-.5px;color:#fff;text-shadow:0 3px 10px rgba(0,0,0,.6),0 0 2px #000}
+.tel .cap b{color:#FFD60A}
+.fx{position:absolute;left:90px;top:1220px;width:330px;transform:rotate(5deg);border-radius:22px;overflow:hidden;border:6px solid #111;box-shadow:0 40px 80px rgba(90,60,0,.4);z-index:1}
+.fx img{display:block;width:100%;height:520px;object-fit:cover;object-position:top}
+.st{position:absolute;box-shadow:0 24px 50px rgba(90,60,0,.35);z-index:5}
+.s1{left:40px;top:1250px;transform:rotate(-5deg);background:#111;color:#fff;border-radius:40px;padding:18px 28px;font:700 30px Inter;display:flex;align-items:center;gap:12px}
+.s1 svg{width:32px;height:32px;color:#FFD60A}
+.s2{left:70px;top:1390px;transform:rotate(3deg);background:#fff;color:#111;border-radius:40px;padding:18px 28px;font:700 30px Inter;display:flex;align-items:center;gap:12px}
+.s2 b{background:#FF4FA3;color:#fff;border-radius:10px;padding:2px 10px;font:800 24px Jakarta}
+.s3{left:40px;top:1530px;transform:rotate(-3deg);background:#FF4FA3;color:#fff;border-radius:40px;padding:18px 28px;font:700 30px Inter;display:flex;align-items:center;gap:12px}
+.s3 b{background:#fff;color:#FF4FA3;border-radius:10px;padding:2px 10px;font:800 24px Jakarta}
+.cta{position:absolute;left:78px;right:78px;top:1740px;display:flex;align-items:center;gap:22px}
+.cta .bt{background:#111;color:#FFD60A;font:800 34px Jakarta;letter-spacing:-.5px;padding:22px 36px;border-radius:50px;box-shadow:0 16px 40px rgba(90,60,0,.3)}
+.cta span{font:600 25px/1.35 Inter;color:#4a4228}
+</style></head><body>
+<div class="marca" id="marca"></div>
+<div class="claude" id="cl"></div>
+<div class="h1">Tú hablas.<br><em>BizzCut edita.</em></div>
+<div class="sub">Escucha cada palabra, quita lo que sobra y subtitula con tu estilo.</div>
+<div class="tr"><div class="cab"><i></i>ESCUCHANDO TU TOMA</div>
+<p>Para el día de hoy, <s>teng, teng, teng</s> vamos con <span class="w">nuestro primer agente.</span> <s>Le vamos a decir que nos cree una fac…</s> ¿Les ha pasado?</p>
+<div class="onda" id="onda"></div></div>
+<div class="tel"><div class="pan"><div class="isla"></div><img src="t21.jpg"><div class="cap"><b>nuestro</b> primer agente.</div></div></div>
+<div class="st s3"><b>9:16</b>Listo para Reels y TikTok</div>
+<div class="st s1" id="s1"></div>
+<div class="st s2"><b>Aa</b>Subtítulos con tu estilo</div>
+<div class="cta"><div class="bt">Pruébalo hoy →</div><span>Reels · Clases<br>Tutoriales · Promos</span></div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#111','#FFD60A')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+document.getElementById('s1').innerHTML=TIJERA+'Muletillas y errores fuera';
+let h='';for(let i=0;i<56;i++){const v=0.2+Math.abs(Math.sin(i*1.7)*Math.cos(i*.53))*0.8;const o=(i>=14&&i<22)||(i>=36&&i<46);h+=`<u class="${o?'o':''}" style="height:${Math.round(v*100)}%"></u>`}
+document.getElementById('onda').innerHTML=h;
+</script>
+</body></html>

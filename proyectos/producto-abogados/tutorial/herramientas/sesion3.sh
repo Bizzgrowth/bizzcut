@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Tercera sesión corta de Restrepo (con app.lock): Inicio con «Así va la firma hoy» y Servicios filtrado en Activos.
+set -uo pipefail
+H="$(cd "$(dirname "$0")" && pwd)"; C="$H/../capturas/restrepo3"; mkdir -p "$C"
+cd "$H/../marca"
+N="nice -n 15 ionice -c3"
+echo "== $(date +%T) subir"
+$N docker compose up -d postgres redis redis-volatil api worker web
+for _ in $(seq 1 120); do curl -fsS http://127.0.0.1:4000/api/salud >/dev/null 2>&1 && break; sleep 3; done
+for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:3000/entrar >/dev/null 2>&1 && break; sleep 3; done
+sleep 6
+echo "== $(date +%T) fotos"
+export FECHA_FALSA="2026-12-14T09:10:00-05:00"
+mapfile -t PASOS < <(grep -v '^#' "$H/pasos_sesion3.txt" | grep -v '^$'); node "$H/capturar.js" "$C" "${PASOS[@]}"
+echo "== $(date +%T) bajar (sin borrar volúmenes)"
+docker compose down
+echo "FIN $(date +%T)"

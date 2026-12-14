@@ -1,0 +1,58 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#9DB0FF;--apagado:#2a3354}
+body{background:linear-gradient(180deg,#0A1024 0%,#121B3A 55%,#1A2350 100%);color:#EEF1FF}
+.halo{position:absolute;left:140px;top:640px;width:800px;height:900px;background:radial-gradient(closest-side,rgba(140,160,255,.20),transparent 72%)}
+.marca{color:#EEF1FF}
+.pild{position:absolute;top:110px;right:80px;font:500 26px Inter;color:#8E98C4}
+.h1{position:absolute;top:238px;left:80px;font:800 122px/1.02 Jakarta;letter-spacing:-4.5px}
+.h1 span{background:linear-gradient(90deg,#B9C6FF,#D8C8FF);-webkit-background-clip:text;color:transparent}
+.app{position:absolute;left:56px;right:56px;top:610px;border-radius:40px;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.14);backdrop-filter:blur(20px);box-shadow:0 50px 120px rgba(3,6,20,.55);padding:40px 40px}
+.yo{margin-left:auto;width:720px;background:rgba(255,255,255,.10);border-radius:30px 30px 10px 30px;padding:24px 28px;font:500 30px/1.4 Inter}
+.adj{display:flex;align-items:center;gap:14px;margin-top:16px;font:600 23px Inter;color:#C6CEF5}
+.adj i{width:44px;height:44px;border-radius:10px;background:#2B3766;display:grid;place-items:center}
+.adj i svg{width:26px;height:26px}
+.cl{display:flex;align-items:center;gap:14px;margin:38px 0 22px;font:600 27px Inter;color:#E8A07D}
+.cl svg{width:34px;height:34px}
+.paso{display:flex;align-items:center;gap:22px;padding:20px 0;border-top:1.5px solid rgba(255,255,255,.08)}
+.paso .ic{flex:none;width:68px;height:68px;border-radius:20px;background:rgba(157,176,255,.14);display:grid;place-items:center;color:var(--ac)}
+.paso .ic svg{width:34px;height:34px}
+.paso b{display:block;font:600 31px Inter}
+.paso span{font:400 24px Inter;color:#8E98C4}
+.paso .ok{margin-left:auto;width:40px;height:40px;border-radius:50%;background:#3FB27F;display:grid;place-items:center}
+.paso .ok svg{width:22px;height:22px}
+.resultado{margin-top:26px;display:flex;align-items:center;gap:24px;background:linear-gradient(135deg,#9DB0FF,#C5B4FF);color:#0E1430;border-radius:28px;padding:24px 28px}
+.resultado .play{flex:none;width:84px;height:84px;border-radius:22px;background:#0E1430;display:grid;place-items:center}
+.resultado .play svg{width:36px;height:36px}
+.resultado b{display:block;font:800 36px Jakarta;letter-spacing:-.8px}
+.resultado span{font:500 24px Inter;color:#2A3260}
+.resultado .t{margin-left:auto;font:800 54px Jakarta;letter-spacing:-2px}
+.pie{position:absolute;bottom:72px;left:0;right:0;text-align:center;font:500 27px Inter;color:#8E98C4}
+.pie b{color:#EEF1FF}
+</style></head><body>
+<div class="halo"></div>
+<div class="marca" id="marca"></div>
+<div class="pild">Editor de video con IA</div>
+<div class="h1">Una frase.<br><span>Claude lo edita.</span></div>
+<div class="app">
+ <div class="yo">Edita mis tomas como reel, con subtítulos y mi estilo.<div class="adj"><i id="carp"></i>Tomas · 14 videos</div></div>
+ <div class="cl" id="cl"></div>
+ <div class="paso"><div class="ic" id="i1"></div><div><b>Escuchando</b><span>transcribe cada palabra de tus 14 tomas</span></div><div class="ok"></div></div>
+ <div class="paso"><div class="ic" id="i2"></div><div><b>Analizando</b><span>elige la mejor toma y descarta repetidas</span></div><div class="ok"></div></div>
+ <div class="paso"><div class="ic" id="i3"></div><div><b>Recortando</b><span>quita silencios y errores</span></div><div class="ok"></div></div>
+ <div class="paso"><div class="ic" id="i4"></div><div><b>Dando estilo</b><span>subtítulos, zooms y transiciones</span></div><div class="ok"></div></div>
+ <div class="resultado"><div class="play"><svg viewBox="0 0 24 24" fill="#C5B4FF"><path d="M8 5v14l11-7z"/></svg></div><div><b>reel_final.mp4</b><span>1080×1920 · listo para publicar</span></div><div class="t">0:23</div></div>
+</div>
+<div class="pie">Reels · Clases · Tutoriales · Promos — <b>sin abrir un editor</b></div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#9DB0FF','#0A1024')+'Bizzcut';
+document.getElementById('cl').innerHTML=CHISPA+'Claude · editando tu reel';
+document.getElementById('carp').innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#C6CEF5" stroke-width="2"><path d="M3 7a2 2 0 012-2h4l2 2h8a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>';
+const S='fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"';
+document.getElementById('i1').innerHTML=`<svg viewBox="0 0 24 24" ${S}><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0"/></svg>`;
+document.getElementById('i2').innerHTML=`<svg viewBox="0 0 24 24" ${S}><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3M8 11l2 2 4-4"/></svg>`;
+document.getElementById('i3').innerHTML=TIJERA;
+document.getElementById('i4').innerHTML=`<svg viewBox="0 0 24 24" ${S}><path d="M4 20l4-1 11-11-3-3L5 16z"/><path d="M14 6l3 3"/></svg>`;
+document.querySelectorAll('.paso .ok').forEach(e=>e.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>');
+</script>
+</body></html>

@@ -1,0 +1,178 @@
+[
+ {
+  "k": "c00",
+  "id": "9efec8a4-8741-4782-9def-b9a19f71b18a",
+  "lic": "cc0",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "plaster texture 2",
+  "url": "https://live.staticflickr.com/6113/6254906151_eb3fde0822_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/9efec8a4-8741-4782-9def-b9a19f71b18a/thumb/"
+ },
+ {
+  "k": "c02",
+  "id": "844b7d79-d5e2-42a4-8d72-19ba91157983",
+  "lic": "cc0",
+  "src": "flickr",
+  "w": 1024,
+  "h": 719,
+  "titulo": "Drawing teaching with plaster sculptures",
+  "url": "https://live.staticflickr.com/1600/24693220042_e50a4f88c6_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/844b7d79-d5e2-42a4-8d72-19ba91157983/thumb/"
+ },
+ {
+  "k": "c03",
+  "id": "92fe3bf5-0586-42c8-8ceb-0cb06388e1cc",
+  "lic": "cc0",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "plaster texture 3",
+  "url": "https://live.staticflickr.com/6180/6255435220_72ac8790f8_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/92fe3bf5-0586-42c8-8ceb-0cb06388e1cc/thumb/"
+ },
+ {
+  "k": "c04",
+  "id": "6da47ff8-ee06-4288-864b-f8d92413e72e",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 941,
+  "titulo": "'Ganymede and the Eagle' - plaster (1817) by Bertel Thorvaldsen (Copen",
+  "url": "https://live.staticflickr.com/4559/26589234349_9b9b3702c2_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/6da47ff8-ee06-4288-864b-f8d92413e72e/thumb/"
+ },
+ {
+  "k": "c05",
+  "id": "92c53f89-eebf-4c05-8986-f917f74e6ed7",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 6000,
+  "h": 4000,
+  "titulo": "Plastered Skull, c. 9000 BC",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/3/37/Plastered_Skull%2C_c._9000_BC.jpg",
+  "thumb": "https://api.openverse.org/v1/images/92c53f89-eebf-4c05-8986-f917f74e6ed7/thumb/"
+ },
+ {
+  "k": "c06",
+  "id": "98414dfd-a889-43cf-bb51-9d589ecc3e92",
+  "lic": "cc0",
+  "src": "flickr",
+  "w": 1024,
+  "h": 680,
+  "titulo": "plaster",
+  "url": "https://live.staticflickr.com/6114/6344742582_11266abaaa_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/98414dfd-a889-43cf-bb51-9d589ecc3e92/thumb/"
+ },
+ {
+  "k": "c07",
+  "id": "3cb393f3-2d92-4de5-85a2-56f9f32d904e",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "Book in Art - Detail of plaster model of sepulchral statue of Paolina ",
+  "url": "https://live.staticflickr.com/4246/34075854574_bec3befbb3_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/3cb393f3-2d92-4de5-85a2-56f9f32d904e/thumb/"
+ },
+ {
+  "k": "c08",
+  "id": "b5b0f2c3-7689-4dbb-a124-e303d5eb5e3c",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "'Medusa' - painted plaster of the house of wooden partition at Hercula",
+  "url": "https://live.staticflickr.com/4572/26873831949_b95b74c914_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/b5b0f2c3-7689-4dbb-a124-e303d5eb5e3c/thumb/"
+ },
+ {
+  "k": "c09",
+  "id": "8bea6554-86be-4cb1-8726-b30d8dd7ce89",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "'Io in Canopus: the goddess Isis receives Io at Canopus' (details: Sph",
+  "url": "https://live.staticflickr.com/4597/27313246419_2510610d77_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/8bea6554-86be-4cb1-8726-b30d8dd7ce89/thumb/"
+ },
+ {
+  "k": "c10",
+  "id": "c17685a3-18f7-44a1-ae80-84e104e2a88c",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 2468,
+  "h": 3520,
+  "titulo": "Lucius Caecilius Iucundus, plaster cast of Roman bronze and marble ori",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/8/8a/Lucius_Caecilius_Iucundus%2C_plaster_cast_of_Roman_bronze_and_marble_original%2C_House_of_Caecilius_Iucundus_%28V-i-26%29%2C_Pompeii%2C_c._79_AD%2C_National_Archaeological_Museum%2C_Naples_-_Spurlock_Museum%2C_UIUC_-_DSC05672_%28cropped%29.jpg",
+  "thumb": "https://api.openverse.org/v1/images/c17685a3-18f7-44a1-ae80-84e104e2a88c/thumb/"
+ },
+ {
+  "k": "c11",
+  "id": "be22cd23-7af2-4e3e-a38c-fe5d0572a328",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 421,
+  "titulo": "Painted plaster with 'Heron, lizard and dog' signed ASYNCLETUS (1st ce",
+  "url": "https://live.staticflickr.com/1843/44076641392_d470cae3bb_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/be22cd23-7af2-4e3e-a38c-fe5d0572a328/thumb/"
+ },
+ {
+  "k": "c12",
+  "id": "f74845ab-3186-4595-9917-044919db3b93",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "HIC EGO...(=I, here) - Detail of the plaster fragment with scrachted l",
+  "url": "https://live.staticflickr.com/4316/35164457633_7641609eb4_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/f74845ab-3186-4595-9917-044919db3b93/thumb/"
+ },
+ {
+  "k": "c13",
+  "id": "995ddcfb-5a59-4d53-9ba3-3c0c97a57d07",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 908,
+  "titulo": "'Io in Canopus: the goddess Isis receives Io at Canopus' (details: Sph",
+  "url": "https://live.staticflickr.com/4541/39090531841_7e7fcb3d5e_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/995ddcfb-5a59-4d53-9ba3-3c0c97a57d07/thumb/"
+ },
+ {
+  "k": "c15",
+  "id": "28b66660-4bb9-4665-a575-a291824cfc48",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 589,
+  "titulo": "Plaster fragment with scrachted letters - from Pompeii - Inscription: ",
+  "url": "https://live.staticflickr.com/4276/34961968641_9786d05052_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/28b66660-4bb9-4665-a575-a291824cfc48/thumb/"
+ },
+ {
+  "k": "c18",
+  "id": "c41267e7-c5a3-4a47-9974-ac9b4cc65989",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 350,
+  "titulo": "Signature (Detail) - Painted plaster with 'Heron, lizard and dog' sign",
+  "url": "https://live.staticflickr.com/1880/44125285591_60d1bb469c_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/c41267e7-c5a3-4a47-9974-ac9b4cc65989/thumb/"
+ },
+ {
+  "k": "c19",
+  "id": "c56aad73-70bf-4614-b082-d941a48f3eac",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 697,
+  "titulo": "Detail - Painted plaster with 'Heron, lizard and dog' signed ASYNCLETU",
+  "url": "https://live.staticflickr.com/1839/30257269298_ecd7d4efa9_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/c56aad73-70bf-4614-b082-d941a48f3eac/thumb/"
+ }
+]

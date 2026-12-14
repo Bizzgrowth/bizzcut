@@ -1,0 +1,59 @@
+{
+ "sebastian": [
+  [
+   "in",
+   "Buenas noches. Me despidieron el viernes sin justa causa, ¿me pueden ayudar? ¿Cuánto vale la consulta?"
+  ],
+  [
+   "out",
+   "Buenas noches, soy Inés, asistente virtual del estudio Vega & Andrade Abogados. Sí, llevamos derecho laboral. La consulta inicial vale $150.000, dura 45 minutos y puede ser presencial o virtual. Para orientarle: ¿tiene alguna audiencia o plazo en los próximos días? ¿Me da su nombre completo, cédula y ciudad?"
+  ],
+  [
+   "in",
+   "No tengo nada pendiente. Sebastián Torres Muñoz, cédula 1036458217, de Medellín. Prefiero virtual."
+  ],
+  [
+   "out",
+   "Gracias, Sebastián. Con un abogado laboral tengo libre el miércoles 16 a las 9:00 a. m., 12:00 m. o 1:00 p. m. ¿Cuál le queda mejor?"
+  ],
+  [
+   "in",
+   "El miércoles a las 9:00"
+  ],
+  [
+   "out",
+   "Para dejar su consulta del miércoles 16 de diciembre, 9:00 a. m. confirmada, el pago de la consulta ($150.000) se hace por anticipado. Puede transferir a la cuenta de ahorros Bancolombia 612-458903-27, a nombre de Vega & Andrade Abogados S.A.S., y enviarme aquí la foto del comprobante. Con eso queda lista."
+  ],
+  [
+   "out",
+   "Para la consulta tenga a mano: cédula, contrato laboral, carta de despido y desprendibles de nómina."
+  ],
+  [
+   "foto",
+   ""
+  ],
+  [
+   "out",
+   "Gracias, recibí su comprobante. Recepción lo valida y su consulta queda confirmada; le aviso por aquí."
+  ]
+ ],
+ "marta": [
+  [
+   "in",
+   "Hola Inés, buenas noches. ¿Cómo va mi caso?"
+  ],
+  [
+   "out",
+   "Hola, Marta Lucía. Su expediente laboral con el Dr. Martín Andrade está en la etapa Demanda radicada, y su próxima fecha es la audiencia de conciliación del jueves 17 de diciembre a las 9:00 a. m."
+  ],
+  [
+   "in",
+   "¿Y usted cree que vamos a ganar? ¿Cuánto me toca de indemnización?"
+  ],
+  [
+   "out",
+   "Gracias por contarme. Esa pregunta la debe responder su abogado, que conoce el caso y la ley aplicable: ya le pasé su mensaje y le escribe por aquí en cuanto pueda. Yo no puedo darle una opinión legal."
+  ]
+ ],
+ "nota_marta": "Agente de IA: paso esta conversación a una persona. Por qué: pide una opinión legal (si va a ganar y cuánto le corresponde de indemnización); el agente no opina: que le responda su abogado por este chat."
+}

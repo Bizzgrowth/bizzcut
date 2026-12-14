@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Pinturas Medina">
+  <rect width="64" height="64" rx="14" fill="#14343C"/>
+  <rect x="12" y="10.5" width="31" height="11" rx="3.4" fill="#FFFFFF"/>
+  <path d="M43 16h4.4a2.6 2.6 0 0 1 2.6 2.6v4.8a2.6 2.6 0 0 1-2.6 2.6H31.5v4.5" fill="none" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="28.3" y="30" width="6.4" height="11.5" rx="2.3" fill="#FFFFFF"/>
+  <path d="M10 46.2c7-2.7 14-2.7 21 0s14 2.7 23 0v7.4c-9 2.7-16 2.7-23 0s-14-2.7-21 0z" fill="#E4A63D"/>
+</svg>

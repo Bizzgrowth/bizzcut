@@ -1,0 +1,19 @@
+diff --git a/apps/web/src/styles/theme.css b/apps/web/src/styles/theme.css
+index 7d37f5c..65db086 100644
+--- a/apps/web/src/styles/theme.css
++++ b/apps/web/src/styles/theme.css
+@@ -23 +23 @@
+-  --primary: oklch(0.4 0.095 260);
++  --primary: oklch(0.42 0.09 158);
+@@ -29 +29 @@
+-  --accent: oklch(0.938 0.022 255);
++  --accent: oklch(0.94 0.025 158);
+@@ -42 +42 @@
+-  --ring: oklch(0.5 0.1 259);
++  --ring: oklch(0.52 0.1 158);
+@@ -62 +62 @@
+-  --primary: oklch(0.76 0.085 255);
++  --primary: oklch(0.78 0.09 158);
+@@ -81 +81 @@
+-  --ring: oklch(0.76 0.085 255);
++  --ring: oklch(0.78 0.09 158);

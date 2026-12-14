@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Vega &amp; Andrade Abogados">
+  <rect width="64" height="64" rx="8" fill="#7A1F2B"/>
+  <rect x="4.5" y="4.5" width="55" height="55" rx="5" fill="none" stroke="#B08D57" stroke-width="1"/>
+  <g fill="none" stroke="#E9D7B4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 15v32"/>
+    <path d="M17 21h30"/>
+    <path d="M24 49h16"/>
+    <path d="M20 21l-5.5 12M20 21l5.5 12"/>
+    <path d="M44 21l-5.5 12M44 21l5.5 12"/>
+  </g>
+  <g fill="#B08D57">
+    <path d="M13 33h14a7 7 0 0 1-14 0z"/>
+    <path d="M37 33h14a7 7 0 0 1-14 0z"/>
+    <circle cx="32" cy="15" r="2.4"/>
+  </g>
+</svg>

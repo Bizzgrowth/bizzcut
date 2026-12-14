@@ -1,0 +1,66 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#D7603A;--tinta:#1C1915;--apagado:#D9D1C5}
+body{background:#F4EFE7;color:var(--tinta)}
+.sol{position:absolute;left:90px;top:640px;width:900px;height:900px;border-radius:50%;background:radial-gradient(closest-side,rgba(232,140,100,.28),transparent 72%)}
+.marca{color:var(--tinta)}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:500 24px Inter;color:#7d756b;border:1.5px solid #DDD4C8;border-radius:30px;padding:10px 20px}
+.claude svg{width:24px;height:24px;color:var(--ac)}
+.h1{position:absolute;top:214px;left:78px;font:500 132px/1.0 Serif;letter-spacing:-4px}
+.h1 em{font-style:normal;color:var(--ac)}
+.sub{position:absolute;top:500px;left:82px;width:860px;font:400 33px/1.38 Inter;color:#7D756B}
+.tira{position:absolute;left:-60px;top:1240px;width:1200px;height:170px;transform:rotate(-7deg);background:#1C1915;border-radius:22px;padding:22px 30px;display:flex;align-items:center;gap:8px;box-shadow:0 30px 60px rgba(60,35,15,.25)}
+.tira img{width:72px;height:126px;object-fit:cover;border-radius:8px;opacity:.9}
+.tira .ct{width:34px;height:140px;position:relative;display:grid;place-items:center;color:var(--ac)}
+.tira .ct:before{content:"";position:absolute;left:16px;top:-6px;bottom:-6px;border-left:3px dashed var(--ac)}
+.tira .ct svg{position:relative;width:34px;height:34px;background:#1C1915;padding:3px;border-radius:50%}
+.tel{position:absolute;border-radius:48px;background:#15130F;padding:12px;box-shadow:0 40px 90px rgba(60,35,15,.35)}
+.tel .p{position:relative;width:100%;height:100%;border-radius:38px;overflow:hidden}
+.tel img{width:100%;height:100%;object-fit:cover;object-position:50% 70%}
+.tel .isla{position:absolute;left:50%;top:14px;transform:translateX(-50%);width:96px;height:28px;border-radius:16px;background:#000}
+.tel .nom{position:absolute;left:18px;top:56px;font:700 20px Inter;color:#fff;background:rgba(0,0,0,.35);padding:6px 12px;border-radius:14px;backdrop-filter:blur(6px)}
+.t1{left:46px;top:820px;width:330px;height:586px;transform:rotate(-11deg)}
+.t3{left:704px;top:800px;width:330px;height:586px;transform:rotate(10deg)}
+.t2{left:320px;top:690px;width:440px;height:782px;transform:rotate(-2deg);z-index:3}
+.sb{position:absolute;left:0;right:0;text-align:center}
+.sb1{bottom:46px;right:70px !important;font:500 44px Serif;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.sb2{bottom:52px;font:800 52px/1 Jakarta;color:#fff;text-transform:uppercase;letter-spacing:-1.5px;text-shadow:0 3px 12px rgba(0,0,0,.5)}
+.sb2 b{display:block;color:#F08A5D;font-size:86px}
+.sb3{bottom:50px;left:34px;right:0}.sb3 span{background:#fff;color:#111;font:700 34px Inter;padding:6px 14px;border-radius:8px}
+.est{position:absolute;z-index:5;box-shadow:0 20px 44px rgba(60,35,15,.22)}
+.e-sil{left:46px;top:660px;transform:rotate(-8deg);background:var(--ac);color:#fff;border-radius:20px;padding:16px 24px;font:800 38px Jakarta;letter-spacing:-1px}
+.e-sil small{display:block;font:600 19px Inter;letter-spacing:0;opacity:.9}
+.e-onda{left:740px;top:640px;transform:rotate(7deg);background:#fff;border-radius:22px;padding:18px 22px;width:290px}
+.e-onda .et{font:600 16px Mono;color:#8C8378;letter-spacing:1px;margin-bottom:8px}
+.onda{display:flex;align-items:center;gap:3px;height:50px}
+.onda u{display:block;width:5px;border-radius:3px;text-decoration:none}
+.e-mejor{left:760px;top:1460px;transform:rotate(6deg);background:#fff;border-radius:40px;padding:14px 24px;font:700 27px Inter}
+.e-zoom{left:70px;top:1470px;transform:rotate(-5deg);background:#fff;border-radius:22px;padding:14px 20px;display:flex;align-items:center;gap:14px;font:700 26px Inter}
+.e-zoom i{width:56px;height:56px;border:3px solid var(--ac);border-radius:8px;position:relative}
+.e-zoom i:after{content:"";position:absolute;inset:12px;border:3px solid var(--ac);border-radius:4px;background:rgba(215,96,58,.15)}
+.fun{position:absolute;left:0;right:0;top:1660px;display:flex;justify-content:center;gap:14px}
+.fun div{font:600 26px Inter;padding:12px 22px;border-radius:30px;background:#fff;border:1.5px solid #E6DED2}
+.pie{position:absolute;bottom:62px;left:0;right:0;text-align:center;font:500 25px Inter;color:#8C8378}
+</style></head><body>
+<div class="sol"></div>
+<div class="marca" id="marca"></div>
+<div class="claude" id="cl"></div>
+<div class="h1">Tú grabas.<br><em>BizzCut edita.</em></div>
+<div class="sub">Escucha tus tomas, recorta lo que sobra y le da a cada video su estilo.</div>
+<div class="tira" id="tira"></div>
+<div class="tel t1"><div class="p"><img src="t25.jpg" style="filter:grayscale(1) contrast(1.12)"><div class="isla"></div><div class="nom">Clásico</div><div class="sb sb1">mis videos</div></div></div>
+<div class="tel t3"><div class="p"><img src="t06.jpg" style="filter:sepia(.35) saturate(1.3) brightness(1.03)"><div class="isla"></div><div class="nom">Caja</div><div class="sb sb3"><span>en minutos</span></div></div></div>
+<div class="tel t2"><div class="p"><img src="t21.jpg"><div class="isla"></div><div class="nom">Impacto</div><div class="sb sb2">edito con<b>IA</b></div></div></div>
+<div class="est e-sil">−2:38<small>de silencios y errores</small></div>
+<div class="est e-onda"><div class="et">ESCUCHA</div><div class="onda" id="o"></div></div>
+<div class="est e-zoom"><i></i>Zoom 1,2×</div>
+<div class="est e-mejor">★ Mejor toma</div>
+<div class="fun"><div>Escucha</div><div>Analiza</div><div>Recorta</div><div>Le da estilo</div></div>
+<div class="pie">Reels · Clases · Tutoriales · Promos</div>
+<div class="grano" style="opacity:.045"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#D7603A','#F4EFE7')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+const t=document.getElementById('tira');['t00','t19','x','t03','t22','t24','x','t01','t13','t25','x','t06','t21','t00','x','t19','t03'].forEach(k=>{if(k==='x'){const d=document.createElement('div');d.className='ct';d.innerHTML=TIJERA;t.appendChild(d)}else{const i=document.createElement('img');i.src=k+'.jpg';t.appendChild(i)}});
+onda(document.getElementById('o'),40,'#D7603A',46,13,[[14,18]]);
+</script>
+</body></html>

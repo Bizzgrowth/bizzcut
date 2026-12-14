@@ -1,0 +1,58 @@
+[
+ {
+  "escena": "01_github",
+  "inicio": 0.0,
+  "fin": 14.3,
+  "voz_ini": 0.25,
+  "voz_fin": 14.01,
+  "texto": "Si vendes ropa por WhatsApp, esto te suena: una clienta pregunta por una talla a las once de la noche, nadie le responde y la venta se pierde. Bizzgrowth Ecommerce es la atención con inteligencia artificial para tiendas online que venden por WhatsApp e Instagram."
+ },
+ {
+  "escena": "02_stock",
+  "inicio": 14.3,
+  "fin": 27.6333,
+  "voz_ini": 14.55,
+  "voz_fin": 27.35,
+  "texto": "Así funciona en Nativa Moda, una tienda de ropa. Una clienta pregunta por el vestido de lino negro en talla M. El agente consulta el stock real, le dice cuántos quedan, el precio y qué talla le sirve según su estatura."
+ },
+ {
+  "escena": "03_pedido",
+  "inicio": 27.6333,
+  "fin": 43.3333,
+  "voz_ini": 27.88,
+  "voz_fin": 43.05,
+  "texto": "Ella lo quiere. El agente le pide los datos de envío, le muestra el resumen con el total y, cuando ella confirma, crea el pedido ahí mismo, en el chat. En el panel, la talla M baja una unidad y el pedido aparece al instante."
+ },
+ {
+  "escena": "04_contraentrega",
+  "inicio": 43.3333,
+  "fin": 55.0333,
+  "voz_ini": 43.58,
+  "voz_fin": 54.74,
+  "texto": "Como paga contraentrega, su confirmación queda registrada desde el chat. Y si un pedido no está confirmado, el sistema no deja despacharlo. Menos devoluciones y menos envíos perdidos."
+ },
+ {
+  "escena": "05_donde",
+  "inicio": 55.0333,
+  "fin": 64.1333,
+  "voz_ini": 55.28,
+  "voz_fin": 63.83,
+  "texto": "Y cuando alguien escribe «¿dónde está mi pedido?», el agente lo consulta y responde con el estado, la transportadora y el número de guía."
+ },
+ {
+  "escena": "06_resultado",
+  "inicio": 64.1333,
+  "fin": 78.0666,
+  "voz_ini": 64.38,
+  "voz_fin": 77.76,
+  "texto": "Tu equipo ve todo en un solo panel: pedidos, envíos, inventario por talla y color, y alertas antes de que una prenda se agote. Los reclamos y los cambios pasan a una persona; lo demás lo resuelve el agente, de día y de noche."
+ },
+ {
+  "escena": "07_cierre",
+  "inicio": 78.0666,
+  "fin": 84.6999,
+  "voz_ini": 78.32,
+  "voz_fin": 83.1,
+  "texto": "Bizzgrowth Ecommerce: tu tienda vendiendo por chat, con el stock real, a cualquier hora."
+ }
+]

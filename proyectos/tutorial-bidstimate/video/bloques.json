@@ -1,0 +1,62 @@
+[
+ {
+  "escena": "01_gancho",
+  "inicio": 0.0,
+  "fin": 8.6333,
+  "texto": "Esto es BidStimate, la plataforma que convierte los planos de una solicitud de cotización en un alcance de trabajo claro, listo para revisar."
+ },
+ {
+  "escena": "02_subida",
+  "inicio": 8.6333,
+  "fin": 22.3,
+  "texto": "Todo empieza con la solicitud. Puede llegar por correo o la subes tú, planos, especificaciones o un enlace de Drive. Ahí mismo eliges qué parte del proyecto quieres cotizar, millwork, puertas, acabados o el proyecto completo."
+ },
+ {
+  "escena": "03_sow",
+  "inicio": 22.3,
+  "fin": 32.6667,
+  "texto": "BidStimate revisa los planos hoja por hoja y arma el Scope of Work. Cada ítem queda organizado con su cuarto, el elemento, el material, la hoja y la vista donde aparece."
+ },
+ {
+  "escena": "04_valida",
+  "inicio": 32.6667,
+  "fin": 41.7333,
+  "texto": "Cada línea se contrasta con lo que está impreso en los planos y te muestra qué está confirmado y qué falta revisar. Con un clic vas al punto exacto del plano."
+ },
+ {
+  "escena": "05_visor",
+  "inicio": 41.7333,
+  "fin": 53.0333,
+  "texto": "En el visor te acercas, pasas de una hoja a otra y buscas cualquier texto dentro del plano, un código, un fabricante o un acabado. Te muestra cada coincidencia y te lleva directo."
+ },
+ {
+  "escena": "06_preguntas",
+  "inicio": 53.0333,
+  "fin": 59.8333,
+  "texto": "Cuando algo no está claro en los planos, no se adivina. Queda como pregunta abierta, para resolverla antes de cotizar."
+ },
+ {
+  "escena": "07_bizz",
+  "inicio": 59.8333,
+  "fin": 70.1667,
+  "texto": "Si tienes una duda sobre el proyecto, se la preguntas a Bizz, el asistente de la plataforma. Le escribes, le hablas o le envías una imagen y te responde con la información de esa solicitud."
+ },
+ {
+  "escena": "08_versiones",
+  "inicio": 70.1667,
+  "fin": 76.0333,
+  "texto": "Cada ajuste queda guardado como una versión nueva y cuando el alcance está listo, lo descargas en Excel."
+ },
+ {
+  "escena": "09_bandeja",
+  "inicio": 76.0333,
+  "fin": 82.2,
+  "texto": "Y desde la bandeja ves todas tus solicitudes, en qué estado está cada una y cuáles necesitan tu revisión."
+ },
+ {
+  "escena": "10_cierre",
+  "inicio": 82.2,
+  "fin": 88.3333,
+  "texto": "BidStimate, de los planos a un alcance verificado, listo para cotizar."
+ }
+]

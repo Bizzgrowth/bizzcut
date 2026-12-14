@@ -1,0 +1,62 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#D7603A;--tinta:#1C1915;--apagado:#D9D1C5}
+body{background:#F4F0E9;color:var(--tinta)}
+.marca{color:var(--tinta)}
+.pild{position:absolute;top:112px;right:80px;font:600 23px Inter;letter-spacing:3px;text-transform:uppercase;color:var(--ac)}
+.h1{position:absolute;top:226px;left:78px;font:500 116px/1.03 Serif;letter-spacing:-3.5px}
+.h1 em{font-style:normal;color:var(--ac)}
+.etq{font:600 22px Inter;letter-spacing:3px;text-transform:uppercase;color:#8C8378}
+.antes{position:absolute;left:78px;right:78px;top:530px}
+.antes .fila{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:18px}
+.antes .fila b{font:600 26px Inter;color:#8C8378}
+.tira{display:flex;flex-wrap:wrap;gap:8px}
+.tira i{display:block;height:58px;border-radius:9px;background:#E3DCD1}
+.tira i.s{background:repeating-linear-gradient(135deg,#E9E3D9 0 6px,#DDD5C9 6px 12px)}
+.tira i.r{background:#EED3C8}
+.paso{position:absolute;left:0;right:0;top:770px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.paso .linea{width:3px;height:56px;background:linear-gradient(var(--apagado),var(--ac))}
+.paso .claude{display:flex;align-items:center;gap:12px;font:600 27px Inter;background:#fff;border:1.5px solid #E6DED2;border-radius:40px;padding:14px 28px;box-shadow:0 10px 30px rgba(80,50,20,.08)}
+.paso .claude svg{width:28px;height:28px;color:var(--ac)}
+.paso .linea2{width:3px;height:56px;background:var(--ac)}
+.tel{position:absolute;left:96px;top:1000px;width:440px;height:782px;border-radius:56px;background:#15130F;padding:14px;box-shadow:0 50px 100px rgba(60,35,15,.28)}
+.pant{position:relative;width:100%;height:100%;border-radius:44px;overflow:hidden;background:radial-gradient(90% 60% at 50% 30%,#3A2A22,#17130F 75%)}
+.pant .pl{position:absolute;left:0;right:0;top:250px;text-align:center;font:800 64px/1.02 Jakarta;color:#fff;letter-spacing:-2px;text-transform:uppercase}
+.pant .pl b{color:#F08A5D;display:block;font-size:92px}
+.pant .pl small{display:block;font:600 30px Inter;text-transform:none;letter-spacing:0;color:rgba(255,255,255,.75);margin-top:14px}
+.pant .barra{position:absolute;left:34px;right:34px;bottom:44px;height:6px;border-radius:4px;background:rgba(255,255,255,.2)}
+.pant .barra u{display:block;width:62%;height:100%;border-radius:4px;background:#fff;text-decoration:none}
+.pant .lado{position:absolute;right:24px;bottom:96px;display:flex;flex-direction:column;gap:30px;align-items:center}.pant .lado svg{width:40px;height:40px;opacity:.9}.pant .arriba{position:absolute;left:30px;top:70px;font:700 32px Inter;color:#fff}.pant .isla{position:absolute;left:50%;top:18px;transform:translateX(-50%);width:120px;height:34px;border-radius:20px;background:#000}
+.lista{position:absolute;left:600px;right:70px;top:1110px}
+.lista .etq{margin-bottom:26px}
+.item{display:flex;gap:16px;align-items:flex-start;margin-bottom:34px}
+.item .ok{flex:none;width:40px;height:40px;border-radius:50%;background:var(--ac);display:grid;place-items:center;margin-top:2px}
+.item .ok svg{width:22px;height:22px}
+.item div b{display:block;font:600 30px Inter}
+.item div span{font:400 24px/1.35 Inter;color:#7D756B}
+.dur{position:absolute;left:600px;top:1650px;font:800 74px Jakarta;letter-spacing:-3px}
+.dur small{display:block;font:500 24px Inter;letter-spacing:0;color:#8C8378;margin-top:4px}
+.pie{position:absolute;left:78px;right:78px;bottom:58px;display:flex;justify-content:space-between;font:500 25px Inter;color:#8C8378}
+.pie b{color:var(--tinta)}
+</style></head><body>
+<div class="marca" id="marca"></div>
+<div class="pild">Editor de video con IA</div>
+<div class="h1">De 14 tomas<br>a <em>un reel listo.</em></div>
+<div class="antes"><div class="fila"><span class="etq">Antes</span><b>14 tomas · 12:40</b></div><div class="tira" id="tira"></div></div>
+<div class="paso"><div class="linea"></div><div class="claude" id="cl"></div><div class="linea2"></div></div>
+<div class="tel"><div class="pant"><div class="isla"></div><div class="pl">Lo editó<b>Claude</b><small>en minutos, no en horas</small></div><div class="barra"><u></u></div><div class="lado"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.5-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.5-7 10-7 10z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 3L10 14M22 3l-7 18-4-8-8-4z"/></svg></div><div class="arriba">Reels</div></div></div>
+<div class="lista"><div class="etq">Después</div>
+ <div class="item"><div class="ok" id="k1"></div><div><b>Escucha y analiza</b><span>elige la mejor toma</span></div></div>
+ <div class="item"><div class="ok" id="k2"></div><div><b>Recorta</b><span>silencios y repetidas fuera</span></div></div>
+ <div class="item"><div class="ok" id="k3"></div><div><b>Le da estilo</b><span>subtítulos, zooms y transiciones</span></div></div>
+</div>
+<div class="dur">0:23<small>reel listo para publicar</small></div>
+<div class="pie"><span>Reels · Clases · Tutoriales · Promos</span><b>Hecho con Claude</b></div>
+<div class="grano" style="opacity:.045"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#D7603A','#F4F0E9')+'Bizzcut';
+document.getElementById('cl').innerHTML=CHISPA+'Claude escucha, analiza y recorta';
+const OK='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round"><path d="M5 12l5 5 9-10"/></svg>';['k1','k2','k3'].forEach(i=>document.getElementById(i).innerHTML=OK);
+const t=document.getElementById('tira');const w=[60,24,92,40,30,70,22,110,36,50,28,84,26,64,44,30,98,22,56,40,72,26,48,34,88,30,60,24];const c=['','s','','r','s','','s','','r','','s','','s','','r','s','','s','','r','','s','','s','','r','','s'];
+w.forEach((x,k)=>{const i=document.createElement('i');i.style.width=x+'px';i.className=c[k];t.appendChild(i)});
+</script>
+</body></html>

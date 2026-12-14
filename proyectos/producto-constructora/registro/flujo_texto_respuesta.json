@@ -1,0 +1,232 @@
+{
+ "vista": {
+  "id": "b4330773-e202-40ee-97f1-fec66bf506e7",
+  "folio": "P-0133",
+  "clienteId": null,
+  "clienteNombre": "Gabriela López",
+  "obra": "Remodelación de baño",
+  "estado": "borrador",
+  "transcripcion": "Baño de la señora Gabriela López, en Cumbayá. Mide dos por dos y medio, con altura de dos veinte. Se cambia todo el piso y el azulejo de las paredes hasta el techo, el inodoro y la ducha. En la ducha hay que impermeabilizar y poner rejilla nueva. También quiere plafón nuevo.",
+  "partidas": [
+   {
+    "codigo": "G01",
+    "descripcion": "Protección de áreas, acarreo de materiales y herramienta menor",
+    "unidad": "lote",
+    "capitulo": "Preliminares",
+    "cantidad": 1,
+    "precioUnitario": 50,
+    "subtotal": 50,
+    "servicioId": "88e48eef-e27f-487a-bc01-ba0c57eaa3ed"
+   },
+   {
+    "codigo": "G02",
+    "descripcion": "Demolición de piso cerámico existente (incluye picado de mortero)",
+    "unidad": "m²",
+    "capitulo": "Preliminares",
+    "cantidad": 5,
+    "precioUnitario": 7,
+    "subtotal": 35,
+    "servicioId": "85401efa-3638-426a-8ad7-159d336da0ec"
+   },
+   {
+    "codigo": "G03",
+    "descripcion": "Demolición de azulejo o cerámica de muro",
+    "unidad": "m²",
+    "capitulo": "Preliminares",
+    "cantidad": 18,
+    "precioUnitario": 6,
+    "subtotal": 108,
+    "servicioId": "08c7c5b9-212f-4c7e-b34d-585e5cecf48e"
+   },
+   {
+    "codigo": "G04",
+    "descripcion": "Desalojo de escombros en volqueta (viaje de hasta 4 m³)",
+    "unidad": "viaje",
+    "capitulo": "Preliminares",
+    "cantidad": 1,
+    "precioUnitario": 85,
+    "subtotal": 85,
+    "servicioId": "43e443c2-f59f-44a6-afc2-03cbd86d4836"
+   },
+   {
+    "codigo": "A01",
+    "descripcion": "Nivelación de piso con mortero, espesor 3 cm",
+    "unidad": "m²",
+    "capitulo": "Albañilería",
+    "cantidad": 5,
+    "precioUnitario": 12,
+    "subtotal": 60,
+    "servicioId": "729d3626-2603-4717-8f09-734f46986ce7"
+   },
+   {
+    "codigo": "A03",
+    "descripcion": "Impermeabilización de piso de ducha con membrana líquida",
+    "unidad": "m²",
+    "capitulo": "Albañilería",
+    "cantidad": 2,
+    "precioUnitario": 14,
+    "subtotal": 28,
+    "servicioId": "b5a884e2-2a05-41af-8ef3-f253012a903a"
+   },
+   {
+    "codigo": "P01",
+    "descripcion": "Suministro de porcelanato 60x60 gama media (incluye 10 % de desperdicio)",
+    "unidad": "m²",
+    "capitulo": "Pisos y revestimientos",
+    "cantidad": 6,
+    "precioUnitario": 24,
+    "subtotal": 144,
+    "servicioId": "8efb6775-0fd9-48f5-9a4c-44a0df6e4ed6"
+   },
+   {
+    "codigo": "P02",
+    "descripcion": "Colocación de porcelanato en piso (incluye pegamento y emporado)",
+    "unidad": "m²",
+    "capitulo": "Pisos y revestimientos",
+    "cantidad": 6,
+    "precioUnitario": 14,
+    "subtotal": 84,
+    "servicioId": "fcb37430-a3e4-4c09-a054-291c0e606ba1"
+   },
+   {
+    "codigo": "P03",
+    "descripcion": "Suministro de cerámica de muro 30x60 gama media (incluye 10 % de desperdicio)",
+    "unidad": "m²",
+    "capitulo": "Pisos y revestimientos",
+    "cantidad": 20,
+    "precioUnitario": 16,
+    "subtotal": 320,
+    "servicioId": "82525ed6-7b5c-482e-b4d5-b17b567a6564"
+   },
+   {
+    "codigo": "P04",
+    "descripcion": "Colocación de cerámica en muro (incluye pegamento y emporado)",
+    "unidad": "m²",
+    "capitulo": "Pisos y revestimientos",
+    "cantidad": 20,
+    "precioUnitario": 15,
+    "subtotal": 300,
+    "servicioId": "b9a0bf56-791a-47bd-b85f-aeed3a658f02"
+   },
+   {
+    "codigo": "H05",
+    "descripcion": "Instalación hidráulica nueva de ducha (mezcladora empotrada y tubería fría/caliente)",
+    "unidad": "lote",
+    "capitulo": "Instalaciones hidrosanitarias",
+    "cantidad": 1,
+    "precioUnitario": 105,
+    "subtotal": 105,
+    "servicioId": "0d4ab944-ff72-42c2-99e1-268d4dcc5bbc"
+   },
+   {
+    "codigo": "H06",
+    "descripcion": "Rejilla de piso o sumidero de ducha en acero inoxidable",
+    "unidad": "pza",
+    "capitulo": "Instalaciones hidrosanitarias",
+    "cantidad": 1,
+    "precioUnitario": 22,
+    "subtotal": 22,
+    "servicioId": "297f7459-5c06-44e5-9a02-967447e4179a"
+   },
+   {
+    "codigo": "S01",
+    "descripcion": "Suministro de inodoro (WC) de una pieza gama media",
+    "unidad": "pza",
+    "capitulo": "Sanitarios y grifería",
+    "cantidad": 1,
+    "precioUnitario": 185,
+    "subtotal": 185,
+    "servicioId": "66b8c339-ee10-4dc7-a41b-2f322ba5f3af"
+   },
+   {
+    "codigo": "S02",
+    "descripcion": "Instalación de inodoro (incluye anillo de cera, llave de paso y manguera)",
+    "unidad": "pza",
+    "capitulo": "Sanitarios y grifería",
+    "cantidad": 1,
+    "precioUnitario": 42,
+    "subtotal": 42,
+    "servicioId": "122765bd-87ea-4e6d-abde-6d46d3b39b5d"
+   },
+   {
+    "codigo": "S06",
+    "descripcion": "Suministro de regadera (ducha) monomando con mezcladora",
+    "unidad": "pza",
+    "capitulo": "Sanitarios y grifería",
+    "cantidad": 1,
+    "precioUnitario": 120,
+    "subtotal": 120,
+    "servicioId": "59a0bcb0-0d18-4840-9d6b-4b73d9404002"
+   },
+   {
+    "codigo": "S07",
+    "descripcion": "Instalación de regadera (ducha)",
+    "unidad": "pza",
+    "capitulo": "Sanitarios y grifería",
+    "cantidad": 1,
+    "precioUnitario": 31,
+    "subtotal": 31,
+    "servicioId": "f3e56325-8b15-4781-ac61-275fc75f5491"
+   },
+   {
+    "codigo": "T01",
+    "descripcion": "Plafón (cielo raso) de tablaroca/gypsum resistente a humedad, con pintura",
+    "unidad": "m²",
+    "capitulo": "Cielos rasos",
+    "cantidad": 5,
+    "precioUnitario": 22,
+    "subtotal": 110,
+    "servicioId": "0c1e5448-9f10-4ba8-ab77-77f1e6c9e563"
+   },
+   {
+    "codigo": "G06",
+    "descripcion": "Limpieza final de obra",
+    "unidad": "lote",
+    "capitulo": "Preliminares",
+    "cantidad": 1,
+    "precioUnitario": 40,
+    "subtotal": 40,
+    "servicioId": "76d19864-697c-4c85-8924-855f467c001e"
+   }
+  ],
+  "preguntas": [],
+  "supuestos": [
+   "Se conserva el lavamanos y su grifería.",
+   "Porcelanato y cerámica de gama media.",
+   "Desperdicio del 10 % incluido en el suministro."
+  ],
+  "subtotal": 1869,
+  "ivaPct": 15,
+  "iva": 280.35,
+  "total": 2149.35,
+  "ordenId": null,
+  "ordenNumero": null,
+  "pdfUrl": "/api/presupuestos-obra/b4330773-e202-40ee-97f1-fec66bf506e7/pdf",
+  "fotos": 2,
+  "historial": [
+   {
+    "de": "contratista",
+    "en": "2026-12-14T03:55:15.518Z",
+    "texto": "Baño de la señora Gabriela López, en Cumbayá. Mide dos por dos y medio, con altura de dos veinte. Se cambia todo el piso y el azulejo de las paredes hasta el techo, el inodoro y la ducha. En la ducha hay que impermeabilizar y poner rejilla nueva. También quiere plafón nuevo."
+   },
+   {
+    "de": "ia",
+    "en": "2026-12-14T03:55:15.518Z",
+    "texto": "Armé el borrador del baño de la Sra. López. Me faltan dos datos para cerrarlo."
+   },
+   {
+    "de": "contratista",
+    "en": "2026-12-14T03:55:38.603Z",
+    "texto": "El WC y la regadera los pone Horizonte, gama media. El plafón es de 5 metros cuadrados."
+   },
+   {
+    "de": "ia",
+    "en": "2026-12-14T03:55:38.603Z",
+    "texto": "Listo, agregué el WC y la regadera de gama media y el plafón de 5 m². Ya no quedan preguntas."
+   }
+  ],
+  "creadoEn": "2026-12-14T03:55:15.519Z",
+  "aprobadoEn": null
+ },
+ "respuesta": "Listo, agregué el WC y la regadera de gama media y el plafón de 5 m². Ya no quedan preguntas.\n\n*Borrador P-0133* · Gabriela López · Remodelación de baño\n\n• G01 Protección de áreas, acarreo de materiales y herra: 1 lote = $50\n• G02 Demolición de piso cerámico existente (incluye pic: 5 m² = $35\n• G03 Demolición de azulejo o cerámica de muro: 18 m² = $108\n• G04 Desalojo de escombros en volqueta (viaje de hasta : 1 viaje = $85\n• A01 Nivelación de piso con mortero, espesor 3 cm: 5 m² = $60\n• A03 Impermeabilización de piso de ducha con membrana l: 2 m² = $28\n• P01 Suministro de porcelanato 60x60 gama media (incluy: 6 m² = $144\n• P02 Colocación de porcelanato en piso (incluye pegamen: 6 m² = $84\n• P03 Suministro de cerámica de muro 30x60 gama media (i: 20 m² = $320\n• P04 Colocación de cerámica en muro (incluye pegamento : 20 m² = $300\n• H05 Instalación hidráulica nueva de ducha (mezcladora : 1 lote = $105\n• H06 Rejilla de piso o sumidero de ducha en acero inoxi: 1 pza = $22\n• S01 Suministro de inodoro (WC) de una pieza gama media: 1 pza = $185\n• S02 Instalación de inodoro (incluye anillo de cera, ll: 1 pza = $42\n• S06 Suministro de regadera (ducha) monomando con mezcl: 1 pza = $120\n• S07 Instalación de regadera (ducha): 1 pza = $31\n• T01 Plafón (cielo raso) de tablaroca/gypsum resistente: 5 m² = $110\n• G06 Limpieza final de obra: 1 lote = $40\n\nSubtotal $1869.00 + IVA 15 % $280.35 = *Total $2149.35*\n\nResponda con las correcciones o escriba «Aprobar»."
+}

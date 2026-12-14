@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo v2 (15 s) de open-bot-avatar (github.com/DominikScholz/open-bot-avatar, MIT). Sin música (la pone el editor).
+     Idea: una cámara que nunca se queda quieta. Primer plano del pelaje → se aleja → viaja entre capas de personajes →
+     entra por un ojo → orbita la taza → carrusel 3D de materiales → sigue al cohete hacia arriba → aterriza en el cierre.
+     Los avatares son los REALES (npm open-bot-avatar 0.5.2) y giran en 3D con su opción `view` (yaw/pitch).
+     Render: GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-open-bot-avatar promo_v2.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Inter P"; font-weight: 700; src: url("../../kit/fuentes/inter-700.woff2") format("woff2"); }
+  @font-face { font-family: "Inter P"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
+  html, body { margin: 0; background: #f6f3ec; }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f6f3ec; font-family: "Inter P", sans-serif; }
+  .esc, .cam, .mano, .capa, .bg { position: absolute; inset: 0; }
+  .esc { overflow: hidden; }
+  .av { position: absolute; }
+  .av > div { width: 100%; height: 100%; }
+  .t { position: absolute; left: 64px; width: 876px; text-align: center; color: #151515; font-weight: 700; letter-spacing: -0.045em;
+    line-height: 1.02; perspective: 1100px; }
+  .ln { display: block; }
+  .ln > span { display: inline-block; }
+  .chapa { background: #151515; color: #fff; border-radius: 28px; padding: 6px 30px 16px; margin: 6px 0; }
+  .naranja { color: #ff6a1a; }
+  .estado { position: absolute; left: 64px; width: 876px; top: 1330px; height: 180px; perspective: 900px; }
+  .estado span { position: absolute; left: 0; width: 876px; text-align: center; font: 700 150px "Inter P"; letter-spacing: -0.05em; color: #fff; line-height: 1.1; }
+  .prompt { position: absolute; left: 64px; width: 876px; top: 1180px; height: 150px; border-radius: 40px; background: #fff;
+    box-shadow: 0 40px 80px -24px rgba(60, 30, 0, .35), 0 0 0 3px rgba(21,21,21,.06); display: flex; align-items: center; padding: 0 44px; box-sizing: border-box;
+    font: 600 54px "Inter P"; color: #151515; letter-spacing: -0.02em; }
+  .prompt .ico { width: 62px; height: 62px; border-radius: 50%; background: #ff6a1a; margin-left: auto; flex: none; display: grid; place-items: center; }
+  .prompt .caret { display: inline-block; width: 5px; height: 62px; background: #ff6a1a; margin-left: 4px; vertical-align: -10px; }
+  .pill { position: absolute; left: 502px; border-radius: 999px; background: #ff6a1a; color: #fff; font: 700 62px "Inter P"; letter-spacing: -0.03em;
+    padding: 30px 62px 36px; white-space: nowrap; box-shadow: 0 28px 60px -18px rgba(255, 106, 26, .75); }
+  .url { position: absolute; left: 64px; width: 876px; text-align: center; font: 600 38px "Inter P"; color: #7a746b; letter-spacing: -0.01em; }
+  .raya { position: absolute; width: 10px; border-radius: 10px; background: linear-gradient(#ff6a1a00, #ff6a1a); }
+  #ojo { position: absolute; inset: 0; background: #151515; visibility: hidden; }
+  #viñeta { position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse 75% 60% at 50% 46%, rgba(0,0,0,0) 60%, rgba(40,25,10,.22) 100%); }
+</style>
+<script src="reloj.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-oba-v2" data-width="1080" data-height="1920" data-duration="15">
+
+  <!-- 1+2 · gancho y multitud: un solo mundo con una cámara -->
+  <div class="esc" id="s12">
+    <div class="cam" id="c12"><div class="mano" id="m12">
+      <div class="capa" id="lejos"></div>
+      <div class="capa" id="medio"></div>
+      <div class="t" id="t12b" style="top:300px;font-size:96px"><span class="ln"><span>Cualquier objeto.</span></span><span class="ln"><span class="naranja">Con ojos.</span></span></div>
+      <div class="capa" id="cerca"></div>
+    </div></div>
+    <div class="t" id="t12a" style="top:280px;font-size:104px"><span class="ln"><span class="chapa">¿Y si tu IA</span></span><span class="ln"><span class="chapa">tuviera <span class="naranja">cara?</span></span></span></div>
+  </div>
+  <div id="ojo"></div>
+
+  <!-- 3 · estados -->
+  <div class="esc" id="s3" style="clip-path:circle(0px at 502px 900px)">
+    <div class="bg" style="background:#2f6fff"></div>
+    <div class="bg" id="b2" style="background:#7c3aed;clip-path:circle(0px at 502px 900px)"></div>
+    <div class="bg" id="b3" style="background:#ef3b3b;clip-path:circle(0px at 502px 900px)"></div>
+    <div class="bg" id="b4" style="background:#16b364;clip-path:circle(0px at 502px 900px)"></div>
+    <div class="cam" id="c3"><div class="mano" id="m3">
+      <div class="capa" id="a3"></div>
+      <div class="t" id="t3" style="top:290px;font-size:86px;color:#fff"><span class="ln"><span>Te muestra</span></span><span class="ln"><span>qué está haciendo</span></span></div>
+      <div class="estado" id="estados"><span>pensando…</span><span>trabajando</span><span>bloqueado</span><span>¡listo!</span></div>
+    </div></div>
+  </div>
+
+  <!-- 4 · carrusel de materiales -->
+  <div class="esc" id="s4" style="visibility:hidden">
+    <div class="bg" id="f1" style="background:#ffd23f"></div>
+    <div class="bg" id="f2" style="background:#ffb3d9;opacity:0"></div>
+    <div class="bg" id="f3" style="background:linear-gradient(160deg, #6d28d9 0%, #2f6fff 100%);opacity:0"></div>
+    <div class="cam" id="c4"><div class="mano" id="m4">
+      <div class="capa" id="a4"></div>
+      <div class="t" id="t4" style="top:290px;font-size:96px"><span class="ln"><span>Tres materiales</span></span></div>
+      <div class="estado" id="mats"><span style="color:#151515">plano</span><span style="color:#151515">peludo</span><span>de vidrio</span></div>
+    </div></div>
+  </div>
+
+  <!-- 5 · lo genera una IA (la cámara sigue al cohete hacia arriba) -->
+  <div class="esc" id="s5" style="visibility:hidden;background:#f6f3ec">
+    <div class="cam" id="c5"><div class="mano" id="m5">
+      <div class="capa" id="suelo">
+        <div class="t" id="t5" style="top:290px;font-size:92px"><span class="ln"><span>Lo describes…</span></span><span class="ln"><span class="naranja">y una IA lo crea.</span></span></div>
+        <div class="prompt" id="prompt"><span id="tecleo"></span><span class="caret" id="caret"></span>
+          <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+      </div>
+      <div class="capa" id="cielo"></div>
+      <div class="capa" id="a5"></div>
+    </div></div>
+  </div>
+
+  <!-- 6 · cierre -->
+  <div class="esc" id="s6" style="visibility:hidden;background:#f6f3ec">
+    <div class="cam" id="c6"><div class="mano" id="m6">
+      <div class="t" id="t6" style="top:330px;font-size:168px"><span class="ln"><span>Open Bot</span></span><span class="ln"><span class="naranja">Avatar</span></span></div>
+      <div class="t" id="t6b" style="top:720px;font-size:60px;letter-spacing:-0.025em;color:#4a453e"><span class="ln"><span>Gratis · Open source · MIT</span></span></div>
+      <div class="capa" id="a6"></div>
+      <div class="pill" id="cta" style="top:1300px">Comenta “AVATAR”</div>
+      <div class="url" id="cta2" style="top:1458px;color:#151515">y te paso el link</div>
+    </div></div>
+  </div>
+
+  <div class="capa" id="encima"></div>
+  <div id="viñeta"></div>
+</div>
+
+<script type="module">
+import { getExample } from "./vendor/open-bot-avatar/dist/index.js";
+import { mountAvatar } from "./vendor/open-bot-avatar/dist/dom/index.js";
+import { fluffy } from "./vendor/open-bot-avatar/dist/dom/materials/fluffy.js";
+import { glass } from "./vendor/open-bot-avatar/dist/dom/materials/glass.js";
+
+const GAL = {};
+for (const id of ["cat", "brain", "bunny", "shield", "star", "rocket", "ghost", "camera", "witch-hat", "cloud", "magnifier", "book", "egg", "palette"])
+  GAL[id] = await (await fetch(`vendor/galeria/${id}.json`)).json();
+const def = id => GAL[id] || getExample(id);
+const MAT = { flat: undefined, fluffy, glass };
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+const clamp = gsap.utils.clamp, lerp = (a, b, k) => a + (b - a) * k;
+const suave = (T, t0, t1) => { const k = clamp(0, 1, (T - t0) / (t1 - t0)); return k * k * (3 - 2 * k); };
+const CAM = { x: 0, y: 0 };
+
+// ---------- avatares reales, montados solo mientras se usan (cada peludo o de vidrio es un contexto WebGL) ----------
+// sched: [[t, {state, mood}]] · look(T) → {x,y} · view(T) → {yaw, pitch} en radianes (giro 3D del cuerpo)
+const AVS = [], FX = [];
+function avatar({ id, color, mat = "fluffy", size, x, y, padre, from, to, sched = [], look = () => CAM, view, depth }) {
+  const w = document.createElement("div"); w.className = "av";
+  Object.assign(w.style, { width: size + "px", height: size + "px", left: x + "px", top: y + "px" });
+  const host = document.createElement("div"); w.appendChild(host); $(padre).appendChild(w);
+  gsap.set(w, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+  const base = { definition: def(id), color, material: MAT[mat], reducedMotion: false, ...(depth != null ? { depth } : {}) };
+  AVS.push({ w, host, base, from: from - 0.4, to, sched, look, view, inst: null, last: "" });
+  return w;
+}
+const r3 = v => Math.round(v * 1000) / 1000;
+function pedido(a, T) {
+  const o = { state: "idle", mood: "neutral" };
+  for (const [t, s] of a.sched) if (t <= T) Object.assign(o, s);
+  const l = a.look(T); o.lookAt = { x: r3(l.x), y: r3(l.y) };
+  if (a.view) { const v = a.view(T); o.view = { yaw: r3(v.yaw), pitch: r3(v.pitch) }; }
+  return o;
+}
+const rafReal = requestAnimationFrame;
+(function conducir() {
+  const T = tl.time(); window.__T = T;
+  for (const f of FX) f(T);
+  for (const a of AVS) {
+    const on = T >= a.from && T < a.to;
+    if (on && !a.inst) { const p = pedido(a, T); a.inst = mountAvatar(a.host, { ...a.base, ...p }); a.last = JSON.stringify(p); }
+    else if (!on && a.inst) { a.inst.destroy(); a.inst = null; a.host.innerHTML = ""; }
+    else if (a.inst) { const p = pedido(a, T); const k = JSON.stringify(p); if (k !== a.last) { a.inst.update(p); a.last = k; } }
+  }
+  rafReal(conducir);
+})();
+
+// ---------- texto en 3D: cada línea cae girando como una tarjeta ----------
+const lineas = sel => [...document.querySelectorAll(sel + " .ln > span")];
+function entra(sel, t, st = 0.12) {
+  const els = lineas(sel); gsap.set(els, { autoAlpha: 0 });
+  tl.fromTo(els, { autoAlpha: 0, rotationX: -100, y: 60, transformOrigin: "50% 100% -60px" },
+    { autoAlpha: 1, rotationX: 0, y: 0, duration: 0.6, ease: "expo.out", stagger: st, immediateRender: false }, t);
+}
+function sale(sel, t) { tl.to(lineas(sel), { rotationX: 95, y: -50, autoAlpha: 0, duration: 0.28, ease: "power3.in", stagger: 0.04, transformOrigin: "50% 0% -60px" }, t); }
+function tarjetas(sel, tiempos) {   // palabras que se cambian como un tablero que voltea
+  const els = [...document.querySelectorAll(sel + " span")]; gsap.set(els, { autoAlpha: 0 });
+  els.forEach((e, i) => {
+    tl.fromTo(e, { autoAlpha: 0, rotationX: -90, transformOrigin: "50% 50% -70px" }, { autoAlpha: 1, rotationX: 0, duration: 0.42, ease: "back.out(1.6)", immediateRender: false }, tiempos[i]);
+    if (i < els.length - 1) tl.to(e, { rotationX: 90, autoAlpha: 0, duration: 0.2, ease: "power2.in" }, tiempos[i + 1] - 0.08);
+  });
+}
+function golpeCam(el, t, rot = 2.5, s = 1.08) { tl.fromTo(el, { scale: s, rotation: rot }, { scale: 1, rotation: 0, duration: 0.5, ease: "expo.out", immediateRender: false }, t); }
+
+// =====================================================================================================
+// 1 · GANCHO (0 – 1,9 s): primer plano del pelaje, mira a un lado y al otro, a ti… y la cámara se aleja girando
+// =====================================================================================================
+gsap.set("#c12", { transformOrigin: "502px 1000px" });
+const chat = avatar({ id: "chat", color: "#ff6a1a", size: 1800, x: 502, y: 975, padre: "#medio", from: 0, to: 5.05,
+  sched: [[0, {}], [1.7, { mood: "happy" }], [4.3, { mood: "neutral" }]],
+  look: T => T < 0.42 ? { x: -0.95, y: 0.15 } : T < 0.75 ? { x: 0.95, y: -0.2 } : (T > 2.6 && T < 3.75) ? { x: 0, y: -0.95 } : CAM,
+  view: T => {
+    if (T < 0.9) return { yaw: 0.32, pitch: 0.12 };
+    if (T < 1.9) { const k = suave(T, 0.9, 1.9); return { yaw: 0.32 - 0.95 * Math.sin(k * Math.PI) * 0.75 - 0.32 * k, pitch: 0.12 - 0.1 * k }; }
+    if (T < 4.0) { const k = (T - 1.9) / 2.1; return { yaw: 0.35 * Math.sin(k * Math.PI * 1.2), pitch: 0.06 }; }
+    return { yaw: 0.35 * Math.sin(Math.PI * 1.2) * (1 - suave(T, 4.0, 4.4)), pitch: 0.06 * (1 - suave(T, 4.0, 4.4)) };
+  } });
+tl.set(chat, { autoAlpha: 1, scale: 1.25 }, 0);
+tl.to(chat, { scale: 1.33, duration: 0.9, ease: "none" }, 0);                                    // se acerca despacio
+tl.to(chat, { scale: 0.2, top: 1010, duration: 0.85, ease: "expo.inOut" }, 0.88);                 // ¡se aleja!
+tl.fromTo("#c12", { rotation: 7 }, { rotation: 0, duration: 0.85, ease: "expo.inOut", immediateRender: false }, 0.88);
+tl.to(chat, { scale: 0.215, duration: 0.14, ease: "power2.out", yoyo: true, repeat: 1 }, 1.72);   // rebote al sonreír
+entra("#t12a", 0.1, 0.3);
+sale("#t12a", 1.85);
+
+// =====================================================================================================
+// 2 · MULTITUD (2 – 4,5 s): la cámara viaja entre tres capas de personajes; todos la siguen con el cuerpo y los ojos
+// =====================================================================================================
+const MEDIO = [["cat", "#ffb300", 200, 770, 300], ["brain", "#ff5fb0", 812, 750, 300], ["star", "#ff7a1a", 175, 1300, 300],
+  ["shield", "#2f6fff", 830, 1285, 300], ["bunny", "#a855f7", 505, 1520, 280], ["camera", "#14b8a6", 505, 600, 230]];
+const CERCA = [["rocket", "#e9473f", -40, 1700, 620, -1], ["ghost", "#c4b5fd", 1130, 880, 520, 1]];
+const LEJOS = [["magnifier", "#2f6fff", 335, 1095], ["cloud", "#7dd3fc", 690, 1060], ["witch-hat", "#7c3aed", 70, 1020],
+  ["egg", "#fde68a", 960, 1010], ["book", "#f97316", 335, 1450], ["palette", "#22c55e", 700, 1460]];
+const orbita = (x, fase = 0) => T => {   // la multitud gira con la cámara: de un lado (yaw +) al otro (yaw −)
+  const k = clamp(0, 1, (T - 1.9) / 2.6);
+  const yaw = (0.55 - 1.1 * k) + (x - 502) / 1600 + 0.08 * Math.sin(T * 3 + fase);
+  return { yaw: yaw * (1 - suave(T, 4.0, 4.4) * 0.8), pitch: 0.1 };
+};
+const sigue = x => T => (T > 2.6 && T < 3.75) ? { x: clamp(-1, 1, (502 - x) / 500), y: -0.95 } : { x: clamp(-0.6, 0.6, (502 - x) / 900), y: 0 };
+const ORD = [0, 3, 1, 5, 2, 4];
+MEDIO.forEach(([id, color, x, y, s], i) => {
+  const t = 1.98 + ORD.indexOf(i) * 0.0625;
+  const el = avatar({ id, color, size: s, x, y, padre: "#medio", from: t, to: 5.05, sched: [[0, {}], [3.85 + i * 0.03, { mood: "happy" }]],
+    look: sigue(x), view: orbita(x, i) });
+  tl.set(el, { autoAlpha: 1 }, t);
+  tl.fromTo(el, { scale: 0, rotation: (i % 2 ? 25 : -25) }, { scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2)", immediateRender: false }, t);
+});
+CERCA.forEach(([id, color, x, y, s, lado], i) => {
+  const el = avatar({ id, color, size: s, x, y, padre: "#cerca", from: 2.0, to: 5.05, look: () => ({ x: -lado * 0.5, y: lado > 0 ? 0.3 : -0.4 }), view: orbita(x, i + 7) });
+  tl.set(el, { autoAlpha: 1, filter: "blur(7px)" }, 2.0);
+  tl.fromTo(el, { x: lado * 600 }, { x: 0, duration: 0.7, ease: "expo.out", immediateRender: false }, 2.0 + i * 0.12);
+});
+LEJOS.forEach(([id, color, x, y], i) => {
+  const el = avatar({ id, color, mat: "flat", size: 150, x, y, padre: "#lejos", from: 2.1, to: 5.05, look: sigue(x) });
+  tl.set(el, { autoAlpha: 0.85, filter: "blur(2.5px)" }, 2.1 + i * 0.05);
+  tl.fromTo(el, { scale: 0 }, { scale: 1, duration: 0.4, ease: "back.out(2)", immediateRender: false }, 2.1 + i * 0.05);
+});
+// travelling lateral con parallax (lo cercano corre más que lo lejano) y un leve giro de cámara
+tl.fromTo("#lejos", { x: 50 }, { x: -50, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 1.9);
+tl.fromTo("#medio", { x: 110 }, { x: -110, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 1.9);
+tl.fromTo("#cerca", { x: 320 }, { x: -320, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 1.9);
+tl.fromTo("#t12b", { x: 25 }, { x: -25, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 1.9);
+tl.fromTo("#c12", { scale: 1.12, rotation: -3 }, { scale: 1, rotation: 2, duration: 2.4, ease: "sine.inOut", immediateRender: false }, 1.75);
+entra("#t12b", 2.45, 0.35);
+// la cámara vuelve al bocadillo y ENTRA POR SU OJO
+tl.to(["#lejos", "#medio", "#cerca", "#t12b"], { x: 0, duration: 0.3, ease: "power2.inOut" }, 4.25);
+tl.to("#c12", { rotation: 0, duration: 0.3, ease: "power2.inOut" }, 4.25);
+tl.to("#t12b", { autoAlpha: 0, duration: 0.2 }, 4.35);
+tl.set("#c12", { transformOrigin: "473px 985px" }, 4.55);
+tl.to("#c12", { scale: 26, duration: 0.42, ease: "power3.in" }, 4.55);
+tl.fromTo("#c12", { filter: "blur(0px)" }, { filter: "blur(10px)", duration: 0.42, ease: "power3.in", immediateRender: false }, 4.55);
+tl.set("#ojo", { visibility: "visible" }, 4.93);
+tl.set("#s12", { visibility: "hidden" }, 5.0);
+
+// =====================================================================================================
+// 3 · ESTADOS (5 – 9 s): sale por un iris azul, la taza entra girando y la cámara empuja en cada estado
+// =====================================================================================================
+tl.to("#s3", { clipPath: "circle(1500px at 502px 900px)", duration: 0.55, ease: "expo.out" }, 4.97);
+tl.set("#ojo", { visibility: "hidden" }, 5.5);
+gsap.set(["#c3", "#m3"], { transformOrigin: "502px 900px" });
+const TE = [5.25, 6.25, 7.25, 8.25];
+const taza = avatar({ id: "mug", color: "#f4f1ea", size: 1000, x: 502, y: 900, padre: "#a3", from: 4.95, to: 9.2,
+  sched: [[0, {}], [TE[0] - 0.35, { state: "thinking" }], [TE[1] - 0.35, { state: "working" }], [TE[2] - 0.35, { state: "blocked" }], [TE[3] - 0.35, { state: "done", mood: "happy" }]],   // el motor tarda ~0,4 s en cambiar de estado: se le pide antes
+  view: T => T < 5.7 ? { yaw: lerp(3.6, 0, 1 - Math.pow(1 - clamp(0, 1, (T - 4.97) / 0.73), 3)), pitch: 0.2 } : { yaw: 0.5 * Math.sin((T - 5.7) * 1.7), pitch: 0.16 } });
+tl.set(taza, { autoAlpha: 1 }, 4.97);
+tl.fromTo(taza, { scale: 0.25 }, { scale: 0.64, duration: 0.7, ease: "back.out(1.5)", immediateRender: false }, 4.97);
+tl.fromTo("#c3", { scale: 1, rotation: 0 }, { scale: 1.14, rotation: -2, duration: 3.85, ease: "none", immediateRender: false }, 5.0);
+["#b2", "#b3", "#b4"].forEach((b, i) => tl.to(b, { clipPath: "circle(1500px at 502px 900px)", duration: 0.5, ease: "expo.out" }, TE[i + 1] - 0.04));
+TE.forEach((t, i) => golpeCam("#m3", t, i % 2 ? -3 : 3, 1.1));
+entra("#t3", 5.15);
+tarjetas("#estados", TE);
+
+// =====================================================================================================
+// 4 · MATERIALES (9 – 11,5 s): carrusel 3D, la misma estrella plana, peluda y de vidrio
+// =====================================================================================================
+tl.to("#c3", { x: -1250, rotation: -12, filter: "blur(16px)", duration: 0.3, ease: "power3.in" }, 8.72);
+tl.set("#s4", { visibility: "visible" }, 8.85);
+tl.fromTo("#s4", { x: 1150, rotation: 10, filter: "blur(16px)" }, { x: 0, rotation: 0, filter: "blur(0px)", duration: 0.42, ease: "expo.out", immediateRender: false }, 8.86);
+tl.set("#s3", { visibility: "hidden" }, 9.3);
+const car = { th: 0, deriva: 0 };
+tl.to(car, { th: 120, duration: 0.36, ease: "expo.inOut" }, 9.5);
+tl.to(car, { th: 240, duration: 0.36, ease: "expo.inOut" }, 10.25);
+tl.fromTo(car, { deriva: -14 }, { deriva: 14, duration: 2.6, ease: "none", immediateRender: false }, 8.9);
+const DEG = Math.PI / 180;
+const ang = i => (i * 120 - car.th - car.deriva) * DEG;             // ángulo de cada estrella en el anillo (0 = al frente)
+const MATS = ["flat", "fluffy", "glass"];
+const est = MATS.map((m, i) => avatar({ id: "star", color: "#ff6a1a", mat: m, size: 900, x: 502, y: 900, padre: "#a4", from: 8.85, to: 11.6,
+  sched: [[0, { mood: "happy" }]], look: () => CAM, view: () => ({ yaw: Math.atan2(Math.sin(ang(i)), Math.cos(ang(i))) * 0.9, pitch: 0.22 }) }));
+est.forEach(e => tl.set(e, { autoAlpha: 1 }, 8.85));
+FX.push(T => {   // coloca el anillo en cada fotograma (función pura del tiempo)
+  if (T < 8.8 || T > 11.6) return;
+  est.forEach((e, i) => {
+    const a = ang(i), z = Math.cos(a), k = Math.pow((z + 1) / 2, 1.4);
+    gsap.set(e, { left: 502 + 390 * Math.sin(a), top: 860 + 110 * z, scale: 0.2 + 0.5 * k, zIndex: Math.round(100 + z * 100), filter: `blur(${(1 - z) * 2.2}px)` });
+  });
+  const pesos = [0, 1, 2].map(i => clamp(0, 1, 1 - Math.abs(Math.atan2(Math.sin(ang(i)), Math.cos(ang(i)))) / (100 * DEG)));
+  gsap.set("#f2", { opacity: pesos[1] + pesos[2] }); gsap.set("#f3", { opacity: pesos[2] });
+  gsap.set("#t4", { color: pesos[2] > 0.5 ? "#fff" : "#151515" });
+});
+gsap.set(["#c4", "#m4"], { transformOrigin: "502px 900px" });
+tl.fromTo("#c4", { scale: 1.08 }, { scale: 1, duration: 2.6, ease: "none", immediateRender: false }, 8.9);
+golpeCam("#m4", 9.86, -2.5, 1.06); golpeCam("#m4", 10.61, 2.5, 1.06);
+entra("#t4", 9.0);
+tarjetas("#mats", [9.0, 9.78, 10.53]);
+
+// =====================================================================================================
+// 5 · LO GENERA UNA IA (11,5 – 13 s): paneo vertical, se escribe, nace el cohete y la cámara lo sigue hacia arriba
+// =====================================================================================================
+tl.to("#c4", { y: -1900, filter: "blur(14px)", duration: 0.3, ease: "power3.in" }, 11.2);
+tl.set("#s5", { visibility: "visible" }, 11.3);
+tl.fromTo("#s5", { y: 1920, filter: "blur(14px)" }, { y: 0, filter: "blur(0px)", duration: 0.38, ease: "expo.out", immediateRender: false }, 11.3);
+tl.set("#s4", { visibility: "hidden" }, 11.7);
+gsap.set(["#c5", "#m5"], { transformOrigin: "502px 1180px" });
+tl.fromTo("#prompt", { rotationX: 32, rotation: -4, transformPerspective: 900 }, { rotationX: 0, rotation: 0, duration: 0.7, ease: "expo.out", immediateRender: false }, 11);
+tl.fromTo("#c5", { scale: 1 }, { scale: 1.1, duration: 0.85, ease: "power1.inOut", immediateRender: false }, 11.4);
+entra("#t5", 11.42, 0.3);
+const FRASE = "un cohete con prisa", tecleo = { n: 0 };
+tl.to(tecleo, { n: FRASE.length, duration: 0.55, ease: "none" }, 11.62);
+FX.push(() => { $("#tecleo").textContent = FRASE.slice(0, Math.round(tecleo.n)); });
+tl.fromTo("#caret", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.24, immediateRender: false }, 12.2);
+tl.fromTo("#prompt", { scale: 1 }, { scale: 0.95, duration: 0.07, yoyo: true, repeat: 1, ease: "power2.out", immediateRender: false }, 12.2);
+const cohete = avatar({ id: "rocket", color: "#e9473f", size: 900, x: 502, y: 790, padre: "#encima", from: 12.25, to: 13.2,
+  sched: [[0, { mood: "happy" }], [12.42, { state: "working" }]],
+  view: T => ({ yaw: lerp(-2.4, 0, 1 - Math.pow(1 - clamp(0, 1, (T - 12.25) / 0.4), 3)), pitch: 0.15 }) });
+tl.set(cohete, { autoAlpha: 1 }, 12.25);
+tl.fromTo(cohete, { scale: 0.1 }, { scale: 0.58, duration: 0.45, ease: "back.out(1.8)", immediateRender: false }, 12.25);
+// despegue: el cohete sube un poco y la cámara lo sigue (el suelo baja a toda velocidad), pasan nubes y rayas de velocidad
+tl.to(cohete, { y: -300, duration: 0.42, ease: "power2.in" }, 12.58);
+tl.to("#suelo", { y: 1950, filter: "blur(10px)", duration: 0.42, ease: "power3.in" }, 12.58);
+tl.to("#c5", { scale: 1, duration: 0.42, ease: "power2.in" }, 12.58);
+for (let i = 0; i < 7; i++) {
+  const r = document.createElement("div"); r.className = "raya"; $("#cielo").appendChild(r);
+  const x = [120, 260, 760, 880, 420, 640, 960][i], h = 220 + (i * 70) % 260;
+  Object.assign(r.style, { left: x + "px", height: h + "px", top: -h + "px", opacity: 0.55 });
+  tl.fromTo(r, { y: 0 }, { y: 1920 + h * 2, duration: 0.32, ease: "none", immediateRender: false }, 12.66 + i * 0.035);
+}
+[["cloud", 830, 12.6], ["cloud", 170, 12.72]].forEach(([id, x, t], i) => {
+  const n = avatar({ id, color: "#ffffff", mat: "flat", size: 300, x, y: -250, padre: "#cielo", from: t, to: 13.2 });
+  tl.set(n, { autoAlpha: 1 }, t);
+  tl.to(n, { y: 2300, duration: 0.42, ease: "none" }, t);
+});
+tl.to(cohete, { y: -1600, duration: 0.25, ease: "power2.in" }, 12.98);
+
+// =====================================================================================================
+// 6 · CIERRE (13 – 15 s): la cámara sigue subiendo y aterriza en el título; los personajes caen del cielo
+// =====================================================================================================
+tl.set("#s6", { visibility: "visible" }, 12.9);
+tl.fromTo("#s6", { y: -1920 }, { y: 0, duration: 0.42, ease: "back.out(1.15)", immediateRender: false }, 12.9);
+tl.set("#s5", { visibility: "hidden" }, 13);
+gsap.set(["#c6", "#m6"], { transformOrigin: "502px 900px" });
+tl.fromTo("#c6", { scale: 1.1, rotation: 2.5 }, { scale: 1, rotation: 0, duration: 2.1, ease: "power2.out", immediateRender: false }, 12.9);
+entra("#t6", 13.08, 0.12);
+entra("#t6b", 13.4);
+const FILA = [["ghost", "#7c5cff"], ["cat", "#ffb300"], ["chat", "#ff6a1a"], ["shield", "#2f6fff"], ["bunny", "#ff5fb0"]];
+FILA.forEach(([id, color], i) => {
+  const x = 102 + i * 200, t = 13.2 + i * 0.07, lado = i % 2 ? 1 : -1;
+  const el = avatar({ id, color, size: 210, x, y: 1090, padre: "#a6", from: t, to: 15.6,
+    sched: [[0, {}], [14.62 + i * 0.04, { mood: "happy" }]],
+    look: T => T < 14.05 ? { x: 0, y: -0.9 } : T < 14.55 ? { x: clamp(-1, 1, (502 - x) / 300), y: 0.95 } : CAM,
+    view: T => ({ yaw: lado * 1.1 * (1 - suave(T, t, t + 0.6)) + 0.12 * Math.sin(T * 2.2 + i), pitch: 0.12 }) });
+  tl.set(el, { autoAlpha: 1 }, t);
+  tl.fromTo(el, { y: -1250 }, { y: 0, duration: 0.6, ease: "bounce.out", immediateRender: false }, t);
+});
+gsap.set(["#cta", "#cta2"], { autoAlpha: 0 });
+tl.fromTo("#cta", { xPercent: -50, autoAlpha: 0, scale: 0.5, rotation: -6 }, { xPercent: -50, autoAlpha: 1, scale: 1, rotation: 0, duration: 0.55, ease: "back.out(2)", immediateRender: false }, 13.85);
+tl.fromTo("#cta2", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, 14.0);
+tl.fromTo("#cta", { scale: 1 }, { scale: 1.06, duration: 0.22, yoyo: true, repeat: 1, ease: "sine.inOut", immediateRender: false }, 14.55);
+gsap.set("#cta", { xPercent: -50 });
+tl.set({}, {}, 15);
+
+await document.fonts.load('700 100px "Inter P"'); await document.fonts.load('600 100px "Inter P"');
+window.__timelines["promo-oba-v2"] = tl;
+</script>
+</body></html>

@@ -1,0 +1,14 @@
+{
+ "sara": [
+  ["in", "Hola! ¿cuánto sale el láser de axilas? ¿tienen turno el sábado?"],
+  ["out", "¡Hola! Soy Clara, de Aura Clínica Estética ✨ La depilación láser de axilas cuesta $90.000 por sesión, o $480.000 el paquete de 6 sesiones. Este sábado 19 tengo libre a las 10:00 a. m., 10:30 a. m. y 11:30 a. m. ¿Cuál te queda mejor?"],
+  ["in", "La de las 10:30. Soy Sara Valencia, cédula 1020456789, tengo 29 años"],
+  ["out", "¡Listo, Sara! Te aparté el sábado 19 a las 10:30 a. m. Para dejar tu cita confirmada pedimos una seña de $50.000, que se descuenta del valor del tratamiento. Puedes transferir a la cuenta de ahorros de Aura Clínica Estética (cuenta 457-238901-16) y enviarme aquí la foto del comprobante. Recuerda rasurar la zona 24 h antes, sin cera ni sol."],
+  ["foto", ""],
+  ["out", "¡Gracias! Recibí tu comprobante. Recepción lo valida y tu cita queda confirmada; te aviso por aquí."]
+ ],
+ "tatiana": [
+  ["in", "Hola, estoy embarazada, ¿puedo hacerme el láser?"],
+  ["out", "Gracias por contarme. Como es un tema de salud, prefiero que lo vea la profesional para darte una respuesta segura: ya le pasé tu mensaje y te escribe por aquí en cuanto pueda. Si es urgente, acude a tu médico."]
+ ]
+}

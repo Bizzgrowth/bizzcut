@@ -1,0 +1,14 @@
+{
+ "01_gancho": "En tres minutos vas a tener tu propio CRM con IA funcionando, con tu marca y en tu computador.",
+ "02_presentacion": "Hola, soy Dayanne, de BizzGrowth, y te presento BizzGrowth CRM, nuestro proyecto open source.",
+ "03_que_es": "Es un CRM para cualquier negocio que vende por chat: una inmobiliaria, una academia, una tienda o una agencia. Reúne tus leads, tu agenda y tus cobros en un solo panel, con un agente de IA que atiende por WhatsApp, Instagram y Facebook, y le pasa a tu equipo lo que necesita una persona.",
+ "04_agenda": "Hoy vamos a hacer cuatro cosas: encontrarlo en GitHub, clonarlo, instalarlo con Claude Code y adaptarlo a tu negocio.",
+ "05_github": "Este es el repo en GitHub. Para llevártelo, toca el botón Code y copia la dirección.",
+ "06_clonar": "Abre la terminal, escribe git clone, pega la dirección y dale Enter. En segundos tienes el proyecto en tu computador. Ahora ábrelo en VS Code.",
+ "07_instalar": "Aquí viene lo bueno. Abre Claude Code en la carpeta y pídele, con tus palabras: instálalo y córrelo, con datos de prueba. Claude lee el README, ve que solo necesita Docker y corre el instalador. Mira esto: Docker se quedó sin redes. Claude lee el error y lo resuelve solo, con una subred propia. Luego carga los datos de demo y te deja el panel listo.",
+ "08_recorrido": "Entras con el usuario de prueba y ya tienes tu CRM funcionando. Tus leads llegan de WhatsApp, Instagram o Facebook, y los ves por temperatura, para saber a quién escribirle primero. La agenda organiza las citas de cada profesional, sin choques. Y en inteligencia artificial defines cómo habla tu asistente, sin programar.",
+ "09_whatsapp": "Ahora conecta tu WhatsApp. En la bandeja de Chatwoot abres Números por QR, le pones nombre a la línea y el CRM te muestra un código QR. En tu celular abres WhatsApp, vas a Dispositivos vinculados, tocas Vincular un dispositivo y escaneas. Listo: la línea queda conectada. Si quieres que la IA atienda esa línea, Claude la activa con un comando del repo. Desde ahí, cuando un cliente te escribe, el agente le responde al instante, y tu equipo ve toda la conversación en la bandeja.",
+ "10_adaptar": "Ahora hazlo tuyo. Pídele a Claude: cámbiale el nombre a Agencia Faro y ponle mis colores. Claude encuentra dónde vive la marca, cambia el logo y la paleta, y reconstruye el panel. Segundo pedido: ajusta el agente de IA para mi agencia de marketing. Claude reescribe la identidad de la asistente y la publica.",
+ "11_resultado": "Y este es el resultado: tu nombre, tus colores y una asistente que ya sabe quién eres. Para que responda de verdad, solo te falta pegar aquí la clave de tu proveedor de IA.",
+ "12_cierre": "El proyecto es open source: búscalo en GitHub como Bizzgrowth, barra, bizzgrowth guion CRM. Y si quieres que te lo implementemos en tu negocio, en BizzGrowth te ayudamos."
+}

@@ -1,0 +1,235 @@
+Clonando en 'bizzgrowth-arm'...
+remote: Enumerating objects: 4123, done.        
+remote: Counting objects:  10% (1/10)        
+remote: Counting objects:  20% (2/10)        
+remote: Counting objects:  30% (3/10)        
+remote: Counting objects:  40% (4/10)        
+remote: Counting objects:  50% (5/10)        
+remote: Counting objects:  60% (6/10)        
+remote: Counting objects:  70% (7/10)        
+remote: Counting objects:  80% (8/10)        
+remote: Counting objects:  90% (9/10)        
+remote: Counting objects: 100% (10/10)        
+remote: Counting objects: 100% (10/10), done.        
+remote: Compressing objects:  10% (1/10)        
+remote: Compressing objects:  20% (2/10)        
+remote: Compressing objects:  30% (3/10)        
+remote: Compressing objects:  40% (4/10)        
+remote: Compressing objects:  50% (5/10)        
+remote: Compressing objects:  60% (6/10)        
+remote: Compressing objects:  70% (7/10)        
+remote: Compressing objects:  80% (8/10)        
+remote: Compressing objects:  90% (9/10)        
+remote: Compressing objects: 100% (10/10)        
+remote: Compressing objects: 100% (10/10), done.        
+Recibiendo objetos:   0% (1/4123)
+Recibiendo objetos:   1% (42/4123)
+Recibiendo objetos:   2% (83/4123)
+Recibiendo objetos:   3% (124/4123)
+Recibiendo objetos:   4% (165/4123)
+Recibiendo objetos:   5% (207/4123)
+Recibiendo objetos:   6% (248/4123)
+Recibiendo objetos:   7% (289/4123)
+Recibiendo objetos:   8% (330/4123)
+Recibiendo objetos:   9% (372/4123)
+Recibiendo objetos:  10% (413/4123)
+Recibiendo objetos:  11% (454/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  12% (495/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  13% (536/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  14% (578/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  15% (619/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  16% (660/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  17% (701/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  18% (743/4123), 1.10 MiB | 2.14 MiB/s
+Recibiendo objetos:  18% (769/4123), 2.68 MiB | 2.39 MiB/s
+Recibiendo objetos:  19% (784/4123), 2.68 MiB | 2.39 MiB/s
+Recibiendo objetos:  19% (789/4123), 5.89 MiB | 2.77 MiB/s
+Recibiendo objetos:  20% (825/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  21% (866/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  22% (908/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  22% (911/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  23% (949/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  24% (990/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  25% (1031/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  26% (1072/4123), 6.94 MiB | 2.64 MiB/s
+Recibiendo objetos:  27% (1114/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  28% (1155/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  29% (1196/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  30% (1237/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  31% (1279/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  32% (1320/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  33% (1361/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  34% (1402/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  35% (1444/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  36% (1485/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  37% (1526/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  38% (1567/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  39% (1608/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  40% (1650/4123), 8.06 MiB | 2.56 MiB/s
+Recibiendo objetos:  41% (1691/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  42% (1732/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  43% (1773/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  44% (1815/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  45% (1856/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  46% (1897/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  47% (1938/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  48% (1980/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  49% (2021/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  49% (2059/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  50% (2062/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  51% (2103/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  52% (2144/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  53% (2186/4123), 9.20 MiB | 2.52 MiB/s
+Recibiendo objetos:  54% (2227/4123), 10.35 MiB | 2.49 MiB/s
+Recibiendo objetos:  55% (2268/4123), 10.35 MiB | 2.49 MiB/s
+Recibiendo objetos:  56% (2309/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  56% (2345/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  57% (2351/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  58% (2392/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  59% (2433/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  60% (2474/4123), 11.51 MiB | 2.47 MiB/s
+Recibiendo objetos:  61% (2516/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  62% (2557/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  63% (2598/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  64% (2639/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  65% (2680/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  66% (2722/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  67% (2763/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  68% (2804/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  69% (2845/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  70% (2887/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  71% (2928/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  72% (2969/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  73% (3010/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  74% (3052/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  75% (3093/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  76% (3134/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  77% (3175/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  78% (3216/4123), 12.68 MiB | 2.49 MiB/s
+Recibiendo objetos:  79% (3258/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  80% (3299/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  81% (3340/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  82% (3381/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  83% (3423/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  84% (3464/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  85% (3505/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  86% (3546/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  87% (3588/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  88% (3629/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  89% (3670/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  90% (3711/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  91% (3752/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  92% (3794/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  92% (3807/4123), 13.85 MiB | 2.46 MiB/s
+Recibiendo objetos:  93% (3835/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  94% (3876/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  95% (3917/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  96% (3959/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  97% (4000/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  98% (4041/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos:  99% (4082/4123), 15.04 MiB | 2.27 MiB/s
+remote: Total 4123 (delta 0), reused 0 (delta 0), pack-reused 4113 (from 1)        
+Recibiendo objetos: 100% (4123/4123), 15.04 MiB | 2.27 MiB/s
+Recibiendo objetos: 100% (4123/4123), 15.84 MiB | 2.44 MiB/s, listo.
+Resolviendo deltas:   0% (0/226)
+Resolviendo deltas:   1% (3/226)
+Resolviendo deltas:   2% (5/226)
+Resolviendo deltas:   3% (7/226)
+Resolviendo deltas:   4% (10/226)
+Resolviendo deltas:   5% (12/226)
+Resolviendo deltas:   6% (14/226)
+Resolviendo deltas:   7% (16/226)
+Resolviendo deltas:   8% (19/226)
+Resolviendo deltas:   9% (22/226)
+Resolviendo deltas:  10% (23/226)
+Resolviendo deltas:  11% (25/226)
+Resolviendo deltas:  12% (28/226)
+Resolviendo deltas:  13% (30/226)
+Resolviendo deltas:  14% (32/226)
+Resolviendo deltas:  15% (34/226)
+Resolviendo deltas:  16% (37/226)
+Resolviendo deltas:  17% (39/226)
+Resolviendo deltas:  18% (41/226)
+Resolviendo deltas:  19% (43/226)
+Resolviendo deltas:  20% (46/226)
+Resolviendo deltas:  21% (48/226)
+Resolviendo deltas:  22% (50/226)
+Resolviendo deltas:  23% (52/226)
+Resolviendo deltas:  24% (55/226)
+Resolviendo deltas:  25% (57/226)
+Resolviendo deltas:  26% (59/226)
+Resolviendo deltas:  27% (62/226)
+Resolviendo deltas:  28% (65/226)
+Resolviendo deltas:  29% (66/226)
+Resolviendo deltas:  30% (68/226)
+Resolviendo deltas:  31% (71/226)
+Resolviendo deltas:  32% (73/226)
+Resolviendo deltas:  33% (75/226)
+Resolviendo deltas:  34% (77/226)
+Resolviendo deltas:  35% (80/226)
+Resolviendo deltas:  36% (82/226)
+Resolviendo deltas:  37% (84/226)
+Resolviendo deltas:  38% (86/226)
+Resolviendo deltas:  39% (89/226)
+Resolviendo deltas:  40% (91/226)
+Resolviendo deltas:  41% (93/226)
+Resolviendo deltas:  42% (95/226)
+Resolviendo deltas:  43% (98/226)
+Resolviendo deltas:  44% (100/226)
+Resolviendo deltas:  45% (102/226)
+Resolviendo deltas:  46% (104/226)
+Resolviendo deltas:  47% (108/226)
+Resolviendo deltas:  48% (109/226)
+Resolviendo deltas:  49% (111/226)
+Resolviendo deltas:  50% (113/226)
+Resolviendo deltas:  51% (116/226)
+Resolviendo deltas:  52% (118/226)
+Resolviendo deltas:  53% (120/226)
+Resolviendo deltas:  54% (123/226)
+Resolviendo deltas:  55% (125/226)
+Resolviendo deltas:  56% (127/226)
+Resolviendo deltas:  57% (129/226)
+Resolviendo deltas:  58% (132/226)
+Resolviendo deltas:  59% (134/226)
+Resolviendo deltas:  60% (136/226)
+Resolviendo deltas:  61% (138/226)
+Resolviendo deltas:  62% (141/226)
+Resolviendo deltas:  63% (143/226)
+Resolviendo deltas:  64% (145/226)
+Resolviendo deltas:  65% (147/226)
+Resolviendo deltas:  66% (150/226)
+Resolviendo deltas:  67% (152/226)
+Resolviendo deltas:  68% (154/226)
+Resolviendo deltas:  69% (156/226)
+Resolviendo deltas:  70% (159/226)
+Resolviendo deltas:  71% (161/226)
+Resolviendo deltas:  72% (163/226)
+Resolviendo deltas:  73% (165/226)
+Resolviendo deltas:  74% (168/226)
+Resolviendo deltas:  75% (170/226)
+Resolviendo deltas:  76% (172/226)
+Resolviendo deltas:  77% (175/226)
+Resolviendo deltas:  78% (177/226)
+Resolviendo deltas:  79% (179/226)
+Resolviendo deltas:  80% (181/226)
+Resolviendo deltas:  81% (184/226)
+Resolviendo deltas:  82% (186/226)
+Resolviendo deltas:  83% (188/226)
+Resolviendo deltas:  84% (190/226)
+Resolviendo deltas:  85% (193/226)
+Resolviendo deltas:  86% (195/226)
+Resolviendo deltas:  87% (197/226)
+Resolviendo deltas:  88% (199/226)
+Resolviendo deltas:  89% (202/226)
+Resolviendo deltas:  90% (204/226)
+Resolviendo deltas:  91% (206/226)
+Resolviendo deltas:  92% (208/226)
+Resolviendo deltas:  93% (211/226)
+Resolviendo deltas:  94% (213/226)
+Resolviendo deltas:  95% (215/226)
+Resolviendo deltas:  96% (217/226)
+Resolviendo deltas:  97% (220/226)
+Resolviendo deltas:  98% (222/226)
+Resolviendo deltas:  99% (224/226)
+Resolviendo deltas: 100% (226/226)
+Resolviendo deltas: 100% (226/226), listo.

@@ -1,0 +1,2 @@
+Nota: tras instalar.sh --completo, configurar.sh recrea api; nginx (web) guarda la IP vieja → 502 en /api. Arreglo local: docker compose restart web.
+Nota: para ver «Números por QR» en Chatwoot con el admin sin vínculo: CRM_NUMEROS_QR_USUARIOS=1 en .env y recrear api; luego restart web (502).

@@ -1,0 +1,50 @@
+[
+ {
+  "escena": "01_github",
+  "inicio": 0.0,
+  "fin": 17.8333,
+  "voz_ini": 0.3,
+  "voz_fin": 17.52,
+  "texto": "Si tienes una constructora, esto te pasa: un cliente escribe por WhatsApp para remodelar su baño, tú estás en obra y, cuando por fin respondes, ya contrató a otro. Bizzgrowth Constructora es un CRM con inteligencia artificial hecho para empresas de construcción y remodelación."
+ },
+ {
+  "escena": "02_visita",
+  "inicio": 17.8333,
+  "fin": 38.7333,
+  "voz_ini": 18.13,
+  "voz_fin": 38.43,
+  "texto": "Así funciona en Constructora Horizonte. Gabriela pregunta cuánto cuesta remodelar su baño. El agente le responde en segundos, le da un precio orientativo y le ofrece una visita técnica gratis. Ella elige el martes a las diez, la visita queda apartada en la agenda y tu equipo la confirma con un clic."
+ },
+ {
+  "escena": "03_presupuesto",
+  "inicio": 38.7333,
+  "fin": 59.6333,
+  "voz_ini": 39.03,
+  "voz_fin": 59.33,
+  "texto": "Después de la visita, el maestro manda una nota de voz desde la obra con las medidas. Al minuto recibe el presupuesto por partidas, con la lista de precios de la empresa, y le pregunta lo que falta. Escribe «Aprobar», y sale el PDF con logo e IVA, listo para el cliente."
+ },
+ {
+  "escena": "04_seguimiento",
+  "inicio": 59.6333,
+  "fin": 70.1333,
+  "voz_ini": 59.93,
+  "voz_fin": 69.85,
+  "texto": "Y no se queda olvidado: Gabriela pasa sola a «Presupuesto enviado», y el sistema programa los seguimientos a los dos y a los cinco días."
+ },
+ {
+  "escena": "05_obra",
+  "inicio": 70.1333,
+  "fin": 85.2666,
+  "voz_ini": 70.43,
+  "voz_fin": 84.96,
+  "texto": "Cuando la obra arranca, el maestro manda su parte del día con fotos. Tú ves el avance frente al plan, lo que se hizo hoy y alertas como «Falta cemento», sin buscar nada en grupos de WhatsApp."
+ },
+ {
+  "escena": "06_cierre",
+  "inicio": 85.2666,
+  "fin": 96.7333,
+  "voz_ini": 85.57,
+  "voz_fin": 95.15,
+  "texto": "Responder rápido, cotizar desde la obra y saber cómo va cada proyecto. Bizzgrowth Constructora: el CRM con inteligencia artificial para tu constructora."
+ }
+]

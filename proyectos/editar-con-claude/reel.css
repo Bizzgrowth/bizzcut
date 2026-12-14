@@ -1,0 +1,133 @@
+
+@font-face { font-family: "Inter CC"; font-weight: 700; src: url("fonts/inter-700.woff2") format("woff2"); }
+@font-face { font-family: "Inter CC"; font-weight: 600; src: url("fonts/inter-600.woff2") format("woff2"); }
+@font-face { font-family: "Tinos CC"; font-weight: 700; src: url("fonts/tinos-700.woff2") format("woff2"); }
+#R { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.L { position: absolute; inset: 0; width: 1080px; height: 1920px; overflow: hidden; }
+.crema { background: #f6f3ec; }
+.viol { background: radial-gradient(120% 80% at 30% 0%, #9B4BEA 0%, transparent 60%), linear-gradient(180deg, #8E3DE2 0%, #9A5BE6 55%, #AC81E6 100%); }
+.mono { font-family: "JetBrains Mono", monospace; }
+.vi { color: #8E3DE2; }
+
+/* ---------- subtítulos caso-cliente ---------- */
+.cc-sub { position: absolute; transform: translate(-50%, -50%); text-align: center; line-height: 1; white-space: nowrap; }
+.cc-sub .l { display: block; }
+.cc-sub .relleno { font: 700 58px "Inter CC", sans-serif; color: #F7EEFF; letter-spacing: -0.6px; position: relative; z-index: 2;
+  text-shadow: 0 0 2px rgba(30,0,50,.9), 0 0 4px rgba(30,0,50,.6), 0 2px 8px rgba(30,0,50,.7), 0 0 22px rgba(30,0,50,.35); }
+.cc-sub .clave { font: 700 104px "Tinos CC", serif; letter-spacing: .5px; margin-top: -.36em; position: relative; z-index: 1;
+  filter: drop-shadow(0 0 1.5px #2A0045) drop-shadow(0 0 1.5px #2A0045) drop-shadow(0 3px 4px rgba(30,0,50,.7)) drop-shadow(0 0 12px rgba(176,64,232,.45)); }
+.cc-sub .clave .p { display: inline-block; padding: 0 .06em .08em; background: linear-gradient(180deg, #F6B8FF 0%, #E07BFF 45%, #C04DF2 100%);
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+.cc-sub .remate { font: 700 44px "Inter CC", sans-serif; color: rgba(247,238,255,.95); margin-top: -.1em; position: relative; z-index: 2;
+  text-shadow: 0 0 2px rgba(30,0,50,.9), 0 0 4px rgba(30,0,50,.6), 0 2px 8px rgba(30,0,50,.7); }
+.cc-sub.claro .relleno, .cc-sub.claro .remate { color: #2a1838; text-shadow: none; }
+.cc-sub.claro .clave { filter: drop-shadow(0 2px 0 #5a1d86) drop-shadow(0 6px 10px rgba(90,20,140,.30)); }
+.cc-sub.claro .clave .p { background: linear-gradient(180deg, #D98BFF 0%, #B24BF0 50%, #8E2BD8 100%); -webkit-background-clip: text; background-clip: text; }
+.cap { opacity: 0; transform: none; }
+.wd { opacity: .35; }
+
+/* ---------- chips ---------- */
+.chip { position: absolute; left: 60px; top: 300px; padding: 16px 28px; border-radius: 999px; font: 700 36px "Inter CC", sans-serif;
+  background: rgba(255,255,255,.92); color: #2a1838; box-shadow: 0 10px 30px rgba(40,10,60,.25); white-space: nowrap; opacity: 0; }
+.chip .rd, .chip3 .rd { color: #e5484d; }
+.chip.vi { background: linear-gradient(135deg, #B24BF0, #8E3DE2); color: #fff; }
+.strk { position: absolute; height: 10px; border-radius: 6px; background: #e5484d; transform-origin: 0 50%; transform: scaleX(0); box-shadow: 0 2px 8px rgba(0,0,0,.35); }
+
+/* ---------- escena 2: Claude Code ---------- */
+.zcam { position: absolute; inset: 0; width: 1080px; height: 1920px; transform-origin: 540px 980px; }
+.win { position: absolute; left: 40px; top: 540px; width: 1000px; height: 780px; border-radius: 22px; background: #fff; overflow: hidden;
+  box-shadow: 0 0 0 1px rgba(0,0,0,.08), 0 30px 80px rgba(60,30,80,.22), 0 6px 18px rgba(0,0,0,.08); }
+.wbar { height: 64px; background: #f2f1f1; border-bottom: 1px solid #dedcdc; position: relative; display: flex; align-items: center; padding: 0 24px; }
+.wbar .lights { display: flex; gap: 14px; }
+.wbar .lights span { width: 22px; height: 22px; border-radius: 50%; display: block; }
+.wbar .lights .r { background: #ff5f57; } .wbar .lights .y { background: #febc2e; } .wbar .lights .g { background: #28c840; }
+.wtit { position: absolute; left: 0; right: 0; text-align: center; font: 600 26px "Inter CC", sans-serif; color: #4d4d4d; pointer-events: none; }
+.wbody { padding: 28px 34px; font: 400 33px/1.42 "JetBrains Mono", monospace; color: #1f1f1f; white-space: normal; }
+.wbody .tr { white-space: pre; line-height: 1.13; min-height: 0; }
+.umsg, .out, .inbox { white-space: pre-wrap; }
+.or { color: #d77757; } .gr { color: #7a7a7a; }
+.umsg { display: none; margin-top: 26px; padding: 10px 14px; background: #f0eeee; border-radius: 6px; color: #333; opacity: 0; }
+.out { display: none; margin-top: 12px; opacity: 0; } .out .dot { color: #3f9f6b; }
+.inbox { margin-top: 26px; border-top: 2px solid #b5b5b5; border-bottom: 2px solid #b5b5b5; padding: 12px 0; min-height: 132px; }
+.inbox .gt, .umsg .gt { color: #8a8a8a; margin-right: 14px; }
+.typ .k { visibility: hidden; }
+.caret { display: inline-block; width: 17px; height: 38px; background: #3b3b3b; vertical-align: -6px; margin-left: 2px; }
+.hint { color: #8a8a8a; margin-top: 10px; font-size: 25px; }
+
+/* ---------- escena 3: corte ---------- */
+.hole { position: absolute; left: 60px; top: 500px; width: 960px; height: 540px; border-radius: 30px;
+  box-shadow: 0 26px 60px rgba(50,20,70,.22), 0 0 0 3000px #f6f3ec; }
+.cover { position: absolute; left: 60px; top: 500px; width: 960px; height: 540px; border-radius: 30px; background: #efe9f5; transform-origin: 100% 50%; }
+.chip3 { position: absolute; left: 88px; top: 528px; padding: 10px 20px; border-radius: 999px; font: 700 28px "Inter CC", sans-serif;
+  background: rgba(255,255,255,.94); color: #2a1838; white-space: nowrap; opacity: 0; box-shadow: 0 6px 16px rgba(0,0,0,.2); }
+.chip3.ok { background: linear-gradient(135deg, #B24BF0, #8E3DE2); color: #fff; }
+.tlp { position: absolute; left: 60px; top: 1080px; width: 960px; height: 320px; border-radius: 28px; background: #fff;
+  box-shadow: 0 20px 50px rgba(50,20,70,.16); padding: 24px 30px; box-sizing: border-box; }
+.tlh { display: flex; justify-content: space-between; font: 600 26px "JetBrains Mono", monospace; color: #6b5f78; margin-bottom: 18px; }
+.trk { position: relative; display: flex; height: 220px; }
+.seg { position: relative; flex: none; height: 220px; overflow: hidden; }
+.seg .in { position: absolute; left: 0; top: 0; height: 220px; }
+.wav { height: 120px; display: flex; align-items: center; gap: 0; }
+.wav i { display: block; width: 4px; margin-right: 2px; border-radius: 2px; background: #9a7bb8; flex: none; }
+.blk { margin-top: 18px; height: 66px; margin-right: 3px; border-radius: 12px; background: #ece3f6; display: flex; align-items: center; padding: 0 12px;
+  overflow: hidden; box-sizing: border-box; }
+.blk span { font: 600 24px "Inter CC", sans-serif; color: #4b3563; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.seg.g .blk { background: transparent; border: 2px dashed #d9cfe4; }
+.seg.g .blk span { color: #9b8fa8; font-size: 20px; }
+.seg.g::after { content: ""; position: absolute; inset: 0; background: rgba(229,72,77,.0); }
+.seg.g .wav i { background: #cbbfd8; }
+.seg .redz { position: absolute; inset: 0; background: rgba(229,72,77,.22); border-left: 3px solid #e5484d; border-right: 3px solid #e5484d; opacity: 0; }
+.tach { position: absolute; left: 6px; top: 118px; height: 7px; width: calc(100% - 12px); background: #e5484d; border-radius: 4px; transform-origin: 0 50%; transform: scaleX(0); }
+.lab { position: absolute; left: 8px; top: 4px; padding: 4px 10px; border-radius: 8px; background: #e5484d; color: #fff; font: 700 20px "Inter CC", sans-serif; opacity: 0; }
+.seg.b3 .blk { transition: none; }
+.phd { position: absolute; top: -6px; left: 0; width: 4px; height: 232px; background: #8E3DE2; border-radius: 2px; box-shadow: 0 0 0 2px rgba(255,255,255,.8); }
+
+/* ---------- escena 4: estilo ---------- */
+.rc { position: absolute; top: 480px; width: 300px; height: 533px; border-radius: 26px; background-size: cover; background-position: center;
+  box-shadow: 0 0 0 5px #fff, 0 24px 50px rgba(50,20,70,.25); opacity: 0; }
+#rc0 { left: 120px; } #rc1 { left: 390px; } #rc2 { left: 660px; }
+.scan { position: absolute; left: 80px; width: 920px; height: 8px; top: 470px; border-radius: 4px; background: #C04DF2;
+  box-shadow: 0 0 24px 6px rgba(192,77,242,.55); opacity: 0; }
+.res { position: absolute; left: 345px; top: 440px; width: 390px; height: 693px; border-radius: 30px; background: url(assets/dayanne_still.jpg) center/cover;
+  box-shadow: 0 0 0 6px #fff, 0 30px 60px rgba(50,20,70,.3); opacity: 0; }
+.res .cap { opacity: 1; left: 195px; top: 560px; transform: translate(-50%, -50%) scale(.55); }
+.ficha { position: absolute; left: 60px; top: 1060px; width: 960px; border-radius: 28px; background: #fff; padding: 26px 34px 14px; box-sizing: border-box;
+  box-shadow: 0 20px 50px rgba(50,20,70,.16); opacity: 0; }
+.fh { display: flex; justify-content: space-between; align-items: center; font: 600 26px "Inter CC", sans-serif; color: #8a7d98; margin-bottom: 12px; }
+.fh .mono { font: 700 28px "JetBrains Mono", monospace; }
+.fr { display: flex; align-items: center; gap: 24px; padding: 18px 0 18px 18px; border-top: 1px solid #eee7f3; opacity: .32; border-left: 6px solid transparent; }
+.fl { width: 200px; flex: none; font: 700 32px "Inter CC", sans-serif; color: #2a1838; }
+.fval { font: 600 27px "JetBrains Mono", monospace; color: #4b3563; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+.fval i { display: inline-block; width: 40px; height: 40px; border-radius: 10px; box-shadow: inset 0 0 0 2px rgba(0,0,0,.08); }
+.okc { position: absolute; left: 50%; top: 1180px; transform: translateX(-50%); padding: 18px 34px; border-radius: 999px; white-space: nowrap;
+  font: 700 38px "Inter CC", sans-serif; color: #fff; background: linear-gradient(135deg, #B24BF0, #8E3DE2); box-shadow: 0 14px 34px rgba(110,40,170,.35); opacity: 0; }
+
+/* ---------- escena 5: efectos ---------- */
+.luz { position: absolute; width: 1400px; height: 1400px; border-radius: 50%; border: 90px solid rgba(255,255,255,.85); filter: blur(30px); opacity: .45; left: 300px; top: -320px; }
+.mt { position: absolute; width: 150px; height: 267px; border-radius: 16px; background-size: cover; box-shadow: 0 0 0 3px rgba(255,255,255,.9), 0 10px 22px rgba(40,0,70,.3); opacity: 0; }
+.fx { position: absolute; left: 270px; top: 470px; width: 540px; height: 960px; border-radius: 40px; background-repeat: no-repeat; background-position: 0 0;
+  box-shadow: 0 0 0 8px #fff, 0 40px 80px rgba(40,0,70,.4); opacity: 0; overflow: hidden; }
+.fxl { position: absolute; left: 26px; top: 26px; padding: 10px 20px; border-radius: 999px; background: rgba(20,10,30,.78); color: #fff; font: 700 30px "JetBrains Mono", monospace; }
+.macw { position: absolute; left: 40px; top: 660px; width: 1000px; height: 627px; border-radius: 22px; background: #fff; overflow: hidden; opacity: 0;
+  box-shadow: 0 0 0 8px rgba(255,255,255,.9), 0 40px 80px rgba(40,0,70,.4); }
+.macimg { position: absolute; left: 0; top: 64px; width: 1000px; height: 563px; background: url(assets/mac_claude_code.jpg) 0 0/1000px 563px; }
+
+/* ---------- escena 6: voz ---------- */
+.txc { position: absolute; left: 60px; top: 500px; width: 960px; height: 230px; border-radius: 28px; background: #fff; box-shadow: 0 20px 50px rgba(50,20,70,.14);
+  box-sizing: border-box; padding: 28px 40px; opacity: 0; }
+.tl6 { font-size: 24px; color: #9b8fa8; font-weight: 600; }
+.fra { margin-top: 18px; font: 700 64px "Tinos CC", serif; color: #2a1838; white-space: nowrap; }
+.lt { display: inline-block; white-space: pre; }
+.mic { position: absolute; left: 470px; top: 790px; width: 140px; height: 140px; border-radius: 50%; background: #fff; box-shadow: 0 14px 34px rgba(50,20,70,.18); opacity: 0; }
+.mic svg { position: absolute; left: 30px; top: 30px; width: 80px; height: 80px; }
+.slash { position: absolute; left: 14px; top: 64px; width: 112px; height: 10px; border-radius: 6px; background: #e5484d; transform: rotate(-45deg) scaleX(0); }
+.wv { position: absolute; left: 108px; top: 1000px; width: 864px; height: 200px; display: flex; align-items: center; gap: 8px; }
+.wv i { display: block; width: 12px; height: 200px; border-radius: 6px; background: linear-gradient(180deg, #D98BFF, #8E2BD8); transform: scaleY(.04); flex: none; }
+.okc.vz { top: 1250px; }
+
+/* ---------- escena 7 ---------- */
+.cmt { position: absolute; left: 60px; top: 1080px; display: flex; align-items: center; gap: 18px; padding: 18px 30px 18px 18px; border-radius: 34px; background: #fff;
+  box-shadow: 0 16px 40px rgba(30,10,50,.3); opacity: 0; white-space: nowrap; }
+.cmt .avt { width: 56px; height: 56px; border-radius: 50%; background: linear-gradient(135deg, #D98BFF, #8E2BD8); flex: none; }
+.cmt .ct { font: 700 34px "Inter CC", sans-serif; color: #2a1838; }
+.flash { background: radial-gradient(circle at 50% 50%, rgba(224,123,255,.0) 20%, rgba(176,75,240,.75) 100%); opacity: 0; }

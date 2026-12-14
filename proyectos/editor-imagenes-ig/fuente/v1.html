@@ -1,0 +1,60 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#C9F26B;--apagado:#2c2e34}
+body{background:#0D0E11;color:#F2F2F0}
+.luz{position:absolute;left:-150px;top:520px;width:1380px;height:1100px;background:radial-gradient(closest-side,rgba(201,242,107,.10),transparent 72%)}
+.marca{color:#F2F2F0}
+.pild{position:absolute;top:110px;right:80px;font:500 26px Inter;color:#8E8F95}
+.h1{position:absolute;top:240px;left:80px;font:800 128px/1.0 Jakarta;letter-spacing:-5px}
+.h1 span{color:var(--ac)}
+.card{position:absolute;left:56px;right:56px;top:640px;height:900px;border-radius:40px;background:#131418;border:1.5px solid #23242A;box-shadow:0 40px 120px rgba(0,0,0,.5)}
+.top{position:absolute;left:44px;right:44px;top:38px;display:flex;align-items:center;gap:14px;font:500 24px Mono;color:#8E8F95}
+.top b{color:#E9E9E5;font-weight:600}
+.estado{margin-left:auto;display:flex;align-items:center;gap:10px;font:600 24px Inter;color:#E08A5B}
+.estado svg{width:28px;height:28px}
+.ondas{position:absolute;left:44px;right:44px;top:200px;height:300px;display:flex;align-items:center}
+.seg{display:flex;align-items:center;gap:4px;height:100%}
+.seg u{display:block;width:7px;border-radius:4px;text-decoration:none;background:var(--ac)}
+.hueco{position:relative;height:100%;flex:none;background:repeating-linear-gradient(135deg,rgba(255,255,255,.035) 0 10px,transparent 10px 20px);border-radius:14px;margin:0 10px}
+.hueco:before,.hueco:after{content:"";position:absolute;top:-30px;bottom:-30px;border-left:3px dashed var(--ac);opacity:.8}
+.hueco:before{left:-10px}.hueco:after{right:-10px}
+.tij{position:absolute;left:50%;top:-74px;transform:translateX(-50%);width:62px;height:62px;border-radius:50%;background:var(--ac);color:#111;display:grid;place-items:center}
+.tij svg{width:32px;height:32px}
+.menos{position:absolute;left:-40px;right:-40px;bottom:-58px;white-space:nowrap;text-align:center;font:600 24px Mono;color:var(--ac)}
+.mejor{position:absolute;left:44px;top:132px;font:600 22px Inter;color:#111;background:var(--ac);padding:7px 14px;border-radius:10px}
+.texto{position:absolute;left:44px;right:44px;top:590px;font:500 34px/1.5 Inter;color:#6F7178}
+.texto b{color:#F2F2F0;font-weight:600}
+.texto s{color:#4A4C52;text-decoration:line-through;text-decoration-color:#E08A5B;text-decoration-thickness:3px}
+.texto em{font-style:normal;background:var(--ac);color:#111;padding:0 8px;border-radius:8px}
+.res{position:absolute;left:44px;right:44px;bottom:40px;display:flex;align-items:center;gap:22px;border-top:1.5px solid #23242A;padding-top:30px}
+.dur{font:800 48px Jakarta;letter-spacing:-1.5px}
+.dur s{color:#55575D;text-decoration-thickness:3px;font-weight:600;font-size:36px;margin-right:12px}
+.flecha{color:var(--ac);font:600 40px Inter}
+.res span{margin-left:auto;font:500 24px Inter;color:#8E8F95}
+.extras{position:absolute;left:56px;right:56px;top:1600px;display:flex;gap:14px;justify-content:center}
+.extras div{font:500 27px Inter;color:#C9CAC5;border:1.5px solid #2A2B31;border-radius:40px;padding:16px 26px}
+.pie{position:absolute;bottom:72px;left:0;right:0;text-align:center;font:500 27px Inter;color:#76777D}
+.pie b{color:#E9E9E5;font-weight:600}
+</style></head><body>
+<div class="luz"></div>
+<div class="marca" id="marca"></div>
+<div class="pild">Editor de video con IA</div>
+<div class="h1">Tú grabas.<br><span>Claude recorta.</span></div>
+<div class="card">
+ <div class="top"><b>toma_07.mov</b> · escuchando<div class="estado" id="estado"></div></div>
+ <div class="mejor">★ Mejor toma</div>
+ <div class="ondas" id="ondas"></div>
+ <div class="texto"><b>Hoy te muestro cómo</b> <s>eh… espera…</s> <b>edito mis videos</b> <s>mmm</s> <b>con</b> <em>IA</em></div>
+ <div class="res"><div class="dur"><s>2:14</s></div><div class="flecha">→</div><div class="dur">0:23</div><span>silencios y muletillas fuera</span></div>
+</div>
+<div class="extras"><div>Analiza tus tomas</div><div>Subtítulos con estilo</div><div>Zooms</div></div>
+<div class="pie">Reels · Clases · Tutoriales · Promos — <b>solo pídelo</b></div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#C9F26B','#0D0E11')+'Bizzcut';
+document.getElementById('estado').innerHTML=CHISPA+'Claude editando';
+const O=document.getElementById('ondas');let s=5;
+function seg(n){const d=document.createElement('div');d.className='seg';for(let k=0;k<n;k++){s=(s*9301+49297)%233280;const r=s/233280;const env=.3+.7*Math.abs(Math.sin(k/4.2+s%3));const u=document.createElement('u');u.style.height=(18+250*r*env)+'px';d.appendChild(u)}O.appendChild(d)}
+function hueco(w,t){const d=document.createElement('div');d.className='hueco';d.style.width=w+'px';d.innerHTML='<div class="tij">'+TIJERA+'</div><div class="menos">'+t+'</div>';O.appendChild(d)}
+seg(23);hueco(100,'−1,2 s');seg(19);hueco(86,'−0,8 s');seg(16);
+</script>
+</body></html>

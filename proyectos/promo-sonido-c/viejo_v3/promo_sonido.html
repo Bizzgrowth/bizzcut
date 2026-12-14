@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo BizzPop · opción C, v3: "Una sola sesión" (30 s, 1080x1920, 120 BPM: 1 pulso = 15 fotogramas).
+     Concepto: una sola toma dentro de un editor de audio. La cámara nunca sale de la sesión: macro sobre la onda mientras
+     Claude la oye, recorre el análisis, el panel de procesos, la línea de tiempo y la biblioteca, y al final se aleja.
+     Arriba la ventana (la cámara), abajo el papel con una sola frase por bloque. Paleta de papel cálido, tinta y un acento.
+     Todo lo que se dibuja sale de datos/datos.js (mezcla.py): ondas, espectros, medidas, clips, medidores y conteos reales.
+     Render: flock <candado> env GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-sonido-c promo_sonido.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("fuentes/geist-mono-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: normal; src: url("fuentes/instrument-serif-latin-400-normal.woff2") format("woff2"); }
+  @font-face { font-family: "Instrument Serif"; font-style: italic; src: url("fuentes/instrument-serif-latin-400-italic.woff2") format("woff2"); }
+  :root { --papel: #f4f1eb; --mesa: #e8e4dc; --panel: #fbfaf7; --panel2: #f5f2ec; --linea: #e6e1d8; --linea2: #d8d2c7;
+          --tinta: #1c1b19; --gris: #8a8479; --gris2: #b9b2a6; --gris3: #d9d3c8; --acento: #c8391f; --acento2: #f3dcd4; }
+  html, body { margin: 0; background: var(--papel); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--papel); font-family: "Geist", sans-serif; color: var(--tinta);
+          -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+  /* la ventana de la cámara (arriba) */
+  #vista { position: absolute; left: 0; top: 0; width: 1080px; height: 1150px; overflow: hidden; background: var(--mesa); perspective: 2600px; perspective-origin: 540px 575px; }
+  .dof { position: absolute; left: 0; width: 1080px; -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); opacity: 0; pointer-events: none; }
+  #c1 { position: absolute; left: 540px; top: 575px; width: 0; height: 0; transform-style: preserve-3d; }
+  #c2 { position: absolute; left: 0; top: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+  #c3 { position: absolute; left: 0; top: 0; width: 1000px; height: 1720px; }
+  #filo { position: absolute; left: 0; top: 1150px; width: 1080px; height: 1px; background: var(--linea2); }
+  /* la app */
+  #app { position: absolute; left: 0; top: 0; width: 1000px; height: 1720px; background: var(--panel); border-radius: 22px;
+         box-shadow: 0 1px 0 rgba(0,0,0,.04), 0 40px 90px -30px rgba(60,45,30,.22), 0 0 0 1px rgba(60,45,30,.08); overflow: hidden; }
+  .sec { position: absolute; left: 0; width: 1000px; border-top: 1px solid var(--linea); }
+  .lbl { font: 500 12px "Geist Mono"; letter-spacing: .08em; text-transform: uppercase; color: var(--gris); white-space: nowrap; }
+  .mono { font-family: "Geist Mono"; }
+  .caja { position: absolute; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+  .celda { position: absolute; background: var(--panel2); border-radius: 10px; }
+  .celda .lbl { position: absolute; left: 14px; top: 12px; font-size: 11px; }
+  .celda .v { position: absolute; left: 14px; bottom: 12px; font: 500 30px "Geist"; letter-spacing: -0.02em; white-space: nowrap; }
+  .celda .v small { font: 500 14px "Geist Mono"; color: var(--gris); margin-left: 3px; letter-spacing: 0; }
+  .tab { position: absolute; top: 40px; height: 108px; width: 230px; border-radius: 12px; background: var(--panel2); }
+  .tab .t { position: absolute; left: 16px; top: 14px; font: 600 15px "Geist"; letter-spacing: -0.01em; }
+  .tab .s { position: absolute; left: 16px; bottom: 13px; font: 500 13px "Geist Mono"; color: var(--gris); white-space: nowrap; }
+  .tab .on { position: absolute; left: 0; top: 0; width: 100%; height: 100%; border-radius: 12px; box-shadow: inset 0 0 0 1.5px var(--tinta); opacity: 0; }
+  .pista { position: absolute; left: 0; width: 1000px; height: 64px; }
+  .pista .cab { position: absolute; left: 16px; top: 0; width: 86px; height: 64px; }
+  .pista .cab b { position: absolute; left: 0; top: 14px; font: 600 13px "Geist"; white-space: nowrap; }
+  .pista .cab i { position: absolute; left: 0; top: 34px; font: 500 11px "Geist Mono"; font-style: normal; color: var(--gris); }
+  .pista .carril { position: absolute; left: 110px; top: 4px; width: 874px; height: 56px; background: var(--panel2); border-radius: 8px; }
+  .clip { position: absolute; top: 4px; height: 56px; border-radius: 7px; overflow: hidden; box-sizing: border-box; }
+  .clip.v { background: #ddd6c9; }
+  .clip.sfx { background: #fff; box-shadow: inset 0 0 0 1px var(--linea2); }
+  .clip .n { position: absolute; left: 8px; top: 6px; font: 600 11px "Geist"; white-space: nowrap; color: var(--tinta); }
+  .clip .id { position: absolute; right: 7px; top: 7px; font: 500 9px "Geist Mono"; color: var(--gris); white-space: nowrap; }
+  .clip svg { position: absolute; left: 0; bottom: 4px; }
+  .fila { position: absolute; height: 34px; }
+  .cat { position: absolute; left: 24px; width: 330px; height: 34px; border-radius: 7px; }
+  .cat b { position: absolute; left: 12px; top: 8px; font: 500 14px "Geist"; white-space: nowrap; }
+  .cat span { position: absolute; right: 12px; top: 9px; font: 500 13px "Geist Mono"; color: var(--gris); }
+  .son { position: absolute; left: 378px; width: 598px; height: 34px; border-bottom: 1px solid var(--linea); }
+  .son em { position: absolute; left: 6px; top: 10px; font: 500 11px "Geist Mono"; font-style: normal; color: var(--gris); }
+  .son b { position: absolute; left: 76px; top: 8px; font: 500 14px "Geist"; white-space: nowrap; }
+  .son svg { position: absolute; left: 330px; top: 7px; }
+  .son span { position: absolute; right: 6px; top: 10px; font: 500 12px "Geist Mono"; color: var(--gris); }
+  /* el papel (abajo) */
+  .cap { position: absolute; left: 70px; width: 940px; white-space: nowrap; }
+  .linea { position: relative; overflow: hidden; padding-bottom: 6px; }
+  .linea > div { position: relative; }
+  .serif { font-family: "Instrument Serif", serif; font-weight: 400; letter-spacing: -0.015em; }
+  .serif i { font-style: italic; color: var(--acento); }
+  .sub { font: 400 32px "Geist"; letter-spacing: -0.01em; color: var(--gris); }
+  .ops span { display: inline-block; font: 500 27px "Geist Mono"; color: var(--gris2); margin-right: 26px; letter-spacing: 0; }
+</style>
+<script src="fuentes/gsap.min.js"></script>
+<script src="datos/datos.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-sonido-c" data-width="1080" data-height="1920" data-duration="30">
+  <div id="vista"><div id="c1"><div id="c2"><div id="c3"><div id="app"></div></div></div></div>
+    <div id="dofA" class="dof" style="top:0;height:300px;-webkit-mask-image:linear-gradient(#000 35%,transparent);mask-image:linear-gradient(#000 35%,transparent)"></div>
+    <div id="dofB" class="dof" style="top:830px;height:320px;-webkit-mask-image:linear-gradient(transparent,#000 65%);mask-image:linear-gradient(transparent,#000 65%)"></div>
+    <div id="marca" class="abs" style="left:0;top:0;width:1080px;height:1150px;opacity:0;visibility:hidden"></div>
+  </div>
+  <div id="filo"></div>
+  <div id="papel" class="abs" style="left:0;top:1151px;width:1080px;height:769px"></div>
+</div>
+<script>
+(() => {
+  const T = D.T, A = D.analisis, $ = s => document.querySelector(s), app = $("#app");
+  const W = 1000, NS = "http://www.w3.org/2000/svg";
+  const fmt = (v, d = 1) => v.toFixed(d).replace(".", ",").replace("-", "−");
+  const tc = t => { const f = Math.max(0, Math.round(t * 30)); const s = Math.floor(f / 30); return `00:00:${String(s).padStart(2, "0")}:${String(f % 30).padStart(2, "0")}`; };
+  const html = (el, h) => { el.insertAdjacentHTML("beforeend", h); return el.lastElementChild; };
+  // ---------- formas de onda en SVG (vectoriales: se ven nítidas en macro) ----------
+  function ondaPath(mm, w, h, g = 1) {
+    const n = mm.length, up = [], dn = [];
+    for (let i = 0; i < n; i++) { const x = (i + 0.5) / n * w; up.push(`${x.toFixed(2)},${(h / 2 - Math.max(mm[i][1] * g, 0.004) * h / 2).toFixed(2)}`); dn.push(`${x.toFixed(2)},${(h / 2 - Math.min(mm[i][0] * g, -0.004) * h / 2).toFixed(2)}`); }
+    return `M0,${h / 2} L${up.join(" L")} L${w},${h / 2} L${dn.reverse().join(" L")} Z`;
+  }
+  function barrasPath(b, w, h, gap = 0.35) {
+    const n = b.length, bw = w / n; let d = "";
+    for (let i = 0; i < n; i++) { const v = Math.max(0.05, b[i]) * h; const x = i * bw + bw * gap / 2; d += `M${x.toFixed(2)},${((h - v) / 2).toFixed(2)}h${(bw * (1 - gap)).toFixed(2)}v${v.toFixed(2)}h${(-bw * (1 - gap)).toFixed(2)}Z`; }
+    return d;
+  }
+  const svg = (w, h, inner, extra = "") => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${extra} xmlns="${NS}">${inner}</svg>`;
+
+  // ================= LA APP =================
+  // barra de título
+  html(app, `<div class="abs" style="left:0;top:0;width:${W}px;height:56px;background:var(--panel2)">
+    <div class="abs" style="left:22px;top:19px;font:600 15px Geist;letter-spacing:-.01em">reel_lanzamiento<span style="color:var(--gris);font-weight:400"> · sesión</span></div>
+    <div class="abs" style="left:370px;top:14px;display:flex;gap:14px;align-items:center">
+      ${svg(28, 28, `<path d="M9 8v12M20 8l-8 6 8 6z" fill="#1c1b19" stroke="#1c1b19" stroke-width="2" stroke-linejoin="round"/>`)}
+      <div id="play" style="width:28px;height:28px">${svg(28, 28, `<path d="M10 7l12 7-12 7z" fill="#1c1b19"/>`)}</div>
+      ${svg(28, 28, `<circle cx="14" cy="14" r="6" fill="#c8391f"/>`)}
+      <div id="tc" class="mono" style="font:500 17px 'Geist Mono';margin-left:8px;letter-spacing:.02em">00:00:00:00</div>
+    </div>
+    <div class="abs" style="right:20px;top:13px;height:30px;padding:0 14px 0 12px;border-radius:15px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2);display:flex;align-items:center;gap:9px">
+      <div id="punto" style="width:8px;height:8px;border-radius:4px;background:var(--acento)"></div>
+      <div style="font:600 13px Geist">Claude</div><div id="estado" style="font:400 13px Geist;color:var(--gris);width:96px;white-space:nowrap">escuchando</div>
+    </div></div>`);
+  // --- editor del clip ---
+  const ED = html(app, `<div class="sec" style="top:56px;height:584px"></div>`);
+  html(ED, `<div class="abs" style="left:24px;top:18px;display:flex;align-items:baseline;gap:12px;white-space:nowrap">
+      <span class="mono" style="font:500 13px 'Geist Mono';color:var(--gris)">${D.hero.id}</span><span id="nomclip" style="font:600 19px Geist;letter-spacing:-.02em">${D.hero.nombre}</span>
+      <span style="font:500 12px Geist;color:var(--gris);padding:3px 9px;border-radius:9px;background:var(--panel2)">${D.hero.cat}</span></div>
+    <div class="abs mono" style="right:24px;top:21px;font:500 12px 'Geist Mono';color:var(--gris)">48 kHz · 24 bit · estéreo</div>`);
+  // caja de la onda (760x260) — dentro, en coordenadas de la caja
+  const WB = { x: 24, y: 52, w: 760, h: 260 };
+  const OB = html(ED, `<div class="caja" style="left:${WB.x}px;top:${WB.y}px;width:${WB.w}px;height:${WB.h}px;overflow:hidden"></div>`);
+  let rej = ""; for (let i = 1; i < 12; i++) rej += `<line x1="${i * WB.w / 12}" y1="0" x2="${i * WB.w / 12}" y2="${WB.h}" stroke="#efebe4" stroke-width="1"/>`;
+  rej += `<line x1="0" y1="${WB.h / 2}" x2="${WB.w}" y2="${WB.h / 2}" stroke="#e3ded5" stroke-width="1"/>`;
+  html(OB, svg(WB.w, WB.h, rej, `class="abs" style="left:0;top:0"`));
+  // el golpe: gris (sin oír) y tinta (lo que ya oyó), recortada por el cabezal
+  const HW = WB.w, HH = WB.h - 24;
+  html(OB, svg(HW, HH, `<defs><clipPath id="oido"><rect id="oidoR" x="0" y="0" width="0" height="${HH}"/></clipPath></defs>
+      <path d="${ondaPath(D.hero.mm, HW, HH, 0.92)}" fill="#d9d3c8"/>
+      <path d="${ondaPath(D.hero.mm, HW, HH, 0.92)}" fill="#1c1b19" clip-path="url(#oido)"/>`, `id="ondaHero" class="abs" style="left:0;top:12px"`));
+  // las versiones editadas (ventana de 2,4 s): cada una se revela con un barrido
+  const E = D.edit, EW = HW, EH = HH;
+  const ver = ["original", "reverse", "pitch", "eq"].map((k, i) => html(OB, svg(EW, EH, `<defs><clipPath id="cv${i}"><rect id="cvr${i}" x="0" y="0" width="${i ? 0 : EW}" height="${EH}"/></clipPath></defs>
+      <rect x="0" y="0" width="${EW}" height="${EH}" fill="#fff" clip-path="url(#cv${i})"/>
+      <path d="${ondaPath(E[k], EW, EH, 0.92)}" fill="${i ? "#1c1b19" : "#1c1b19"}" clip-path="url(#cv${i})"/>`, `class="abs ver" style="left:0;top:12px;opacity:0"`)));
+  // capas: tres carriles y su suma
+  const capaN = [["Whoosh grave", E.capas.w, "BP-0139"], ["Golpe de corte", E.capas.h, "BP-0297"], ["Snap", E.capas.s, "BP-0514"]];
+  const capasEl = capaN.map(([n, mm, id], i) => html(OB, `<div class="abs" style="left:0;top:${8 + i * 82}px;width:${EW}px;height:78px;opacity:0">
+      ${svg(EW, 70, `<path d="${ondaPath(mm, EW, 70, 0.95)}" fill="#1c1b19"/>`, `class="abs" style="left:0;top:4px"`)}
+      <div class="abs" style="left:10px;top:4px;font:600 12px Geist;white-space:nowrap;background:#fff;padding:1px 6px;border-radius:5px">${n} <span class="mono" style="font:500 10px 'Geist Mono';color:var(--gris)">${id}</span></div></div>`));
+  const suma = html(OB, svg(EW, EH, `<path d="${ondaPath(E.capas.suma, EW, EH, 0.92)}" fill="#1c1b19"/>`, `class="abs" style="left:0;top:12px;opacity:0"`));
+  const cab = html(OB, `<div class="abs" style="left:0;top:0;width:2px;height:${WB.h}px;background:var(--acento)"><div style="position:absolute;left:-5px;top:0;width:12px;height:12px;border-radius:0 0 6px 6px;background:var(--acento)"></div></div>`);
+  const marcaAtaque = html(OB, `<div class="abs" style="left:0;top:0;height:${WB.h}px;width:0;border-left:1px dashed var(--acento);opacity:0"><div class="mono" style="position:absolute;left:6px;top:8px;font:500 11px 'Geist Mono';color:var(--acento);white-space:nowrap">ataque · ${A.ataque_ms} ms</div></div>`);
+  // regla de tiempo
+  let reg = ""; for (let i = 0; i <= 13; i++) { const x = i / 13 * WB.w; reg += `<line x1="${x}" y1="0" x2="${x}" y2="5" stroke="#b9b2a6"/><text x="${x + 3}" y="15" font-family="Geist Mono" font-size="9" fill="#8a8479">${fmt(i * 0.2, 1)}</text>`; }
+  html(ED, svg(WB.w, 18, reg, `class="abs" style="left:${WB.x}px;top:${WB.y + WB.h + 4}px"`));
+  // espectro
+  const SB = { x: 24, y: 346, w: 760, h: 120 };
+  const ES = html(ED, `<div class="caja" style="left:${SB.x}px;top:${SB.y}px;width:${SB.w}px;height:${SB.h}px;overflow:hidden">
+      <img id="esp1" src="datos/espec_golpe.png" style="position:absolute;left:0;top:0;width:${SB.w}px;height:${SB.h}px">
+      <img id="esp2" src="datos/espec_eq.png" style="position:absolute;left:0;top:0;width:${SB.w}px;height:${SB.h}px;opacity:0">
+      <div id="espT" style="position:absolute;right:0;top:0;width:${SB.w}px;height:${SB.h}px;background:#fff"></div>
+      <div id="corteEQ" style="position:absolute;left:0;top:${SB.h * 0.52}px;width:${SB.w}px;height:0;border-top:1px dashed var(--acento);opacity:0">
+        <span class="mono" style="position:absolute;right:8px;top:-17px;font:500 10px 'Geist Mono';color:var(--acento)">corte · 900 Hz</span></div>
+      <div class="lbl" style="position:absolute;left:10px;top:8px;font-size:10px">Espectro</div></div>`);
+  ["16k", "4k", "1k", "250", "60"].forEach((f, i) => html(ED, `<div class="abs mono" style="left:${SB.x + SB.w + 8}px;top:${SB.y + 2 + i * 26}px;font:500 9px 'Geist Mono';color:var(--gris)">${f}</div>`));
+  // medidores
+  const MX = 812;
+  html(ED, `<div class="lbl abs" style="left:${MX}px;top:${WB.y}px;font-size:10px">Salida</div>`);
+  const med = ["L", "R"].map((c, i) => html(ED, `<div class="abs" style="left:${MX + i * 34}px;top:${WB.y + 24}px;width:24px;height:390px;border-radius:5px;background:var(--panel2);overflow:hidden">
+      <div class="m" style="position:absolute;left:0;bottom:0;width:24px;height:390px;background:#1c1b19;transform-origin:50% 100%;transform:scaleY(0)"></div>
+      <div class="mp" style="position:absolute;left:0;bottom:0;width:24px;height:2px;background:var(--acento)"></div>
+      <div class="mono" style="position:absolute;left:0;width:24px;bottom:4px;text-align:center;font:600 10px 'Geist Mono';color:#fff;mix-blend-mode:difference">${c}</div></div>`));
+  [0, -6, -12, -24, -36, -48].forEach(db => html(ED, `<div class="abs mono" style="left:${MX + 72}px;top:${WB.y + 24 + (1 - (db + 48) / 44) * 390 - 6}px;font:500 10px 'Geist Mono';color:var(--gris)">${db}</div>`));
+  html(ED, `<div class="abs" style="left:${MX + 100}px;top:${WB.y + 24}px;width:64px;height:390px">
+      <div class="lbl" style="font-size:10px">LUFS</div><div id="lufsv" class="mono" style="font:500 20px 'Geist Mono';margin-top:6px">—</div>
+      <div class="lbl" style="font-size:10px;margin-top:22px">Pico</div><div id="picov" class="mono" style="font:500 20px 'Geist Mono';margin-top:6px">—</div></div>`);
+  // fila de análisis
+  const DAT = [["Pico", fmt(A.pico_db), "dBFS"], ["Ataque", String(A.ataque_ms), "ms"], ["Tono", A.nota.replace("#", "♯"), `${A.tono_hz} Hz`], ["Duración", fmt(A.dur_s, 2), "s"]];
+  const celdas = DAT.map(([l, v, u], i) => html(ED, `<div class="celda" style="left:${24 + i * 238}px;top:484px;width:228px;height:84px;opacity:0">
+      <div class="lbl">${l}</div><div class="v">${v}<small>${u}</small></div></div>`));
+  // --- procesos ---
+  const PR = html(app, `<div class="sec" style="top:640px;height:160px"><div class="lbl abs" style="left:24px;top:14px">Procesos · Claude</div></div>`);
+  const knob = `<svg width="40" height="40" viewBox="0 0 40 40" style="position:absolute;right:16px;top:14px"><circle cx="20" cy="20" r="16" fill="#fff" stroke="#d8d2c7"/><line id="perilla" x1="20" y1="20" x2="20" y2="7" stroke="#1c1b19" stroke-width="2.5" stroke-linecap="round" style="transform-origin:20px 20px"/></svg>`;
+  const curva = `<svg width="66" height="34" viewBox="0 0 66 34" style="position:absolute;right:14px;top:16px"><path id="curvaEQ" d="M0,17 L66,17" stroke="#1c1b19" stroke-width="2" fill="none"/></svg>`;
+  const rev = `<svg width="40" height="30" viewBox="0 0 40 30" style="position:absolute;right:16px;top:18px"><path d="M30 8H12l5-5M10 22h18l-5 5" stroke="#1c1b19" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const pila = `<svg width="40" height="34" viewBox="0 0 40 34" style="position:absolute;right:16px;top:16px"><rect x="4" y="3" width="32" height="7" rx="2" fill="#1c1b19"/><rect x="4" y="13" width="32" height="7" rx="2" fill="#8a8479"/><rect x="4" y="23" width="32" height="7" rx="2" fill="#b9b2a6"/></svg>`;
+  const TABS = [["Reverse", "al revés · sin agudos", rev], ["Pitch", "−5 semitonos", knob], ["EQ", "paso bajo · 900 Hz", curva], ["Capas", "3 sonidos · 1 golpe", pila]];
+  const tabs = TABS.map(([t, s, ic], i) => html(PR, `<div class="tab" style="left:${24 + i * 238}px;width:228px"><div class="on"></div>${ic}<div class="t">${t}</div><div class="s">${s}</div></div>`));
+  // --- línea de tiempo ---
+  const TL = html(app, `<div class="sec" style="top:800px;height:540px"><div class="lbl abs" style="left:24px;top:16px">Línea de tiempo</div></div>`);
+  const PB = html(TL, `<div class="abs" style="left:180px;top:10px;width:796px;height:40px;border-radius:20px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2)">
+      <div class="abs" style="left:16px;top:11px;font:600 14px Geist;color:var(--acento)">Claude</div>
+      <div class="abs" style="left:76px;top:11px;font:400 14px Geist;color:var(--gris)">›</div>
+      <div class="abs" style="left:92px;top:10px;font:400 15px Geist;white-space:nowrap"><span id="prompt"></span><span id="caret" style="display:inline-block;width:2px;height:17px;background:var(--tinta);vertical-align:-3px;margin-left:2px"></span></div>
+      <div id="hecho" class="abs mono" style="right:16px;top:12px;font:500 12px 'Geist Mono';color:var(--gris);opacity:0">6 sonidos · al fotograma</div></div>`);
+  const X0 = 110 + 8, PPS = 146, rx = r => X0 + r * PPS;            // tiempo del reel -> x
+  let rr = ""; for (let i = 0; i <= 58; i++) { const x = i * PPS / 10; rr += `<line x1="${x}" y1="${i % 10 ? 14 : 6}" x2="${x}" y2="20" stroke="${i % 10 ? "#d8d2c7" : "#8a8479"}"/>${i % 10 ? "" : `<text x="${x + 4}" y="12" font-family="Geist Mono" font-size="10" fill="#8a8479">00:00:0${i / 10}:00</text>`}`; }
+  html(TL, svg(860, 22, rr, `class="abs" style="left:${X0}px;top:62px"`));
+  const PIS = [["Video", "V1"], ["Texto", "T1"], ["SFX 1", "A1"], ["SFX 2", "A2"], ["SFX 3", "A3"], ["Música", "A4"]];
+  const pistas = PIS.map(([n, k], i) => html(TL, `<div class="pista" style="top:${94 + i * 70}px"><div class="cab"><b>${n}</b><i>${k}</i></div><div class="carril"></div></div>`));
+  const PY = i => 800 + 94 + i * 70;                                  // y de la pista en el mundo
+  const CORTES = [1.0, 2.2, 3.0, 4.2, 5.4];
+  [[0, 1.0, "Gancho"], [1.0, 2.2, "Producto"], [2.2, 3.0, "Detalle"], [3.0, 4.2, "Zoom"], [4.2, 5.4, "Antes y después"], [5.4, 5.86, "Cierre"]].forEach(([a, b, n], i) => {
+    const c = html(pistas[0], `<div class="clip v" style="left:${rx(a) + 1}px;width:${(b - a) * PPS - 2}px;background:${["#ddd6c9", "#d3cbbd", "#e2dcd0", "#cfc7b8", "#d9d2c5", "#e0d9cc"][i]}">
+      <div class="n">${n}</div>${svg(Math.max(10, (b - a) * PPS - 2), 30, Array.from({ length: Math.ceil((b - a) * PPS / 36) }, (_, k) => `<rect x="${k * 36 + 2}" y="0" width="32" height="26" rx="3" fill="rgba(255,255,255,${0.16 + 0.1 * ((k + i) % 3)})"/>`).join(""))}</div>`);
+  });
+  html(pistas[1], `<div class="clip v" style="left:${rx(2.2) + 1}px;width:${1.2 * PPS - 2}px;background:#fff;box-shadow:inset 0 0 0 1px var(--linea2)"><div class="n">Título</div>
+    <div class="abs" style="left:8px;bottom:9px;font:400 italic 17px 'Instrument Serif';white-space:nowrap">Antes y después</div></div>`);
+  // marcas de corte (finas, en todas las pistas)
+  CORTES.forEach(r => html(TL, `<div class="abs" style="left:${rx(r)}px;top:86px;width:1px;height:${6 * 70}px;background:rgba(28,27,25,.12)"></div>`));
+  // los 6 clips de sonido: dónde caen (anclados al corte como suena en la mezcla)
+  const LUGAR = [[1.0, 2], [2.2, 3], [3.0, 2], [4.2, 3], [4.2, 2], [5.4, 4]];  // [corte del ancla, pista]
+  const clips = D.clips.map((c, i) => {
+    const [r, p] = LUGAR[i]; const ini = i === 5 ? r - c.d : r - c.a; const w = Math.max(c.d * PPS, 72);
+    const el = html(pistas[p], `<div class="clip sfx" style="left:${rx(ini)}px;width:${w}px;opacity:0">
+      <div class="n">${c.n}</div>${svg(w, 30, `<path d="${barrasPath(c.b, w, 30, 0.3)}" fill="#1c1b19"/>`)}</div>`);
+    return { el, x: rx(r), y: PY(p), i };
+  });
+  // el clip POP (para la llamada a la acción) en la pista de música
+  const popW = 210, popR = 1.7;
+  const pop = html(pistas[5], `<div class="clip sfx" style="left:${rx(popR)}px;width:${popW}px;opacity:0">
+      <div class="n" style="font:700 15px Geist;letter-spacing:.02em;top:5px">POP</div><div class="id" style="font-size:9px">${D.pop.id}</div>
+      ${svg(popW, 28, `<path d="${barrasPath(D.pop.b, popW, 28, 0.32)}" fill="#1c1b19"/>`)}</div>`);
+  const popX = rx(popR) + popW / 2, popY = PY(5) + 32;
+  // marca de encaje (línea del corte + código de tiempo)
+  const snap = html(TL, `<div class="abs" style="left:0;top:80px;width:2px;height:${6 * 70 + 10}px;background:var(--acento);opacity:0">
+      <div id="snapTC" class="mono" style="position:absolute;left:-46px;top:-26px;width:94px;text-align:center;font:600 11px 'Geist Mono';color:#fff;background:var(--acento);border-radius:5px;padding:3px 0">00:00:01:00</div></div>`);
+  // cabezal de la línea de tiempo
+  const cabTL = html(TL, `<div class="abs" style="left:${rx(0)}px;top:62px;width:2px;height:${6 * 70 + 30}px;background:var(--tinta)"><div style="position:absolute;left:-6px;top:0;width:14px;height:10px;border-radius:2px 2px 7px 7px;background:var(--tinta)"></div></div>`);
+  // --- biblioteca ---
+  const BI = html(app, `<div class="sec" style="top:1340px;height:380px;background:var(--panel)"></div>`);
+  html(BI, `<div class="lbl abs" style="left:24px;top:16px">Biblioteca</div>
+    <div class="abs" style="left:120px;top:9px;display:flex;align-items:baseline;gap:10px;white-space:nowrap"><span style="font:600 20px Geist;letter-spacing:-.02em">BizzPop</span>
+      <span class="mono" style="font:500 14px 'Geist Mono';color:var(--gris)"><span id="cuenta">${D.total}</span> sonidos</span></div>
+    <div class="abs" style="left:620px;top:8px;width:356px;height:32px;border-radius:16px;background:var(--panel2)"><div class="abs" style="left:14px;top:8px;font:400 13px Geist;color:var(--gris)">Buscar: reverse, pop, obturador…</div></div>`);
+  const CATS = Object.entries(D.categorias);
+  const cats = CATS.map(([n, k], i) => html(BI, `<div class="cat" style="top:${54 + i * 35}px;opacity:0"><b>${n}</b><span>${k}</span></div>`));
+  const filasSel = [0, 6, 10, 15, 20, 25, 30, 36, 41].map(k => D.filas[k % D.filas.length]);
+  const lista = html(BI, `<div class="abs" style="left:0;top:54px;width:1000px;height:315px;overflow:hidden"></div>`);
+  const sons = D.filas.slice(0, 27).map((f, i) => html(lista, `<div class="son" style="top:${i * 35}px">
+      <em>${f[0]}</em><b>${f[1]}</b>${svg(150, 20, `<path d="${barrasPath(f[4].map(v => v), 150, 20, 0.35)}" fill="#1c1b19"/>`)}<span>${fmt(f[3], 2)} s</span></div>`));
+
+  // ================= EL PAPEL =================
+  const P = $("#papel");
+  const cap = (top, inner, extra = "") => html(P, `<div class="cap" style="top:${top}px;${extra}">${inner}</div>`);
+  const ln = (h, cls = "serif", size = 128) => `<div class="linea"><div class="${cls}" style="font-size:${size}px;line-height:1.02">${h}</div></div>`;
+  const C1 = cap(34, ln("Claude ya <i>oye</i>."));
+  const C2 = cap(34, ln("Mide cada <i>detalle</i>."));
+  const C3 = cap(34, ln("Lo <i>edita</i>.") + `<div class="linea"><div class="ops" style="margin-top:10px">${["Reverse", "Pitch −5", "EQ", "Capas"].map(s => `<span>${s}</span>`).join("")}</div></div>`);
+  const C4 = cap(34, ln("Lo pone <i>al fotograma</i>."));
+  const C5 = cap(30, ln(`<span id="num5">623</span> sonidos`, "serif", 136) + `<div class="linea"><div class="sub" style="margin-top:6px;font-size:34px">para reels, tutoriales, promos y videos con música.</div></div>`);
+  const C6 = cap(30, ln(`Comenta <span style="font-family:Geist;font-weight:700;font-size:106px;letter-spacing:-.02em;color:var(--acento);vertical-align:4px">POP</span>`, "serif", 136) + `<div class="linea"><div class="sub" style="margin-top:6px;color:var(--tinta);font-size:38px">y te lo mostramos.</div></div>`);
+  const pie = html(P, `<div class="abs" style="left:70px;top:318px;display:flex;align-items:center;gap:12px;white-space:nowrap;opacity:.9">
+      <div style="width:26px;height:26px;border-radius:7px;background:var(--tinta);display:flex;align-items:center;justify-content:center">${svg(16, 12, `<path d="M1 6h2M5 3v6M8 1v10M11 4v4M14 6h1" stroke="#f4f1eb" stroke-width="1.8" stroke-linecap="round"/>`)}</div>
+      <div style="font:600 19px Geist;letter-spacing:-.02em">BizzPop</div><div class="mono" style="font:500 13px 'Geist Mono';color:var(--gris)">banco de sonidos · con Claude</div></div>`);
+  // marca final dentro de la ventana
+  const M = $("#marca");
+  html(M, `<div class="abs" style="left:0;top:430px;width:1080px;text-align:center">
+      <div style="display:inline-flex;align-items:center;gap:22px"><div id="isoF" style="width:96px;height:96px;border-radius:24px;background:var(--tinta);display:flex;align-items:center;justify-content:center">${svg(60, 44, `<path d="M3 22h6M17 11v22M29 3v38M41 14v16M53 22h4" stroke="#f4f1eb" stroke-width="6" stroke-linecap="round"/>`)}</div>
+      <div style="font:600 112px Geist;letter-spacing:-.045em">Bizz<span style="color:var(--acento)">Pop</span></div></div>
+      <div class="mono" style="margin-top:22px;font:500 22px 'Geist Mono';color:var(--gris);letter-spacing:.02em">${D.total} sonidos · Claude los oye, edita y acomoda</div></div>`);
+
+  // ================= LA LÍNEA DE TIEMPO (GSAP) =================
+  const tl = gsap.timeline({ paused: true });
+  // cámara: c1 centro de la ventana · c2 escala y giro · c3 mueve el mundo para poner (px,py) en el centro
+  const cam = (t, d, o, ease = "power3.inOut") => {
+    const a = {}, b = {};
+    if (o.px !== undefined) { a.x = -o.px; } if (o.py !== undefined) { a.y = -o.py; }
+    ["s", "rx", "ry", "rz"].forEach(k => { if (o[k] !== undefined) b[{ s: "scale", rx: "rotationX", ry: "rotationY", rz: "rotationZ" }[k]] = o[k]; });
+    if (Object.keys(a).length) tl.to("#c3", { ...a, duration: d, ease }, t);
+    if (Object.keys(b).length) tl.to("#c2", { ...b, duration: d, ease }, t);
+  };
+  const camSet = (o) => { gsap.set("#c3", { x: -o.px, y: -o.py }); gsap.set("#c2", { scale: o.s, rotationX: o.rx || 0, rotationY: o.ry || 0, rotationZ: o.rz || 0 }); };
+  const entra = (el, t, dur = 0.7) => { const ls = el.querySelectorAll(".linea > div"); tl.set(el, { visibility: "visible" }, t); tl.fromTo(ls, { yPercent: 105 }, { yPercent: 0, duration: dur, ease: "expo.out", stagger: 0.08, immediateRender: false }, t); };
+  const sale = (el, t, dur = 0.35) => { const ls = el.querySelectorAll(".linea > div"); tl.to(ls, { yPercent: -105, duration: dur, ease: "power3.in", stagger: 0.03 }, t); tl.set(el, { visibility: "hidden" }, t + dur + 0.1); };
+  [C1, C2, C3, C4, C5, C6].forEach(c => gsap.set(c, { visibility: "hidden" }));
+  // coordenadas útiles del mundo
+  const wx = t => WB.x + Math.min(1, Math.max(0, t / 2.6)) * WB.w;         // tiempo dentro del golpe -> x de la onda (mundo)
+  const OY = 56 + WB.y + 12 + HH / 2;                                       // centro vertical de la onda (mundo)
+  // ---- reloj y medidores: un set por fotograma (lo que suena es lo que se mide) ----
+  for (let f = 0; f < 900; f++) {
+    const t = f / 30;
+    tl.set("#tc", { innerText: tc(t) }, t);
+    const L = D.meter.L[f] || 0, R = D.meter.R[f] || 0;
+    tl.set(med[0].querySelector(".m"), { scaleY: L }, t); tl.set(med[1].querySelector(".m"), { scaleY: R }, t);
+  }
+  let pk = 0; for (let f = 0; f < 900; f++) { pk = Math.max(pk * 0.93, D.meter.L[f] || 0, D.meter.R[f] || 0); if (f % 2 === 0) { tl.set(med.map(m => m.querySelector(".mp")), { y: -pk * 388 }, f / 30); } }
+
+  // ============ 1 · GANCHO 0–3,5: macro sobre la onda mientras Claude la oye ============
+  camSet({ px: wx(0) + 40, py: OY, s: 4.6, rx: 0 });
+  tl.set("#estado", { innerText: "escuchando" }, 0);
+  tl.fromTo("#punto", { opacity: 1 }, { opacity: 0.25, duration: 0.5, ease: "sine.inOut", repeat: 13, yoyo: true }, 0);
+  tl.fromTo(cab, { x: wx(0) - WB.x }, { x: wx(2.6) - WB.x, duration: 2.6, ease: "none", immediateRender: true }, T.hero);
+  tl.fromTo("#oidoR", { attr: { width: 0 } }, { attr: { width: HW }, duration: 2.6, ease: "none", immediateRender: true }, T.hero);
+  cam(0, 0.5, { px: wx(0) + 20, s: 5.2 }, "power2.in");
+  cam(T.hero, 2.9, { px: wx(1.15), s: 2.6 }, "power2.out");
+  tl.to(marcaAtaque, { opacity: 1, duration: 0.25 }, T.hero + 0.35); tl.set(marcaAtaque, { x: wx(0.004) - WB.x }, 0);
+  entra(C1, T.hero + 0.05, 0.8);
+  tl.set([".dof"], { opacity: 1 }, 0); tl.to(".dof", { opacity: 0, duration: 0.5 }, T.escucha - 0.4);
+  // desenfoque de movimiento en los cambios de bloque (la cámara "corre")
+  const corre = (t, b = 5) => { tl.to("#c1", { filter: `blur(${b}px)`, duration: 0.16, ease: "power2.in" }, t - 0.16); tl.to("#c1", { filter: "blur(0px)", duration: 0.22, ease: "power2.out" }, t); };
+  [T.escucha, T.edita, T.acomoda, T.revela + 0.2, T.cta].forEach(t => corre(t));
+  sale(C1, T.escucha - 0.3);
+  // ============ 2 · ESCUCHA 3,5–7: se aleja, aparecen el espectro y las medidas ============
+  cam(T.escucha - 0.35, 0.75, { px: 380, py: 56 + 300, s: 1.55 }, "power3.inOut");
+  cam(T.escucha + 0.4, 0.5, { px: 330, py: 56 + 380, s: 1.7 }, "power2.inOut");
+  cam(T.datos[0] - 0.1, 2.2, { px: 690, py: 56 + 390, s: 1.62 }, "sine.inOut");
+  cam(T.datos[3] + 0.4, 1.0, { px: 600, py: 56 + 330, s: 1.45 }, "sine.inOut");
+  tl.fromTo("#espT", { width: SB.w }, { width: 0, duration: 1.0, ease: "power2.inOut", immediateRender: true }, T.escucha);
+  T.datos.forEach((t, i) => tl.fromTo(celdas[i], { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", immediateRender: true }, t - 0.02));
+  tl.set("#lufsv", { innerText: fmt(A.lufs) }, T.datos[0]); tl.set("#picov", { innerText: fmt(A.pico_db) }, T.datos[0]);
+  entra(C2, T.escucha + 0.05);
+  sale(C2, T.edita - 0.3);
+  // ============ 3 · EDITA 7–13,5: cuatro procesos, cada uno con su barrido ============
+  tl.set("#estado", { innerText: "editando" }, T.edita);
+  cam(T.edita - 0.4, 0.8, { px: 380, py: 56 + 392, s: 1.55 }, "power3.inOut");
+  // la onda del golpe se vuelve la versión "original" (ventana de 2,4 s) al entrar
+  tl.to("#ondaHero", { opacity: 0, duration: 0.3 }, T.edita - 0.1); tl.to(ver[0], { opacity: 1, duration: 0.3 }, T.edita - 0.1);
+  tl.to(marcaAtaque, { opacity: 0, duration: 0.2 }, T.edita - 0.2);
+  tl.set(cab, { x: 0 }, T.edita);
+  entra(C3, T.edita + 0.05);
+  const opsSp = C3.querySelectorAll(".ops span");
+  T.ops.forEach((t, i) => {
+    // pestaña activa
+    tl.to(tabs[i].querySelector(".on"), { opacity: 1, duration: 0.15 }, t - 0.05);
+    if (i) tl.to(tabs[i - 1].querySelector(".on"), { opacity: 0, duration: 0.15 }, t - 0.05);
+    tl.fromTo(tabs[i], { scale: 0.97 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t);
+    tl.to(opsSp[i], { color: "#1c1b19", duration: 0.15 }, t); if (i) tl.to(opsSp[i - 1], { color: "#b9b2a6", duration: 0.15 }, t);
+    // cámara: se arrima un poco a la pestaña
+    cam(t - 0.12, 0.9, { px: [340, 440, 560, 660][i], py: 56 + 392, s: i === 3 ? 1.6 : 1.55 }, "power2.inOut");
+    tl.fromTo(cab, { x: 0 }, { x: WB.w, duration: 1.35, ease: "none", immediateRender: false }, t + 0.12);
+    if (i < 3) {
+      tl.set(ver[i + 1], { opacity: 1 }, t + 0.1); tl.set(ver[i].querySelector("path:last-of-type"), { attr: { fill: "#d3ccc0" } }, t + 0.1);
+      tl.fromTo(`#cvr${i + 1}`, { attr: { width: 0 } }, { attr: { width: EW }, duration: 1.35, ease: "none", immediateRender: false }, t + 0.12);
+      tl.set(ver[i], { opacity: 0 }, t + 1.5);
+    } else {
+      tl.to(ver[3], { opacity: 0, duration: 0.2 }, t + 0.02);
+      capasEl.forEach((c, k) => tl.fromTo(c, { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, t + 0.05 + k * 0.08));
+      capasEl.forEach((c, k) => tl.to(c, { opacity: 0, y: 90 - k * 82, duration: 0.35, ease: "power3.in" }, t + 0.75));
+      tl.fromTo(suma, { opacity: 0, scaleY: 0.4 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "power3.out", immediateRender: false, transformOrigin: "50% 50%" }, t + 1.05);
+    }
+  });
+  tl.to("#perilla", { rotation: -95, duration: 0.5, ease: "power2.out" }, T.ops[1] + 0.02);
+  tl.to("#curvaEQ", { attr: { d: "M0,10 L30,10 Q40,10 46,20 L66,34" }, duration: 0.4, ease: "power2.out" }, T.ops[2] + 0.05);
+  tl.to("#esp1", { opacity: 0, duration: 0.6 }, T.ops[2] + 0.15); tl.to("#esp2", { opacity: 1, duration: 0.6 }, T.ops[2] + 0.15);
+  tl.to("#corteEQ", { opacity: 1, duration: 0.3 }, T.ops[2] + 0.1);
+  tl.set("#nomclip", { innerText: "Transición · 3 capas" }, T.ops[3] + 1.05);
+  sale(C3, T.acomoda - 0.3);
+  // ============ 4 · ACOMODA 13,5–20: Claude escribe y cada sonido cae en su corte ============
+  tl.set("#estado", { innerText: "acomodando" }, T.acomoda);
+  cam(T.acomoda - 0.45, 0.8, { px: 520, py: 800 + 250, s: 1.3 }, "power3.inOut");
+  entra(C4, T.acomoda + 0.05);
+  const PR_ = D.prompt; for (let k = 1; k <= PR_.length; k++) tl.set("#prompt", { innerText: PR_.slice(0, k) }, T.tipeo + (k - 1) / 30);
+  tl.fromTo("#caret", { opacity: 1 }, { opacity: 0, duration: 0.25, repeat: 3, yoyo: true, ease: "steps(1)" }, T.enter + 0.05);
+  tl.set("#caret", { opacity: 0 }, T.enter + 1.1);
+  tl.to(PB, { scale: 0.985, duration: 0.06 }, T.enter); tl.to(PB, { scale: 1, duration: 0.25, ease: "back.out(3)" }, T.enter + 0.06);
+  D.clips.forEach((c, i) => {
+    const t = T.clips[i], k = clips[i];
+    const [r] = LUGAR[i];
+    // la cámara se arrima al corte donde va a caer
+    cam(t - 0.4, 0.55, { px: Math.min(Math.max(k.x, 380), 650), py: 800 + 262, s: 1.75 }, "power3.inOut");
+    tl.fromTo(k.el, { opacity: 0, y: -46 }, { opacity: 1, y: 0, duration: 0.22, ease: "power3.out", immediateRender: false }, t - 0.2);
+    tl.fromTo(k.el, { boxShadow: "inset 0 0 0 2px #c8391f" }, { boxShadow: "inset 0 0 0 1px #d8d2c7", duration: 0.6, ease: "power2.out", immediateRender: false }, t + 0.02);
+    tl.set(snap, { x: rx(r) - 1, opacity: 1 }, t - 0.02); tl.set("#snapTC", { innerText: tc(r) }, t - 0.02);
+    tl.to(snap, { opacity: 0, duration: 0.3 }, t + 0.45);
+  });
+  tl.to("#hecho", { opacity: 1, duration: 0.3 }, T.clips[5] + 0.3);
+  tl.to(".dof", { opacity: 0.75, duration: 0.4 }, T.clips[0] - 0.4); tl.to(".dof", { opacity: 0, duration: 0.4 }, T.revela - 0.3);
+  // vista previa: el cabezal recorre el final y se frena con el tape stop
+  tl.fromTo(cabTL, { x: rx(3.0) - rx(0) }, { x: rx(4.75) - rx(0), duration: T.cinta - 18.9, ease: "none", immediateRender: false }, 18.9);
+  tl.to(cabTL, { x: rx(5.05) - rx(0), duration: 0.6, ease: "power2.out" }, T.cinta);
+  tl.set("#play svg path", { attr: { d: "M9 7h4v14H9zM16 7h4v14h-4z" } }, 18.9); tl.set("#play svg path", { attr: { d: "M10 7l12 7-12 7z" } }, T.cinta + 0.5);
+  sale(C4, T.revela - 0.25);
+  // ============ 5 · LA SESIÓN COMPLETA 20–21 ============
+  tl.set("#estado", { innerText: "listo" }, T.revela);
+  cam(T.revela - 0.15, 1.0, { px: 500, py: 860, s: 0.66, rx: 16, ry: -14, rz: 3 }, "power3.inOut");
+  // ============ 6 · EL BANCO 21–25 (build y drop) ============
+  cam(T.build - 0.05, 1.9, { px: 430, py: 1340 + 100, s: 1.2, rx: 0, ry: 0, rz: 0 }, "power2.inOut");
+  const NT = Math.round((T.drop - T.build) * 30);
+  for (let k = 0; k <= NT; k++) { const p = k / NT; const v = k === NT ? D.total : Math.round(D.total * Math.pow(p, 2.2)); tl.set("#num5", { innerText: v }, T.build + k / 30); }
+  entra(C5, T.build + 0.05);
+  cats.forEach((c, i) => tl.fromTo(c, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, T.build + 0.15 + i * 0.12));
+  tl.fromTo(lista.children, { opacity: 0 }, { opacity: 1, duration: 0.25, stagger: 0.02, immediateRender: false }, T.drop - 0.1);
+  tl.fromTo(lista.children, { y: 0 }, { y: -18 * 35, duration: 4.0, ease: "none", immediateRender: false }, T.drop);
+  // al pulso: la categoría activa se marca en el drop, una por pulso
+  for (let b = 0; b < 8; b++) { const t = T.drop + b * 0.5, c = cats[b % cats.length]; tl.set(cats, { backgroundColor: "rgba(0,0,0,0)" }, t); tl.set(c, { backgroundColor: "#efeae2" }, t); }
+  cam(T.drop - 0.05, 0.45, { px: 450, py: 1340 + 110, s: 1.3 }, "power3.out");
+  cam(T.drop + 0.45, 1.6, { px: 470, py: 1340 + 120, s: 1.26 }, "sine.inOut");
+  sale(C5, T.cta - 0.3);
+  // ============ 7 · LLAMADA A LA ACCIÓN 25–30 ============
+  tl.set(cats, { backgroundColor: "rgba(0,0,0,0)" }, T.cta);
+  cam(T.cta - 0.4, 0.85, { px: popX + 10, py: popY, s: 3.3 }, "power3.inOut");
+  tl.fromTo(pop, { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out", immediateRender: false }, T.pop - 0.2);
+  tl.fromTo(pop, { boxShadow: "inset 0 0 0 2px #c8391f" }, { boxShadow: "inset 0 0 0 2px #c8391f", duration: 0.1, immediateRender: false }, T.pop);
+  tl.set(cabTL, { x: rx(popR - 0.45) - rx(0) }, T.cta);
+  entra(C6, T.cta + 0.1);
+  tl.to(".dof", { opacity: 1, duration: 0.5 }, T.cta - 0.2); tl.to(".dof", { opacity: 0, duration: 0.4 }, T.remate - 0.2);
+  cam(T.pop + 0.1, 1.4, { px: popX - 30, s: 3.0 }, "sine.inOut");
+  // el cabezal se acerca al POP en el relleno y lo toca en el remate
+  tl.fromTo(cabTL, { x: rx(popR - 0.45) - rx(0) }, { x: rx(popR) - rx(0), duration: T.remate - T.relleno, ease: "power1.in", immediateRender: false }, T.relleno);
+  cam(T.relleno, 1.0, { px: popX - 60, s: 2.4 }, "power2.in");
+  tl.to(pop, { backgroundColor: "#c8391f", duration: 0.08 }, T.remate); tl.set(pop.querySelectorAll(".n, .id"), { color: "#fff" }, T.remate); tl.set(pop.querySelector("path"), { attr: { fill: "#fff" } }, T.remate);
+  tl.to(cabTL, { x: rx(popR) + popW - rx(0), duration: 1.4, ease: "none" }, T.remate);
+  // remate: la sesión se aleja y queda la marca
+  cam(T.remate, 1.6, { px: 500, py: 900, s: 0.42, rx: 10, ry: 0 }, "power3.out");
+  tl.to("#c1", { opacity: 0, duration: 0.35, ease: "power2.in" }, T.remate + 0.22);
+  tl.set(M, { visibility: "visible" }, T.remate + 0.45);
+  tl.fromTo(M, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.8, ease: "expo.out", immediateRender: false }, T.remate + 0.5);
+  tl.to("#vista", { backgroundColor: "#f4f1eb", duration: 0.6 }, T.remate + 0.3);
+  tl.to("#filo", { opacity: 0, duration: 0.6 }, T.remate + 0.3);
+  tl.to({}, { duration: 0.01 }, 29.99);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["promo-sonido-c"] = tl;
+})();
+</script>
+</body></html>

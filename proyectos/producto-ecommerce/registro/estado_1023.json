@@ -1,0 +1,27 @@
+200 {
+ "encontrado": true,
+ "numero": 1023,
+ "estadoOrden": "emitida",
+ "totalCop": 329800,
+ "items": [
+  {
+   "descripcion": "Vestido de lino",
+   "cantidad": 1
+  },
+  {
+   "descripcion": "Jean Mom Tiro Alto",
+   "cantidad": 1
+  }
+ ],
+ "envio": {
+  "metodoPago": "contraentrega",
+  "estado": "despachado",
+  "transportadora": "Servientrega",
+  "guia": "2178466021",
+  "ciudad": "Bogotá",
+  "confirmado": true,
+  "despachadoEn": "2026-12-14T03:20:03.084Z",
+  "entregadoEn": null
+ },
+ "creadoEn": "2026-12-14T03:20:03.084Z"
+}

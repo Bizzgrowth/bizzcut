@@ -1,0 +1,98 @@
+[
+ {
+  "escena": "01_gancho",
+  "inicio": 0.0,
+  "fin": 8.2,
+  "texto": "Y si tu inmobiliaria tuviera un empleado que atiende por WhatsApp a cualquier hora, responde con tus inmuebles reales y agenda visitas mientras tu duermes?"
+ },
+ {
+  "escena": "01b_presenta",
+  "inicio": 8.2,
+  "fin": 13.5,
+  "texto": "Hoy te voy a mostrar cómo tenerlo utilizando nuestro proyecto Open Source de GitHub y Cloud Code."
+ },
+ {
+  "escena": "01c_que_es",
+  "inicio": 13.5,
+  "fin": 28.5333,
+  "texto": "Este ARM está pensado para inmobiliarias que venden y arriendan propiedades. Reúne en un solo lugar tu portal de inmuebles, el panel de tu equipo y un empleado de inteligencia artificial que responde en segundos, de día y de noche. Así, ningún interesado se queda esperando."
+ },
+ {
+  "escena": "01d_agenda",
+  "inicio": 28.5333,
+  "fin": 29.6667,
+  "texto": "Vamos a construirlo."
+ },
+ {
+  "escena": "02_github",
+  "inicio": 29.6667,
+  "fin": 34.0333,
+  "texto": "Primero, entramos a GitHub, buscamos el repositorio y copiamos su dirección."
+ },
+ {
+  "escena": "03_clonar",
+  "inicio": 34.0333,
+  "fin": 38.0333,
+  "texto": "Abrimos la terminal, clonamos el proyecto y lo llevamos a nuestro computador."
+ },
+ {
+  "escena": "04_instalar",
+  "inicio": 38.0333,
+  "fin": 54.1667,
+  "texto": "Después, abrimos la carpeta en VS Code y ejecutamos Cloud Code. Aquí es donde empieza la magia. Le pedimos que lo instale y lo ponga a funcionar. Cloud lee el proyecto, revisa los requisitos, crea la configuración con contraseñas seguras, levanta todo con Docker y carga datos de ejemplo."
+ },
+ {
+  "escena": "04b_whatsapp",
+  "inicio": 54.1667,
+  "fin": 71.1,
+  "texto": "Ahora conectamos WhatsApp. El proyecto trae Evolution API, que vincula tu número con un código QR igual que WhatsApp Web. En el panel, entramos a conectores y aparece el código. En el celular, abrimos WhatsApp, vamos a dispositivos vinculados y escaneamos. ¡Listo! El número queda conectado."
+ },
+ {
+  "escena": "04c_chat",
+  "inicio": 71.1,
+  "fin": 83.2333,
+  "texto": "Desde ese momento, cuando alguien escribe preguntando por un inmueble, el empleado de IA le responde con los datos reales de tu catálogo y le propone una visita. Y en el panel, el lead aparece al instante, con toda la conversación."
+ },
+ {
+  "escena": "05_adaptar",
+  "inicio": 83.2333,
+  "fin": 95.1,
+  "texto": "Ahora viene lo interesante. Vamos a personalizarlo. Le pedimos a Claude que lo adapte a nuestra inmobiliaria, nombre, colores y la zona donde trabajamos. Claude cambia la marca en el código y ajusta los textos del portal."
+ },
+ {
+  "escena": "06_portal",
+  "inicio": 95.1,
+  "fin": 103.7,
+  "texto": "Este es el portal público, con tu nombre, tus colores y tus inmuebles. Cada propiedad tiene su ficha, con fotos y un botón para agendar la visita por WhatsApp."
+ },
+ {
+  "escena": "07_panel",
+  "inicio": 103.7,
+  "fin": 117.4333,
+  "texto": "Y tu equipo trabaja desde el panel, leads, citas y conversión de un vistazo. Los leads llegan calificados, con lo que buscan y su presupuesto. y al empleado de IA lo configuras sin programar, reglas, tono, agenda y mensajes."
+ },
+ {
+  "escena": "08_conectar",
+  "inicio": 117.4333,
+  "fin": 122.9333,
+  "texto": "Por último, elegimos el proveedor de IA, pegamos la clave y las respuestas automáticas quedan activas."
+ },
+ {
+  "escena": "08b_resultado",
+  "inicio": 122.9333,
+  "fin": 138.0333,
+  "texto": "¿El resultado? Una inmobiliaria que atiende, califica y agenda sola, con tu marca y con inteligencia artificial trabajando las 24 horas. Y esto es solo el comienzo. Puedes modificarlo, agregar funcionalidades e integrar nuevas automatizaciones."
+ },
+ {
+  "escena": "09_cierre",
+  "inicio": 138.0333,
+  "fin": 141.6333,
+  "texto": "El repositorio es open source y te dejo el enlace en la descripción."
+ },
+ {
+  "escena": "10_frase",
+  "inicio": 141.6333,
+  "fin": 149.0,
+  "texto": "Porque el futuro de los negocios no es tener más herramientas, es construir sistemas que trabajen por ti."
+ }
+]

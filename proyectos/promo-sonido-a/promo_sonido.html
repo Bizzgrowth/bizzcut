@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo BizzSound (30 s, 1080x1920, 120 BPM: 1 pulso = 15 fotogramas). Cada onda que se ve sale de datos/datos.js
+     (mezcla.py la calcula del audio que suena en ese instante) y el muro sale de banco/catalogo.json (datos/muro.js).
+     Render: flock <candado> env GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-sonido-a promo_sonido.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("fuentes/geist-mono-latin-wght.woff2") format("woff2"); }
+  :root { --tinta: #14142b; --crema: #f6f3ec; --peri: #8f9dff; --cel: #5bd0ff; --rosa: #ffa3dc; --peri2: #5b6cff; }
+  html, body { margin: 0; background: var(--crema); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--crema); font-family: "Geist", sans-serif; color: var(--tinta); }
+  #mundo, .esc, .cam, .fondo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .esc { overflow: hidden; visibility: hidden; }
+  .cam { transform-origin: 540px 860px; perspective: 1600px; }
+  .mancha { position: absolute; border-radius: 50%; }
+  .abs { position: absolute; }
+  .kicker { position: absolute; left: 64px; top: 292px; font: 700 30px "Geist Mono"; letter-spacing: .14em; padding: 12px 22px; border-radius: 999px; background: var(--tinta); color: #fff; }
+  .titulo { position: absolute; left: 64px; width: 876px; top: 372px; font-weight: 700; font-size: 104px; line-height: 1; letter-spacing: -0.045em; }
+  .titulo span { display: inline-block; }
+  .tarjeta { position: absolute; background: #fff; border-radius: 48px; box-shadow: 0 50px 90px -30px rgba(40, 40, 120, .35), 0 0 0 2px rgba(20, 20, 43, .05); }
+  .grad { background: linear-gradient(100deg, var(--peri2), var(--cel)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .b { position: absolute; top: 0; border-radius: 99px; transform-origin: 50% 50%; }
+  /* escena 2 */
+  .dato { position: absolute; width: 428px; height: 150px; border-radius: 34px; background: #fff; box-shadow: 0 24px 50px -22px rgba(40, 40, 120, .35), 0 0 0 2px rgba(20,20,43,.05); box-sizing: border-box; padding: 22px 30px; }
+  .dato small { display: block; font: 600 24px "Geist Mono"; letter-spacing: .12em; color: #7a7a96; }
+  .dato b { display: block; font-weight: 750; font-size: 62px; letter-spacing: -0.04em; margin-top: 6px; white-space: nowrap; }
+  /* escena 3 */
+  .paso { flex: 1; text-align: center; white-space: nowrap; font: 650 31px "Geist"; padding: 20px 0; border-radius: 999px; background: rgba(255,255,255,.22); color: #fff; letter-spacing: -0.02em; }
+  .etq { position: absolute; left: 40px; top: 34px; height: 70px; perspective: 600px; }
+  .etq span { position: absolute; left: 0; top: 0; white-space: nowrap; font: 700 34px "Geist Mono"; padding: 14px 24px; border-radius: 18px; background: var(--tinta); color: #fff; }
+  .carril { position: absolute; left: 40px; width: 796px; height: 112px; }
+  .carril label { position: absolute; left: 0; top: 34px; width: 190px; font: 700 34px "Geist"; letter-spacing: -0.02em; }
+  /* escena 4 */
+  .term { position: absolute; left: 64px; top: 292px; width: 876px; height: 268px; border-radius: 36px; background: #fffdf8; box-shadow: 0 40px 80px -30px rgba(60, 40, 20, .4), 0 0 0 2px rgba(20,20,43,.07); font-family: "Geist Mono"; overflow: hidden; }
+  .term .barra { height: 62px; background: #f1ede3; display: flex; align-items: center; padding: 0 26px; gap: 12px; font: 600 24px "Geist Mono"; color: #8a8577; }
+  .term .barra i { width: 18px; height: 18px; border-radius: 50%; background: #d9d3c4; }
+  .term p { margin: 26px 34px 0; font-size: 37px; font-weight: 550; white-space: nowrap; letter-spacing: -0.03em; }
+  .term .car { display: none; }
+  .term .caret { display: inline-block; width: 20px; height: 40px; background: #d97757; vertical-align: -6px; margin-left: 4px; }
+  .lt { position: absolute; left: 64px; top: 640px; width: 876px; height: 712px; border-radius: 40px; background: #fff; box-shadow: 0 60px 100px -40px rgba(40, 40, 120, .45), 0 0 0 2px rgba(20,20,43,.06); transform-origin: 50% 50%; }
+  .lt .cab { position: absolute; left: 30px; right: 30px; top: 22px; height: 56px; display: flex; justify-content: space-between; align-items: center; font: 650 32px "Geist Mono"; letter-spacing: -0.02em; }
+  .lt .cab em { font-style: normal; color: #8a8aa6; font-size: 26px; }
+  .pista { position: absolute; left: 20px; width: 836px; height: 90px; border-radius: 20px; background: #f3f2f8; }
+  .pista label { position: absolute; left: 20px; top: 28px; font: 700 26px "Geist"; letter-spacing: -0.02em; }
+  .clip { position: absolute; top: 7px; height: 76px; border-radius: 12px; overflow: hidden; transform-origin: 50% 50%; }
+  .clip canvas { display: block; }
+  /* escena 5 */
+  .col { position: absolute; top: 0; }
+  .chip { position: absolute; width: 280px; height: 104px; border-radius: 30px; background: #fff; box-shadow: 0 22px 44px -20px rgba(40, 40, 120, .4), 0 0 0 2px rgba(20,20,43,.05); display: flex; align-items: center; box-sizing: border-box; padding: 0 22px; gap: 12px; font-weight: 650; font-size: 31px; letter-spacing: -0.03em; }
+  .chip i { width: 18px; height: 18px; border-radius: 50%; flex: none; }
+  .chip b { margin-left: auto; font-weight: 800; font-size: 36px; font-variant-numeric: tabular-nums; }
+  .logo { border-radius: 26%; background: linear-gradient(135deg, var(--peri), var(--cel)); display: grid; place-items: center; font-weight: 850; color: #000; flex: none; }
+  .marca { display: flex; align-items: center; position: absolute; font-weight: 750; letter-spacing: -0.05em; }
+  /* HUD: toda la mezcla */
+  #hud { position: absolute; left: 64px; top: 1384px; width: 876px; height: 44px; }
+  #hud .capa { position: absolute; left: 0; top: 0; height: 44px; overflow: hidden; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="datos/datos.js"></script>
+<script src="datos/muro.js"></script>
+</head><body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="mbx" x="-30%" y="-5%" width="160%" height="110%"><feGaussianBlur id="fbx" stdDeviation="0,0"/></filter>
+  <filter id="mby" x="-5%" y="-30%" width="110%" height="160%"><feGaussianBlur id="fby" stdDeviation="0,0"/></filter>
+</svg>
+<div id="raiz" data-composition-id="promo-sonido" data-width="1080" data-height="1920" data-duration="30">
+ <div id="mundo">
+
+  <!-- 1 · GANCHO -->
+  <div class="esc" id="e1" style="background:var(--crema)">
+   <div class="fondo"><div class="mancha" id="m1a" style="left:-260px;top:-200px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(143,157,255,.55),rgba(143,157,255,0) 68%)"></div>
+    <div class="mancha" id="m1b" style="left:380px;top:1000px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(255,163,220,.5),rgba(255,163,220,0) 68%)"></div></div>
+   <div class="cam" id="c1">
+    <div class="abs" id="h1" style="left:64px;top:300px;font-weight:650;font-size:92px;letter-spacing:-0.045em">Claude ya puede</div>
+    <div class="abs" id="pal" style="left:64px;top:392px;width:876px;height:340px;perspective:1200px">
+      <div class="abs grad" id="w1" style="left:-8px;top:-30px;font-weight:850;font-size:360px;letter-spacing:-0.06em;line-height:1.05;padding-right:20px">oír.</div>
+      <div class="abs" id="w2" style="left:-4px;top:40px;font-weight:850;font-size:178px;letter-spacing:-0.06em;line-height:1.1;white-space:nowrap;padding-right:16px;background:linear-gradient(100deg,#ff6fc4,var(--peri2));-webkit-background-clip:text;background-clip:text;color:transparent">editarlo.</div>
+    </div>
+    <div class="abs" id="onda1" style="left:64px;top:800px;width:876px;height:460px"></div>
+    <div class="abs" id="ph1" style="left:64px;top:780px;width:5px;height:500px;border-radius:9px;background:var(--tinta)"></div>
+   </div>
+  </div>
+
+  <!-- 2 · ESCUCHA -->
+  <div class="esc" id="e2" style="background:#fbfaf6">
+   <div class="fondo"><div class="mancha" id="m2a" style="left:300px;top:-300px;width:1200px;height:1200px;background:radial-gradient(circle,rgba(91,208,255,.5),rgba(91,208,255,0) 68%)"></div>
+    <div class="mancha" id="m2b" style="left:-400px;top:900px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(143,157,255,.45),rgba(143,157,255,0) 68%)"></div></div>
+   <div class="cam" id="c2">
+    <div class="kicker">01 · ESCUCHA</div>
+    <div class="titulo" id="t2" style="font-size:90px;white-space:nowrap"><span>Primero</span> <span>lo</span> <span class="grad" style="padding-right:8px">escucha.</span></div>
+    <div class="tarjeta" id="tj2" style="left:64px;top:500px;width:876px;height:556px">
+      <div class="abs" style="left:40px;top:34px;font:650 26px 'Geist Mono';letter-spacing:.12em;color:#7a7a96">FORMA DE ONDA</div>
+      <canvas class="abs" id="hg" width="760" height="230" style="left:40px;top:76px"></canvas>
+      <div class="abs" id="hclip" style="left:40px;top:76px;width:0;height:230px;overflow:hidden"><canvas id="hc" width="760" height="230"></canvas></div>
+      <div class="abs" style="left:40px;top:322px;font:650 26px 'Geist Mono';letter-spacing:.12em;color:#7a7a96">ESPECTRO</div>
+      <div class="abs" style="left:40px;top:364px;width:760px;height:160px;border-radius:16px;background:#f3f2f8"></div>
+      <div class="abs" id="sclip" style="left:40px;top:364px;width:0;height:160px;overflow:hidden;border-radius:16px"><img src="datos/espectro.png" style="width:760px;height:160px;display:block"></div>
+      <div class="abs" id="scan" style="left:38px;top:60px;width:4px;height:480px;border-radius:4px;background:var(--tinta)"></div>
+      <div class="abs" id="pico" style="top:64px;width:22px;height:22px;margin-left:29px;border-radius:50%;background:#ff5fbf;box-shadow:0 0 0 6px rgba(255,95,191,.25)"></div>
+      <div class="abs" style="left:822px;top:76px;width:26px;height:448px;border-radius:13px;background:#f3f2f8;overflow:hidden"><div id="vu" style="position:absolute;left:0;bottom:0;width:26px;height:448px;transform-origin:50% 100%;background:linear-gradient(0deg,var(--cel),var(--peri) 60%,#ff7ccb)"></div></div>
+    </div>
+    <div id="datos"></div>
+   </div>
+  </div>
+
+  <!-- 3 · EDICIÓN -->
+  <div class="esc" id="e3" style="background:linear-gradient(160deg,#7f8dff 0%,#8f9dff 35%,#5bd0ff 100%)">
+   <div class="fondo"><div class="mancha" id="m3a" style="left:-300px;top:900px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(255,163,220,.75),rgba(255,163,220,0) 66%)"></div>
+    <div class="mancha" id="m3b" style="left:500px;top:-300px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,255,255,.45),rgba(255,255,255,0) 66%)"></div></div>
+   <div class="cam" id="c3">
+    <div class="kicker">02 · EDITA</div>
+    <div class="titulo" id="t3" style="color:#fff"><span>Después</span> <span>lo</span> <span style="color:var(--tinta)">edita.</span></div>
+    <div class="tarjeta" id="tj3" style="left:64px;top:520px;width:876px;height:540px">
+      <div class="etq" id="etq"></div>
+      <div class="abs" id="onda3" style="left:40px;top:150px;width:796px;height:340px"></div>
+      <div class="abs" id="ph3" style="left:40px;top:136px;width:4px;height:368px;border-radius:4px;background:#ff5fbf"></div>
+      <div id="carriles"></div>
+      <div class="abs" id="onda3s" style="left:40px;top:150px;width:796px;height:340px"></div>
+    </div>
+    <div class="abs" id="pasos" style="left:64px;top:1100px;width:876px;display:flex;gap:14px"></div>
+    <div class="abs" id="t3b" style="left:64px;top:1220px;width:876px;text-align:center;color:#fff;font-weight:700;font-size:64px;letter-spacing:-0.04em">3 capas, <span style="color:var(--tinta)">un solo golpe.</span></div>
+   </div>
+  </div>
+
+  <!-- 4 · TERMINAL + LÍNEA DE TIEMPO -->
+  <div class="esc" id="e4" style="background:var(--crema)">
+   <div class="fondo"><div class="mancha" id="m4a" style="left:200px;top:-400px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(143,157,255,.5),rgba(143,157,255,0) 68%)"></div>
+    <div class="mancha" id="m4b" style="left:-300px;top:1100px;width:1100px;height:1100px;background:radial-gradient(circle,rgba(91,208,255,.45),rgba(91,208,255,0) 68%)"></div></div>
+   <div class="cam" id="c4">
+    <div class="term" id="term"><div class="barra"><i></i><i></i><i></i><span style="margin-left:10px">Claude Code</span></div>
+      <p><span style="color:#d97757">&gt;</span> <span id="tipeo"></span><span class="caret" id="caret"></span></p>
+      <p id="resp" style="font-size:35px;color:#55556e"><span style="color:#d97757">●</span> <span id="resp_t"></span></p></div>
+    <div id="cab4" style="visibility:hidden"><div class="kicker">03 · ACOMODA</div>
+      <div class="titulo" id="t4" style="font-size:92px;top:366px"><span>Y lo acomoda</span><br><span class="grad" style="padding-right:8px">al fotograma.</span></div></div>
+    <div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1700px"><div class="lt" id="lt">
+      <div class="cab"><span id="tc">00:00:17:00</span><em>30 fps · <span id="nclips"></span> clips</em></div>
+      <div id="pistas"></div>
+      <div class="abs" id="ph4" style="left:0;top:82px;width:5px;height:612px;border-radius:5px;background:var(--tinta)"><div style="position:absolute;left:-11px;top:-8px;width:27px;height:22px;border-radius:7px;background:var(--tinta)"></div></div>
+    </div></div>
+   </div>
+  </div>
+
+  <!-- 5 · EL BANCO -->
+  <div class="esc" id="e5" style="background:#eeeefb">
+   <div class="abs" style="left:0;top:0;width:1080px;height:1920px;perspective:1500px"><div class="abs" id="muro" style="left:-360px;top:-200px;width:1800px;height:2400px;transform-origin:900px 1100px"></div></div>
+   <div class="abs" style="left:0;top:0;width:1080px;height:1920px;background:radial-gradient(ellipse 80% 60% at 50% 42%,rgba(238,238,251,.9),rgba(238,238,251,.25) 70%,rgba(238,238,251,0))"></div>
+   <div class="cam" id="c5">
+    <div class="marca" id="mk5" style="left:64px;top:292px;font-size:92px"><div class="logo" style="width:104px;height:104px;font-size:72px;margin-right:22px">B</div>BizzSound</div>
+    <div class="tarjeta" id="tj5" style="left:64px;top:440px;width:876px;height:500px">
+      <div class="abs" id="num" style="left:0;top:6px;width:876px;text-align:center;font-weight:850;font-size:330px;letter-spacing:-0.07em;line-height:1.05;font-variant-numeric:tabular-nums">0</div>
+      <div class="abs" style="left:0;top:372px;width:876px;text-align:center;font-weight:650;font-size:50px;letter-spacing:-0.035em;color:#55556e">sonidos reales, <span style="color:var(--peri2)">catalogados</span></div>
+    </div>
+    <div id="chips"></div>
+   </div>
+  </div>
+
+  <!-- 6 · CIERRE -->
+  <div class="esc" id="e6" style="background:var(--crema)">
+   <div class="fondo"><div class="mancha" id="m6a" style="left:-350px;top:-250px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(143,157,255,.75),rgba(143,157,255,0) 66%)"></div>
+    <div class="mancha" id="m6b" style="left:250px;top:900px;width:1300px;height:1300px;background:radial-gradient(circle,rgba(91,208,255,.65),rgba(91,208,255,0) 66%)"></div>
+    <div class="mancha" id="m6c" style="left:-300px;top:1200px;width:900px;height:900px;background:radial-gradient(circle,rgba(255,163,220,.7),rgba(255,163,220,0) 66%)"></div></div>
+   <div class="cam" id="c6">
+    <div class="marca" id="mk6" style="left:64px;top:300px;width:876px;justify-content:center;font-size:124px;perspective:900px"><div class="logo" id="lg6" style="width:150px;height:150px;font-size:104px;margin-right:26px;box-shadow:0 30px 60px -20px rgba(60,80,220,.6)">B</div><span id="mk6t">BizzSound</span></div>
+    <div class="abs" id="cta1" style="left:64px;top:590px;width:876px;text-align:center;font-weight:650;font-size:112px;letter-spacing:-0.045em">Comenta</div>
+    <div class="abs" style="left:64px;top:740px;width:876px;height:210px;perspective:1100px"><div id="pild" style="width:876px;height:210px;border-radius:60px;background:var(--tinta);display:grid;place-items:center;box-shadow:0 50px 90px -30px rgba(20,20,43,.6)">
+      <span style="font-weight:850;font-size:136px;letter-spacing:-0.045em;background:linear-gradient(100deg,var(--peri),var(--cel) 55%,var(--rosa));-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 6px">SOUND</span></div></div>
+    <div class="abs" id="cta2" style="left:64px;top:1000px;width:876px;text-align:center;font-weight:700;font-size:72px;letter-spacing:-0.045em;white-space:nowrap">y te lo enviamos por DM.</div>
+    <div class="abs" id="com" style="left:64px;top:1170px;width:876px;height:124px;border-radius:62px;background:#fff;box-shadow:0 30px 60px -24px rgba(40,40,120,.4),0 0 0 2px rgba(20,20,43,.06);display:flex;align-items:center;box-sizing:border-box;padding:0 18px 0 22px">
+      <div style="width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,var(--rosa),var(--peri));flex:none"></div>
+      <div style="margin-left:24px;font-weight:700;font-size:58px;letter-spacing:-0.02em;white-space:nowrap"><span id="comt"></span><span id="comc" style="display:inline-block;width:5px;height:52px;background:var(--peri2);vertical-align:-9px;margin-left:4px"></span></div>
+      <div id="env" style="margin-left:auto;width:92px;height:92px;border-radius:50%;background:var(--peri2);display:grid;place-items:center;flex:none"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></div>
+    </div>
+   </div>
+  </div>
+ </div>
+ <div id="hud"><div class="capa" id="hudg" style="width:876px"></div><div class="capa" id="hudc" style="width:0"></div></div>
+</div>
+
+<script>
+const $ = s => document.querySelector(s), D = window.D, M = window.MURO;
+const TINTA = "#14142b";
+function crea(tag, cls, padre, css, txt) { const e = document.createElement(tag); if (cls) e.className = cls; if (css) e.style.cssText = css; if (txt != null) e.textContent = txt; padre.appendChild(e); return e; }
+// barras de una onda (valores 0..1); cada barra es un div que se escala desde el centro
+function barras(padre, vals, W, H, color, hueco = 0.4) {
+  const paso = W / vals.length, bw = paso * (1 - hueco);
+  return vals.map((v, i) => { const b = crea("div", "b", padre, `left:${(i * paso).toFixed(2)}px;width:${bw.toFixed(2)}px;height:${H}px;background:${color}`); gsap.set(b, { scaleY: 0.012 }); return b; });
+}
+const alto = v => Math.max(0.012, Math.pow(v, 0.8));
+const coma = (n, d = 1) => n.toFixed(d).replace(".", ",");
+
+Promise.all([document.fonts.load('800 100px "Geist"'), document.fonts.load('600 30px "Geist"'), document.fonts.load('600 30px "Geist Mono"')]).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const E = [0, 1, 2, 3, 4, 5].map(i => ({ el: $("#e" + (i + 1)), x: [0, 1, 1, 2, 2, 3][i] * 1080, y: [0, 0, 1, 1, 2, 2][i] * 1920 }));
+  E.forEach(s => gsap.set(s.el, { x: s.x, y: s.y }));
+  gsap.set(E[0].el, { autoAlpha: 1 });
+  const mundo = $("#mundo");
+  // paneo rápido con desenfoque de movimiento en el eje del paneo
+  function paneo(t, a, b, eje) {
+    const d = 0.5, t0 = t - d / 2, f = eje === "x" ? "#fbx" : "#fby", pair = [E[a].el, E[b].el];
+    tl.set(E[b].el, { autoAlpha: 1 }, t0);
+    tl.to(mundo, { x: -E[b].x, y: -E[b].y, duration: d, ease: "power4.inOut" }, t0);
+    tl.set(pair, { filter: `url(#mb${eje})` }, t0 + 0.06);
+    tl.to(f, { attr: { stdDeviation: eje === "x" ? "90,0" : "0,90" }, duration: d / 2 - 0.06, ease: "power2.in" }, t0 + 0.06);
+    tl.to(f, { attr: { stdDeviation: "0,0" }, duration: d / 2 - 0.06, ease: "power2.out" }, t0 + d / 2);
+    tl.set(pair, { filter: "none" }, t0 + d - 0.06);
+    tl.set(E[a].el, { autoAlpha: 0 }, t0 + d);
+  }
+  // cámara de cada escena: empuje lento + deriva de las manchas (parallax)
+  function camara(i, a, b, s1 = 1.07) {
+    tl.fromTo("#c" + i, { scale: 1 }, { scale: s1, duration: b - a, ease: "none" }, a);
+    document.querySelectorAll(`#e${i} .mancha`).forEach((m, k) => tl.fromTo(m, { x: k % 2 ? 120 : -120, y: k % 2 ? -90 : 90 }, { x: k % 2 ? -160 : 160, y: k % 2 ? 140 : -140, duration: b - a, ease: "sine.inOut" }, a));
+  }
+  function titulo(sel, t) { tl.from(sel + " > span", { y: 90, autoAlpha: 0, rotationX: -70, transformOrigin: "50% 100%", duration: 0.5, stagger: 0.07, ease: "back.out(1.6)" }, t); }
+
+  // ================= HUD: la mezcla entera, con lo ya sonado en color =================
+  barras($("#hudg"), D.mix.mini, 876, 44, "rgba(20,20,43,.16)", 0.45).forEach((b, i) => gsap.set(b, { scaleY: Math.max(0.07, D.mix.mini[i]) }));
+  const hc = crea("div", "", $("#hudc"), "position:absolute;left:0;top:0;width:876px;height:44px");
+  barras(hc, D.mix.mini, 876, 44, TINTA, 0.45).forEach((b, i) => gsap.set(b, { scaleY: Math.max(0.07, D.mix.mini[i]) }));
+  tl.fromTo("#hudc", { width: 0 }, { width: 876, duration: 30, ease: "none" }, 0);
+
+  // ================= 1 · GANCHO (0–4) =================
+  camara(1, 0, 4, 1.1);
+  const g1 = D.golpe1, grupos = [0, 1, 2, 3].map(k => crea("div", "abs", $("#onda1"), `left:${k * 219}px;top:0;width:219px;height:460px`));
+  const b1 = []; grupos.forEach((g, k) => b1.push(...barras(g, g1.b.slice(k * 24, k * 24 + 24), 219, 460, TINTA, 0.42)));
+  gsap.set("#w1", { autoAlpha: 0, scale: 1.7, transformOrigin: "20% 60%" }); gsap.set("#w2", { autoAlpha: 0, rotationX: -90, transformOrigin: "50% 50% -80px" });
+  tl.from("#h1", { autoAlpha: 0.0, x: -40, duration: 0.1 }, 0);
+  tl.to("#w1", { autoAlpha: 1, scale: 1, duration: 0.28, ease: "expo.out" }, g1.t);
+  tl.fromTo("#c1", { rotationY: 0 }, { rotationY: 0, duration: 0.01 }, 0);
+  tl.fromTo("#onda1", { rotationY: -22, rotationX: 8, transformPerspective: 1400 }, { rotationY: 14, rotationX: -3, duration: 3.7, ease: "sine.inOut" }, 0);
+  b1.forEach((b, i) => tl.to(b, { scaleY: alto(g1.b[i]), duration: 0.16, ease: "back.out(2.2)" }, g1.t + i / 96 * g1.dur));     // la onda se dibuja al ritmo real del sonido
+  tl.fromTo("#ph1", { x: 0 }, { x: 876, duration: g1.dur, ease: "none" }, g1.t); tl.to("#ph1", { autoAlpha: 0, duration: 0.15 }, g1.t + g1.dur - 0.1);
+  // 2.0: "editarlo." + la onda se corta en clips
+  tl.to("#w1", { rotationX: 90, autoAlpha: 0, duration: 0.22, ease: "power2.in", transformOrigin: "50% 50% -80px" }, 1.86);
+  tl.to("#w2", { rotationX: 0, autoAlpha: 1, duration: 0.4, ease: "back.out(1.8)" }, 2.0);
+  tl.fromTo("#onda1", { scale: 1.08 }, { scale: 1, duration: 0.4, ease: "expo.out", immediateRender: false }, 2.0);
+  const COL = ["#5b6cff", "#39b8f0", "#ff6fc4", TINTA], corte = [[2.5, 0], [2.75, 1], [3.0, 2]];
+  corte.forEach(([t, k]) => {
+    const raya = crea("div", "abs", $("#onda1"), `left:${(k + 1) * 219 - 4}px;top:-30px;width:6px;height:520px;border-radius:6px;background:#ff5fbf`); gsap.set(raya, { scaleY: 0 });
+    tl.to(raya, { scaleY: 1, duration: 0.07, ease: "power2.out" }, t - 0.03); tl.to(raya, { scaleY: 0, autoAlpha: 0, duration: 0.2 }, t + 0.06);
+    for (let j = 0; j <= k; j++) tl.to(grupos[j], { x: "-=14", duration: 0.25, ease: "back.out(3)" }, t);
+    for (let j = k + 1; j < 4; j++) tl.to(grupos[j], { x: "+=14", duration: 0.25, ease: "back.out(3)" }, t);
+    tl.to(b1.slice(k * 24, k * 24 + 24), { backgroundColor: COL[k], duration: 0.2 }, t);
+  });
+  tl.to(grupos[1], { y: 64, duration: 0.4, ease: "back.out(2)" }, 3.2); tl.to(grupos[2], { y: -64, duration: 0.4, ease: "back.out(2)" }, 3.27);
+  tl.to(grupos[3], { y: 30, duration: 0.4, ease: "back.out(2)" }, 3.34);
+  paneo(3.93, 0, 1, "x");
+
+  // ================= 2 · ESCUCHA (4–8) =================
+  camara(2, 3.7, 8.2);
+  const H = D.hero;
+  (function () {   // onda real (mín/máx por columna), en gris y en color
+    [["#hg", null], ["#hc", 1]].forEach(([id, col]) => {
+      const c = $(id), x = c.getContext("2d"), n = H.mm.length, w = c.width / n;
+      if (col) { const g = x.createLinearGradient(0, 0, c.width, 0); g.addColorStop(0, "#5b6cff"); g.addColorStop(0.6, "#39b8f0"); g.addColorStop(1, "#ff6fc4"); x.strokeStyle = g; } else x.strokeStyle = "#d9d8e6";
+      x.lineWidth = Math.max(1.2, w * 0.62); x.lineCap = "round";
+      H.mm.forEach(([a, b], i) => { x.beginPath(); x.moveTo(i * w + w / 2, 115 - b * 108 - 1); x.lineTo(i * w + w / 2, 115 - a * 108 + 1); x.stroke(); });
+    });
+  })();
+  titulo("#t2", 4.0); tl.from("#e2 .kicker", { autoAlpha: 0, x: -30, duration: 0.3 }, 4.0);
+  tl.fromTo("#tj2", { rotationY: 16, rotationX: 7, transformPerspective: 1500 }, { rotationY: -9, rotationX: 2, duration: 4.4, ease: "sine.inOut" }, 3.7);
+  tl.from("#tj2", { y: 160, autoAlpha: 0, duration: 0.5, ease: "expo.out" }, 3.95);
+  const tH = H.t, dH = H.dur_vista;
+  tl.to(["#hclip"], { width: 760, duration: dH, ease: "none" }, tH); tl.to("#sclip", { width: 760, duration: dH, ease: "none" }, tH);
+  tl.fromTo("#scan", { x: 0 }, { x: 760, duration: dH, ease: "none" }, tH); tl.to("#scan", { autoAlpha: 0, duration: 0.2 }, tH + dH);
+  gsap.set("#vu", { scaleY: 0.02 }); H.env.forEach((v, i) => tl.to("#vu", { scaleY: Math.max(0.02, v), duration: 1 / 30, ease: "none" }, tH + i / 30));
+  tl.to("#vu", { scaleY: 0.02, duration: 0.3 }, tH + dH);
+  gsap.set("#pico", { left: 40 + H.t_pico / dH * 760 - 40, scale: 0 }); tl.to("#pico", { scale: 1, duration: 0.3, ease: "back.out(3)" }, tH + H.t_pico);
+  const DATOS = [["PICO", coma(H.pico_db) + " dB"], ["ATAQUE", coma(H.ataque_ms, 0) + " ms"], ["DURACIÓN", coma(H.dur_s, 2) + " s"], ["TONO", H.nota + " · " + H.tono_hz + " Hz"]];
+  DATOS.forEach(([a, b], i) => {
+    const d = crea("div", "dato", $("#datos"), `left:${64 + (i % 2) * 448}px;top:${1100 + (i >> 1) * 132 - (i >> 1) * 0}px`); d.style.top = (1082 + (i >> 1) * 136) + "px"; d.style.height = "120px"; d.style.padding = "16px 28px";
+    d.innerHTML = `<small>${a}</small><b style="font-size:${i === 3 ? 50 : 56}px">${b}</b>`;
+    tl.from(d, { scale: 0.5, y: 50, autoAlpha: 0, rotationX: -50, transformPerspective: 800, duration: 0.42, ease: "back.out(2)" }, 6.25 + i * 0.25);
+  });
+  paneo(7.93, 1, 2, "y");
+
+  // ================= 3 · EDICIÓN (8–14) =================
+  camara(3, 7.7, 14.2);
+  titulo("#t3", 8.0); tl.from("#e3 .kicker", { autoAlpha: 0, x: -30, duration: 0.3 }, 8.0);
+  tl.fromTo("#tj3", { rotationY: -14, rotationX: 6, transformPerspective: 1500 }, { rotationY: 10, rotationX: -2, duration: 6.4, ease: "sine.inOut" }, 7.7);
+  tl.from("#tj3", { y: 160, autoAlpha: 0, duration: 0.5, ease: "expo.out" }, 7.95);
+  const ED = D.edit, b3 = barras($("#onda3"), ED.antes, 796, 340, "#b9b8cc", 0.42);
+  const PASOS = [["Antes", ED.antes, 8.5, "#9d9cb6", 0.9], ["Reverse", ED.reverse, 9.5, "#5b6cff", 0.9], ["Pitch −7 st", ED.pitch, 10.5, "#ff6fc4", 0.9], ["EQ + Reverb", ED.reverb, 11.5, "#39b8f0", 2.3]];
+  const pills = ["Reverse", "Pitch", "EQ + Reverb", "Capas"].map(n => crea("div", "paso", $("#pasos"), "", n));
+  tl.from(pills, { y: 40, autoAlpha: 0, duration: 0.4, stagger: 0.05, ease: "back.out(2)" }, 8.15);
+  const etqs = PASOS.concat([["3 capas", null, 12.5]]).map(p => { const s = crea("span", "", $("#etq"), "", p[0]); gsap.set(s, { autoAlpha: 0, rotationX: -90, transformOrigin: "50% 50% -30px" }); return s; });
+  PASOS.forEach(([n, v, t, color, dur], i) => {
+    const tt = i ? t : 8.1;
+    if (i) tl.to(etqs[i - 1], { rotationX: 90, autoAlpha: 0, duration: 0.15, ease: "power2.in" }, t - 0.12);
+    tl.to(etqs[i], { rotationX: 0, autoAlpha: 1, duration: 0.3, ease: "back.out(2)" }, tt);
+    tl.to(b3, { scaleY: k => alto(v[k]), backgroundColor: color, duration: 0.34, stagger: { each: 0.0035, from: i === 1 ? "end" : "start" }, ease: "back.out(1.7)" }, tt);
+    tl.fromTo("#ph3", { x: 0, autoAlpha: 1 }, { x: dur / ED.ventana * 796, duration: dur, ease: "none", immediateRender: false }, t);
+    if (i) { tl.to(pills[Math.min(i - 1, 2)], { backgroundColor: "#fff", color: TINTA, duration: 0.2 }, t); tl.fromTo(pills[Math.min(i - 1, 2)], { scale: 1.14 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t); }
+    if (i) tl.fromTo("#onda3", { scale: 1.05 }, { scale: 1, duration: 0.35, ease: "expo.out", immediateRender: false }, t);
+  });
+  tl.set("#ph3", { autoAlpha: 0 }, 12.42);
+  // capas: tres carriles que entran uno por uno y se funden en un solo golpe
+  tl.to(etqs[3], { rotationX: 90, autoAlpha: 0, duration: 0.15 }, 12.38); tl.to(etqs[4], { rotationX: 0, autoAlpha: 1, duration: 0.3, ease: "back.out(2)" }, 12.5);
+  tl.to(b3, { scaleY: 0.012, duration: 0.2, stagger: 0.001 }, 12.32); tl.set("#onda3", { autoAlpha: 0 }, 12.56);
+  tl.to(pills[3], { backgroundColor: "#fff", color: TINTA, duration: 0.2 }, 12.5); tl.fromTo(pills[3], { scale: 1.14 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, 12.5);
+  const CAP = [["Impacto", D.capas.impacto, "#5b6cff"], ["Cola", D.capas.cola, "#39b8f0"], ["Brillo", D.capas.brillo, "#ff6fc4"]], carr = [];
+  CAP.forEach(([n, v, color], i) => {
+    const c = crea("div", "carril", $("#carriles"), `top:${136 + i * 124}px`); crea("label", "", c, "", n);
+    const o = crea("div", "abs", c, "left:200px;top:0;width:596px;height:112px"); const bb = barras(o, v, 596, 112, color, 0.4); carr.push(c);
+    tl.from(c, { x: -120, autoAlpha: 0, duration: 0.3, ease: "back.out(1.8)" }, 12.5 + i * 0.25 - 0.04);
+    tl.to(bb, { scaleY: k => Math.max(0.03, Math.pow(v[k], 0.6)), duration: 0.25, stagger: 0.003, ease: "back.out(2)" }, 12.5 + i * 0.25);
+    tl.to(c, { y: (1 - i) * 124, scaleY: 0.4, autoAlpha: 0, duration: 0.22, ease: "power3.in" }, 13.3);
+  });
+  const b3s = barras($("#onda3s"), D.capas.suma, 796, 340, TINTA, 0.42); gsap.set("#onda3s", { autoAlpha: 0 }); tl.set("#onda3s", { autoAlpha: 1 }, 13.5);
+  tl.to(b3s, { scaleY: k => alto(D.capas.suma[k]), duration: 0.3, stagger: 0.003, ease: "back.out(2.4)" }, 13.5);
+  tl.fromTo("#tj3", { scale: 1.09 }, { scale: 1, duration: 0.5, ease: "expo.out", immediateRender: false }, 13.5);
+  tl.from("#t3b", { y: 60, autoAlpha: 0, scale: 0.8, duration: 0.4, ease: "back.out(2)" }, 13.5);
+  paneo(13.93, 2, 3, "x");
+
+  // ================= 4 · TERMINAL + LÍNEA DE TIEMPO (14–21) =================
+  camara(4, 13.7, 21.2, 1.05);
+  const car4 = [...D.prompt].map(ch => crea("span", "car", $("#tipeo"), "", ch));
+  car4.forEach((s, i) => tl.set(s, { display: "inline" }, D.t_tipeo + i / 30));
+  $("#resp_t").textContent = `Acomodo ${D.n_clips} clips en ${D.pistas.length} pistas`; $("#nclips").textContent = D.n_clips;
+  gsap.set("#resp", { autoAlpha: 0 }); tl.set("#caret", { autoAlpha: 0 }, 15.25); tl.to("#resp", { autoAlpha: 1, x: 0, duration: 0.2 }, 15.3);
+  tl.from("#term", { y: -120, autoAlpha: 0, rotationX: 40, transformPerspective: 1000, duration: 0.45, ease: "back.out(1.6)" }, 13.95);
+  tl.to("#term", { y: -60, scale: 0.9, autoAlpha: 0, duration: 0.3, ease: "power2.in" }, 16.75);
+  tl.set("#cab4", { autoAlpha: 1 }, 17.0); titulo("#t4", 17.0); tl.from("#cab4 .kicker", { autoAlpha: 0, x: -30, duration: 0.3 }, 17.0);
+  const PXS = 172, X0 = 132, T0 = D.t0, clips = [];
+  D.pistas.forEach((p, i) => {
+    const pista = crea("div", "pista", $("#pistas"), `top:${92 + i * 100}px`); crea("label", "", pista, "", p.n);
+    tl.from(pista, { autoAlpha: 0, x: 60, duration: 0.3, ease: "power3.out" }, 14.05 + i * 0.05);
+    p.clips.forEach((c, j) => {
+      const w = Math.max(12, c.d * PXS - 3), cl = crea("div", "clip", pista, `left:${X0 - 20 + c.t * PXS}px;width:${w}px;background:${p.c}`);
+      const cv = crea("canvas", "", cl); cv.width = Math.ceil(w); cv.height = 76; const x = cv.getContext("2d"); x.fillStyle = "rgba(255,255,255,.92)";
+      const n = c.b.length, bw = w / n; c.b.forEach((v, k) => { const h = Math.max(3, Math.pow(v, 0.7) * 60); x.fillRect(k * bw + bw * 0.18, 38 - h / 2, Math.max(1.5, bw * 0.64), h); });
+      // entra volando y encaja en su sitio, pista por pista
+      tl.from(cl, { y: -420 - i * 40, x: (j % 2 ? 180 : -180), rotation: j % 2 ? 24 : -24, scale: 1.6, autoAlpha: 0, duration: 0.34, ease: "back.out(1.4)" }, 15.5 + i * 0.25 - 0.3 + j * 0.012);
+      tl.fromTo(cl, { scaleY: 1.5, filter: "brightness(1.5)" }, { scaleY: 1, filter: "brightness(1)", duration: 0.3, ease: "power3.out", immediateRender: false }, T0 + c.t);   // suena al pasar el cabezal
+    });
+  });
+  tl.fromTo("#lt", { rotationX: 34, rotationZ: -5, rotationY: 8, y: 30, scale: 0.94 }, { rotationX: 22, rotationZ: -2, rotationY: -4, y: 0, scale: 1, duration: 3.1, ease: "sine.inOut" }, 13.9);
+  tl.from("#lt", { autoAlpha: 0, y: 400, duration: 0.5, ease: "expo.out" }, 13.95);
+  tl.to("#lt", { rotationX: 8, rotationZ: 0, rotationY: 5, scale: 1.04, duration: 4.0, ease: "sine.inOut" }, 17.0);
+  gsap.set("#ph4", { x: X0 }); tl.to("#ph4", { x: X0 + 4 * PXS, duration: 4, ease: "none" }, T0);
+  for (let f = 0; f <= 120; f++) tl.set("#tc", { innerText: `00:00:${String(17 + Math.floor(f / 30)).padStart(2, "0")}:${String(f % 30).padStart(2, "0")}` }, T0 + f / 30);
+  paneo(20.93, 3, 4, "y");
+
+  // ================= 5 · EL BANCO (21–26) =================
+  const CC = { "Interfaz": "#8f9dff", "Whooshes": "#39b8f0", "Impactos": "#ff6fc4", "Transiciones": "#7c6cf0", "Glitch": "#ff9a5c", "Texturas": "#22c3a6", "Ambientes": "#b7a6ff", "Percusión": "#5b6cff", "Orgánicos": "#f0a23c" };
+  const NC = 6, porCol = Math.ceil(M.s.length / NC), TH = 112, cols = [];
+  for (let c = 0; c < NC; c++) {
+    const cv = crea("canvas", "col", $("#muro"), `left:${c * 300}px`); cv.width = 284; cv.height = porCol * TH; const x = cv.getContext("2d"); cols.push(cv);
+    for (let j = 0; j < porCol; j++) {
+      const s = M.s[(j * NC + c) % M.s.length], y = j * TH; x.fillStyle = "#fff"; x.beginPath(); x.roundRect(0, y, 284, 98, 22); x.fill();
+      x.fillStyle = CC[s[1]]; s[3].forEach((v, k) => { const h = Math.max(3, v * 46); x.beginPath(); x.roundRect(18 + k * 10.4, y + 34 - h / 2, 6, h, 3); x.fill(); });
+      x.fillStyle = "#14142b"; x.font = '600 19px "Geist"'; x.fillText(s[0], 18, y + 84); 
+    }
+    const largo = porCol * TH; tl.fromTo(cv, { y: c % 2 ? -largo + 2600 : -200 }, { y: c % 2 ? -largo + 2600 + 3400 + c * 260 : -200 - 3400 - c * 260, duration: 5.6, ease: "power2.out" }, 20.6);
+  }
+  tl.fromTo("#muro", { rotationX: 50, rotationZ: -16, scale: 1.55 }, { rotationX: 38, rotationZ: -8, scale: 1.25, duration: 5.6, ease: "sine.inOut" }, 20.6);
+  tl.fromTo("#c5", { scale: 1 }, { scale: 1.05, duration: 5.4, ease: "none" }, 20.7);
+  tl.from("#mk5", { x: -80, autoAlpha: 0, duration: 0.4, ease: "back.out(1.8)" }, 21.0);
+  tl.from("#tj5", { scale: 0.6, autoAlpha: 0, rotationX: 40, transformPerspective: 1200, duration: 0.5, ease: "back.out(1.7)" }, 21.0);
+  tl.fromTo("#tj5", { rotationY: -8 }, { rotationY: 8, duration: 4.5, ease: "sine.inOut", immediateRender: false }, 21.5);
+  for (let f = 0; f <= 54; f++) tl.set("#num", { innerText: String(Math.round(M.total * (1 - Math.pow(1 - f / 54, 3)))) }, 21.2 + f / 30);
+  tl.fromTo("#num", { scale: 1.12 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 23.0);
+  tl.to("#num", { color: "#5b6cff", duration: 0.2 }, 23.0);
+  Object.entries(M.categorias).sort((a, b) => b[1] - a[1]).forEach(([n, k], i) => {
+    const ch = crea("div", "chip", $("#chips"), `left:${64 + (i % 3) * 298}px;top:${992 + Math.floor(i / 3) * 124}px`); ch.innerHTML = `<i style="background:${CC[n]}"></i>${n}<b>${k}</b>`;
+    tl.from(ch, { scale: 0.4, y: 60, autoAlpha: 0, rotation: i % 2 ? 8 : -8, duration: 0.36, ease: "back.out(2.2)" }, 23.25 + i * 0.25);
+  });
+  // salida: todo se viene encima con el riser y corta en el golpe
+  tl.to("#c5", { scale: 1.9, duration: 0.5, ease: "power3.in" }, 25.5); tl.set(E[4].el, { filter: "blur(0px)" }, 25.5); tl.to(E[4].el, { filter: "blur(22px)", duration: 0.5, ease: "power2.in" }, 25.5);
+  tl.set(mundo, { x: -E[5].x, y: -E[5].y }, 26.0); tl.set(E[4].el, { autoAlpha: 0 }, 26.0); tl.set(E[5].el, { autoAlpha: 1 }, 26.0);
+
+  // ================= 6 · CIERRE (26–30) =================
+  camara(6, 26, 30, 1.05);
+  tl.fromTo(E[5].el, { scale: 1.35 }, { scale: 1, duration: 0.55, ease: "expo.out" }, 26.0);
+  tl.from("#lg6", { rotationY: -200, scale: 0.3, duration: 0.7, ease: "back.out(1.5)" }, 26.0); tl.from("#mk6t", { x: 60, autoAlpha: 0, duration: 0.4, ease: "power3.out" }, 26.12);
+  tl.from("#cta1", { y: 70, autoAlpha: 0, duration: 0.35, ease: "back.out(2)" }, 26.2);
+  tl.from("#pild", { scale: 2.0, autoAlpha: 0, rotationX: 60, duration: 0.5, ease: "expo.out" }, 26.3);
+  tl.fromTo("#pild", { rotationY: -9, rotationX: 4 }, { rotationY: 9, rotationX: -3, duration: 3.1, ease: "sine.inOut", immediateRender: false }, 26.85);
+  tl.from("#cta2", { y: 60, autoAlpha: 0, scale: 0.85, duration: 0.4, ease: "back.out(2.2)" }, 27.0);
+  tl.from("#com", { y: 120, autoAlpha: 0, duration: 0.4, ease: "back.out(1.6)" }, 27.2);
+  [...D.palabra].forEach((ch, i) => { const s = crea("span", "", $("#comt"), "display:none", ch); tl.set(s, { display: "inline" }, D.t_com + i * 0.08); });
+  tl.set("#comc", { autoAlpha: 0 }, 28.5); tl.fromTo("#env", { scale: 1 }, { scale: 1.35, duration: 0.12, yoyo: true, repeat: 1, ease: "power2.out" }, 28.44);
+  tl.to("#com", { backgroundColor: "#14142b", color: "#fff", duration: 0.25 }, 28.5); tl.fromTo("#com", { scale: 1.06 }, { scale: 1, duration: 0.4, ease: "back.out(3)", immediateRender: false }, 28.5);
+  tl.fromTo("#lg6", { rotation: 0 }, { rotation: 360, duration: 0.8, ease: "back.out(1.2)", immediateRender: false }, 28.5);
+  tl.to({}, { duration: 0.01 }, 29.99);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["promo-sonido"] = tl;
+});
+</script>
+</body></html>

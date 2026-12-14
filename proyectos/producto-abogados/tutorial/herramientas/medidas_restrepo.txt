@@ -1,0 +1,37 @@
+# pasos de capturar.js para la segunda sesión (fotos finales + medidas en puntos lógicos)
+/panel=inicio
+alto:1400=inicio_alto
+mideTxt:Servicios|m_servicios
+mideTxt:Asesorías|m_agenda
+mideTxt:Honorarios y pagos|m_pagos
+mideTxt:Procesos|m_procesos
+mideTxt:Inteligencia artificial|m_ia
+mideTxt:WhatsApp y conexiones|m_conexiones
+/panel/pipeline-asesoras=procesos
+mideTxt:Documentos recibidos|st1
+mideTxt:Pago confirmado|st4
+/panel/agenda=agenda
+mideTxt:Horario de los contadores|tab_horario
+/panel/agenda/horario-profesionales=horario
+/panel/servicios
+clic:Activos
+foto=servicios
+alto:1300=servicios_alto
+mideTxt:Primera asesoría|serv_ases
+mideTxt:NOMBRE|serv_cab
+/panel/ia/asesoria=ia_asesoria
+/panel/ia/comportamiento=ia_comportamiento
+alto:3600=ia_comportamiento_alto
+mideTxt:Qué nunca hacer|comp_nunca
+mideTxt:Qué le dice al pasarla|comp_pasar
+mideTxt:Cuándo pasa a una persona del equipo|comp_cuando
+/panel/conexiones=conexiones
+alto:1500=conexiones_alto
+mideTxt:WhatsApp API oficial|con_meta_t
+mideTxt:WhatsApp por QR|con_qr_t
+/panel/ia/proveedores-y-claves=ia_claves
+alto:1300=ia_claves_alto
+mideTxt:DeepSeek|claves_t
+/panel/pagos=pagos
+/panel/clientes=clientes
+/panel/seguimiento=vencimientos

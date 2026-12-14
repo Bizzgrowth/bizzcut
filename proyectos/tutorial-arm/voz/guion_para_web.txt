@@ -1,0 +1,27 @@
+En tres minutos vas a tener el CRM de tu inmobiliaria, con un empleado de IA que atiende por WhatsApp.
+
+Te presento un CRM inmobiliario open source que puedes instalar y adaptar a tu inmobiliaria.
+
+Pensado para inmobiliarias que venden y arriendan. Reúne en un solo lugar tu portal de inmuebles, el panel de tu equipo y un Empleado IA que responde por WhatsApp en segundos, de día y de noche. Así ningún interesado se queda esperando.
+
+Hoy vamos a hacer cuatro cosas: buscarlo en GitHub, clonarlo, instalarlo con Claude y adaptarlo a tu negocio, para ver los resultados.
+
+Todo empieza en GitHub, en la página del proyecto. Aquí está el README, con todo lo que trae. Para descargarlo, le das clic a Code y copias la dirección.
+
+Abres la terminal, escribes git clone y pegas la dirección. En segundos tienes el proyecto completo en tu computador. Lo abres en VS Code, y ya ves todas sus carpetas. Solo necesitas tener instalados Docker y Node.
+
+Ahora viene lo bueno: no tienes que saberte ningún comando. Abres Claude Code en esa carpeta y le pides, con tus palabras, que lo instale y lo corra. Claude lee el README, revisa que tengas Docker y Node, crea los archivos de configuración con contraseñas seguras, levanta todo y carga datos de ejemplo. Al final te dice dónde abrirlo y con qué usuario entrar.
+
+Ahora, conectemos WhatsApp. El proyecto trae Evolution API, que vincula tu número con un código QR, igual que WhatsApp Web. En el panel entras a Conectores y le das a Conectar: aparece el código. En tu celular abres WhatsApp, vas a Dispositivos vinculados, tocas Vincular un dispositivo y escaneas. Listo: tu número queda conectado.
+
+Desde ese momento, cuando alguien escribe preguntando por un inmueble, el Empleado IA le responde en segundos, con los datos reales de tu catálogo, y le propone una visita. Y en tu panel, el lead aparece al instante, con toda la conversación.
+
+Y ahora, a hacerlo tuyo. Le escribes: mi inmobiliaria se llama Ceiba Propiedades, trabajamos en el Valle de Aburrá y nuestro color es verde. Claude cambia el color de la marca en el código, pone tu nombre y ajusta el texto del portal a tu zona. Mira el antes y el después.
+
+Este es el portal público de tu inmobiliaria: con tu nombre, tu color y tus inmuebles. Cada uno tiene su ficha, con fotos, ficha técnica y un botón para agendar la visita por WhatsApp.
+
+Tu equipo entra al panel. En el dashboard ves leads, citas y conversión de un vistazo. Los leads llegan calificados, con lo que buscan y su presupuesto, y al Empleado IA lo configuras sin programar, paso a paso: reglas, tono, agenda y mensajes.
+
+Y para que el Empleado IA responda con tu propio modelo, en la consola de la plataforma eliges el proveedor, pegas tu clave y listo.
+
+El proyecto es open source y está en GitHub: te dejo el link en la descripción. Y si quieres que te lo implementemos, escríbenos.

@@ -1,0 +1,14 @@
+# Solo para la grabación local (fuera del repo): subred propia y acceso a los servicios de demo del anfitrión
+# (bitácora :3102 y cotizador :4299 en 172.17.0.1, ver servicios_demo.mjs).
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: 10.85.0.0/24
+services:
+  api:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  worker:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  web:
+    extra_hosts: ["host.docker.internal:host-gateway"]

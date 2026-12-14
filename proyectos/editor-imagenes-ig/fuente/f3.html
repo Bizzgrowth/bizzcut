@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><script src="disp.js"></script><style>
+body{background:radial-gradient(90% 60% at 85% 75%,#FF2E88 0%,rgba(255,46,136,0) 60%),linear-gradient(170deg,#FF7A3D,#FF4B3E 55%,#F2295F);color:#fff}
+.marca{color:#fff}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:600 24px Inter;color:#fff;background:rgba(0,0,0,.14);border-radius:30px;padding:10px 20px}
+.claude svg{width:24px;height:24px;color:#FFE45C}
+.h1{position:absolute;top:206px;left:76px;font:800 146px/.96 Jakarta;letter-spacing:-7px}
+.h1 span{display:inline-block;background:#fff;color:#F2295F;padding:0 24px 12px;border-radius:26px;margin-top:12px;transform:rotate(-2deg)}
+.sub{position:absolute;top:540px;left:80px;width:900px;font:500 32px/1.38 Inter;color:#FFE6DE}
+.cta{position:absolute;left:78px;right:78px;top:1748px;display:flex;align-items:center;gap:22px}
+.cta .bt{background:#1B1014;color:#fff;font:800 34px Jakarta;padding:22px 38px;border-radius:50px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.cta span{font:600 25px/1.35 Inter;color:#FFE6DE}
+</style></head><body>
+<div class="marca" id="marca"></div><div class="claude" id="cl"></div>
+<div class="h1">Tú lo pides.<br><span>BizzCut edita.</span></div>
+<div class="sub">Escríbele como a tu editor: qué cortar, cómo subtitular, dónde poner el zoom.</div>
+<div id="esc" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+<div class="cta"><div class="bt">Pruébalo hoy →</div><span>Reels · Clases<br>Tutoriales · Promos</span></div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#fff','#FF4B3E')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+const E=document.getElementById('esc');
+bizzcut(E,{x:230,y:870,escala:.86,rx:46,rz:-22,cuerpo:'#FFF6F0',canto:'#F2C9BC',pad:'#FBE9E2',acento:'#F2295F',pant:'#FFFFFF',tinta:'#2A1016',gris:'#A08A86',lit:[1,2],perilla:2,leds:8,sombra:.45,estado:'3 ÓRDENES · LISTO',
+  grads:['#FF7A3D,#F2295F','#FFD60A,#FF7A3D','#6E3BFF,#FF4FB0','#22C55E,#00C2A8','#F2295F,#6E3BFF'],palabras:['Quita','lo','que','sobra'],palabraOn:3});
+orden(E,64,660,'Quita las muletillas','#1B1014',-3);
+orden(E,190,800,'Subtítulos grandes y amarillos','#1B1014',2);
+orden(E,90,940,'Zoom en el gancho','#1B1014',-2);
+cursorClaude(E,600,1320,'#1B1014');
+h('div','left:60px;top:1580px;transform:rotate(-4deg);background:#fff;color:#2A1016;border-radius:40px;padding:16px 28px;font:700 28px Inter;display:flex;align-items:center;gap:12px;box-shadow:0 24px 50px rgba(80,0,20,.35)',E,'<span style="display:inline-grid;place-items:center;width:48px;height:34px;border-radius:9px;background:#F2295F;color:#fff;font:800 16px Inter">9:16</span>Listo para Reels y TikTok');
+</script></body></html>

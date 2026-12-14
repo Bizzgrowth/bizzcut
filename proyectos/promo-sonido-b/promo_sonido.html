@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo BizzSound (30 s, 1080×1920, 30 fps) · versión B · "BizzSound Pad": un sampler de 16 pads de diseño propio filmado como
+     película de producto (CSS 3D). Claude recibe la orden (burbuja) y su toque presiona pads y gira perillas; las ondas reales salen
+     del aparato en grande: golpes, muro de 475 sonidos, escucha, antes/después de cada edición y línea de tiempo con las pistas reales.
+     Datos: datos.js (herr/mezcla.py) y ondas.js (herr/ondas_pistas.py, lee salida/stems). Render:
+     GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-sonido-b promo_sonido.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist B"; font-weight: 100 900; src: url("fuentes/geist-latin-var.woff2") format("woff2"); }
+  @font-face { font-family: "Mono B"; font-weight: 500; src: url("fuentes/mono-medium.woff2") format("woff2"); }
+  :root { --fondo: #eeede8; --cuerpo: #f6f5f1; --canto: #d9d7d0; --pad: #e4e3de; --cobalto: #2a55ff; --grafito: #1f2128; --gris: #8a8c95; }
+  html, body { margin: 0; background: var(--fondo); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--fondo); font-family: "Geist B", sans-serif; color: var(--grafito); }
+  .abs { position: absolute; }
+  .mono { font-family: "Mono B", monospace; }
+  #escena { position: absolute; inset: 0; perspective: 2600px; perspective-origin: 540px 1240px; }
+  #camara { position: absolute; left: 540px; top: 1330px; width: 0; height: 0; transform-style: preserve-3d; }
+  #foco { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+  #aparato { position: absolute; left: 0; top: 0; width: 820px; height: 1400px; transform-style: preserve-3d; }
+  .capa { position: absolute; inset: 0; border-radius: 64px; }
+  .p3 { transform-style: preserve-3d; }
+  .txt { position: absolute; left: 72px; width: 860px; }
+  .sup { font: 600 26px "Geist B"; letter-spacing: .16em; color: var(--gris); }
+  .h { font: 700 132px "Geist B"; letter-spacing: -0.055em; line-height: .95; white-space: nowrap; }
+  .az { color: var(--cobalto); }
+</style>
+<script src="vendor/gsap.min.js"></script>
+<script src="datos.js"></script>
+<script src="ondas.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-bizzfx" data-width="1080" data-height="1920" data-duration="30">
+  <div id="sombra" class="abs" style="left:90px;top:900px;width:900px;height:1100px;border-radius:50%;background:rgba(40,38,30,.20);filter:blur(70px)"></div>
+  <div id="escena"><div id="camara"><div id="foco"><div id="aparato"></div></div></div></div>
+  <div id="textos"></div>
+</div>
+<script>
+const NS = "http://www.w3.org/2000/svg", FPS = 30, B = D.pulso;
+const $ = (s) => document.querySelector(s);
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const div = (css, parent, html, cls) => { const e = document.createElement("div"); e.style.cssText = "position:absolute;" + css; if (cls) e.className = cls; if (html !== undefined) e.innerHTML = html; if (parent) parent.appendChild(e); return e; };
+const cue = (s, k = 0) => D.cues.filter(c => c.sonido === s)[k];
+function trozo(o, a, b) { return { max: o.max.slice(a, b), min: o.min.slice(a, b) }; }
+function camino(o, w, h, esc = 1) {
+  const n = o.max.length, sx = w / (n - 1); let a = "M0," + (h / 2).toFixed(1), b = "";
+  for (let i = 0; i < n; i++) a += " L" + (i * sx).toFixed(1) + "," + (h / 2 - Math.max(.8, o.max[i] * esc * h * .48)).toFixed(1);
+  for (let i = n - 1; i >= 0; i--) b += " L" + (i * sx).toFixed(1) + "," + (h / 2 - Math.min(-.8, o.min[i] * esc * h * .48)).toFixed(1);
+  return a + b + " Z";
+}
+
+// ---------------------------------------------------------------- el aparato (coordenadas locales: 820 × 1400)
+const AP = $("#aparato"), W = 820, H = 1400;
+const ESP = 16;                                              // canto: capas apiladas hacia abajo
+for (let i = ESP; i >= 1; i--) div(`inset:0;border-radius:64px;background:${i > 13 ? "#cfccc4" : "#dedcd5"};transform:translateZ(${-i * 2.4}px)`, AP);
+const tapa = div(`inset:0;border-radius:64px;background:var(--cuerpo);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9), inset 0 -3px 0 rgba(0,0,0,.04)`, AP, undefined, "p3");
+// pantalla (cristal claro, hundida)
+const PX = 60, PY = 96, PW = 700, PH = 330;
+div(`left:${PX - 10}px;top:${PY - 10}px;width:${PW + 20}px;height:${PH + 20}px;border-radius:30px;background:#e2e0da`, tapa);
+const pant = div(`left:${PX}px;top:${PY}px;width:${PW}px;height:${PH}px;border-radius:22px;background:#fbfbfa;box-shadow:inset 0 3px 10px rgba(0,0,0,.10);overflow:hidden`, tapa);
+div(`left:${PX}px;top:44px;font:700 30px 'Geist B';letter-spacing:-0.03em`, tapa, 'Bizz<span style="color:var(--cobalto)">Sound</span>');
+div(`left:${PX + 176}px;top:52px;font:500 17px 'Mono B';letter-spacing:.14em;color:var(--gris)`, tapa, "475 · 16 PADS");
+// LEDs de paso (16)
+const LEDS = [];
+for (let k = 0; k < 16; k++) { const x = PX + 10 + k * (PW - 20) / 15; LEDS.push(div(`left:${x - 7}px;top:466px;width:14px;height:14px;border-radius:50%;background:#d6d4cd;box-shadow:inset 0 1px 2px rgba(0,0,0,.15)`, tapa)); }
+// perillas (4): cilindros apilados + tapa con marca; anillo de luz alrededor
+const PERILLAS = [], NOMP = ["REVERSE", "PITCH", "TONO", "CAPAS"];
+NOMP.forEach((n, k) => {
+  const cx = PX + 90 + k * (PW - 180) / 3, cy = 590, r = 54;
+  const anillo = el("svg", { width: 2 * r + 44, height: 2 * r + 44 }, tapa); anillo.style.cssText = `position:absolute;left:${cx - r - 22}px;top:${cy - r - 22}px`;
+  el("circle", { cx: r + 22, cy: r + 22, r: r + 14, fill: "none", stroke: "#dcdad3", "stroke-width": 6 }, anillo);
+  const arco = el("circle", { cx: r + 22, cy: r + 22, r: r + 14, fill: "none", stroke: "#2a55ff", "stroke-width": 6, "stroke-linecap": "round",
+    "stroke-dasharray": `0 ${2 * Math.PI * (r + 14)}`, transform: `rotate(135 ${r + 22} ${r + 22})` }, anillo);
+  const base = div(`left:${cx - r}px;top:${cy - r}px;width:${2 * r}px;height:${2 * r}px`, tapa, undefined, "p3");
+  for (let i = 1; i <= 9; i++) div(`inset:0;border-radius:50%;background:${i < 9 ? "#d3d1ca" : "#e9e8e3"};transform:translateZ(${i * 3}px)`, base);
+  const cap = div(`inset:0;border-radius:50%;background:#fbfaf7;box-shadow:inset 0 0 0 2px rgba(0,0,0,.05);transform:translateZ(28px)`, base);
+  div(`left:${r - 3}px;top:10px;width:6px;height:30px;border-radius:3px;background:var(--grafito)`, cap);
+  div(`left:${cx - 80}px;top:${cy + r + 26}px;width:160px;text-align:center;font:500 17px 'Mono B';letter-spacing:.12em;color:var(--gris)`, tapa, n);
+  PERILLAS.push({ cap, arco, L: 2 * Math.PI * (r + 14) });
+});
+// pads 4×4
+const PADS = [], GX = PX, GY = 700, PS = 160, PG = 20;
+for (let k = 0; k < 16; k++) {
+  const x = GX + (k % 4) * (PS + PG), y = GY + Math.floor(k / 4) * (PS + PG);
+  div(`left:${x - 4}px;top:${y - 4}px;width:${PS + 8}px;height:${PS + 8}px;border-radius:30px;background:#dddbd4;box-shadow:inset 0 2px 6px rgba(0,0,0,.12)`, tapa);
+  const halo = div(`left:${x - 30}px;top:${y - 30}px;width:${PS + 60}px;height:${PS + 60}px;border-radius:50px;background:rgba(42,85,255,.55);filter:blur(26px);opacity:0;transform:translateZ(1px)`, tapa);
+  const falda = div(`left:${x}px;top:${y}px;width:${PS}px;height:${PS}px;border-radius:26px;background:#cfcdc6;transform:translateZ(5px)`, tapa);
+  const cap = div(`left:${x}px;top:${y}px;width:${PS}px;height:${PS}px;border-radius:26px;background:var(--pad);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.7);transform:translateZ(12px)`, tapa);
+  const et = div(`left:14px;bottom:12px;font:500 21px 'Mono B';letter-spacing:.04em;color:#7d808a;white-space:nowrap`, cap, "");
+  PADS.push({ cap, halo, et, x: x + PS / 2, y: y + PS / 2 });
+}
+const PER_X = [0, 1, 2, 3].map(k => PX + 90 + k * (PW - 180) / 3), PER_Y = 590;
+const toqueS = div("left:0;top:0;width:76px;height:76px;border-radius:50%;background:rgba(20,40,140,.30);filter:blur(9px)", tapa);
+const toque = div("left:0;top:0;width:76px;height:76px", tapa,
+  `<div style="position:absolute;inset:0;border-radius:50%;border:6px solid #2a55ff;background:rgba(255,255,255,.7);box-sizing:border-box"></div>
+   <div style="position:absolute;left:27px;top:27px;width:22px;height:22px;border-radius:50%;background:#2a55ff"></div>
+   <div style="position:absolute;left:86px;top:12px;padding:6px 16px 9px;border-radius:999px;background:#2a55ff;color:#fff;font:600 30px 'Geist B';letter-spacing:-0.01em;white-space:nowrap">Claude</div>`);
+</script>
+<script>
+// ---------------------------------------------------------------- pantalla del aparato (pequeña; la acción grande va en el panel de ondas)
+const scr = {};
+["hook", "banco", "oye", "seq", "fin"].forEach(k => scr[k] = div("inset:0;visibility:hidden", pant));
+const sHook = el("svg", { width: 620, height: 250 }, scr.hook); sHook.style.cssText = "position:absolute;left:40px;top:50px";
+el("defs", {}, sHook).innerHTML = '<clipPath id="hkA"><rect id="hkAR" x="-5" y="-20" width="0" height="300"/></clipPath>';
+el("path", { d: camino(D.golpeA, 620, 250), fill: "#1f2128", "clip-path": "url(#hkA)" }, sHook);
+const lista = document.createElement("canvas"); lista.width = 640; lista.height = 64 * 46; lista.style.cssText = "position:absolute;left:30px;top:0";
+scr.banco.appendChild(lista); { const g = lista.getContext("2d");
+  for (let r = 0; r < 46; r++) { const s = D.banco.muro[100 + r * 2]; g.fillStyle = "#8a8c95"; g.font = '500 18px "Mono B"'; g.fillText(String(101 + r * 2).padStart(3, "0"), 0, r * 64 + 40);
+    g.fillStyle = "#1f2128"; g.font = '600 28px "Geist B"'; g.fillText(s.n, 64, r * 64 + 42);
+    g.fillStyle = "#2a55ff"; const o = s.o, bw = 150 / o.length; for (let j = 0; j < o.length; j++) { const h = Math.max(2, o[j] * 34); g.fillRect(470 + j * bw, r * 64 + 32 - h / 2, bw * .6, h); } } }
+const E = D.edita, AN = D.analisis;
+div("left:30px;top:22px;font:600 24px 'Geist B';letter-spacing:-0.02em", scr.oye, D.banco.elegido.nombre);
+const efTxt = div("right:30px;top:24px;font:500 18px 'Mono B';letter-spacing:.12em;color:#2a55ff", scr.oye, "");
+const sOye = el("svg", { width: 640, height: 230 }, scr.oye); sOye.style.cssText = "position:absolute;left:30px;top:76px";
+const oyP = el("path", { d: camino(E.original, 640, 230), fill: "#1f2128" }, sOye);
+div("left:34px;top:60px;font:700 120px 'Geist B';letter-spacing:-0.05em", scr.seq, '90 <span style="font:600 30px \'Geist B\';letter-spacing:0;color:#8a8c95">BPM</span>');
+div("inset:0;display:flex;align-items:center;justify-content:center;font:700 118px 'Geist B';letter-spacing:-0.06em", scr.fin, 'Bizz<span style="color:#2a55ff">Sound</span>');
+
+// ---------------------------------------------------------------- panel de ondas (2D, sale del aparato)
+const RZ = $("#raiz"), fmt = (n, d = 1) => n.toFixed(d).replace(".", ",").replace("-", "−");
+const OL = div("left:60px;top:646px;width:960px;height:330px;border-radius:30px;background:#fbfbfa;box-shadow:0 34px 60px -24px rgba(40,38,30,.32), 0 0 0 1.5px rgba(0,0,0,.04);opacity:0;transform-origin:50% 100%;overflow:hidden", RZ);
+const olIz = div("left:30px;top:20px;font:500 18px 'Mono B';letter-spacing:.12em;color:#8a8c95;white-space:nowrap", OL, "");
+const olDe = div("right:30px;top:20px;font:500 18px 'Mono B';letter-spacing:.12em;color:#2a55ff;white-space:nowrap", OL, "");
+const G = {};
+["hook", "mini", "muro", "cats", "oye", "edit", "tl", "mix"].forEach(k => G[k] = div("left:0;top:0;width:960px;height:480px;opacity:0", OL));
+const svgEn = (g, w, h, x, y) => { const v = el("svg", { width: w, height: h }, g); v.style.cssText = `position:absolute;left:${x}px;top:${y}px;overflow:visible`; return v; };
+const clipR = (v, id) => { el("defs", {}, v).innerHTML = `<clipPath id="${id}"><rect id="${id}R" x="-4" y="-60" width="0" height="700"/></clipPath>`; return "#" + id + "R"; };
+const eje = (v, w, y) => el("line", { x1: 0, y1: y, x2: w, y2: y, stroke: "#e4e3de", "stroke-width": 2 }, v);
+const pico = (o) => ({ max: o, min: o.map(v => -v) });
+// gancho: golpe A y golpe B, grandes
+const hS = svgEn(G.hook, 900, 250, 30, 60); eje(hS, 900, 125);
+const rA = clipR(hS, "pA"), pA = el("path", { d: camino(D.golpeA, 900, 250), fill: "#1f2128", "clip-path": "url(#pA)" }, hS);
+const rB = clipR(hS, "pB"); el("path", { d: camino(D.golpeB, 900, 250, .9), fill: "#2a55ff", "clip-path": "url(#pB)" }, hS);
+const hCab = el("rect", { x: -2, y: -6, width: 4, height: 262, fill: "#2a55ff" }, hS);
+// gancho "acomoda": tres clips que encajan en el pulso
+const mS = svgEn(G.mini, 900, 250, 30, 60);
+for (let k = 0; k <= 16; k++) el("line", { x1: k * 56.25, y1: 0, x2: k * 56.25, y2: 250, stroke: k % 4 ? "#f0efea" : "#dddcd6", "stroke-width": 2 }, mS);
+const MINI = [0, 1, 2].map(k => { const g = el("g", {}, mS), x = 20 + k * 300;
+  el("rect", { x, y: 40, width: 260, height: 170, rx: 18, fill: "#e9eeff", stroke: "#2a55ff", "stroke-width": 3 }, g);
+  el("path", { d: camino(pico(D.clips.encajeT0.onda), 220, 130), fill: "#2a55ff", transform: `translate(${x + 20},60)` }, g); return g; });
+const mCab = el("rect", { x: -2, y: -6, width: 4, height: 262, fill: "#1f2128" }, mS);
+// banco: lista que corre con el contador (cada fila: número, nombre, categoría y su onda) + 10 tarjetas de categoría
+const NOMCAT = { whooshes: "WHOOSH", impactos: "IMPACTO", ui: "CLIC / UI", risers: "RISER", organicos: "FOLEY", transiciones: "TRANSICIÓN", glitch: "GLITCH", ambientes: "AMBIENTE", tonos: "TONO", ritmo: "RITMO" };
+const PASO = 5, FH = 62, FILAS = [];
+for (let i = 0; i < D.banco.total; i += PASO) FILAS.push(i); if (FILAS[FILAS.length - 1] !== D.banco.total - 1) FILAS.push(D.banco.total - 1);
+const ventana = div("left:30px;top:60px;width:900px;height:252px;overflow:hidden", G.muro);
+div(`left:0;top:${126 - FH / 2}px;width:900px;height:${FH}px;border-radius:14px;background:#eef1ff`, ventana);
+const listaB = document.createElement("canvas"); listaB.width = 900; listaB.height = FILAS.length * FH; listaB.style.cssText = "position:absolute;left:0;top:0";
+ventana.appendChild(listaB);
+function pintaLista() { const g = listaB.getContext("2d");
+  FILAS.forEach((i, r) => { const s = D.banco.muro[i], y = r * FH;
+    g.fillStyle = "#8a8c95"; g.font = '500 20px "Mono B"'; g.fillText(String(i + 1).padStart(3, "0"), 18, y + 39);
+    g.fillStyle = "#1f2128"; g.font = '600 32px "Geist B"'; g.fillText(s.n, 84, y + 42);
+    g.fillStyle = "#2a55ff"; const o = s.o, bw = 300 / o.length; for (let j = 0; j < o.length; j++) { const h = Math.max(2, o[j] * 46); g.fillRect(580 + j * bw, y + FH / 2 - h / 2, bw * .62, h); } }); }
+const scrollLista = (v) => Math.max(0, Math.min(listaB.height - 252, (v / PASO) * FH + FH / 2 - 126));
+const CARTAS = Object.entries(D.banco.por_categoria).sort((a, b) => b[1] - a[1]).map(([c, n], k) => {
+  const x = 30 + (k % 5) * 183, y = 62 + Math.floor(k / 5) * 128, o = D.banco.muro.find(s => s.c === c).o;
+  const carta = (bg, fg, wv) => div(`left:${x}px;top:${y}px;width:168px;height:116px;border-radius:18px;background:${bg}`, G.cats,
+    `<div style="position:absolute;left:14px;top:10px;font:600 22px 'Geist B';letter-spacing:-0.01em;color:${fg};white-space:nowrap">${NOMCAT[c]}</div>
+     <div class="mono" style="position:absolute;left:14px;top:38px;font-size:17px;color:${fg};opacity:.7">${n}</div>
+     <svg width="140" height="40" style="position:absolute;left:14px;top:66px"><path d="${camino(pico(o), 140, 40)}" fill="${wv}"/></svg>`);
+  const base = carta("#f0efea", "#1f2128", "#3a3c44"), luz = carta("#2a55ff", "#ffffff", "#ffffff"); luz.style.opacity = 0;
+  return { c, luz }; });
+// escucha: la onda real del impacto + lecturas
+const oS = svgEn(G.oye, 900, 180, 30, 58); eje(oS, 900, 90);
+const rO = clipR(oS, "pO"); el("path", { d: camino(E.original, 900, 180), fill: "#1f2128", "clip-path": "url(#pO)" }, oS);
+const oCab = el("rect", { x: -2, y: -6, width: 4, height: 192, fill: "#2a55ff" }, oS);
+const LECT = [["PICO", `${fmt(AN.pico_dbfs)} dB`], ["ATAQUE", `${Math.round(AN.ataque_ms)} ms`], ["DURA", `${fmt(AN.duracion, 2)} s`], ["NOTA", `${AN.nota} · ${Math.round(AN.f0)} Hz`]];
+const chips = LECT.map(([k, v], i) => div(`left:${30 + i * 228}px;top:254px;width:212px;height:58px;border-radius:14px;background:#eef1ff;opacity:0`, G.oye,
+  `<div class="mono" style="position:absolute;left:14px;top:7px;font-size:13px;letter-spacing:.14em;color:#5b6fd6">${k}</div><div style="position:absolute;left:14px;top:24px;font:600 25px 'Geist B';letter-spacing:-0.02em;white-space:nowrap">${v}</div>`));
+// edita: antes / después en la misma escala de tiempo
+const SX = 900 / 2.3, eS = svgEn(G.edit, 900, 300, 30, 58);
+el("path", { d: camino(E.original, E.original.dur * SX, 96), fill: "#b3b5bd" }, eS);
+const gD = el("g", { transform: "translate(0,128)" }, eS); eje(gD, 900, 85);
+const rD = clipR(gD, "pD"), pDesp = el("path", { d: "M0,85 Z", fill: "#2a55ff", "clip-path": "url(#pD)" }, gD);
+const dCab = el("rect", { x: -2, y: -4, width: 4, height: 178, fill: "#1f2128" }, gD);
+div("right:30px;top:62px;font:500 15px 'Mono B';letter-spacing:.14em;color:#8a8c95", G.edit, "ANTES");
+div("right:30px;top:190px;font:500 15px 'Mono B';letter-spacing:.14em;color:#2a55ff", G.edit, "DESPUÉS");
+// acomoda: línea de tiempo con las pistas reales de la música
+const TLX = 150, TLW = 760, LH = 64, LY = 62, tS = svgEn(G.tl, 960, 470, 0, 0);
+for (let k = 0; k <= 32; k++) el("line", { x1: TLX + k * TLW / 32, y1: LY, x2: TLX + k * TLW / 32, y2: LY + 6 * LH, stroke: k % 4 ? "#f1f0ec" : "#dfded8", "stroke-width": k % 4 ? 1.5 : 2 }, tS);
+const rT = clipR(tS, "pT");
+const LANES = Object.keys(O.pistas).map((n, k) => { const g = el("g", {}, tS), y = LY + k * LH;
+  const bg = el("rect", { x: TLX, y: y + 5, width: TLW, height: LH - 10, rx: 10, fill: "#f0efea" }, g);
+  const d = camino(O.pistas[n], TLW, LH - 16, .96);
+  el("path", { d, fill: "#3a3c44", transform: `translate(${TLX},${y + 8})` }, g);
+  el("path", { d, fill: "#2a55ff", transform: `translate(${TLX},${y + 8})`, "clip-path": "url(#pT)" }, g);
+  const t = el("text", { x: 30, y: y + LH / 2 + 6, "font-family": "Mono B", "font-size": 17, fill: "#8a8c95", "letter-spacing": 2 }, g); t.textContent = n;
+  return { g, bg }; });
+const tCab = el("rect", { x: TLX - 2, y: LY - 10, width: 4, height: 6 * LH + 16, fill: "#2a55ff" }, tS);
+// cierre: la mezcla completa de este video
+const xS = svgEn(G.mix, 900, 160, 30, 62); eje(xS, 900, 80);
+el("path", { d: camino(D.mezcla, 900, 160), fill: "#c9cad0" }, xS);
+const rM = clipR(xS, "pM"); el("path", { d: camino(D.mezcla, 900, 160), fill: "#2a55ff", "clip-path": "url(#pM)" }, xS);
+const xCab = el("rect", { x: -2, y: -6, width: 4, height: 172, fill: "#1f2128" }, xS);
+
+// ---------------------------------------------------------------- textos (2D, zona segura) y la orden a Claude
+const T = $("#textos");
+const sup = div("left:72px;top:300px;width:860px", T, "", "sup");
+const tx = {};
+const TIT = (id, html, top = 344, size = 150) => tx[id] = div(`left:68px;top:${top}px;width:880px;visibility:hidden;font:700 ${size}px 'Geist B';letter-spacing:-0.055em;line-height:.95;white-space:nowrap`, T, html);
+TIT("oye", 'Claude <span class="az">oye.</span>', 344, 150); TIT("edita", 'Claude <span class="az">edita.</span>', 344, 150); TIT("acomoda", 'y <span class="az">acomoda.</span>', 344, 150);
+TIT("banco", '<span id="cuenta">0</span> sonidos', 344, 150); TIT("bancos", '10 <span class="az">bancos.</span>', 344, 150);
+TIT("escucha", 'Lo <span class="az">escucha.</span>', 344, 150); TIT("edita2", 'Lo <span class="az">edita.</span>', 344, 150); TIT("acomoda2", 'Lo <span class="az">acomoda.</span>', 344, 150);
+TIT("marca", 'Bizz<span class="az">Sound</span>', 318, 172);
+const burb = div("left:60px;top:500px;height:116px;width:600px;border-radius:32px;background:#fff;box-shadow:0 20px 44px -20px rgba(40,38,30,.45), 0 0 0 1.5px rgba(0,0,0,.05);white-space:nowrap;transform-origin:0% 50%;opacity:0", T,
+  `<div style="position:absolute;left:20px;top:22px;width:72px;height:72px;border-radius:20px;background:#2a55ff;color:#fff;text-align:center;font:700 46px/66px 'Geist B'">›</div>
+   <div class="mono" style="position:absolute;left:114px;top:16px;font-size:18px;letter-spacing:.16em;color:#8a8c95">A CLAUDE</div>
+   <div id="bTxt" style="position:absolute;left:114px;top:40px;font:600 50px 'Geist B';letter-spacing:-0.025em;color:#1f2128"></div>`);
+const subM = div("left:72px;top:524px;width:880px;font:500 42px 'Geist B';letter-spacing:-0.02em;color:#3d4050;visibility:hidden;line-height:1.2", T,
+  `${D.banco.total} sonidos. Claude los oye,<br>los edita y los acomoda.`);
+const cta = div("left:72px;top:548px;width:880px;visibility:hidden", T,
+  `<div style="font:600 84px 'Geist B';letter-spacing:-0.045em;line-height:1">Comenta</div>
+   <div id="pill" style="display:inline-block;margin-top:14px;padding:18px 50px 26px;border-radius:999px;background:#2a55ff;color:#fff;font:800 140px 'Geist B';letter-spacing:-0.045em;line-height:1">SOUND</div>
+   <div style="margin-top:20px;font:500 54px 'Geist B';letter-spacing:-0.025em;color:#3d4050">y te lo enviamos por DM.</div>`);
+
+Promise.all(['700 100px "Geist B"', '600 100px "Geist B"', '500 30px "Mono B"'].map(f => document.fonts.load(f))).then(() => {
+  const tl = gsap.timeline({ paused: true, defaults: { ease: "power3.out" } });
+  const ver = (s, t) => tl.set(s, { visibility: "visible", opacity: 1 }, t), ocultar = (s, t) => tl.set(s, { visibility: "hidden" }, t);
+  const cam = (t, d, c, ease = "power3.inOut") => {
+    tl.to("#camara", { rotationX: c.rx, rotationZ: c.rz || 0, rotationY: c.ry || 0, scale: c.s, duration: d, ease }, t);
+    tl.to("#foco", { x: -c.fx, y: -c.fy, duration: d, ease }, t);
+    tl.to("#sombra", { scale: Math.min(1.6, .6 + c.s * .5), opacity: c.s > 1.4 ? .4 : 1, duration: d, ease }, t);
+  };
+  const BASE = "#e4e3de", LUZ = "#2a55ff", SUAVE = "#a9bbff";
+  const fire = (i, t, f = 1, dur = .35) => {
+    const P = PADS[i], c = f < .8 ? SUAVE : LUZ;
+    tl.fromTo(P.cap, { z: 12, backgroundColor: BASE }, { z: 5, backgroundColor: c, duration: .035, ease: "power2.out", immediateRender: false }, t);
+    tl.fromTo(P.cap, { z: 5, backgroundColor: c }, { z: 12, backgroundColor: BASE, duration: dur, ease: "power2.out", immediateRender: false }, t + .05);
+    tl.fromTo(P.halo, { opacity: 0 }, { opacity: f, duration: .035, immediateRender: false }, t);
+    tl.fromTo(P.halo, { opacity: f }, { opacity: 0, duration: dur + .1, immediateRender: false }, t + .05);
+  };
+  const fija = (i, t, on) => { tl.set(PADS[i].cap, { backgroundColor: on ? LUZ : BASE, z: on ? 7 : 12 }, t); tl.set(PADS[i].halo, { opacity: on ? .8 : 0 }, t); };
+  const pantalla = (k, t) => { Object.keys(scr).forEach(n => tl.set(scr[n], { visibility: n === k ? "visible" : "hidden", opacity: n === k ? 1 : 0 }, t)); };
+  const titulo = (id, t, supTxt) => {
+    Object.keys(tx).forEach(n => { if (n !== id) tl.set(tx[n], { visibility: "hidden" }, t); });
+    ver(tx[id], t); tl.fromTo(tx[id], { y: 60, opacity: 0 }, { y: 0, opacity: 1, duration: .45, ease: "expo.out", immediateRender: false }, t);
+    if (supTxt !== undefined) { tl.set(sup, { innerText: supTxt }, t); tl.fromTo(sup, { opacity: 0 }, { opacity: 1, duration: .3, immediateRender: false }, t); }
+  };
+  const perilla = (k, t, frac) => { const P = PERILLAS[k];
+    tl.fromTo(P.cap, { rotation: -135 }, { rotation: -135 + 270 * frac, duration: .45, ease: "back.out(1.4)", immediateRender: false }, t);
+    tl.fromTo(P.arco, { attr: { "stroke-dasharray": `0 ${P.L}` } }, { attr: { "stroke-dasharray": `${P.L * .75 * frac} ${P.L}` }, duration: .45, immediateRender: false }, t); };
+  const mc = document.createElement("canvas").getContext("2d"); mc.font = '600 50px "Geist B"';
+  const anchoB = (txt) => Math.ceil(114 + mc.measureText(txt).width * .975 + 40);
+  const orden = (txt, t0, t1) => {                       // la orden se escribe y, justo después, el aparato ejecuta
+    tl.set(burb, { width: anchoB(txt), opacity: 1 }, t0);
+    tl.fromTo(burb, { scale: .96 }, { scale: 1, duration: .2, immediateRender: false }, t0);
+    const n = txt.length; for (let i = 0; i <= n; i++) tl.set("#bTxt", { innerText: txt.slice(0, i) }, t0 + (t1 - t0) * i / n);
+  };
+  const panel = (k, t, h, iz, de, sale) => {
+    Object.keys(G).forEach(n => tl.set(G[n], { opacity: n === k ? 1 : 0 }, t));
+    tl.to(OL, { height: h, duration: .3, ease: "power3.out" }, t);
+    tl.set(olIz, { innerText: iz }, t); tl.set(olDe, { innerText: de }, t);
+    if (sale) tl.fromTo(OL, { opacity: 0, y: 260, scale: .5 }, { opacity: 1, y: 0, scale: 1, duration: .45, ease: "expo.out", immediateRender: false }, t);
+  };
+  const toca = (x, y, t, ir = .3) => {                    // el toque de Claude: viaja, presiona, sube
+    if (ir > 0) tl.to([toque, toqueS], { x: x - 38, y: y - 38, duration: ir, ease: "power2.inOut" }, Math.max(0, t - ir - .05));
+    const tp = Math.max(0, t - .05);
+    tl.to(toque, { keyframes: [{ z: 24, duration: .05, ease: "power2.in" }, { z: 80, duration: .28, ease: "power2.out" }] }, tp);
+    tl.to(toqueS, { keyframes: [{ scale: .55, opacity: .95, duration: .05 }, { scale: 1, opacity: .6, duration: .28 }] }, tp);
+  };
+  const TC = (t) => { const f = Math.round(t * FPS); return `00:00:${String(Math.floor(f / FPS)).padStart(2, "0")}:${String(f % FPS).padStart(2, "0")}`; };
+
+  // estado del primer fotograma (fuera de la timeline)
+  PERILLAS.forEach(P => gsap.set(P.cap, { rotation: -135 }));
+  gsap.set("#camara", { rotationX: 50, rotationZ: -12, scale: 1.06 }); gsap.set("#foco", { x: -410, y: -990 });
+  gsap.set(tx.oye, { visibility: "visible", opacity: 1 }); sup.innerText = "BIZZSOUND · 16 PADS";
+  gsap.set(scr.hook, { visibility: "visible", opacity: 1 }); Object.keys(scr).forEach(n => n !== "hook" && gsap.set(scr[n], { opacity: 0 }));
+  gsap.set(OL, { opacity: 1 }); gsap.set(G.hook, { opacity: 1 }); olIz.innerText = "PAD 06 · GOLPE A";
+  const T0txt = "Escucha este golpe"; gsap.set(burb, { opacity: 1, width: anchoB(T0txt) }); $("#bTxt").innerText = T0txt;
+  gsap.set([toque, toqueS], { x: PADS[5].x - 38, y: PADS[5].y - 38 }); gsap.set(toque, { z: 80 }); gsap.set(toqueS, { z: 2, opacity: .6 });
+  gsap.set(MINI, { y: 260, opacity: 0 }); gsap.set(LANES.map(L => L.g), { y: 420, opacity: 0 });
+
+  // ======================= GANCHO 0–4: oye · edita · acomoda
+  const tA = cue("golpeA").t, tB = cue("golpeB").t, tW = cue("suave_blow").t;
+  cam(0, 1.3, { rx: 50, rz: -9, s: 1.1, fx: 410, fy: 990 }, "sine.out");
+  toca(PADS[5].x, PADS[5].y, tA, 0); fire(5, tA, 1, .9);
+  tl.fromTo(rA, { attr: { width: 0 } }, { attr: { width: 910 }, duration: .9, ease: "power2.out" }, tA);
+  tl.fromTo(hCab, { attr: { x: -2 } }, { attr: { x: 898 }, duration: .9, ease: "power2.out" }, tA);
+  orden("Súbele el tono", tB - .42, tB - .1);
+  toca(PER_X[1], PER_Y, tB, .3);
+  cam(tB - .3, .5, { rx: 48, rz: 10, s: 1.15, fx: 400, fy: 960 }, "power3.inOut");
+  titulo("edita", tB); fire(10, tB, 1, .8); perilla(1, tB, .55);
+  tl.to(pA, { opacity: .16, duration: .2 }, tB); tl.set(olIz, { innerText: "PAD 11 · GOLPE B · PITCH" }, tB);
+  tl.fromTo(rB, { attr: { width: 0 } }, { attr: { width: 910 }, duration: .7, ease: "power2.out" }, tB);
+  tl.fromTo(hCab, { attr: { x: -2 } }, { attr: { x: 898 }, duration: .7, ease: "power2.out", immediateRender: false }, tB);
+  orden("Acomódalo al pulso", tW - .4, tW - .08);
+  cam(tW - .2, .42, { rx: 52, rz: 0, s: 1.1, fx: 410, fy: 1150 }, "expo.inOut");
+  titulo("acomoda", tW); panel("mini", tW, 330, "AL PULSO · 90 BPM", "");
+  [0, 1, 2].forEach(i => { const t = cue("encaje" + i).t; toca(PADS[12 + i].x, PADS[12 + i].y, t, .16); fire(12 + i, t, 1, .5); tl.set(LEDS[i * 4], { backgroundColor: LUZ }, t);
+    tl.fromTo(MINI[i], { y: 260, opacity: 0 }, { y: 0, opacity: 1, duration: .2, ease: "power3.in", immediateRender: false }, t - .2); });
+  tl.fromTo(mCab, { attr: { x: -2 } }, { attr: { x: 898 }, duration: 4.0 - tW, ease: "none" }, tW);
+
+  // ======================= BANCO 4–8,55: el muro de 475 ondas
+  const tBan = cue("caeBanco").t, T0 = cue("tick0").t - .1, T1 = cue("listo").t;
+  orden("Abre el banco de sonidos", tBan - .32, tBan - .04);
+  cam(tBan - .25, .5, { rx: 46, rz: -5, s: 1.05, fx: 410, fy: 1000 }, "expo.inOut");
+  [0, 4, 8].forEach(k => tl.set(LEDS[k], { backgroundColor: "#d6d4cd" }, tBan));
+  titulo("banco", tBan, "EL BANCO"); pantalla("banco", tBan);
+  panel("muro", tBan, 330, "EL BANCO · CADA SONIDO CON SU ONDA", "", true); pintaLista();
+  tl.fromTo(lista, { y: 20 }, { y: -64 * 46 + 330, duration: T1 - tBan, ease: "power2.in" }, tBan);
+  const nf = Math.round((T1 - T0) * FPS);
+  for (let f = 0; f <= nf; f++) { const p = f / nf, v = Math.round(D.banco.total * (1 - Math.pow(1 - p, 2.2))), tt = T0 + f / FPS;
+    tl.set("#cuenta", { innerText: v }, tt); tl.set(listaB, { y: -scrollLista(v) }, tt); }
+  tl.set(olDe, { innerText: `${D.banco.total} SONIDOS` }, T1);
+  const cats = Object.entries(D.banco.por_categoria).sort((a, b) => b[1] - a[1]);
+  const NOMC = { whooshes: "WHOOSH", impactos: "IMPACTO", ui: "CLIC/UI", risers: "RISER", organicos: "FOLEY", transiciones: "TRANSIC.", glitch: "GLITCH", ambientes: "AMBIENTE", tonos: "TONO", ritmo: "RITMO" };
+  const tPop = D.cues.filter(q => q.sonido.startsWith("pop")).map(q => q.t), tCat = [...tPop, tPop[7] + .12, tPop[7] + .24];
+  orden("Ordénalos por categoría", tPop[0] - .55, tPop[0] - .15);
+  cam(tPop[0] - .45, .5, { rx: 50, rz: 7, s: 1.1, fx: 410, fy: 1000 }, "power3.inOut");
+  titulo("bancos", tPop[0] - .2, "CATEGORÍAS"); panel("cats", tPop[0] - .25, 330, "10 BANCOS · POR CATEGORÍA", `${D.banco.total} SONIDOS`);
+  cats.forEach(([c, n], i) => { tl.set(PADS[i].et, { innerText: `${NOMC[c]} ${n}` }, tPop[0] - .3);
+    const t = tCat[i]; if (i < 8) { fire(i, t, 1, .45); toca(PADS[i].x, PADS[i].y, t, .1); } else fire(i, t, .6, .4);
+    const L = CARTAS[i].luz; tl.fromTo(L, { opacity: 0 }, { opacity: 1, duration: .04, immediateRender: false }, t);
+    if (c !== "impactos") tl.to(L, { opacity: 0, duration: .5 }, t + .35); });
+  const iImp = cats.findIndex(([c]) => c === "impactos");
+
+  // ======================= ESCUCHA 8,55–12,55
+  const tSw = cue("suave_swoop").t, tO = cue("original").t;
+  orden("Busca un impacto con cuerpo", 7.86, 8.44);
+  fija(iImp, tSw, true); toca(PADS[iImp].x, PADS[iImp].y, tSw, .3);
+  tl.set(olIz, { innerText: "IMPACTOS · 59" }, tSw); tl.set(olDe, { innerText: D.banco.elegido.nombre.toUpperCase() }, tSw);
+  cam(tSw - .3, .5, { rx: 46, rz: -6, s: 1.2, fx: 400, fy: 900 }, "expo.inOut");
+  cam(tSw + .25, 3.6, { rx: 48, rz: 5, s: 1.26, fx: 400, fy: 900 }, "sine.inOut");
+  titulo("escucha", tSw, "01 · ESCUCHA"); pantalla("oye", tSw);
+  fija(iImp, tO - .02, false); fire(iImp, tO, 1, 1.2); toca(PADS[iImp].x, PADS[iImp].y, tO, .12);
+  panel("oye", tO, 330, "IMPACTO TONAL 01 · SONANDO", "PAD 02", true);
+  tl.fromTo(rO, { attr: { width: 0 } }, { attr: { width: 906 }, duration: E.original.dur, ease: "none" }, tO);
+  tl.fromTo(oCab, { attr: { x: -2 } }, { attr: { x: 898 }, duration: E.original.dur, ease: "none" }, tO);
+  tl.set(olIz, { innerText: "IMPACTO TONAL 01 · ANÁLISIS" }, cue("dato0").t);
+  chips.forEach((e, i) => tl.fromTo(e, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: .25, immediateRender: false }, cue("dato" + i).t));
+
+  // ======================= EDITA 12,55–18: perilla → onda nueva, antes / después
+  const tSl = cue("suave_slide").t;
+  cam(tSl - .25, .5, { rx: 44, rz: 10, s: 1.3, fx: 410, fy: 780 }, "expo.inOut");
+  titulo("edita2", tSl, "02 · EDITA");
+  panel("edit", tSl, 372, "IMPACTO TONAL 01", "", false);
+  const FX = [["v_reverse", "REVERSE", "Dale la vuelta", 0, .85], ["v_pitch", "PITCH −7", "Bájalo 7 semitonos", 1, .3],
+              ["v_reverb", "MENOS AGUDOS + SALA", "Quítale agudos y dale sala", 2, .7], ["v_capas", "3 CAPAS", "Súmale 3 capas", 3, 1]];
+  FX.forEach(([s, nom, txt, k, frac], i) => {
+    const tc = cue("chip" + i).t, te = cue(s).t, tSig = i < 3 ? cue("chip" + (i + 1)).t : 18.0, w = E[s].dur * SX, dd = Math.min(E[s].dur, tSig - te - .02);
+    orden(txt, tc - .52, tc - .1);
+    toca(PER_X[k], PER_Y, tc, .3); perilla(k, tc, frac);
+    tl.set(olDe, { innerText: nom }, tc); tl.set(efTxt, { innerText: nom }, tc);
+    tl.set(rD, { attr: { width: 0 } }, tc); tl.set(dCab, { attr: { x: -2 } }, tc);
+    tl.set(pDesp, { attr: { d: camino(E[s], w, 170) } }, te); tl.set(oyP, { attr: { d: camino(E[s], 640 * E[s].dur / 2.3, 230) } }, te);
+    tl.fromTo(rD, { attr: { width: 0 } }, { attr: { width: w * dd / E[s].dur + 6 }, duration: dd, ease: "none", immediateRender: false }, te);
+    tl.fromTo(dCab, { attr: { x: -2 } }, { attr: { x: w * dd / E[s].dur }, duration: dd, ease: "none", immediateRender: false }, te);
+    tl.fromTo(gD, { scaleY: .2, opacity: .3, transformOrigin: "50% 50%" }, { scaleY: 1, opacity: 1, duration: .3, ease: "back.out(1.6)", immediateRender: false }, te);
+    fire(iImp, te, 1, .9);
+    cam(tc - .1, .6, { rx: 44 + (i % 2 ? -3 : 3), rz: [10, -8, 8, -6][i], s: 1.3, fx: 410 + (PER_X[k] - 410) * .5, fy: 780 }, "power3.inOut");
+  });
+
+  // ======================= ACOMODA 18–23,95: las ondas vuelan a sus pistas y el cabezal las recorre
+  const tAi = cue("aire").t, V0 = 19.333, V1 = 24.667;
+  orden("Acomódalo todo al pulso", 17.5, 17.94);
+  cam(tAi - .22, .45, { rx: 52, rz: -6, s: .92, fx: 410, fy: 1050 }, "expo.inOut");
+  titulo("acomoda2", tAi, "03 · ACOMODA"); pantalla("seq", tAi);
+  panel("tl", tAi, 470, "LÍNEA DE TIEMPO · 90 BPM", TC(V0), false);
+  PADS.forEach(P => tl.set(P.et, { innerText: "" }, tAi));
+  const NOMPAD = { 12: "BOMBO", 13: "CAJA", 14: "HI-HAT", 15: "TOMS", 8: "BAJO Eb", 9: "BAJO Gb", 10: "BAJO Ab", 11: "BAJO Bb", 4: "Ebm", 5: "Cb", 6: "Abm", 7: "Bb", 3: "EFECTOS" };
+  Object.entries(NOMPAD).forEach(([i, n]) => tl.set(PADS[+i].et, { innerText: n }, tAi + .1));
+  [12, 13, 14, 8, 4, 3].forEach((i, k) => { const t = cue("encajeT" + k).t; fire(i, t, .8, .3); toca(PADS[i].x, PADS[i].y, t, .13);
+    tl.fromTo(LANES[k].g, { y: 420, opacity: 0 }, { y: 0, opacity: 1, duration: .2, ease: "power3.in", immediateRender: false }, t - .2);
+    tl.fromTo(LANES[k].bg, { attr: { fill: "#c9d5ff" } }, { attr: { fill: "#f0efea" }, duration: .45, immediateRender: false }, t); });
+  tl.to(toque, { z: 260, opacity: 0, duration: .4, ease: "power2.in" }, 19.45); tl.to(toqueS, { opacity: 0, duration: .3 }, 19.45);
+  tl.fromTo(rT, { attr: { width: 0 } }, { attr: { width: TLW + 4 }, duration: V1 - V0, ease: "none" }, V0);
+  tl.fromTo(tCab, { attr: { x: TLX - 2 } }, { attr: { x: TLX + TLW - 2 }, duration: V1 - V0, ease: "none" }, V0);
+  for (let f = Math.round(V0 * FPS); f < Math.round(23.8 * FPS); f++) tl.set(olDe, { innerText: TC(f / FPS) }, f / FPS);
+  const bajoPad = (m) => { const pc = ((m % 12) + 12) % 12; return pc === 3 ? 8 : pc === 6 ? 9 : (pc === 8 || pc === 9) ? 10 : 11; };
+  const acPad = { Ebm: 4, Cb: 5, Abm: 6, Bb: 7, gancho: 7 };
+  D.groove.filter(([t]) => t >= V0 - .01 && t < V1 - .01).forEach(([t, p, nm]) => {
+    if (p === "bombo") fire(12, t, 1, .3);
+    else if (p === "caja") fire(13, t, nm === "ghost" || nm === "redoble" ? .55 : 1, .25);
+    else if (p === "toms") fire(15, t, 1, .3);
+    else if (p === "hat") fire(14, t, nm === "hat abierto" ? 1 : .5, .18);
+    else if (p === "bajo") fire(bajoPad(parseInt(nm)), t, .9, .28);
+    else if (p === "piano" && acPad[nm] !== undefined) fire(acPad[nm], t, .9, .35);
+  });
+  fire(3, cue("riser2").t - 1.2, .8, .9);
+  for (let k = 0; k < 32; k++) { const t = V0 + k * B / 4, L = LEDS[k % 16]; tl.set(L, { backgroundColor: k % 4 ? "#a9bbff" : LUZ }, t); tl.set(L, { backgroundColor: "#d6d4cd" }, t + B / 4 - .01); }
+  cam(V0, 22.0 - V0, { rx: 54, rz: 6, s: .95, fx: 410, fy: 1060 }, "sine.inOut");
+  cam(22.0, 1.8, { rx: 56, rz: -2, s: 1.12, fx: 410, fy: 1110 }, "power2.in");
+
+  // ======================= HUECO Y DROP 23,95–30: todo vuelve al aparato → revelación del producto
+  const tZ = cue("zip0").t, tD = cue("v_capas", 1).t, tP = cue("ping").t, tR = 27.333, tF = 29.333;
+  tl.to(OL, { y: 560, scale: .25, opacity: 0, duration: .3, ease: "expo.in" }, tZ - .15);
+  tl.to(burb, { opacity: 0, y: 30, duration: .2 }, tZ - .15);
+  Object.keys(tx).forEach(n => tl.to(tx[n], { opacity: 0, duration: .2 }, tZ - .15)); tl.to(sup, { opacity: 0, duration: .2 }, tZ - .15);
+  cam(tZ - .15, .4, { rx: 14, rz: 0, s: 1.5, fx: 410, fy: 700 }, "expo.in");          // macro a la pantalla: BizzSound
+  cam(tZ + .27, tD - tZ - .3, { rx: 12, rz: 0, s: 1.6, fx: 410, fy: 690 }, "none");
+  pantalla("fin", tZ);
+  cam(tD - .02, 1.1, { rx: 50, rz: -22, s: .95, fx: 410, fy: 700 }, "expo.out");        // revelación a tres cuartos
+  titulo("marca", tD, "EL BANCO DE SONIDOS DE CLAUDE");
+  PADS.forEach((P, i) => { const d = ((i % 4) + Math.floor(i / 4)) * .05; fire(i, tD + d, 1, .7); });
+  tl.fromTo("#sombra", { opacity: .5 }, { opacity: 1, duration: .8 }, tD);
+  ver(subM, tD + .3); tl.fromTo(subM, { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: .4, immediateRender: false }, tD + .3);
+  tl.set(OL, { top: 690 }, tD); panel("mix", tD + .2, 250, "LA MEZCLA DE ESTE VIDEO", "30 S · AL FOTOGRAMA", true);
+  tl.fromTo(rM, { attr: { width: 900 * tD / 30 } }, { attr: { width: 900 * tP / 30 }, duration: tP - tD, ease: "none" }, tD);
+  tl.fromTo(xCab, { attr: { x: 900 * tD / 30 } }, { attr: { x: 900 * tP / 30 }, duration: tP - tD, ease: "none" }, tD);
+  // CTA
+  cam(tP - .35, .7, { rx: 54, rz: -18, s: .9, fx: 410, fy: 640 }, "power3.inOut");
+  tl.to([subM, OL], { opacity: 0, y: -20, duration: .22 }, tP - .32);
+  ver(cta, tP - .1);
+  tl.fromTo(cta.children[0], { opacity: 0, y: 30 }, { opacity: 1, y: 0, duration: .35 }, tP - .1);
+  tl.fromTo("#pill", { opacity: 0, scale: .6 }, { opacity: 1, scale: 1, duration: .5, ease: "back.out(1.8)", transformOrigin: "0% 50%" }, tP);
+  tl.fromTo(cta.children[2], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .35 }, tP + .45);
+  cam(tP + .4, tR - tP - .4, { rx: 53, rz: -12, s: .92, fx: 410, fy: 640 }, "sine.inOut");
+  [5, 6, 9, 10].forEach(i => fire(i, tR, 1, .9));
+  PADS.forEach((P, i) => fire(i, tF, 1, .62));
+  tl.to("#pill", { keyframes: [{ scale: 1.06, duration: .06 }, { scale: 1, duration: .4, ease: "back.out(3)" }] }, tF);
+  cam(tR, tF - tR, { rx: 52, rz: -8, s: .94, fx: 410, fy: 640 }, "sine.inOut");
+  cam(tF, .5, { rx: 50, rz: -6, s: .97, fx: 410, fy: 640 }, "expo.out");
+  tl.set({}, {}, 30);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["promo-bizzfx"] = tl;
+});
+</script>
+</body></html>

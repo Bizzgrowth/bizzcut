@@ -1,0 +1,95 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><script src="comun.js"></script><style>
+:root{--ac:#C9F26B;--apagado:#3a3d44}
+body{background:#0C0D10;color:#F2F2F0}
+.luz{position:absolute;left:-100px;top:560px;width:1300px;height:1100px;background:radial-gradient(closest-side,rgba(201,242,107,.12),transparent 72%)}
+.marca{color:#F2F2F0}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:500 24px Inter;color:#9A9BA1;border:1.5px solid #2A2B31;border-radius:30px;padding:10px 20px}
+.claude svg{width:24px;height:24px;color:#E08A5B}
+.h1{position:absolute;top:218px;left:80px;font:800 146px/.96 Jakarta;letter-spacing:-6px}
+.h1 span{color:var(--ac)}
+.sub{position:absolute;top:530px;left:84px;font:400 33px/1.35 Inter;color:#9FA0A6;width:820px}
+.esc{position:absolute;left:0;top:600px;width:1080px;height:1080px;perspective:1900px}
+.ventana{position:absolute;left:120px;top:170px;width:860px;height:640px;border-radius:26px;background:#15161A;border:1.5px solid #2A2B31;transform:rotateX(14deg) rotateY(-20deg) rotateZ(5deg);box-shadow:-40px 60px 120px rgba(0,0,0,.65);overflow:hidden}
+.vbar{height:52px;display:flex;align-items:center;gap:10px;padding:0 20px;border-bottom:1.5px solid #222329;font:600 20px Inter;color:#A3A4AA}
+.vbar i{width:13px;height:13px;border-radius:50%;background:#3a3c42}
+.vbar b{margin-left:12px;color:#E9E9E5}
+.vbar span{margin-left:auto;color:var(--ac);font:600 18px Mono}
+.prev{position:absolute;left:24px;top:76px;width:200px;height:356px;border-radius:14px;overflow:hidden}
+.prev img{width:100%;height:100%;object-fit:cover}
+.prev .sb{position:absolute;left:0;right:0;bottom:50px;text-align:center;font:800 26px/1.05 Jakarta;color:#fff;text-transform:uppercase;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+.prev .sb b{color:var(--ac);display:block;font-size:34px}
+.lado{position:absolute;left:250px;right:24px;top:76px;height:356px;display:flex;flex-direction:column;gap:12px}
+.lado .mod{flex:1}
+.sty{display:flex;gap:10px;align-items:center}
+.sty span{padding:6px 12px;border-radius:8px}
+.s1{background:#26272d;color:#fff;font:800 22px Jakarta}.s2{background:var(--ac);color:#111;font:800 22px Jakarta}.s3{background:#F2EFE8;color:#111;font:500 24px Serif}
+.mc{display:flex;align-items:center;gap:0;height:30px}.mc i{height:26px;border-radius:5px;background:#3a3d45}.mc em{width:22px;height:30px;position:relative}.mc em:before{content:"";position:absolute;left:10px;top:-4px;bottom:-4px;border-left:2px dashed var(--ac)}
+.nota{margin-top:8px;font:600 16px Mono;color:var(--ac)}
+.kf{position:relative;height:30px;margin-top:6px}.kf u{position:absolute;left:0;right:0;top:14px;height:2px;background:#33353c;text-decoration:none}.kf i{position:absolute;top:6px;width:16px;height:16px;transform:rotate(45deg);background:#5a5d66;border-radius:3px}.kf i.on{background:var(--ac)}
+.mod{background:#1B1C21;border-radius:12px;padding:14px;font:600 17px Inter;color:#8E8F95}
+.mod b{display:block;color:#E9E9E5;font-size:20px;margin-bottom:8px}
+.mod .lk{display:flex;gap:6px;margin-top:6px}.mod .lk img{width:48px;height:84px;object-fit:cover;border-radius:6px}
+.pistas{position:absolute;left:24px;right:24px;bottom:22px;height:170px}
+.pp{display:flex;gap:4px;margin-bottom:8px;align-items:center}
+.pp img{width:44px;height:64px;object-fit:cover;border-radius:5px}
+.pp .sub2{height:22px;border-radius:5px;background:var(--ac)}
+.onda{display:flex;align-items:center;gap:3px;height:52px}
+.onda u{display:block;width:4px;border-radius:2px;text-decoration:none}
+.cab{position:absolute;left:330px;top:-6px;bottom:0;width:2px;background:var(--ac)}
+/* objetos flotantes */
+.obj{position:absolute;border-radius:22px;box-shadow:0 30px 60px rgba(0,0,0,.55)}
+.tij{left:52px;top:110px;transform:rotate(-9deg);background:var(--ac);color:#111;padding:18px 26px;display:flex;align-items:center;gap:14px;font:800 40px Jakarta;letter-spacing:-1px}
+.tij svg{width:42px;height:42px}
+.tij small{display:block;font:600 19px Inter;letter-spacing:0}
+.trans{left:560px;top:40px;width:440px;transform:rotate(5deg);background:#F2EFE8;color:#18181B;padding:22px 26px;font:500 27px/1.45 Inter}
+.trans .et{font:600 17px Mono;color:#8b857b;margin-bottom:6px;letter-spacing:1px}
+.trans s{color:#a9a39a;text-decoration-color:#E0603A;text-decoration-thickness:3px}
+.trans em{font-style:normal;background:var(--ac);padding:0 6px;border-radius:6px}
+.looks{left:40px;top:760px;transform:rotate(-6deg);background:#1D1E23;border:1.5px solid #2E2F35;padding:18px;display:flex;gap:12px}
+.looks div{text-align:center;font:600 17px Inter;color:#A3A4AA}
+.looks img{display:block;width:104px;height:150px;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.mejor{left:700px;top:820px;transform:rotate(8deg);background:#fff;color:#111;padding:14px 22px;font:700 28px Inter;border-radius:40px}
+.zoom{left:930px;top:420px;width:150px;height:150px;border-radius:50%;transform:rotate(-12deg);background:#1D1E23;border:2px solid var(--ac);display:grid;place-items:center;text-align:center;font:800 34px/1 Jakarta;color:var(--ac)}
+.zoom small{display:block;font:600 16px Inter;color:#A3A4AA;margin-top:4px}
+.borroso{position:absolute;filter:blur(7px);opacity:.45}
+.fun{position:absolute;left:0;right:0;top:1690px;display:flex;justify-content:center;gap:16px}
+.fun div{display:flex;align-items:center;gap:10px;font:600 26px Inter;color:#D9DAD5}
+.fun i{width:12px;height:12px;border-radius:50%;background:var(--ac)}
+.pie{position:absolute;bottom:62px;left:0;right:0;text-align:center;font:500 25px Inter;color:#6F7077;letter-spacing:.5px}
+</style></head><body>
+<div class="luz"></div>
+<div class="marca" id="marca"></div>
+<div class="claude" id="cl"></div>
+<div class="h1">Edita sin<br><span>editar.</span></div>
+<div class="sub">BizzCut escucha tus tomas, recorta lo que sobra y les da estilo.</div>
+<div class="esc">
+ <img class="borroso" src="t03.jpg" style="left:-40px;top:420px;width:120px;height:213px;object-fit:cover;border-radius:14px;transform:rotate(-14deg)">
+ <img class="borroso" src="t13.jpg" style="left:960px;top:760px;width:110px;height:196px;object-fit:cover;border-radius:14px;transform:rotate(12deg)">
+ <div class="ventana">
+  <div class="vbar"><i></i><i></i><i></i><b>BizzCut</b>&nbsp;· reel_final<span>● editando</span></div>
+  <div class="prev"><img src="t21.jpg"><div class="sb">edito mis videos<b>con IA</b></div></div>
+  <div class="lado">
+   <div class="mod"><b>Subtítulos</b><div class="sty"><span class="s1">EDITO</span><span class="s2">con IA</span><span class="s3">mis videos</span></div></div>
+   <div class="mod"><b>Cortes</b><div class="mc"><i style="width:120px"></i><em></em><i style="width:90px"></i><em></em><i style="width:140px"></i><em></em><i style="width:60px"></i></div><div class="nota">14 tomas → 1 reel · −38 s</div></div>
+   <div class="mod"><b>Zooms y transiciones</b><div class="kf"><u></u><i style="left:12%"></i><i style="left:34%"></i><i style="left:58%" class="on"></i><i style="left:81%"></i></div></div>
+  </div>
+  <div class="pistas"><div class="pp" id="vid"></div><div class="pp" id="subs"></div><div class="onda" id="o"></div><div class="cab"></div></div>
+ </div>
+ <div class="obj tij" id="tij"></div>
+ <div class="obj trans"><div class="et">TRANSCRIPCIÓN</div>hoy te muestro <s>eh… espera</s> cómo edito con <em>IA</em></div>
+ <div class="obj zoom">1,3×<small>zoom</small></div>
+ <div class="obj looks"><div><img src="t06.jpg" style="filter:grayscale(1) contrast(1.15)">B/N</div><div><img src="t06.jpg" style="filter:sepia(.45) saturate(1.35)">Cálido</div><div><img src="t06.jpg" style="filter:hue-rotate(210deg) saturate(1.5) contrast(1.05)">Frío</div></div>
+ <div class="obj mejor">★ Mejor toma</div>
+</div>
+<div class="fun"><div><i></i>Escucha</div><div><i></i>Analiza</div><div><i></i>Recorta</div><div><i></i>Le da estilo</div></div>
+<div class="pie">Reels · Clases · Tutoriales · Promos</div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#C9F26B','#0C0D10')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+document.getElementById('tij').innerHTML=TIJERA+'<div>−38 s<small>de silencios fuera</small></div>';
+const v=document.getElementById('vid');['t00','t21','t03','t19','t25','t22','t24','t01','t06','t13','t00','t21','t03','t19','t25','t22','t24'].forEach(t=>{const i=document.createElement('img');i.src=t+'.jpg';v.appendChild(i)});
+const s=document.getElementById('subs');[90,60,130,70,110,80,120].forEach(w=>{const d=document.createElement('div');d.className='sub2';d.style.width=w+'px';s.appendChild(d)});
+onda(document.getElementById('o'),130,'#C9F26B',48,9,[[40,47],[88,94]]);
+</script>
+</body></html>

@@ -1,0 +1,7 @@
+200 {
+ "numero": 1027,
+ "confirmado": true,
+ "yaEstaba": false,
+ "estadoEnvio": "confirmado",
+ "despacho": "Sale en el siguiente despacho hábil; cuando salga, la transportadora le avisa con el número de guía. La entrega toma el tiempo estimado de su ciudad (dilo como rango de días hábiles). Nunca digas un día exacto de salida ni de entrega (ni «mañana», ni «el lunes»)."
+}

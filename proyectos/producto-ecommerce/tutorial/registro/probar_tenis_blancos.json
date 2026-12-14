@@ -1,0 +1,83 @@
+{
+ "sesionId": "prueba-panel",
+ "respuestas": [
+  "¡Sí! Los Tenis Blancos Clásicos en talla 40 los tenemos: quedan 12 pares, a $189.900. Son de cuero blanco con suela de caucho cosida, combinan con todo. ¿Te los aparto o prefieres que te mande una foto?"
+ ],
+ "traza": {
+  "turnoId": "prueba-7f3c2a",
+  "conversacionId": "prueba-panel",
+  "inicio": "2026-12-14T14:24:10.000Z",
+  "duracionMs": 2750,
+  "prueba": true,
+  "configuracion": {
+   "version": 2,
+   "estado": "publicada",
+   "origen": "crm"
+  },
+  "recibido": {
+   "texto": "¿Tienen los tenis blancos en talla cuarenta?",
+   "adjuntos": [],
+   "rafaga": 1
+  },
+  "etapas": [
+   {
+    "nombre": "contexto_crm",
+    "ms": 180
+   },
+   {
+    "nombre": "guardas",
+    "ms": 40
+   },
+   {
+    "nombre": "conocimiento",
+    "ms": 120
+   },
+   {
+    "nombre": "modelo",
+    "ms": 1650
+   },
+   {
+    "nombre": "herramientas",
+    "ms": 210
+   },
+   {
+    "nombre": "revisor",
+    "ms": 520
+   },
+   {
+    "nombre": "envio",
+    "ms": 30
+   }
+  ],
+  "herramientas": [
+   {
+    "nombre": "consultar_stock",
+    "argumentos": {
+     "consulta": "tenis blancos",
+     "talla": "40"
+    },
+    "resultado": "{\"consulta\": \"tenis blancos\", \"talla\": \"40\", \"color\": null, \"encontrados\": 3, \"productos\": [{\"producto\": \"Tenis Blancos Clásicos\", \"categoria\": \"Tenis\", \"precioCop\": 189900, \"descripcion\": \"Tenis de cuero blanco con suela de caucho cosida y plantilla acolchada. Combinan con todo.\", \"variantes\": [{\"sku\": \"TBC-BLA-40\", \"talla\": \"40\", \"color\": \"Blanco\", \"disponibles\": 12, …",
+    "ok": true,
+    "ms": 210,
+    "simulado": false
+   }
+  ],
+  "conocimiento": [],
+  "servicio": null,
+  "ficha": null,
+  "decision": {
+   "tipo": "respondio",
+   "motivo": "Preguntó si hay una referencia en su talla: consultó el stock real de la talla 40 y respondió con los pares disponibles y el precio."
+  },
+  "revisor": {
+   "veredicto": "aprobado",
+   "observaciones": ""
+  },
+  "respuesta": "¡Sí! Los Tenis Blancos Clásicos en talla 40 los tenemos: quedan 12 pares, a $189.900. Son de cuero blanco con suela de caucho cosida, combinan con todo. ¿Te los aparto o prefieres que te mande una foto?",
+  "modelo": {
+   "proveedor": "deepseek",
+   "llamadas": 2
+  },
+  "error": null
+ }
+}

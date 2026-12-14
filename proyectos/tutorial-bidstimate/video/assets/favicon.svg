@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="32" height="32">
+  <!-- Favicon BidStimate: versión simplificada para 16-32 px del isotipo de
+       components/brand/Logo.tsx (un icono de archivo no puede importar el
+       componente). Una ventana por planta para que lea a 16 px. -->
+  <rect width="24" height="24" rx="5" fill="#1b4d8f"/>
+  <g transform="translate(12 12.4) scale(0.88) translate(-12 -12)" fill-rule="evenodd">
+    <path d="M12 2 2.4 7.9 2 21 12 21.5ZM9.05 14.67 4.91 15.48 4.86 18.16 9.02 17.83ZM9.08 10.1 4.98 11.61 4.94 14.14 9.06 13.09ZM9.11 5.88 5.05 8.04 5.01 10.42 9.09 8.69Z" fill="#ffffff"/>
+    <path d="M12 2 21.6 7.9 22 21 12 21.5ZM14.95 14.67 19.09 15.48 19.14 18.16 14.98 17.83ZM14.92 10.1 19.02 11.61 19.06 14.14 14.94 13.09ZM14.89 5.88 18.95 8.04 18.99 10.42 14.91 8.69Z" fill="#9cc0ec"/>
+  </g>
+</svg>

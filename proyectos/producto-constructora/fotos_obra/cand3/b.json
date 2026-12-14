@@ -1,0 +1,112 @@
+[
+ {
+  "k": "b02",
+  "id": "49fad621-be13-4b90-b262-a68b2d997083",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 681,
+  "titulo": "Concrete Mixing Operation - Construction of Madison Fire Proof Storage",
+  "url": "https://live.staticflickr.com/604/23674516656_ee29495552_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/49fad621-be13-4b90-b262-a68b2d997083/thumb/"
+ },
+ {
+  "k": "b03",
+  "id": "3eb76539-98ea-412e-94ec-4dac78cb1df4",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 718,
+  "titulo": "Cold Stores Wharf at Hamilton, Brisbane River",
+  "url": "https://live.staticflickr.com/875/26215112477_35ed478e6e_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/3eb76539-98ea-412e-94ec-4dac78cb1df4/thumb/"
+ },
+ {
+  "k": "b05",
+  "id": "9d7da7e1-d5cf-4dd6-8606-0f4c573eb720",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 790,
+  "titulo": "Pill Box",
+  "url": "https://live.staticflickr.com/65535/51391055129_694148ef79_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/9d7da7e1-d5cf-4dd6-8606-0f4c573eb720/thumb/"
+ },
+ {
+  "k": "b06",
+  "id": "23f26102-dc9f-4266-95a3-75a980c8e20c",
+  "lic": "cc0",
+  "src": "wordpress",
+  "w": 1536,
+  "h": 2048,
+  "titulo": "Several brown paper yard waste bags sit standing up, mostly full on a ",
+  "url": "https://pd.w.org/2024/12/442675bb005720709.23605873-1536x2048.jpg",
+  "thumb": "https://api.openverse.org/v1/images/23f26102-dc9f-4266-95a3-75a980c8e20c/thumb/"
+ },
+ {
+  "k": "b07",
+  "id": "5ae40d58-b607-41f7-a599-c188722ae50f",
+  "lic": "cc0",
+  "src": "rawpixel",
+  "w": 3033,
+  "h": 4315,
+  "titulo": "Portland cement used bridge building",
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAxNzc0MTkxOS1pbWFnZS5qcGc.jpg",
+  "thumb": "https://api.openverse.org/v1/images/5ae40d58-b607-41f7-a599-c188722ae50f/thumb/"
+ },
+ {
+  "k": "b08",
+  "id": "479fb7c6-4747-4be0-a4cb-2c89bee436c9",
+  "lic": "cc0",
+  "src": "rawpixel",
+  "w": 10573,
+  "h": 13870,
+  "titulo": "Saddle maker applying cement glue",
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAxNzc4MzMxMS1pbWFnZS5qcGc.jpg",
+  "thumb": "https://api.openverse.org/v1/images/479fb7c6-4747-4be0-a4cb-2c89bee436c9/thumb/"
+ },
+ {
+  "k": "b09",
+  "id": "6472564b-1456-4ab5-b13e-0ca9feea2143",
+  "lic": "cc0",
+  "src": "rawpixel",
+  "w": 13622,
+  "h": 10421,
+  "titulo": "Applying cement gluing leather saddle",
+  "url": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvbG9jMjAxNzc4MzI3NS1pbWFnZS5qcGc.jpg",
+  "thumb": "https://api.openverse.org/v1/images/6472564b-1456-4ab5-b13e-0ca9feea2143/thumb/"
+ },
+ {
+  "k": "b10",
+  "id": "cb59c6fb-8f23-4d9d-a7c4-94d82a062100",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 2400,
+  "h": 3200,
+  "titulo": "Several brown paper yard waste bags sit standing up, mostly full on a ",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Several_brown_paper_yard_waste_bags_sit_standing_up%2C_mostly_full_on_a_patch_of_dried_grass_alongside_a_cement_curb_and_black_asphalt_road.jpg",
+  "thumb": "https://api.openverse.org/v1/images/cb59c6fb-8f23-4d9d-a7c4-94d82a062100/thumb/"
+ },
+ {
+  "k": "b11",
+  "id": "93fb3431-3d64-44f5-b912-5d31672a4810",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 4032,
+  "h": 3024,
+  "titulo": "Cements bags",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Cements_bags.jpg",
+  "thumb": "https://api.openverse.org/v1/images/93fb3431-3d64-44f5-b912-5d31672a4810/thumb/"
+ },
+ {
+  "k": "b12",
+  "id": "6f8fa187-fc20-4f24-b8fb-b096bb76c21d",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 3000,
+  "h": 4000,
+  "titulo": "Les gravats de la construction",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Les_gravats_de_la_construction.jpg",
+  "thumb": "https://api.openverse.org/v1/images/6f8fa187-fc20-4f24-b8fb-b096bb76c21d/thumb/"
+ }
+]

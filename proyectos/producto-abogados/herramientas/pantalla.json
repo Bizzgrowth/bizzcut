@@ -1,0 +1,45 @@
+{
+ "_estado": "guion final",
+ "_cabecera": "Tiempos calibrados con una voz guía de ElevenLabs (voz de Dayanne, `eleven_multilingual_v2`; la guía no se entrega). Entre bloques quedan 0,6 s de aire. El texto de **Voz** es exactamente el que va a ElevenLabs, un bloque por escena. El repo se muestra tal cual viene (Vega & Andrade Abogados y sus datos de ejemplo ficticios).",
+ "01_github": {
+  "titulo": "GitHub: el problema y qué es",
+  "pantalla": "Safari a pantalla completa en github.com/Bizzgrowth/bizzgrowth-abogados, abierto directamente en el README (portada «Bizzgrowth Abogados» y su lema marcados; nunca la raíz del repo). Baja despacio hasta la tabla «Qué resuelve»: se marcan, al ritmo de la voz, «Consultas sin filtrar y fuera de horario», «Consultas que no se pagan» y «¿Cómo va mi caso?». En «Bizzgrowth Abogados es…» vuelve a la portada (título y lema marcados) con un acercamiento suave."
+ },
+ "02_panel": {
+  "titulo": "El panel del estudio",
+  "pantalla": "Panel real de Vega & Andrade Abogados (lunes 8:32): Inicio «Hola, Lucía. Así va el estudio hoy…»; se marca la marca del estudio y luego «Tu día» (tareas y citas de hoy). Clic en Expedientes: el tablero baja hasta las columnas (Consulta agendada, Consulta pagada, Poder y documentos…) y en «a la sentencia» clic en «Más etapas» hasta Demanda radicada, Audiencia y Sentencia / Acuerdo (marcada)."
+ },
+ "03_consulta": {
+  "titulo": "La consulta de las once de la noche",
+  "pantalla": "Entra el iPhone con WhatsApp tapando el menú lateral, sobre Consultas › Semana de Martín Andrade · Laboral. Sebastián escribe que lo despidieron y pregunta el valor; Inés se presenta, dice $150.000 · 45 minutos y pide lo justo; él da nombre, cédula y ciudad; Inés ofrece miércoles 16 a las 9:00, 12:00 y 1:00 p. m. En la semana se marcan los huecos libres del miércoles."
+ },
+ "04_pago": {
+  "titulo": "Consulta apartada y pagada por anticipado",
+  "pantalla": "Él elige el miércoles a las 9:00 (marcado en la semana). Inés aparta la consulta: en Consultas › Lo que agenda la IA se marca la reserva real «16 de dic de 2026, 09:00 · Apartada por la IA · Espera abono de $150.000 · Consulta inicial laboral». Inés pide el pago (cuenta del estudio) y los documentos; llega la foto del comprobante e Inés la recibe. Sale el teléfono: Honorarios y cuotas, el pago de Sebastián «Por validar» → clic en Validar → diálogo real «Validar el pago» → Validar → «Pago validado.» (Por validar baja a 1)."
+ },
+ "05_caso": {
+  "titulo": "«¿Cómo va mi caso?»",
+  "pantalla": "Otro iPhone, el de Marta Lucía, sobre el tablero de Expedientes. Pregunta cómo va su caso; Inés responde con la etapa (Demanda radicada) y la próxima fecha (audiencia de conciliación, jueves 17 a las 9:00 a. m.). En el tablero se marcan la columna «Demanda radicada» y la tarjeta de Marta Lucía Cifuentes."
+ },
+ "06_asesoria": {
+  "titulo": "Nunca da asesoría legal",
+  "pantalla": "Marta Lucía pregunta si van a ganar y cuánto le toca de indemnización; Inés no opina y le dice que su abogado le escribe por ahí. Sale el teléfono: la bandeja real de Chatwoot (equipo «atención») con la nota privada del agente («Agente de IA: paso esta conversación a una persona. Por qué: pide una opinión legal…») y «Asignado a atención», marcados."
+ },
+ "07_audiencias": {
+  "titulo": "Audiencias y recordatorios",
+  "pantalla": "Martes 8:40, Consultas › Lista de la semana (todos los abogados): baja hasta el jueves 17 y se marca la audiencia de Marta Lucía (9:00–11:00, Martín Andrade). Se marca una consulta por confirmar (Carolina Henao Vélez, viernes 18) y clic: su detalle real con «Recordatorios: 24 h antes · Programado / 2 h antes · Programado», marcado."
+ },
+ "08_cierre": {
+  "titulo": "Cierre con el nombre",
+  "pantalla": "En el mismo Safari se abre el README del repo: portada «Bizzgrowth Abogados» y su lema marcados, como en la apertura, con un acercamiento lento hasta el final."
+ },
+ "_real": [
+  "Todo el panel y la bandeja de Chatwoot son capturas reales del repo corriendo en local (commit b882b57), sin tocar el código, con los datos de ejemplo del propio repo (`scripts/datos-vega.mjs` e `ia-vega.mjs`). Configuración según `docs/guion-demo.md`: recordatorios 24 h y 2 h, y los correos de los usuarios de ejemplo de Vega & Andrade.",
+  "La reserva de la IA, el pago con su comprobante, la validación (hecha con el botón real del panel), la ficha de Marta Lucía y la nota de traspaso en Chatwoot existen de verdad en la base local: se crearon con la API interna del agente y la del panel.",
+  "Los textos del chat de WhatsApp son ilustrativos: el repo no trae llave de un modelo de IA, así que Inés no corrió. Están escritos con lo que tiene configurado (precio, duración, cuenta y textos fijos de `ia-vega.mjs`), y los horarios ofrecidos y el estado del caso salen de la API real (franjas libres del miércoles 16; etapa y próxima fecha de la ficha). La nota privada sigue el formato del agente.",
+  "Sebastián Torres Muñoz y su cédula/teléfono son ficticios (inventados para la demo); Marta Lucía Cifuentes es una clienta ficticia del repo. La foto del comprobante es una imagen ficticia hecha para el video.",
+  "Las horas se ajustaron a la historia (lunes 23:02–23:15): el reloj del navegador al capturar y las fechas de creación de la reserva, el pago y los mensajes en la base local.",
+  "En la bandeja de Chatwoot se tapó la hora «Último mensaje ahora mismo», que Chatwoot encima sobre el final de un nombre largo, y se repuso el nombre con el de la cabecera de la misma captura.",
+  "El equipo sale con iniciales porque el repo no trae fotos del equipo (`avatares: iniciales`). En «Citas de hoy» del Inicio aparece una consulta de las 6:30 p. m. del domingo: es cómo el repo arma el día (en UTC); no se marca."
+ ]
+}

@@ -1,0 +1,5 @@
+/panel/ia/comportamiento=ia_comportamiento
+alto:3600=ia_comportamiento_alto
+mideTxt:Qué nunca hacer|comp_nunca
+mideTxt:Qué le dice al pasarla|comp_pasar
+mideTxt:Mientras nadie del equipo la atiende|comp_mientras

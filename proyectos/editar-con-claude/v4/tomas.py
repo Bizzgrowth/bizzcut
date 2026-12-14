@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Tomas de Dayanne del reel v4: recorte 9:16 centrado en su cara (1080x1920, 30 fps) con margen para transiciones.
+Uso: ../../../../reel-studio/.venv/bin/python tomas.py [ids...]   ->  tomas/<id>.mp4 + tomas/tomas.json (cara y recorte)."""
+import json, os, subprocess, sys
+import cv2, numpy as np
+os.chdir(os.path.dirname(os.path.abspath(__file__)))
+R = "/home/dikay/Documentos/bizzcut/challenge/"
+SRC = {"D1": "Dia_01/Camera Recording - Oct 30, 2026 (1).mp4", "D2": "Dia_02/Camera Recording - Oct 28, 2026.mp4",
+       "D3": "Dia_03/Camera Recording - Oct 30, 2026 (2).mp4", "D4": "Dia_03/Camera Recording - Oct 30, 2026 (3).mp4",
+       "D5": "Dia_04/Camera Recording - Oct 31, 2026.mp4", "D6": "Dia_05/Camera Recording - Oct 31, 2026 (1).mp4"}
+MARGEN = 0.30
+# id: (toma, inicio en la fuente, duración en el reel)  -- tiempos del reel en montaje.py
+TOMAS = {
+    "s1a":  ("D1", 401.00, 1.00),
+    "s1b":  ("D1", 4.25, 0.80),
+    "s5a":  ("D2", 129.00, 0.95),
+    "s5c":  ("D5", 184.70, 0.55),
+    "s6a":  ("D4", 433.60, 1.00),
+    "s6b":  ("D4", 62.40, 1.04),
+    "s6c":  ("D4", 12.00, 1.06),
+    "s7h":  ("D4", 13.06, 1.74),     # sigue al s6c (misma toma) con duotono
+    "s8a":  ("D6", 796.60, 0.80),
+    # "s10": hecho a mano (sonrisa D1 421-423 en cámara lenta 0.6x con corte en salto): ver tomas/tomas.json["s10"]["nota"]
+}
+def main():
+    fd = cv2.FaceDetectorYN.create("/home/dikay/Documentos/reel-studio/vendor/models/yunet.onnx", "", (960, 540), 0.6, 0.3, 20)
+
+    def caras(f, t0, dur):
+        xs, ys, ws = [], [], []
+        for k in range(6):
+            t = t0 + dur * (k + 0.5) / 6
+            p = subprocess.run(["ffmpeg", "-v", "error", "-ss", f"{t:.3f}", "-i", f, "-frames:v", "1", "-vf", "scale=960:540", "-f", "rawvideo", "-pix_fmt", "bgr24", "-"], capture_output=True)
+            img = np.frombuffer(p.stdout, np.uint8).reshape(540, 960, 3)
+            r = fd.detect(img)[1]
+            if r is not None and len(r):
+                b = max(r, key=lambda b: b[2] * b[3]); xs.append((b[0] + b[2] / 2) * 2); ys.append((b[1] + b[3] / 2) * 2); ws.append(b[2] * 2)
+        return float(np.median(xs)), float(np.median(ys)), float(np.median(ws))
+
+
+    info = json.load(open("tomas/tomas.json")) if os.path.exists("tomas/tomas.json") else {}
+    ids = sys.argv[1:] or list(TOMAS)
+    for i in ids:
+        d, s, dur = TOMAS[i][:3]; f = R + SRC[d]
+        cx, cy, fw = caras(f, s, dur)
+        x0 = TOMAS[i][3] if len(TOMAS[i]) > 3 else int(round(min(1920 - 608, max(0, cx - 304)) / 2) * 2)
+        a = max(0, s - MARGEN)
+        out = f"tomas/{i}.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", f"{a:.3f}", "-i", f, "-t", f"{dur + 2 * MARGEN + (s - a - MARGEN):.3f}",
+                        "-vf", f"fps=30,crop=608:1080:{x0}:0,scale=1080:1920:flags=lanczos,setsar=1,format=yuv420p",
+                        "-an", "-c:v", "libx264", "-preset", "medium", "-crf", "10", "-color_primaries", "bt709", "-color_trc", "bt709",
+                        "-colorspace", "bt709", out], check=True)
+        info[i] = {"toma": d, "src": s, "dur": dur, "pre": round(s - a, 3), "x0": x0, "cara_src": [round(cx), round(cy), round(fw)]}
+        print(i, d, s, "x0", x0, "cara", round(cx), round(cy), round(fw))
+    json.dump(info, open("tomas/tomas.json", "w"), indent=1)
+
+
+if __name__ == "__main__":
+    main()

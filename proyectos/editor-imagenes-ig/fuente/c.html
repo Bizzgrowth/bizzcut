@@ -1,0 +1,50 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css"><style>
+body{background:linear-gradient(165deg,#0E0326 0%,#2A0A6B 38%,#7A1BB8 70%,#E0338F 100%);color:#fff}
+.muro{position:absolute;left:-260px;top:-80px;width:1600px;height:1250px;perspective:1400px;-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 55%,transparent 92%)}
+.muro .plano{position:absolute;inset:0;display:grid;grid-template-columns:repeat(8,170px);gap:18px;transform:rotateX(28deg) rotateZ(-14deg) translateY(-60px);transform-origin:50% 40%;opacity:.55}
+.muro img{width:170px;height:302px;object-fit:cover;border-radius:18px}
+.vel{position:absolute;inset:0;background:radial-gradient(60% 45% at 50% 58%,rgba(14,3,38,.0),rgba(14,3,38,.55))}
+.marca{color:#fff}
+.pild{position:absolute;top:104px;right:80px;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.3);backdrop-filter:blur(12px);font:600 26px Inter;padding:12px 24px;border-radius:40px}
+.h1{position:absolute;top:236px;left:0;right:0;text-align:center;font:800 112px/1.0 Jakarta;letter-spacing:-4px;text-shadow:0 10px 40px rgba(20,0,60,.5)}
+.h1 span{background:linear-gradient(90deg,#FFB3E6,#FF5FB4 45%,#FFC94D);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;top:490px;left:0;right:0;text-align:center;font:500 34px Inter;color:rgba(255,255,255,.85)}
+.dayanne{position:absolute;left:-190px;top:170px;width:1460px;filter:drop-shadow(0 0 3px rgba(255,140,220,.6)) drop-shadow(0 0 70px rgba(255,60,170,.45));-webkit-mask-image:linear-gradient(180deg,#000 82%,transparent 97%)}
+.vidrio{position:absolute;background:rgba(255,255,255,.13);border:1.5px solid rgba(255,255,255,.32);backdrop-filter:blur(18px) saturate(1.3);border-radius:28px;box-shadow:0 24px 60px rgba(30,0,70,.35)}
+.contador{left:44px;top:950px;width:290px;padding:24px 26px}
+.contador b{display:block;font:800 104px/1 Jakarta;letter-spacing:-4px;background:linear-gradient(180deg,#fff,#FFC6EA);-webkit-background-clip:text;color:transparent}
+.contador span{font:600 28px Inter;letter-spacing:4px;text-transform:uppercase;color:#FFD3F0}
+.formatos{right:40px;top:1060px;width:262px;padding:22px 24px;font:600 28px Inter}
+.formatos div{display:flex;align-items:center;gap:14px;margin:8px 0}
+.formatos i{width:14px;height:14px;border-radius:50%;background:#FF5FB4;box-shadow:0 0 12px #FF5FB4}
+.estado{left:44px;right:44px;top:1440px;padding:28px 30px}
+.fila{display:flex;align-items:center;gap:16px;font:600 28px Inter}
+.fila .chispa{width:52px;height:52px;border-radius:15px;background:linear-gradient(135deg,#FF5FB4,#8B3BFF);display:grid;place-items:center}
+.fila .chispa svg{width:28px;height:28px}
+.fila small{margin-left:auto;font:500 24px Mono;color:rgba(255,255,255,.75)}
+.prog{margin-top:20px;height:12px;border-radius:8px;background:rgba(255,255,255,.18);overflow:hidden}
+.prog u{display:block;height:100%;width:86%;background:linear-gradient(90deg,#8B3BFF,#FF5FB4,#FFC94D);text-decoration:none}
+.miniat{display:flex;gap:10px;margin-top:20px}
+.miniat img{flex:1;height:150px;width:0;object-fit:cover;border-radius:12px}
+.pie{position:absolute;bottom:60px;left:0;right:0;text-align:center;font:600 30px Inter;color:#fff;letter-spacing:.3px}
+</style></head><body>
+<div class="muro"><div class="plano" id="plano"></div></div><div class="vel"></div>
+<div class="marca"><svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF5FB4"/><stop offset="1" stop-color="#8B3BFF"/></linearGradient></defs><rect width="64" height="64" rx="16" fill="url(#g)"/><rect x="17" y="8" width="30" height="48" rx="7" fill="#fff"/><path d="M27 21v22l17-11z" fill="#B23BD9"/><path d="M12 47L52 17" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path d="M12 47L52 17" stroke="#B23BD9" stroke-width="1.6" stroke-linecap="round"/></svg>Bizzcut</div>
+<div class="pild">Editor de video con IA</div>
+<div class="h1">Edición pro.<br><span>Sin tocar un editor.</span></div>
+<div class="sub">Lo pides en una frase. Claude lo edita.</div>
+<img class="dayanne" src="dayanne.png">
+<div class="vidrio contador"><b>+80</b><span>efectos</span></div>
+<div class="vidrio formatos"><div><i></i>Reels</div><div><i></i>Clases</div><div><i></i>Tutoriales</div><div><i></i>Promos</div></div>
+<div class="vidrio estado">
+ <div class="fila"><div class="chispa"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 2l1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8z"/></svg></div>Claude editando tu reel<small>14 tomas → 1 reel</small></div>
+ <div class="prog"><u></u></div>
+ <div class="miniat"><img src="t02.jpg"><img src="t12.jpg" style="filter:hue-rotate(-20deg) saturate(1.3)"><img src="t07.jpg" style="filter:grayscale(1) contrast(1.2)"><img src="t25.jpg"><img src="t14.jpg" style="filter:saturate(1.4)"><img src="t20.jpg" style="filter:sepia(.4)"></div>
+</div>
+<div class="pie">Cortes · Subtítulos · Zooms · Transiciones</div>
+<div class="grano" style="opacity:.07"></div>
+<script>
+const f=['none','grayscale(1) contrast(1.2)','hue-rotate(40deg) saturate(1.6)','sepia(.6) saturate(1.4)','saturate(1.8) contrast(1.1)','hue-rotate(-60deg) saturate(1.5)','invert(.9) hue-rotate(180deg)','contrast(1.4) brightness(.9)','hue-rotate(120deg) saturate(1.3)','blur(1px) saturate(1.5)'];
+const p=document.getElementById('plano');for(let k=0;k<48;k++){const i=document.createElement('img');i.src='t'+String(k%34).padStart(2,'0')+'.jpg';i.style.filter=f[(k*7)%f.length];p.appendChild(i)}
+</script>
+</body></html>

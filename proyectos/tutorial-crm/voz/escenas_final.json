@@ -1,0 +1,65 @@
+[
+ [
+  "v3_01_github",
+  0.0,
+  42.1,
+  0,
+  "Y si pudieras tener tu propio CRM con inteligencia artificial, con tu marca, tus colores y funcionando en tu computador sin construirlo desde cero, hoy te voy a mostrar cómo hacerlo utilizando un proyecto open source de GitHub y Cloud Code. Este CRM está pensado para negocios que venden por WhatsApp, Instagram y Facebook, inmobiliarias, agencias, clínicas, academias y e -commerce. Centraliza tus clientes potenciales, conversaciones, citas y procesos comerciales en un solo lugar. Y lo mejor, puedes integrar agentes de IA para automatizar la atención y gestionar tus leads. Vamos a construirlo. Primero, entramos a GitHub, buscamos el repositorio y copiamos su dirección."
+ ],
+ [
+  "v3_06_clonar",
+  42.1,
+  6.8,
+  104,
+  "Abrimos la terminal, clonamos el proyecto y lo llevamos a nuestro computador. Después, abrimos la carpeta en VS Code"
+ ],
+ [
+  "v3_07_instalar",
+  48.9,
+  15.1333,
+  123,
+  "y ejecutamos Cloud Code. Aquí es donde empieza la magia. Le pedimos que lea el proyecto, instale las dependencias y ponga a funcionar el CRM utilizando Docker. Cloud analiza el código, identifica los requisitos y nos ayuda a resolver los errores de instalación."
+ ],
+ [
+  "v3_08_panel",
+  64.0333,
+  10.6,
+  166,
+  "Una vez tenemos el sistema funcionando, entramos al panel. Aquí podemos visualizar los leads, organizarlos según su etapa comercial, gestionar conversaciones y administrar las citas del equipo."
+ ],
+ [
+  "v3_09_personalizar",
+  74.6333,
+  9.6,
+  193,
+  "Ahora viene lo interesante, vamos a personalizarlo. Le pedimos a Cloud que adapte toda la identidad visual a nuestra empresa, nombre, logo, colores y estructura."
+ ],
+ [
+  "v3_10_agente",
+  84.2333,
+  8.7667,
+  218,
+  "Segundo, configuramos nuestro agente de inteligencia artificial para que conozca negocio, entienda los servicios y tenga instrucciones para atender a nuestros clientes."
+ ],
+ [
+  "v3_11_whatsapp",
+  93.0,
+  7.7667,
+  240,
+  "Después, conectamos WhatsApp mediante Chatwood y configuramos el proveedor de IA para activar las respuestas automáticas."
+ ],
+ [
+  "v3_12_resultado",
+  100.7667,
+  14.7667,
+  256,
+  "¿El resultado? Un CRM personalizado, con inteligencia artificial y preparado para convertirse en el centro de operaciones comerciales de tu negocio. Y esto es solo el comienzo. Puedes modificarlo, agregar funcionalidades e integrar nuevas automatizaciones."
+ ],
+ [
+  "v3_13_repo",
+  115.5333,
+  5.1,
+  291,
+  "El repositorio es open source y te dejo enlace en la descripción"
+ ]
+]

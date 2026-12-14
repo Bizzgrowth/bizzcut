@@ -1,0 +1,50 @@
+{
+ "01_gancho": {
+  "titulo": "Gancho",
+  "pantalla": "Faro CRM ya adaptado en localhost: tablero, la asistente Luz, el logo y la barra de direcciones."
+ },
+ "02_presentacion": {
+  "titulo": "Presentación",
+  "pantalla": "Lámina limpia: isotipo real y «Bizzgrowth CRM», qué es en una línea, open source · MIT y la ruta del repo."
+ },
+ "03_que_es": {
+  "titulo": "Qué es y para quién",
+  "pantalla": "Capturas reales del panel con datos de demo (tablero, leads, agenda, cobros) y de la bandeja de Chatwoot con la IA respondiendo."
+ },
+ "04_agenda": {
+  "titulo": "Agenda: cuatro pasos",
+  "pantalla": "Cuatro tarjetas: GitHub → clonar → instalar con Claude Code → adaptar."
+ },
+ "05_github": {
+  "titulo": "Paso 1 · Encuéntralo en GitHub",
+  "pantalla": "Página pública del repo (sin sesión) → botón Code → copiar la dirección HTTPS."
+ },
+ "06_clonar": {
+  "titulo": "Paso 2 · Clónalo",
+  "pantalla": "git clone con su salida real en Terminal → cd + code . → VS Code con el árbol real y el README."
+ },
+ "07_instalar": {
+  "titulo": "Paso 3 · Instálalo con Claude Code",
+  "pantalla": "Claude Code en VS Code: lee el README, el instalador falla por la red de Docker, lo reintenta con --subred, carga los datos de demo."
+ },
+ "08_recorrido": {
+  "titulo": "Recorrido del panel",
+  "pantalla": "Entrar, leads por canal y temperatura, agenda por profesional, Inteligencia artificial › Comportamiento."
+ },
+ "09_whatsapp": {
+  "titulo": "Extra · Conecta tu WhatsApp",
+  "pantalla": "Chatwoot › Números por QR → QR real de Evolution → teléfono ilustrativo escanea → «¡Conectado!» → Claude activa la IA con configurar.sh → chat ilustrativo en el teléfono y la misma conversación en la bandeja."
+ },
+ "10_adaptar": {
+  "titulo": "Paso 4 · Hazlo tuyo",
+  "pantalla": "Claude Code: diff real de la marca (logo y paleta), reconstrucción del panel, PATCH y publicación de la IA (versión 2)."
+ },
+ "11_resultado": {
+  "titulo": "Resultado",
+  "pantalla": "Antes/después del inicio de sesión, la asistente Luz, y DEEPSEEK_API_KEY= en .env."
+ },
+ "12_cierre": {
+  "titulo": "Cierre",
+  "pantalla": "Búsqueda «Bizzgrowth/bizzgrowth-crm» en GitHub, open source · MIT, «link en la descripción» y la invitación a escribir (sin contactos)."
+ }
+}

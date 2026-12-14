@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Ceiba Propiedades">
+  <rect width="64" height="64" rx="16" fill="#1f5c45"/>
+  <path d="M8 30c2-9 11-15 24-15s22 6 24 15c-6-3-14-4-24-4S14 27 8 30z" fill="#e9c46a"/>
+  <path d="M12 33c4-5 11-7 20-7s16 2 20 7c-5-1-12-2-20-2s-15 1-20 2z" fill="#ffffff" opacity=".92"/>
+  <path d="M29.5 31h5l1.5 17c3 1 6 3 7 5H21c1-2 4-4 7-5z" fill="#ffffff"/>
+  <path d="M32 31c-3-4-8-6-13-6M32 31c3-4 8-6 13-6" stroke="#1f5c45" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+</svg>

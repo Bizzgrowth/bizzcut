@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo BizzPop · opción C, v2 (30 s, 1080x1920, 150 BPM: 1 pulso = 12 fotogramas).
+     Concepto: collage de stickers. Cada golpe pega una pieza con la etiqueta del sonido que suena; Claude "oye" en un disco
+     (onda radial real); el reel ocupa toda la pantalla; el banco es una lista que rueda al pulso de la guitarra.
+     Las ondas salen de datos/datos.js (mezcla.py) y los nombres y conteos de banco/catalogo.json (datos/muro.js).
+     Render: flock <candado> env GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-sonido-c promo_sonido.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("fuentes/geist-mono-latin-wght.woff2") format("woff2"); }
+  :root { --tan: #ff5a26; --man: #ffd23f; --hue: #fff6e4; --tin: #1a1410; --azu: #2f4cff; --ver: #0b8f5a; }
+  html, body { margin: 0; background: var(--hue); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--tan); font-family: "Geist", sans-serif; color: var(--tin); }
+  .esc, .cam { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .esc { overflow: hidden; visibility: hidden; }
+  .cam { transform-origin: 502px 860px; }
+  .abs { position: absolute; }
+  /* la pieza base: sticker con contorno de tinta y sombra dura */
+  .stk { position: absolute; border: 7px solid var(--tin); border-radius: 30px; box-shadow: 13px 13px 0 var(--tin); background: #fff; font-weight: 900; letter-spacing: -0.045em; line-height: 1; white-space: nowrap; box-sizing: border-box; }
+  .tag { position: absolute; font: 700 25px "Geist Mono"; letter-spacing: 0; background: #fff; border: 4px solid var(--tin); border-radius: 999px; padding: 7px 15px; box-shadow: 5px 5px 0 var(--tin); white-space: nowrap; }
+  .banda { position: absolute; left: -40px; width: 1160px; height: 70px; background: var(--tin); overflow: hidden; z-index: 40; }
+  .banda div { position: absolute; left: 0; top: 14px; white-space: nowrap; font: 800 34px "Geist Mono"; letter-spacing: .06em; color: var(--man); }
+  .wipe { position: absolute; left: 0; top: -180px; width: 1750px; height: 2300px; transform: translateX(-2200px) skewX(-11deg); z-index: 30; }
+  .logoB { border-radius: 26%; background: linear-gradient(135deg, #8f9dff, #5bd0ff); display: flex; align-items: center; justify-content: center; font-weight: 800; color: #000; letter-spacing: 0; border: 5px solid var(--tin); box-sizing: border-box; }
+  .disco { position: absolute; border-radius: 50%; background: #fff; border: 8px solid var(--tin); box-shadow: 16px 16px 0 var(--tin); box-sizing: border-box; }
+  .rayo { position: absolute; left: 50%; top: 50%; width: 0; height: 0; }
+  .rayo i { position: absolute; display: block; border-radius: 9px; transform-origin: 50% 100%; }
+  .dato small { display: block; font: 700 22px "Geist Mono"; letter-spacing: .1em; }
+  .dato b { display: block; font-weight: 900; font-size: 58px; letter-spacing: -0.04em; margin-top: 4px; }
+  .ev { position: absolute; left: 64px; height: 64px; display: flex; align-items: center; gap: 12px; padding: 0 18px 0 16px; border: 5px solid var(--tin); border-radius: 20px; background: var(--man); box-shadow: 7px 7px 0 var(--tin); font-weight: 900; font-size: 34px; letter-spacing: -0.03em; white-space: nowrap; transform-origin: 0 50%; }
+  .ev span { font: 700 24px "Geist Mono"; letter-spacing: 0; background: #fff; border-radius: 999px; padding: 5px 12px; border: 3px solid var(--tin); }
+  .clip { position: absolute; height: 34px; border-radius: 9px; border: 3px solid var(--tin); box-sizing: border-box; overflow: hidden; }
+  .bc { position: absolute; border-radius: 99px; transform-origin: 50% 50%; }
+  .carp { position: absolute; left: 0; width: 456px; height: 46px; border: 4px solid var(--tin); border-radius: 14px; background: #fff; box-sizing: border-box; box-shadow: 5px 5px 0 var(--tin); transform-origin: 0 50%; }
+  .carp b { position: absolute; left: 12px; top: 6px; font-weight: 800; font-size: 25px; letter-spacing: -0.03em; white-space: nowrap; }
+  .carp b em { font: 700 20px "Geist Mono"; font-style: normal; color: var(--tan); margin-right: 8px; letter-spacing: 0; }
+  .carp span { position: absolute; right: 12px; top: 5px; font: 800 26px "Geist Mono"; letter-spacing: -0.04em; }
+</style>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+<script src="datos/datos.js"></script>
+<script src="datos/muro.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-sonido-c" data-width="1080" data-height="1920" data-duration="30">
+
+  <!-- 1 · GANCHO: la frase se pega sticker por sticker -->
+  <div class="esc" id="e1" style="background:var(--tan)"><div class="cam" id="c1">
+    <div class="abs" id="sol" style="left:560px;top:900px;width:900px;height:900px;border-radius:50%;background:var(--man);border:8px solid var(--tin)"></div>
+    <div class="abs" id="aro0" style="left:214px;top:504px;width:300px;height:300px;border-radius:50%;border:10px solid #fff"></div>
+    <div class="abs" id="aro1" style="left:214px;top:504px;width:300px;height:300px;border-radius:50%;border:10px solid var(--tin)"></div>
+    <div class="abs" id="aro2" style="left:214px;top:504px;width:300px;height:300px;border-radius:50%;border:10px solid var(--man)"></div>
+    <div class="stk" id="s0" style="left:64px;top:300px;font-size:150px;padding:14px 34px 26px;transform:rotate(-4deg)">Claude</div>
+    <div class="stk" id="s1" style="left:690px;top:310px;width:210px;height:210px;border-radius:50%;background:var(--man);font-size:104px;display:flex;align-items:center;justify-content:center;padding-bottom:14px;transform:rotate(9deg)">ya</div>
+    <div class="stk" id="s2" style="left:64px;top:520px;font-size:260px;padding:0 40px 40px;background:var(--tin);color:#fff;box-shadow:13px 13px 0 #fff;transform:rotate(3deg)">oye.</div>
+    <div class="stk" id="s3" style="left:150px;top:850px;font-size:104px;padding:12px 28px 20px;transform:rotate(-3deg)">y le pone</div>
+    <div class="stk" id="s4" style="left:64px;top:1000px;font-size:196px;padding:4px 36px 30px;background:var(--azu);color:#fff;transform:rotate(2deg)">sonido</div>
+    <div class="stk" id="s5" style="left:250px;top:1240px;font-size:118px;padding:10px 30px 22px;background:var(--man);transform:rotate(-4deg)">a tu reel.</div>
+    <div class="tag" id="g0" style="left:520px;top:470px;transform:rotate(5deg)">+ pop</div>
+    <div class="tag" id="g1" style="left:800px;top:520px;transform:rotate(-6deg)">+ tap</div>
+    <div class="tag" id="g2" style="left:560px;top:800px;transform:rotate(-4deg);background:var(--man)">+ claves</div>
+    <div class="tag" id="g3" style="left:660px;top:880px;transform:rotate(6deg)">+ clic</div>
+    <div class="tag" id="g4" style="left:640px;top:1200px;transform:rotate(-5deg);background:var(--man)">+ obturador</div>
+    <div class="tag" id="g5" style="left:64px;top:1320px;transform:rotate(5deg)">+ pop</div>
+    <div class="abs" id="flash" style="left:0;top:0;width:1080px;height:1920px;background:#fff;opacity:0"></div>
+  </div></div>
+
+  <!-- 2 · LO OYE: el sonido dibujado en un disco -->
+  <div class="esc" id="e2" style="background:var(--man)"><div class="cam" id="c2">
+    <div class="abs" id="bl2" style="left:-300px;top:1150px;width:800px;height:800px;border-radius:50%;background:var(--tan);border:8px solid var(--tin)"></div>
+    <div class="stk" id="t2" style="left:64px;top:296px;font-size:128px;padding:10px 32px 24px;transform:rotate(-3deg)">Lo oye.</div>
+    <div class="tag" id="t2b" style="left:560px;top:330px;transform:rotate(4deg);font-size:27px">antes de usarlo</div>
+    <div class="disco" id="dk2" style="left:172px;top:520px;width:660px;height:660px">
+      <div class="abs" id="ry2" style="left:0;top:0;width:644px;height:644px"></div>
+      <div class="rayo" id="ag2"><i style="left:-3px;top:-312px;width:6px;height:312px;background:var(--tin);transform-origin:50% 100%"></i></div>
+      <div class="abs" style="left:207px;top:207px;width:230px;height:230px;border-radius:50%;background:var(--man);border:6px solid var(--tin);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center">
+        <div style="font-weight:900;font-size:40px;letter-spacing:-.04em;line-height:.95">Pop de<br>texto</div><div id="hid" style="font:700 20px 'Geist Mono';margin-top:8px"></div></div>
+    </div>
+    <div class="stk dato" id="d0" style="left:610px;top:480px;padding:14px 22px 16px;transform:rotate(5deg)"><small>PICO</small><b id="d0v"></b></div>
+    <div class="stk dato" id="d1" style="left:680px;top:1050px;padding:14px 22px 16px;transform:rotate(-4deg);background:var(--tan);color:#fff"><small>ATAQUE</small><b id="d1v"></b></div>
+    <div class="stk dato" id="d2" style="left:64px;top:1030px;padding:14px 22px 16px;transform:rotate(4deg)"><small>DURA</small><b id="d2v"></b></div>
+    <div class="stk dato" id="d3" style="left:230px;top:1236px;padding:16px 28px 20px;transform:rotate(-2deg);background:var(--tin);color:#fff;box-shadow:13px 13px 0 #fff"><small style="color:var(--man)">TONO</small><b id="d3v" style="font-size:76px"></b></div>
+  </div></div>
+
+  <!-- 3 · LO EDITA: un platillo se vuelve transición -->
+  <div class="esc" id="e3" style="background:var(--hue)"><div class="cam" id="c3">
+    <div class="abs" id="bl3" style="left:620px;top:-200px;width:760px;height:760px;border-radius:50%;background:var(--man);border:8px solid var(--tin)"></div>
+    <div class="stk" id="t3" style="left:64px;top:296px;font-size:128px;padding:10px 32px 24px;background:var(--azu);color:#fff;transform:rotate(-3deg)">Lo edita.</div>
+    <div class="abs" id="vers" style="left:64px;top:500px;width:876px;height:60px"></div>
+    <div class="disco" id="dk3" style="left:172px;top:600px;width:660px;height:660px">
+      <div class="abs" id="ry3" style="left:0;top:0;width:644px;height:644px"></div>
+      <div class="rayo" id="ag3"><i style="left:-3px;top:-312px;width:6px;height:312px;background:var(--tin);transform-origin:50% 100%"></i></div>
+      <div class="abs" style="left:207px;top:207px;width:230px;height:230px;border-radius:50%;background:var(--hue);border:6px solid var(--tin);box-sizing:border-box;display:flex;align-items:center;justify-content:center;text-align:center">
+        <div id="et3" style="font-weight:900;font-size:38px;letter-spacing:-.04em;line-height:.98;width:200px">platillo</div></div>
+    </div>
+    <div class="stk" id="k0" style="left:64px;top:1300px;font-size:44px;padding:12px 20px 16px;transform:rotate(-4deg)">reverse</div>
+    <div class="stk" id="k1" style="left:330px;top:1312px;font-size:44px;padding:12px 20px 16px;background:var(--man);transform:rotate(3deg)">+ whoosh</div>
+    <div class="stk" id="k2" style="left:640px;top:1298px;font-size:44px;padding:12px 20px 16px;background:var(--tan);color:#fff;transform:rotate(-3deg)">+ bombo</div>
+    <div class="stk" id="k3" style="left:150px;top:1150px;font-size:92px;padding:10px 30px 22px;background:var(--tin);color:#fff;box-shadow:13px 13px 0 var(--tan);transform:rotate(-5deg)">= transición</div>
+  </div></div>
+
+  <!-- 4 · EL REEL: pantalla completa, gráficos (sin personas) -->
+  <div class="esc" id="e4" style="background:var(--tin)"><div class="cam" id="c4">
+    <div class="abs" id="vid" style="left:0;top:0;width:1080px;height:1920px;transform-origin:50% 45%">
+      <div class="abs" id="vA" style="inset:0;background:var(--man)"><div class="abs" style="left:200px;top:520px;width:640px;height:640px;border-radius:50%;background:var(--tan);border:8px solid var(--tin)"></div><div class="abs" style="left:-200px;top:1200px;width:820px;height:820px;border-radius:50%;background:var(--tin)"></div><div class="abs" style="left:640px;top:1120px;width:300px;height:300px;border-radius:70px;background:#fff;border:8px solid var(--tin);transform:rotate(12deg)"></div></div>
+      <div class="abs" id="vB" style="inset:0;background:var(--tan);visibility:hidden"><div class="abs" style="left:170px;top:560px;width:660px;height:660px;border-radius:170px;background:var(--man);border:8px solid var(--tin);transform:rotate(12deg)"></div><div class="abs" style="left:600px;top:330px;width:340px;height:340px;border-radius:50%;background:#fff;border:8px solid var(--tin)"></div><div class="abs" style="left:-160px;top:1330px;width:640px;height:640px;border-radius:50%;background:var(--azu);border:8px solid var(--tin)"></div></div>
+      <div class="abs" id="vC" style="inset:0;background:var(--azu);visibility:hidden"><div class="abs" style="left:120px;top:520px;width:760px;height:330px;border-radius:999px;background:var(--man);border:8px solid var(--tin)"></div><div class="abs" style="left:300px;top:930px;width:440px;height:440px;border-radius:50%;background:#fff;border:8px solid var(--tin)"></div><div class="abs" style="left:560px;top:1380px;width:700px;height:700px;border-radius:50%;background:var(--tan);border:8px solid var(--tin)"></div></div>
+    </div>
+    <svg class="abs" style="left:958px;top:1010px" width="90" height="400" viewBox="0 0 90 400"><g fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"><path d="M45 78C18 58 8 44 8 30 8 18 17 10 28 10c7 0 13 4 17 10 4-6 10-10 17-10 11 0 20 8 20 20 0 14-10 28-37 48z"/><path d="M12 150h66v48H40l-16 16v-16H12z"/><path d="M14 330l62-28-22 62-10-26z"/></g></svg>
+    <div class="stk" id="term" style="left:64px;top:290px;width:876px;height:160px;border-radius:26px">
+      <div class="abs" style="left:26px;top:16px;display:flex;align-items:center;gap:10px;font:700 21px 'Geist Mono';letter-spacing:.12em;color:#8a7f74"><i style="width:15px;height:15px;border-radius:50%;background:var(--tan);display:block"></i>CLAUDE CODE</div>
+      <div class="abs" style="left:26px;top:52px;font:600 35px 'Geist Mono';letter-spacing:-.02em;white-space:nowrap"><span style="color:var(--tan)">&gt; </span><span id="tipo"></span><span id="cursor" style="display:inline-block;width:18px;height:36px;background:var(--tin);vertical-align:-6px;margin-left:3px"></span></div>
+      <div class="abs" id="resp" style="left:26px;top:100px;font:600 30px 'Geist Mono';letter-spacing:-.02em;color:var(--ver);white-space:nowrap"></div>
+    </div>
+    <div class="abs" id="evs" style="left:0;top:486px;width:1080px;height:480px"></div>
+    <div class="stk" id="ca0" style="left:64px;top:1000px;font-size:104px;padding:8px 26px 20px;transform:rotate(-3deg);transform-origin:0 50%">3 trucos</div>
+    <div class="stk" id="ca1" style="left:110px;top:1128px;font-size:104px;padding:8px 26px 20px;background:var(--man);transform:rotate(2deg);transform-origin:0 50%">con</div>
+    <div class="stk" id="ca2" style="left:370px;top:1120px;font-size:104px;padding:8px 26px 20px;background:var(--tin);color:#fff;box-shadow:13px 13px 0 #fff;transform:rotate(-4deg);transform-origin:0 50%">IA</div>
+    <svg id="cora" class="abs" style="left:620px;top:640px;overflow:visible" width="280" height="260" viewBox="0 0 112 104"><path d="M56 96C20 70 6 52 6 32 6 16 18 6 32 6c10 0 19 5 24 14C61 11 70 6 80 6c14 0 26 10 26 26 0 20-14 38-50 64z" fill="#ff5a26" stroke="#1a1410" stroke-width="8" stroke-linejoin="round"/></svg>
+    <div class="stk" id="noti" style="left:64px;top:1020px;width:640px;height:150px;border-radius:40px;transform:rotate(-2deg)">
+      <div class="logoB abs" style="left:22px;top:22px;width:92px;height:92px;font-size:62px">B</div>
+      <div class="abs" style="left:136px;top:24px;font:700 28px 'Geist';letter-spacing:-.01em;color:#8a7f74">Nuevo comentario</div>
+      <div class="abs" style="left:136px;top:60px;font-size:60px">POP</div></div>
+    <div class="stk" id="lt" style="left:64px;top:1262px;width:876px;height:156px;border-radius:26px">
+      <div class="abs" style="left:24px;top:12px;font:700 21px 'Geist Mono';letter-spacing:.12em">LÍNEA DE TIEMPO</div>
+      <div class="abs" id="reloj" style="right:24px;top:12px;font:700 21px 'Geist Mono';color:var(--tan);width:150px;text-align:right">00:13:18</div>
+      <div class="abs" style="left:24px;top:48px;width:814px;height:34px;border-radius:9px;background:#f3ead9"></div>
+      <div class="abs" style="left:24px;top:92px;width:814px;height:34px;border-radius:9px;background:#f3ead9"></div>
+      <div class="abs" id="carril" style="left:24px;top:48px;width:814px;height:78px"></div>
+      <div class="abs" id="cabeza" style="left:21px;top:40px;width:6px;height:96px;border-radius:9px;background:var(--tan)"><i style="position:absolute;left:-9px;top:-8px;width:24px;height:16px;border-radius:5px;background:var(--tan);display:block"></i></div>
+    </div>
+  </div></div>
+
+  <!-- 5 · EL BANCO: contador, carpetas y la lista que rueda (sobre el drop) -->
+  <div class="esc" id="e5" style="background:var(--tan)"><div class="cam" id="c5">
+    <div class="abs" id="bl5" style="left:520px;top:120px;width:900px;height:900px;border-radius:50%;background:var(--man);border:8px solid var(--tin)"></div>
+    <div class="stk" id="m5" style="left:64px;top:292px;height:112px;padding:0 28px 0 16px;display:flex;align-items:center;gap:16px;font-size:66px;transform:rotate(-3deg)"><div class="logoB" style="width:76px;height:76px;font-size:52px">B</div><span>Bizz<span style="color:var(--tan)">Pop</span></span></div>
+    <div class="abs" id="num" style="left:48px;top:392px;width:900px;font-weight:900;font-size:380px;letter-spacing:-0.06em;line-height:1;color:#fff;-webkit-text-stroke:10px var(--tin);paint-order:stroke fill;text-shadow:14px 14px 0 var(--tin);white-space:nowrap;transform-origin:10% 70%">0</div>
+    <div class="stk" id="sub5" style="left:64px;top:738px;font-size:60px;padding:10px 24px 16px;background:var(--man);transform:rotate(-2deg)">sonidos para tus reels.</div>
+    <div class="abs" id="carps" style="left:64px;top:860px;width:470px;height:570px"></div>
+    <div class="stk" id="lista" style="left:556px;top:860px;width:384px;height:556px;border-radius:24px;overflow:hidden;background:var(--hue)"><canvas id="rollo" width="370" height="3200" style="position:absolute;left:0;top:0"></canvas></div>
+  </div></div>
+
+  <!-- 6 · CIERRE: el comentario -->
+  <div class="esc" id="e6" style="background:var(--man)"><div class="cam" id="c6">
+    <div class="abs" id="bl6" style="left:-340px;top:980px;width:900px;height:900px;border-radius:50%;background:var(--tan);border:8px solid var(--tin)"></div>
+    <div class="stk" id="f1" style="left:64px;top:300px;font-size:184px;padding:6px 36px 30px;transform:rotate(-3deg)">Comenta</div>
+    <div class="abs" id="cola6" style="left:150px;top:960px;width:110px;height:110px;background:#fff;border:8px solid var(--tin);box-sizing:border-box;transform:rotate(45deg) skew(12deg,12deg)"></div>
+    <div class="stk" id="glob" style="left:64px;top:580px;width:876px;height:430px;border-width:8px;border-radius:90px;box-shadow:16px 16px 0 var(--tin)">
+      <div class="abs" id="pal" style="left:54px;top:26px;font-size:330px;letter-spacing:-0.05em;line-height:1;color:var(--tan);white-space:nowrap"><span id="pl0" style="display:inline-block">P</span><span id="pl1" style="display:inline-block">O</span><span id="pl2" style="display:inline-block">P</span><span id="car6" style="display:inline-block;width:16px;height:250px;border-radius:8px;background:var(--tin);vertical-align:-24px;margin-left:14px"></span></div>
+    </div>
+    <div class="abs" id="tapa6" style="left:158px;top:958px;width:120px;height:44px;background:#fff"></div>
+    <div class="abs" id="envia" style="left:770px;top:910px;width:160px;height:160px;border-radius:50%;background:var(--tin);border:8px solid var(--tin);box-shadow:10px 10px 0 #fff;box-sizing:border-box"><svg class="abs" style="left:37px;top:37px" width="70" height="70" viewBox="0 0 70 70"><path d="M35 58V14M15 32l20-20 20 20" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <div class="stk" id="f2" style="left:64px;top:1120px;font-size:80px;padding:12px 28px 20px;background:var(--azu);color:#fff;transform:rotate(3deg)">y te lo mostramos.</div>
+    <div class="stk" id="m6" style="left:64px;top:1300px;height:104px;padding:0 26px 0 14px;display:flex;align-items:center;gap:14px;font-size:58px;transform:rotate(-2deg)"><div class="logoB" style="width:70px;height:70px;font-size:48px">B</div><span>Bizz<span style="color:var(--tan)">Pop</span></span></div>
+    <div class="tag" id="f3" style="left:440px;top:1336px;font-size:27px;transform:rotate(2deg)"></div>
+  </div></div>
+
+  <div class="wipe" id="w1" style="background:var(--tin)"></div><div class="wipe" id="w2"></div>
+  <div class="banda" style="top:150px;transform:rotate(-1.2deg)"><div id="bt"></div></div>
+  <div class="banda" style="top:1506px;transform:rotate(1.2deg)"><div id="bb"></div></div>
+</div>
+<script>
+const $ = (s) => document.querySelector(s), T = D.T;
+const es = (n, d) => n.toFixed(d).replace(".", ",").replace("-", "–");
+function el(padre, cls, css, html) { const e = document.createElement("div"); if (cls) e.className = cls; if (css) e.style.cssText = css; if (html != null) e.innerHTML = html; padre.appendChild(e); return e; }
+// disco: los valores reales alrededor de un círculo (la barra i es el instante i/n de la ventana), en el sentido del reloj
+function disco(padre, vals, color, r0, largo) {
+  const n = vals.length, out = [];
+  for (let i = 0; i < n; i++) {
+    const h = Math.max(8, vals[i] * largo), r = el(padre, "rayo", `transform:rotate(${(i / n * 360).toFixed(2)}deg)`);
+    const b = document.createElement("i"); b.style.cssText = `left:-5px;top:${-(r0 + h).toFixed(1)}px;width:10px;height:${h.toFixed(1)}px;background:${color}`; r.appendChild(b); out.push(b);
+  }
+  return out;
+}
+function barras(padre, vals, color, min) {
+  const W = padre.offsetWidth, H = padre.offsetHeight, n = vals.length, paso = W / n, w = Math.max(2, Math.floor(paso * 0.6)), out = [];
+  for (let i = 0; i < n; i++) { const h = Math.max(min || 3, vals[i] * H); out.push(el(padre, "bc", `left:${(i * paso + (paso - w) / 2).toFixed(1)}px;width:${w}px;height:${h.toFixed(1)}px;top:${((H - h) / 2).toFixed(1)}px;background:${color}`)); }
+  return out;
+}
+// ---------- contenido que sale de los datos ----------
+const PAL = "POP · CLIC · WHOOSH · REVERSE · SWISH · SNAP · DING · TECLEO · BOMBO · MONEDAS · ";
+$("#bt").innerText = PAL.repeat(4); $("#bb").innerText = PAL.split(" · ").reverse().join(" · ").repeat(4);
+const H2 = D.hero, R0 = 126, LG = 176;
+const r2 = disco($("#ry2"), D.heroB, "#ff5a26", R0, LG);
+$("#hid").innerText = H2.id; $("#d0v").innerText = es(H2.pico_db, 1) + " dB"; $("#d1v").innerText = Math.round(H2.ataque_ms) + " ms"; $("#d2v").innerText = es(H2.dur_s, 2) + " s"; $("#d3v").innerText = H2.nota + " · " + H2.tono_hz + " Hz";
+const VERS = ["platillo", "reverse", "sin agudos", "pitch –4"], EV3 = D.edit.v;
+const r3 = disco($("#ry3"), EV3[0], "#ff5a26", R0, LG);
+const vers = VERS.map((t, i) => el($("#vers"), "tag", `left:${[0, 190, 380, 640][i]}px;top:0;font-size:29px;padding:9px 18px;transform:rotate(${[-3, 2, -2, 3][i]}deg)`, t));
+const EVN = [["Corte", "obturador"], ["Texto", "pop ×3"], ["Zoom", "swish"], ["Transición", "reverse + whoosh"], ["Sticker", "pop"], ["Notificación", "ding"]];
+const evs = EVN.map((e, i) => el($("#evs"), "ev", `top:${i * 78}px;transform:rotate(${[-2, 1.5, -1, 2, -1.5, 1][i]}deg)` + (i % 2 ? ";background:#fff" : ""), `${e[0]}<span>+ ${e[1]}</span>`));
+const LW = 814, DT = T.t1 - T.t0, COLC = ["#2f4cff", "#ff5a26", "#0b8f5a", "#2f4cff", "#ff5a26", "#0b8f5a"];
+const clips = D.clips.map((c, i) => {
+  const x = c.t / DT * LW, w = Math.min(Math.max(30, c.d / DT * LW), LW - x), k = el($("#carril"), "clip", `left:${x.toFixed(1)}px;top:${i % 2 ? 44 : 0}px;width:${w.toFixed(1)}px;background:${COLC[i]}`);
+  const d = el(k, "", `position:absolute;left:4px;top:4px;width:${(w - 14).toFixed(1)}px;height:20px`), paso = Math.ceil(c.b.length * 4 / (w - 14));
+  barras(d, paso > 1 ? c.b.filter((_, j) => j % paso === 0) : c.b, "#fff", 3); return k;
+});
+const CATS = Object.entries(D.categorias);
+const carps = CATS.map(([n, c], i) => el($("#carps"), "carp", `top:${i * 52}px` + (i % 3 === 0 ? ";background:#ffd23f" : ""), `<b><em>${String(i + 1).padStart(2, "0")}</em>${n}</b><span>${c}</span>`));
+$("#f3").innerText = D.total + " sonidos · by BizzGrowth";
+
+Promise.all([document.fonts.load('900 100px "Geist"'), document.fonts.load('700 30px "Geist"'), document.fonts.load('700 30px "Geist Mono"')]).then(() => {
+  // la lista que rueda: nombres y ondas reales del catálogo, uno de cada 9 (se dibuja una vez)
+  const cx = $("#rollo").getContext("2d"), CC = ["#ff5a26", "#1a1410", "#2f4cff", "#1a1410", "#ff5a26", "#0b8f5a", "#2f4cff", "#ff5a26", "#0b8f5a", "#1a1410", "#2f4cff"];
+  for (let k = 0; k < 58; k++) {
+    const s = MURO.s[(k * 173) % MURO.s.length], y = k * 55 + 6;
+    cx.fillStyle = "#fff"; cx.strokeStyle = "#1a1410"; cx.lineWidth = 3; cx.beginPath(); cx.roundRect(10, y, 350, 45, 12); cx.fill(); cx.stroke();
+    cx.fillStyle = CC[s[1]]; s[3].forEach((v, j) => { const h = Math.max(3, v * 30); cx.beginPath(); cx.roundRect(20 + j * 4.6, y + 22.5 - h / 2, 2.8, h, 1.4); cx.fill(); });
+    cx.fillStyle = "#1a1410"; cx.font = '700 21px "Geist"'; cx.textBaseline = "middle"; cx.fillText(s[0].charAt(0).toUpperCase() + s[0].slice(1), 122, y + 23, 230);
+  }
+  const tl = gsap.timeline({ paused: true, defaults: { overwrite: false } });
+  const E = [null, $("#e1"), $("#e2"), $("#e3"), $("#e4"), $("#e5"), $("#e6")];
+  tl.set(E[1], { visibility: "visible" }, 0);
+  // marquesinas: siempre en movimiento
+  tl.fromTo("#bt", { x: 0 }, { x: -900, duration: 30, ease: "none" }, 0); tl.fromTo("#bb", { x: -900 }, { x: 0, duration: 30, ease: "none" }, 0);
+  // barrido de papel: una franja de tinta y otra de color cruzan la pantalla; el cambio de escena cae justo en Tc
+  function barrido(a, b, Tc, color) {
+    tl.set("#w2", { backgroundColor: color }, Tc - 0.4);
+    tl.fromTo("#w1", { x: -2200 }, { x: -330, duration: 0.3, ease: "power2.in", immediateRender: false }, Tc - 0.3);
+    tl.fromTo("#w2", { x: -2200 }, { x: -330, duration: 0.3, ease: "power2.in", immediateRender: false }, Tc - 0.2);
+    tl.set(a, { visibility: "hidden" }, Tc + 0.02); tl.set(b, { visibility: "visible" }, Tc + 0.02);
+    tl.to("#w1", { x: 1500, duration: 0.3, ease: "power2.out" }, Tc + 0.04); tl.to("#w2", { x: 1500, duration: 0.34, ease: "power2.out" }, Tc + 0.1);
+  }
+  const golpe = (q, t, s, d) => { tl.to(q, { scale: s, duration: 0.06, ease: "power2.out" }, t); tl.to(q, { scale: 1, duration: d || 0.28, ease: "power2.out" }, t + 0.06); };
+  const pega = (q, t, o) => tl.from(q, Object.assign({ autoAlpha: 0, scale: 2.1, rotation: "+=14", duration: 0.2, ease: "power4.in" }, o || {}), t - 0.2);   // cae y queda pegado justo en t
+  const tagIn = (q, t) => tl.from(q, { autoAlpha: 0, scale: 0, duration: 0.22, ease: "back.out(3)" }, t + 0.05);
+
+  // ============ 1 · GANCHO 0–3,2 ============
+  tl.fromTo("#c1", { scale: 1.0, rotation: 0 }, { scale: 1.06, rotation: -1.2, duration: 3.3, ease: "none" }, 0);
+  tl.fromTo("#sol", { x: 0, y: 0 }, { x: -120, y: -160, duration: 3.3, ease: "none" }, 0);
+  tl.from("#s0", { autoAlpha: 0, scale: 2.1, rotation: 10, duration: 0.04 }, 0); tagIn("#g0", T.g[0]);
+  [1, 2, 3, 4, 5].forEach((i) => { pega("#s" + i, T.g[i]); tagIn("#g" + i, T.g[i]); golpe("#c1", T.g[i], i === 2 || i === 5 ? 1.05 : 1.02); });
+  // "oye.": tres aros salen como ondas
+  ["#aro0", "#aro1", "#aro2"].forEach((a, k) => { tl.set(a, { autoAlpha: 0 }, 0); tl.fromTo(a, { autoAlpha: 1, scale: 0.4 }, { autoAlpha: 0, scale: 4.2, duration: 0.9, ease: "power2.out", immediateRender: false }, T.g[2] + k * 0.13); });
+  tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.16, ease: "power2.out", immediateRender: false }, T.g[4]);   // el obturador dispara
+  tl.to(["#s0", "#s2", "#s4"], { rotation: "+=1.5", duration: 0.7, ease: "sine.inOut" }, 2.5); tl.to(["#s1", "#s3", "#s5"], { rotation: "-=2", duration: 0.7, ease: "sine.inOut" }, 2.5);
+  barrido(E[1], E[2], 3.2, "#ffd23f");
+
+  // ============ 2 · LO OYE 3,2–6,4 ============
+  tl.fromTo("#c2", { scale: 1.06 }, { scale: 1.0, duration: 3.4, ease: "none" }, 3.1);
+  tl.fromTo("#bl2", { x: 0, y: 0 }, { x: 140, y: -120, duration: 3.4, ease: "none" }, 3.1);
+  tl.from("#t2", { autoAlpha: 0, x: -500, rotation: -20, duration: 0.3, ease: "back.out(1.6)" }, 3.24); tagIn("#t2b", 3.4);
+  tl.from("#dk2", { scale: 0.2, rotation: -90, duration: 0.36, ease: "back.out(1.5)" }, 3.24);
+  // el disco se dibuja mientras suena: una vuelta = la ventana (0,5 s)
+  r2.forEach((b, i) => tl.from(b, { scaleY: 0.02, autoAlpha: 0, duration: 0.1, ease: "back.out(3)" }, T.hero + i / r2.length * H2.ventana));
+  [T.hero, T.tono].forEach((t) => { tl.set("#ag2", { rotation: 0, autoAlpha: 1 }, t); tl.to("#ag2", { rotation: 360, duration: H2.ventana, ease: "none" }, t); tl.set("#ag2", { autoAlpha: 0 }, t + H2.ventana + 0.02); });
+  tl.set("#ag2", { autoAlpha: 0 }, 0); golpe("#dk2", T.hero, 1.06, 0.35);
+  ["#d0", "#d1", "#d2"].forEach((d, i) => { pega(d, T.datos[i]); golpe("#c2", T.datos[i], 1.015); });
+  pega("#d3", T.tono); golpe("#dk2", T.tono, 1.06, 0.35);
+  r2.forEach((b, i) => { const t = T.tono + i / r2.length * H2.ventana; tl.to(b, { backgroundColor: "#1a1410", duration: 0.05 }, t); });
+  tl.to("#dk2", { rotation: 8, duration: 0.5, ease: "sine.inOut" }, 5.75);
+  barrido(E[2], E[3], 6.4, "#fff6e4");
+
+  // ============ 3 · LO EDITA 6,4–11,2 ============
+  tl.fromTo("#c3", { scale: 1.0 }, { scale: 1.05, duration: 4.4, ease: "none" }, 6.3);
+  tl.fromTo("#bl3", { x: 0, y: 0 }, { x: -160, y: 120, duration: 5, ease: "none" }, 6.3);
+  tl.from("#t3", { autoAlpha: 0, x: -500, rotation: -20, duration: 0.3, ease: "back.out(1.6)" }, 6.44);
+  tl.from("#dk3", { scale: 0.2, rotation: 90, duration: 0.34, ease: "back.out(1.5)" }, 6.44);
+  tl.from(vers, { autoAlpha: 0, y: -40, duration: 0.2, stagger: 0.05, ease: "back.out(2)" }, 6.5);
+  tl.from(r3, { scaleY: 0.02, duration: 0.2, stagger: 0.002, ease: "back.out(2)" }, 6.6);
+  T.ed.forEach((t, k) => {
+    tl.to(vers[k], { backgroundColor: "#ffd23f", scale: 1.16, duration: 0.1, ease: "back.out(3)" }, t); if (k) tl.to(vers[k - 1], { backgroundColor: "#ffffff", scale: 1, duration: 0.1 }, t);
+    tl.set("#et3", { innerText: VERS[k] }, t);
+    if (k) r3.forEach((b, i) => { const h0 = Math.max(8, EV3[0][i] * LG), h = Math.max(8, EV3[k][i] * LG); tl.to(b, { scaleY: h / h0, duration: 0.18, ease: "back.out(2)" }, t + i * 0.001); });
+    tl.set("#ag3", { rotation: 0, autoAlpha: 1 }, t); tl.to("#ag3", { rotation: 360, duration: D.edit.ventana, ease: "none" }, t);   // una vuelta de aguja = el sonido entero (2 pulsos)
+    golpe("#dk3", t, 1.045, 0.3);
+  });
+  tl.set("#ag3", { autoAlpha: 0 }, 0); tl.set("#ag3", { autoAlpha: 0 }, T.ed[3] + D.edit.ventana);
+  tl.to("#ry3", { rotation: -360, duration: 0.5, ease: "power3.inOut" }, T.ed[1] - 0.05);              // reverse: el disco gira al revés
+  tl.to(r3, { backgroundColor: "#2f4cff", duration: 0.2 }, T.ed[2]);                                    // sin agudos: se enfría
+  tl.to("#ry3", { scale: 0.9, duration: 0.25, ease: "back.out(2)" }, T.ed[3]);                         // pitch abajo
+  ["#k0", "#k1", "#k2"].forEach((k, i) => { pega(k, T.capas[i]); golpe("#c3", T.capas[i], 1.02); });
+  tl.from("#k3", { autoAlpha: 0, scale: 0.2, rotation: 20, duration: 0.26, ease: "back.out(2)" }, T.junta);
+  tl.to("#dk3", { rotation: 360, scale: 0.72, y: -60, duration: 0.5, ease: "power2.in" }, T.junta);
+  tl.to("#c3", { scale: 1.16, duration: 0.5, ease: "power2.in" }, T.junta);
+  barrido(E[3], E[4], 11.2, "#ffd23f");
+
+  // ============ 4 · EL REEL 11,2–20,8 ============
+  tl.fromTo("#vA > div, #vB > div, #vC > div", { y: 0 }, { y: -70, duration: 9.8, ease: "none" }, 11.1);
+  tl.from("#term", { autoAlpha: 0, y: -260, rotation: -6, duration: 0.3, ease: "back.out(1.4)" }, 11.26);
+  tl.from("#lt", { autoAlpha: 0, y: 300, rotation: 5, duration: 0.3, ease: "back.out(1.4)" }, 11.32);
+  for (let i = 1; i <= D.prompt.length; i++) tl.set("#tipo", { innerText: D.prompt.slice(0, i) }, T.tipeo + (i - 1) / T.cps);
+  for (let k = 0; k < 6; k++) tl.set("#cursor", { opacity: k % 2 ? 1 : 0 }, 12.3 + k * 0.2);
+  tl.set("#resp", { innerText: "● buscando en BizzPop…" }, T.enter + 0.04);
+  tl.set("#resp", { innerText: "● 6 sonidos puestos, al fotograma" }, T.cae[5] + 0.1);
+  golpe("#term", T.enter, 1.03);
+  tl.set(["#ca0", "#ca1", "#ca2", "#cora", "#noti"], { autoAlpha: 0 }, 0); tl.set(evs, { autoAlpha: 0 }, 0);
+  clips.forEach((k, i) => { tl.from(k, { autoAlpha: 0, y: -90, duration: 0.1, ease: "power3.in" }, T.cae[i] - 0.1); tl.fromTo(k, { scaleY: 0.6 }, { scaleY: 1, duration: 0.2, ease: "back.out(4)", immediateRender: false }, T.cae[i]); });
+  tl.fromTo("#cabeza", { x: 0 }, { x: LW, duration: DT, ease: "none" }, T.t0);
+  for (let f = Math.round(T.t0 * 30); f <= Math.round(T.t1 * 30); f++) tl.set("#reloj", { innerText: "00:" + String(Math.floor(f / 30)).padStart(2, "0") + ":" + String(f % 30).padStart(2, "0") }, f / 30);
+  T.ev.forEach((t, i) => {
+    tl.fromTo(evs[i], { autoAlpha: 0, x: -500 }, { autoAlpha: 1, x: 0, duration: 0.2, ease: "back.out(1.6)", immediateRender: false }, t);
+    tl.to(clips[i], { scaleY: 1.45, duration: 0.06, ease: "power2.out" }, t); tl.to(clips[i], { scaleY: 1, duration: 0.3, ease: "power2.out" }, t + 0.06);
+  });
+  // 1 corte seco
+  tl.set("#vB", { visibility: "visible" }, T.ev[0]); tl.set("#vA", { visibility: "hidden" }, T.ev[0]); golpe("#vid", T.ev[0], 1.03, 0.2);
+  // 2 texto: tres palabras, tres pops
+  [0, 0.2, 0.4].forEach((o, j) => tl.fromTo("#ca" + j, { autoAlpha: 0, scale: 0.2 }, { autoAlpha: 1, scale: 1, duration: 0.16, ease: "back.out(3.5)", immediateRender: false }, T.ev[1] + o));
+  // 3 zoom (punch-in)
+  tl.to("#vid", { scale: 1.34, duration: 0.3, ease: "power3.inOut" }, T.ev[2] - 0.15);
+  // 4 transición: el plano sale y entra el siguiente
+  tl.set("#vC", { visibility: "visible", x: 1080 }, T.ev[3] - 0.22); tl.to("#vC", { x: 0, duration: 0.44, ease: "power3.inOut" }, T.ev[3] - 0.22);
+  tl.to("#vB", { x: -1080, duration: 0.44, ease: "power3.inOut" }, T.ev[3] - 0.22); tl.to("#vid", { scale: 1, duration: 0.44, ease: "power3.inOut" }, T.ev[3] - 0.22);
+  tl.to(["#ca0", "#ca1", "#ca2"], { autoAlpha: 0, x: -400, duration: 0.2, ease: "power2.in" }, T.ev[3] - 0.2);
+  // 5 sticker
+  tl.fromTo("#cora", { autoAlpha: 0, scale: 0, rotation: -40 }, { autoAlpha: 1, scale: 1, rotation: 12, duration: 0.5, ease: "elastic.out(1.1,0.42)", immediateRender: false }, T.ev[4]);
+  // 6 notificación
+  tl.fromTo("#noti", { autoAlpha: 0, x: -760 }, { autoAlpha: 1, x: 0, duration: 0.28, ease: "back.out(1.5)", immediateRender: false }, T.ev[5]);
+  // build: la pantalla late con los palos y se encoge antes del drop
+  [0, 0.4, 0.8, 1.0, 1.2, 1.3, 1.4, 1.5].forEach((q, i) => golpe("#c4", T.build + q, 1.012 + i * 0.004, 0.12));
+  tl.to("#c4", { rotation: -2.5, scale: 1.1, duration: 0.78, ease: "power2.in", overwrite: "auto" }, 20.02);
+  barrido(E[4], E[5], T.drop, "#ffd23f");
+
+  // ============ 5 · EL BANCO 20,8–27,2 ============
+  tl.fromTo("#bl5", { x: 0, y: 0 }, { x: -200, y: 160, duration: 6.6, ease: "none" }, 20.7);
+  tl.fromTo("#rollo", { y: 0 }, { y: -2600, duration: 6.6, ease: "none" }, 20.7);
+  tl.from("#m5", { autoAlpha: 0, scale: 2.2, rotation: 12, duration: 0.16, ease: "power4.in" }, T.drop - 0.12);
+  tl.from("#num", { autoAlpha: 0, scale: 0.5, duration: 0.2, ease: "back.out(2)" }, T.drop + 0.04);
+  tl.from("#lista", { autoAlpha: 0, x: 500, rotation: 8, duration: 0.3, ease: "back.out(1.4)" }, T.drop + 0.1);
+  const NT = Math.round((T.cuenta[1] - T.cuenta[0]) * 30);
+  for (let k = 0; k <= NT; k++) { const p = k / NT; tl.set("#num", { innerText: k === NT ? D.total : Math.round(D.total * (1 - Math.pow(1 - p, 2))) }, T.cuenta[0] + k / 30); }
+  golpe("#num", T.cuenta[1], 1.13, 0.4);
+  pega("#sub5", T.cuenta[1] + 0.2);
+  carps.forEach((c, i) => { tl.from(c, { autoAlpha: 0, x: -520, duration: 0.16, ease: "power3.out" }, T.cat[i]); tl.fromTo(c, { scale: 1.12 }, { scale: 1, duration: 0.2, ease: "power2.out", immediateRender: false }, T.cat[i] + 0.02); });
+  T.ritmo.forEach(([t, q]) => { if (t <= T.cuenta[0] + 0.01) return; if (q === "k") golpe("#num", t, 1.035, 0.16); else { golpe("#lista", t, 1.03, 0.16); golpe("#m5", t, 1.06, 0.16); } });
+  tl.to("#c5", { scale: 1.05, duration: 1.6, ease: "none" }, 25.6);
+  carps.forEach((c, i) => golpe(c, 25.6 + i * 0.1, 1.07, 0.14));                                        // repaso de las 11 carpetas en el último compás
+  barrido(E[5], E[6], T.remate, "#ff5a26");
+
+  // ============ 6 · CIERRE 27,2–30 ============
+  tl.fromTo("#c6", { scale: 1.07 }, { scale: 1.0, duration: 2.9, ease: "power2.out" }, 27.1);
+  tl.fromTo("#bl6", { x: 0, y: 0 }, { x: 120, y: -90, duration: 2.9, ease: "none" }, 27.1);
+  tl.from("#f1", { autoAlpha: 0, scale: 2, rotation: 8, duration: 0.14, ease: "power4.in" }, T.remate - 0.02);
+  tl.from(["#glob", "#cola6", "#tapa6", "#envia"], { autoAlpha: 0, y: 500, duration: 0.3, ease: "back.out(1.5)" }, T.remate + 0.14);
+  tl.set(["#pl0", "#pl1", "#pl2"], { display: "none" }, 0);
+  T.com.forEach((t, i) => { tl.set("#pl" + i, { display: "inline-block" }, t); tl.fromTo("#pl" + i, { scale: 0.3, y: 60 }, { scale: 1, y: 0, duration: 0.16, ease: "back.out(3.5)", immediateRender: false }, t); golpe("#glob", t, 1.02, 0.14); });
+  tl.set("#car6", { opacity: 0 }, T.com[2] + 0.28);
+  tl.to("#envia", { scale: 0.78, duration: 0.06, ease: "power2.in" }, T.envia - 0.05); tl.to("#envia", { scale: 1, backgroundColor: "#0b8f5a", duration: 0.34, ease: "back.out(3)" }, T.envia + 0.02);
+  tl.to(["#glob", "#cola6", "#tapa6"], { y: -24, duration: 0.1, ease: "power2.out" }, T.envia); tl.to(["#glob", "#cola6", "#tapa6"], { y: 0, duration: 0.34, ease: "bounce.out" }, T.envia + 0.1);
+  pega("#f2", T.fin); golpe("#c6", T.fin, 1.02);
+  tl.from("#m6", { autoAlpha: 0, x: -500, rotation: -14, duration: 0.3, ease: "back.out(1.5)" }, T.fin + 0.2); tagIn("#f3", T.fin + 0.4);
+  tl.to("#glob", { rotation: -1.2, duration: 0.9, ease: "sine.inOut" }, 29.0); tl.to("#f2", { rotation: 4.5, duration: 0.9, ease: "sine.inOut" }, 29.0);
+  tl.to({}, { duration: 0.01 }, 29.99);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["promo-sonido-c"] = tl;
+});
+</script>
+</body></html>

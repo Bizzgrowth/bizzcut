@@ -1,0 +1,114 @@
+{
+ "vista": {
+  "id": "3f439072-9cc1-45be-8d55-be7f49b534fa",
+  "folio": "P-0136",
+  "clienteId": "4d1e2392-4dc6-4dfe-aa35-4cf30152705d",
+  "clienteNombre": "Marcela Rojas",
+  "obra": "Pintura de sala",
+  "estado": "aprobado",
+  "transcripcion": "Sala de cuatro por cinco, muros y techo, hay que resanar una pared que tiene fisuras. La altura es de dos cuarenta, tiene una puerta y una ventana grande. Es donde la señora Marcela Rojas, en Cedritos.",
+  "partidas": [
+   {
+    "codigo": "PS01",
+    "descripcion": "Protección de pisos, muebles y ventanas con plástico y cinta",
+    "unidad": "lote",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 1,
+    "precioUnitario": 80000,
+    "subtotal": 80000,
+    "servicioId": "d151cb1b-695d-4f81-ae1e-11af0cd56504"
+   },
+   {
+    "codigo": "PS02",
+    "descripcion": "Lijado y limpieza de muros y techos (retiro de pintura suelta)",
+    "unidad": "m²",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 59,
+    "precioUnitario": 3500,
+    "subtotal": 206500,
+    "servicioId": "f82df907-d2fc-437d-9dda-065530d39ca8"
+   },
+   {
+    "codigo": "PS03",
+    "descripcion": "Resane de muro con masilla y malla en fisuras, lijado",
+    "unidad": "m²",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 12,
+    "precioUnitario": 14000,
+    "subtotal": 168000,
+    "servicioId": "0974ed62-4f87-4f46-8670-5ae7e555374c"
+   },
+   {
+    "codigo": "PT01",
+    "descripcion": "Pintura de techo en vinilo blanco tipo 1, dos manos",
+    "unidad": "m²",
+    "capitulo": "Pintura de techos",
+    "cantidad": 20,
+    "precioUnitario": 11500,
+    "subtotal": 230000,
+    "servicioId": "fa5d3380-13a7-4a62-8dab-1a2780dfe851"
+   },
+   {
+    "codigo": "PM02",
+    "descripcion": "Pintura de muros en vinilo lavable premium, dos manos",
+    "unidad": "m²",
+    "capitulo": "Pintura de muros",
+    "cantidad": 39,
+    "precioUnitario": 13000,
+    "subtotal": 507000,
+    "servicioId": "45426468-7a86-473d-8375-119231369800"
+   },
+   {
+    "codigo": "GE01",
+    "descripcion": "Aseo final y retiro de escombros menores",
+    "unidad": "lote",
+    "capitulo": "Generales",
+    "cantidad": 1,
+    "precioUnitario": 60000,
+    "subtotal": 60000,
+    "servicioId": "ffaf1f76-3239-49d9-ba92-5ca63f60ae7a"
+   }
+  ],
+  "preguntas": [],
+  "supuestos": [
+   "Altura de 2,40 m; puerta de 0,90 × 2,10 m.",
+   "Se resana la pared de 5 m: fisuras superficiales, sin humedad.",
+   "Dos manos en muros y techo, colores de carta."
+  ],
+  "subtotal": 1251500,
+  "ivaPct": 19,
+  "iva": 237785,
+  "total": 1489285,
+  "ordenId": "a8787157-05de-4778-a2a6-1f3956fb1187",
+  "ordenNumero": 4,
+  "pdfUrl": "/api/presupuestos-obra/3f439072-9cc1-45be-8d55-be7f49b534fa/pdf",
+  "fotos": 0,
+  "historial": [
+   {
+    "de": "contratista",
+    "en": "2026-12-14T09:16:35.605Z",
+    "texto": "Sala de cuatro por cinco, muros y techo, hay que resanar una pared que tiene fisuras. La altura es de dos cuarenta, tiene una puerta y una ventana grande. Es donde la señora Marcela Rojas, en Cedritos."
+   },
+   {
+    "de": "ia",
+    "en": "2026-12-14T09:16:35.605Z",
+    "texto": "Entendí: sala de 4 × 5 m en Cedritos, muros y techo a 2,40 m, resane de una pared con fisuras. Armé el borrador con tu lista de precios; me faltan dos datos para cerrarlo."
+   },
+   {
+    "de": "contratista",
+    "en": "2026-12-14T09:16:48.306Z",
+    "texto": "Lavable premium en los muros. La ventana es de 2 por 1,20."
+   },
+   {
+    "de": "ia",
+    "en": "2026-12-14T09:16:48.306Z",
+    "texto": "Listo: muros en lavable premium y descontada la ventana. Ya no quedan preguntas."
+   }
+  ],
+  "creadoEn": "2026-12-14T09:16:35.606Z",
+  "aprobadoEn": "2026-12-14T09:16:48.495Z"
+ },
+ "pdfBase64": "(21196 b64)",
+ "pdfNombre": "P-0136.pdf",
+ "respuesta": "Listo, presupuesto P-0136 por $1.489.285 creado (orden #4). PDF: http://localhost:3000/panel/presupuestos-obra?id=3f439072-9cc1-45be-8d55-be7f49b534fa\nTambién se lo envié a Marcela Rojas por WhatsApp."
+}

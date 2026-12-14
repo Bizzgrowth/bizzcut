@@ -1,0 +1,38 @@
+{
+  "marca": {
+    "nombre": "Serena Spa",
+    "subtitulo": "Bienestar · Bogotá",
+    "logo": "assets/marca-serena.svg"
+  },
+  "avatares": "iniciales",
+  "ocultar": [
+    "/panel/leads",
+    "/panel/pipeline-asesoras",
+    "/panel/inventario",
+    "/panel/documentos",
+    "/panel/promociones",
+    "/panel/ejecutivo",
+    "/panel/exportar",
+    "/panel/etiquetas",
+    "/panel/auditoria",
+    "/panel/cuentas"
+  ],
+  "menu": {},
+  "traducciones": {
+    "PANEL.INICIO": "Inicio",
+    "PANEL.CLIENTES": "Clientes",
+    "INICIO.TAREA_CLIENTE": "Cliente",
+    "PANEL.SERVICIOS": "Servicios",
+    "PANEL.PAGOS": "Pagos y señas",
+    "PANEL.ORDENES": "Paquetes",
+    "PANEL.SEGUIMIENTO": "Próximas sesiones",
+    "PANEL.GRUPO_VENTAS": "Reservas y cobros",
+    "PANEL.GRUPO_NEGOCIO": "Spa",
+    "CLIENTES.VACIO_TITULO": "Todavía no hay clientes",
+    "SERVICIOS.VACIO_TITULO": "Todavía no hay servicios",
+    "ORDENES.DESCRIPCION": "Los paquetes de cada cliente y cuántas sesiones le quedan.",
+    "ORDENES.NUEVA": "Nuevo paquete",
+    "ORDENES.VACIO_TITULO": "No hay paquetes todavía",
+    "SEGUIMIENTO.TITULO": "Próximas sesiones"
+  }
+}

@@ -1,0 +1,4 @@
+/panel/conexiones=conexiones
+alto:1500=conexiones_alto
+mideTxt:WhatsApp API oficial|con_meta_t
+mideTxt:WhatsApp por QR|con_qr_t

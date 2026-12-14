@@ -1,0 +1,91 @@
+// node capturar.js <carpeta> paso1 paso2 ...   (lee el .env del clon; las contraseñas no se imprimen)
+// Zoom del navegador al 125 %: viewport 1229x630 CSS con DPR 2.5 → PNG de 3072x1575 (1536x788 puntos lógicos, el área de
+// página de Safari). UA de Safari en Mac, Bogotá, es-CO.
+// Pasos: "/ruta=nombre" (navegar y foto) | "/ruta" (solo navegar) | "clic:<texto>[=nombre]" | "sel:<css>[=nombre]"
+//        "js:<código>[=nombre]" | "mide:<css>|<clave>" (caja en puntos lógicos → <carpeta>/medidas.json)
+//        "mideTxt:<texto>|<clave>" | "alto:<px CSS>=nombre" (foto alta de la página: scroll interno del contenido)
+//        "espera:<ms>" | "foto=nombre"
+const puppeteer = require('/home/dikay/Documentos/bizzcut/challenge/kit/herramientas/node_modules/puppeteer-core');
+const fs = require('fs'), path = require('path');
+const env = Object.fromEntries(fs.readFileSync(path.join(__dirname, '../repo/.env'), 'utf8').split('\n').filter(l => /^[A-Z0-9_]+=/.test(l)).map(l => [l.split('=')[0], l.slice(l.indexOf('=') + 1)]));
+const [, , DIR, ...pasos] = process.argv;
+const UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.1 Safari/605.1.15';
+const B = env.PANEL_URL || 'http://localhost:3000';
+const pausa = ms => new Promise(r => setTimeout(r, ms));
+const MED = path.join(DIR, 'medidas.json');
+(async () => {
+  fs.mkdirSync(DIR, { recursive: true });
+  const med = fs.existsSync(MED) ? JSON.parse(fs.readFileSync(MED, 'utf8')) : {};
+  const br = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: true,
+    args: ['--no-sandbox', '--hide-scrollbars', '--disable-gpu', '--use-angle=swiftshader', '--force-color-profile=srgb', '--lang=es-CO'] });
+  const p = await br.newPage();
+  await p.setUserAgent(UA);
+  await p.emulateTimezone('America/Bogota');
+  await p.setExtraHTTPHeaders({ 'Accept-Language': 'es-CO,es;q=0.9' });
+  await p.setViewport({ width: 1229, height: 630, deviceScaleFactor: 2.5 });
+  await p.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
+  // FECHA_FALSA (ISO con zona): el reloj del NAVEGADOR (solo la interfaz) arranca en esa hora y corre normal.
+  if (process.env.FECHA_FALSA) {
+    const objetivo = Date.parse(process.env.FECHA_FALSA);
+    await p.evaluateOnNewDocument((obj) => {
+      const D = Date, delta = obj - D.now();
+      class F extends D { constructor(...a) { if (a.length === 0) super(D.now() + delta); else super(...a); } static now() { return D.now() + delta; } }
+      F.parse = D.parse; F.UTC = D.UTC; globalThis.Date = F;
+    }, objetivo);
+  }
+  await p.evaluateOnNewDocument(() => { const st = () => { const e = document.createElement('style'); e.textContent = '*,*::before,*::after{transition:none!important}'; document.head.appendChild(e); }; if (document.head) st(); else document.addEventListener('DOMContentLoaded', st); });
+  const foto = async (n) => { await p.evaluate(() => document.fonts.ready); await pausa(1200); await p.screenshot({ path: path.join(DIR, n + '.png'), captureBeyondViewport: false }); console.log('foto', n); };
+  const caja = (b) => b && [Math.round(b.x * 1.25), Math.round(b.y * 1.25), Math.round(b.w * 1.25), Math.round(b.h * 1.25)];
+  await p.goto(B + '/entrar', { waitUntil: 'networkidle0' });
+  await pausa(800);
+  await p.type('input[formcontrolname=email]', env.SEED_OWNER_EMAIL, { delay: 10 });
+  await p.type('input[formcontrolname=contrasena]', env.SEED_OWNER_PASSWORD, { delay: 5 });
+  await Promise.all([p.waitForNavigation({ waitUntil: 'networkidle0' }).catch(() => {}), p.click('button[type=submit]')]);
+  await pausa(1500);
+  console.log('tras login:', p.url());
+  for (const r of pasos) {
+    if (r.startsWith('mideJs:')) {
+      const [q, clave] = r.slice(7).split('|');
+      const b = await p.evaluate((q) => { const el = eval(q); if (!el) return null; const k = el.getBoundingClientRect(); return { x: k.x, y: k.y, w: k.width, h: k.height }; }, q);
+      med[clave] = caja(b); console.log('mide', clave, JSON.stringify(med[clave]));
+      continue;
+    }
+    if (r.startsWith('mide:') || r.startsWith('mideTxt:')) {
+      const [q, clave] = r.slice(r.indexOf(':') + 1).split('|');
+      const b = await p.evaluate((q, porTexto) => {
+        const el = porTexto ? [...document.querySelectorAll('a,button,span,td,th,div,li,h1,h2,h3,p,label,mat-chip,[role=tab]')].filter(e => e.offsetParent && e.textContent.trim() === q).pop()
+                            : document.querySelector(q);
+        if (!el) return null; const k = el.getBoundingClientRect(); return { x: k.x, y: k.y, w: k.width, h: k.height };
+      }, q, r.startsWith('mideTxt:'));
+      med[clave] = caja(b); console.log('mide', clave, JSON.stringify(med[clave]));
+      continue;
+    }
+    if (r.startsWith('espera:')) { await pausa(+r.slice(7)); continue; }
+    const k = r.lastIndexOf('=');
+    const conNombre = k > 0 && /^[a-z0-9_]+$/.test(r.slice(k + 1));
+    const accion = conNombre ? r.slice(0, k) : r, nombre = conNombre ? r.slice(k + 1) : null;
+    if (accion === 'foto') { /* solo foto */ }
+    else if (accion.startsWith('hover:')) {  // mueve el ratón al centro del elemento SIN desplazar la página
+      const c = await p.evaluate(q => { const e = document.querySelector(q); if (!e) return null; const k = e.getBoundingClientRect(); return { x: k.x + k.width / 2, y: k.y + k.height / 2 }; }, accion.slice(6));
+      if (c) await p.mouse.move(c.x, c.y, { steps: 4 }); else console.log('SIN HOVER', accion); await pausa(1200); }
+    else if (accion.startsWith('raton:')) { const [x, y] = accion.slice(6).split(',').map(Number); await p.mouse.move(x, y, { steps: 4 }); await pausa(900); }
+    else if (accion.startsWith('js:')) { await p.evaluate(accion.slice(3)); await pausa(900); }
+    else if (accion.startsWith('sel:')) { const ok = await p.evaluate(s => { const el = document.querySelector(s); if (el) { el.click(); return true; } return false; }, accion.slice(4)); if (!ok) console.log('SIN SELECTOR', accion); await pausa(1500); }
+    else if (accion.startsWith('clic:')) { const ok = await p.evaluate(t => { const el = [...document.querySelectorAll('a,button,[role=tab],[role=menuitem],[role=option],.mat-mdc-tab,li,span,td,div')].filter(e => e.offsetParent && e.textContent.trim() === t).pop(); if (el) { el.click(); return true; } return false; }, accion.slice(5)); if (!ok) console.log('SIN TEXTO', accion); await pausa(1500); }
+    else if (accion.startsWith('alto:')) {
+      // foto alta: se agranda la ventana hasta mostrar todo el contenido (la barra lateral queda arriba)
+      const h = +accion.slice(5);
+      await p.setViewport({ width: 1229, height: h, deviceScaleFactor: 2.5 }); await pausa(1500);
+      await p.evaluate(() => document.fonts.ready); await pausa(800);
+      await p.screenshot({ path: path.join(DIR, nombre + '.png') }); console.log('foto alta', nombre);
+      await p.setViewport({ width: 1229, height: 630, deviceScaleFactor: 2.5 }); await pausa(800);
+      continue;
+    }
+    else { await p.goto(B + accion, { waitUntil: 'networkidle0', timeout: 30000 }).catch(() => console.log('timeout', accion)); await pausa(1500); }
+    if (nombre) await foto(nombre);
+  }
+  fs.writeFileSync(MED, JSON.stringify(med, null, 1));
+  await br.close();
+  // 1229 px x 2,5 = 3072,5: se recorta a 3072 de ancho.
+  require('child_process').execFileSync('python3', ['-c', "import sys,glob\nfrom PIL import Image\nfor f in glob.glob(sys.argv[1]+'/*.png'):\n  im=Image.open(f)\n  if im.size[0]!=3072: im.crop((0,0,3072,im.size[1])).save(f)", DIR]);
+})();

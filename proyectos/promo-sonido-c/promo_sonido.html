@@ -1,0 +1,365 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo BizzSound · opción C, v4: "La app" (30 s, 1080x1920, 120 BPM: 1 pulso = 15 fotogramas).
+     El video ES la pantalla del celular: una app de edición vertical (vista grande arriba, conversación con Claude al medio,
+     línea de tiempo con pistas de audio abajo). Claude oye el golpe (la onda se analiza y salen sus medidas), lo edita
+     (antes y después) y acomoda seis sonidos en los cortes del reel, al fotograma. Lima con tinta y blanco.
+     Todo lo que se dibuja sale de datos/datos.js (mezcla.py). El banco de archivos sigue llamándose BizzPop.
+     Render: flock <candado> env GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-sonido-c promo_sonido.html <salida> --workers 1 -->
+<style>
+  @font-face { font-family: "Geist"; font-weight: 100 900; src: url("fuentes/geist-latin-wght.woff2") format("woff2"); }
+  @font-face { font-family: "Geist Mono"; font-weight: 100 900; src: url("fuentes/geist-mono-latin-wght.woff2") format("woff2"); }
+  :root { --lima: #d6f25a; --lima2: #c3e43a; --tinta: #121212; --blanco: #ffffff; --nube: #eef0f3; --nube2: #e2e5ea; --gris: #6c7079; --gris2: #c4c8cf; }
+  html, body { margin: 0; background: var(--lima); }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--lima); font-family: "Geist", sans-serif; color: var(--tinta); -webkit-font-smoothing: antialiased; }
+  .abs { position: absolute; }
+  .mono { font-family: "Geist Mono", monospace; }
+  .tarjeta { position: absolute; background: var(--blanco); border-radius: 44px; overflow: hidden; box-shadow: 0 30px 60px -30px rgba(40,60,0,.35); }
+  .vista { position: absolute; left: 0; top: 0; width: 1000px; height: 100%; }
+  /* titular */
+  .tit { position: absolute; left: 60px; top: 236px; width: 960px; font: 800 78px/1.02 "Geist"; letter-spacing: -0.045em; white-space: nowrap; }
+  .tit .l { display: block; overflow: hidden; padding: 4px 0 6px; }
+  .tit .l > span { display: inline-block; }
+  .tit b { font-weight: 800; background: var(--tinta); color: var(--lima); padding: 0 16px 4px; border-radius: 16px; margin: 0 2px; }
+  /* fichas */
+  .pill { display: inline-flex; align-items: center; height: 64px; padding: 0 26px; border-radius: 32px; font: 600 27px "Geist"; letter-spacing: -0.01em; white-space: nowrap; background: var(--nube); }
+  .med { position: absolute; width: 218px; height: 118px; border-radius: 26px; background: var(--nube); }
+  .med small { position: absolute; left: 20px; top: 16px; font: 500 22px "Geist"; color: var(--gris); }
+  .med b { position: absolute; left: 20px; bottom: 14px; font: 700 44px "Geist"; letter-spacing: -0.03em; white-space: nowrap; }
+  .med b i { font: 500 22px "Geist Mono"; font-style: normal; color: var(--gris); margin-left: 4px; letter-spacing: 0; }
+  /* línea de tiempo */
+  .carril { position: absolute; left: 76px; width: 900px; border-radius: 14px; background: var(--nube); }
+  .ico { position: absolute; left: 18px; width: 44px; height: 44px; border-radius: 12px; background: var(--nube); display: flex; align-items: center; justify-content: center; font: 700 18px "Geist Mono"; color: var(--gris); }
+  .clip { position: absolute; top: 0; height: 100%; border-radius: 12px; background: var(--blanco); box-shadow: inset 0 0 0 2.5px var(--tinta); overflow: hidden; box-sizing: border-box; }
+  .clip .n { position: absolute; left: 10px; top: 5px; font: 700 21px "Geist"; letter-spacing: -0.01em; white-space: nowrap; }
+  .clip svg { position: absolute; left: 0; bottom: 5px; }
+  .toma { position: absolute; top: 0; height: 100%; border-radius: 12px; overflow: hidden; display: flex; align-items: center; justify-content: center; font: 800 22px "Geist"; letter-spacing: -0.02em; white-space: nowrap; }
+  /* conversación */
+  .burbuja { position: absolute; right: 26px; height: 60px; padding: 0 26px; border-radius: 30px; background: var(--tinta); color: #fff; font: 500 28px "Geist"; display: flex; align-items: center; white-space: nowrap; letter-spacing: -0.01em; }
+  .claude { position: absolute; left: 26px; height: 52px; padding: 0 18px 0 14px; border-radius: 26px; background: var(--tinta); color: #fff; font: 700 24px "Geist"; display: flex; align-items: center; gap: 10px; }
+  .claude i { width: 14px; height: 14px; border-radius: 7px; background: var(--lima); display: block; }
+  .resp { position: absolute; left: 176px; font: 500 29px "Geist"; letter-spacing: -0.015em; white-space: nowrap; }
+  /* biblioteca */
+  .cat { position: absolute; width: 292px; height: 176px; border-radius: 26px; background: var(--nube); }
+  .cat b { position: absolute; left: 20px; top: 18px; font: 600 26px "Geist"; letter-spacing: -0.02em; white-space: nowrap; }
+  .cat span { position: absolute; left: 20px; bottom: 14px; font: 700 58px "Geist"; letter-spacing: -0.03em; }
+  .cat svg { position: absolute; right: 18px; bottom: 22px; }
+  .herr { position: absolute; top: 0; width: 168px; text-align: center; font: 500 22px "Geist"; }
+  .herr div { width: 76px; height: 76px; margin: 0 auto 10px; border-radius: 24px; background: rgba(18,18,18,.08); display: flex; align-items: center; justify-content: center; }
+</style>
+<script src="fuentes/gsap.min.js"></script>
+<script src="datos/datos.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-sonido-c" data-width="1080" data-height="1920" data-duration="30">
+  <div id="todo" class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 900px">
+    <div id="barra" class="abs" style="left:0;top:118px;width:1080px;height:90px"></div>
+    <div id="tits"></div>
+    <div id="main" class="tarjeta" style="left:40px;top:440px;width:1000px;height:570px"></div>
+    <div id="chat" class="tarjeta" style="left:40px;top:1030px;width:1000px;height:150px;border-radius:40px"></div>
+    <div id="tl" class="tarjeta" style="left:40px;top:1198px;width:1000px;height:242px;border-radius:36px"></div>
+    <div id="trans" class="abs" style="left:60px;top:1472px;width:840px;height:92px">
+      <div class="abs" style="left:0;top:0;width:92px;height:92px;border-radius:46px;background:var(--tinta);display:flex;align-items:center;justify-content:center"><svg width="30" height="34" viewBox="0 0 30 34"><path d="M4 2l24 15L4 32z" fill="#d6f25a"/></svg></div>
+      <div id="relojG" class="abs mono" style="left:116px;top:12px;font:700 40px 'Geist Mono';letter-spacing:-.02em">00:00:00</div>
+      <div class="abs" style="left:118px;top:62px;font:500 20px Geist;color:rgba(18,18,18,.6)">reproduciendo · 48 kHz</div>
+      <div class="abs" style="left:420px;top:20px;width:420px;height:54px">
+        <div class="abs mono" style="left:0;top:2px;font:700 18px 'Geist Mono'">L</div><div class="abs" style="left:26px;top:4px;width:394px;height:16px;border-radius:8px;background:rgba(18,18,18,.12);overflow:hidden"><div id="mL" style="width:100%;height:100%;background:var(--tinta);border-radius:8px;transform-origin:0 50%;transform:scaleX(0)"></div></div>
+        <div class="abs mono" style="left:0;top:32px;font:700 18px 'Geist Mono'">R</div><div class="abs" style="left:26px;top:34px;width:394px;height:16px;border-radius:8px;background:rgba(18,18,18,.12);overflow:hidden"><div id="mR" style="width:100%;height:100%;background:var(--tinta);border-radius:8px;transform-origin:0 50%;transform:scaleX(0)"></div></div>
+      </div></div>
+    <div id="herr" class="abs" style="left:60px;top:1604px;width:840px;height:130px"></div>
+    <div id="hoja" class="tarjeta" style="left:40px;top:1960px;width:1000px;height:930px;visibility:hidden"></div>
+    <div id="cta" class="tarjeta" style="left:40px;top:440px;width:1000px;height:900px;visibility:hidden"></div>
+  </div>
+</div>
+<script>
+(() => {
+  const T = D.T, A = D.analisis, $ = s => document.querySelector(s);
+  const NS = "http://www.w3.org/2000/svg";
+  const fmt = (v, d = 1) => v.toFixed(d).replace(".", ",").replace("-", "−");
+  const tc = t => { const f = Math.max(0, Math.round(t * 30)); const s = Math.floor(f / 30); return `00:${String(s).padStart(2, "0")}:${String(f % 30).padStart(2, "0")}`; };
+  const html = (el, h) => { el.insertAdjacentHTML("beforeend", h); return el.lastElementChild; };
+  const svg = (w, h, inner, extra = "") => `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" ${extra} xmlns="${NS}">${inner}</svg>`;
+  function ondaPath(mm, w, h, g = 1) {
+    const n = mm.length, up = [], dn = [];
+    for (let i = 0; i < n; i++) { const x = (i + 0.5) / n * w; up.push(`${x.toFixed(1)},${(h / 2 - Math.max(mm[i][1] * g, 0.006) * h / 2).toFixed(1)}`); dn.push(`${x.toFixed(1)},${(h / 2 - Math.min(mm[i][0] * g, -0.006) * h / 2).toFixed(1)}`); }
+    return `M0,${h / 2} L${up.join(" L")} L${w},${h / 2} L${dn.reverse().join(" L")} Z`;
+  }
+  function barrasPath(b, w, h, gap = 0.35, r = 0) {
+    const n = b.length, bw = w / n; let d = "";
+    for (let i = 0; i < n; i++) { const v = Math.max(0.06, b[i]) * h; const x = i * bw + bw * gap / 2; d += `M${x.toFixed(1)},${((h - v) / 2).toFixed(1)}h${(bw * (1 - gap)).toFixed(1)}v${v.toFixed(1)}h${(-bw * (1 - gap)).toFixed(1)}Z`; }
+    return d;
+  }
+  const marca = (s = 64, c = "#121212", f = "#d6f25a") => `<div style="width:${s}px;height:${s}px;border-radius:${s * 0.28}px;background:${c};display:flex;align-items:center;justify-content:center;flex:none">${svg(s * 0.6, s * 0.44, `<path d="M${s * .03} ${s * .22}h${s * .06}M${s * .17} ${s * .11}v${s * .22}M${s * .29} ${s * .03}v${s * .38}M${s * .41} ${s * .14}v${s * .16}M${s * .53} ${s * .22}h${s * .04}" stroke="${f}" stroke-width="${s * 0.075}" stroke-linecap="round"/>`)}</div>`;
+
+  // ================= BARRA SUPERIOR (no es zona importante) =================
+  html($("#barra"), `<div class="abs" style="left:60px;top:12px;display:flex;align-items:center;gap:16px">${marca(60)}<div style="font:700 36px Geist;letter-spacing:-.035em">BizzSound</div></div>
+    <div class="abs" style="right:60px;top:14px;height:58px;padding:0 28px;border-radius:29px;background:var(--tinta);color:var(--lima);font:600 25px Geist;display:flex;align-items:center">Exportar</div>`);
+  // ================= TITULARES =================
+  const TIT = $("#tits");
+  const tit = (lineas) => html(TIT, `<div class="tit" style="visibility:hidden">${lineas.map(l => `<span class="l"><span>${l}</span></span>`).join("")}</div>`);
+  const H1 = tit(["Claude ya <b>oye</b>", "tus sonidos."]);
+  const H2 = tit(["Mide cada <b>detalle</b>", "al instante."]);
+  const H3 = tit(["Lo <b>edita</b> por ti:", "tú solo se lo pides."]);
+  const H4 = tit(["Y lo pone", "<b>al fotograma</b>."]);
+  const H5 = tit([`<b id="num5">623</b> sonidos`, "para tus reels."]);
+  const H6 = html(TIT, `<div class="tit" style="visibility:hidden;top:250px"><span class="l"><span style="display:inline-flex;align-items:center;gap:22px">${marca(96)}<span style="font-size:96px;letter-spacing:-.05em">BizzSound</span></span></span></div>`);
+
+  // ================= TARJETA PRINCIPAL =================
+  const M = $("#main");
+  // ---- vista 1: el golpe (oír) ----
+  const V1 = html(M, `<div class="vista"></div>`);
+  html(V1, `<div class="abs" style="left:36px;top:30px;display:flex;align-items:center;gap:14px;white-space:nowrap">
+      <span class="mono" style="font:600 24px 'Geist Mono';padding:8px 14px;border-radius:12px;background:var(--nube)">${D.hero.id}</span>
+      <span style="font:700 32px Geist;letter-spacing:-.03em">${D.hero.nombre}</span></div>
+    <div id="oyendo" class="abs" style="right:32px;top:26px;height:56px;padding:0 22px 0 18px;border-radius:28px;background:var(--lima);display:flex;align-items:center;gap:12px;font:600 24px Geist">
+      <div style="display:flex;gap:4px;align-items:center;height:28px">${[0, 1, 2, 3].map(i => `<i class="eqb" style="display:block;width:5px;height:28px;border-radius:3px;background:var(--tinta);transform-origin:50% 50%"></i>`).join("")}</div><span id="oyeTxt">Escuchando</span></div>`);
+  const OW = 928, OH = 290;
+  const ondaCaja = html(V1, `<div class="abs" style="left:36px;top:110px;width:${OW}px;height:${OH}px;border-radius:24px;background:var(--nube);overflow:hidden"></div>`);
+  const ondaZ = html(ondaCaja, `<div class="abs" style="left:0;top:0;width:${OW}px;height:${OH}px;transform-origin:0 50%"></div>`);
+  html(ondaZ, svg(OW, OH, `<defs><clipPath id="oido"><rect id="oidoR" x="0" y="0" width="0" height="${OH}"/></clipPath></defs>
+      <path d="${ondaPath(D.hero.mm, OW, OH - 40, 0.95)}" transform="translate(0,20)" fill="#c4c8cf"/>
+      <path d="${ondaPath(D.hero.mm, OW, OH - 40, 0.95)}" transform="translate(0,20)" fill="#121212" clip-path="url(#oido)"/>`));
+  const cab1 = html(ondaZ, `<div class="abs" style="left:0;top:0;width:4px;height:${OH}px;background:var(--tinta)"><div style="position:absolute;left:-10px;top:-2px;width:24px;height:24px;border-radius:12px;background:var(--tinta);box-shadow:0 0 0 5px var(--lima)"></div></div>`);
+  const ataque = html(ondaZ, `<div class="abs" style="left:4px;top:0;height:${OH}px;width:0;border-left:3px dashed var(--tinta);opacity:0"><div style="position:absolute;left:12px;top:18px;padding:6px 14px;border-radius:14px;background:var(--tinta);color:var(--lima);font:600 22px Geist;white-space:nowrap">ataque · ${A.ataque_ms} ms</div></div>`);
+  const MEDS = [["Pico", fmt(A.pico_db), "dB"], ["Ataque", String(A.ataque_ms), "ms"], ["Tono", A.nota.replace("#", "♯"), `${A.tono_hz} Hz`], ["Cola", fmt(A.dur_s, 2), "s"]];
+  const meds = MEDS.map(([l, v, u], i) => html(V1, `<div class="med" style="left:${36 + i * 237}px;top:422px;opacity:0"><small>${l}</small><b>${v}<i>${u}</i></b></div>`));
+  // ---- vista 2: edición (antes y después) ----
+  const V2 = html(M, `<div class="vista" style="visibility:hidden;opacity:0"></div>`);
+  const OPS = ["Reverse", "Pitch −5", "EQ 900 Hz", "Capas"];
+  const pills = OPS.map((o, i) => html(V2, `<div class="pill abs" style="left:${36 + [0, 186, 384, 618][i]}px;top:30px">${o}</div>`));
+  const EW = 928, EH1 = 120, EH2 = 270;
+  html(V2, `<div class="abs" style="left:36px;top:118px;width:${EW}px;height:${EH1 + 20}px;border-radius:22px;background:var(--nube)"></div>
+    <div class="abs" style="left:56px;top:128px;font:600 22px Geist;color:var(--gris)">Antes</div>`);
+  const antes = html(V2, svg(EW, EH1, `<path id="antesP" d="${ondaPath(D.edit.original, EW, EH1, 0.9)}" fill="#a9aeb6"/>`, `class="abs" style="left:36px;top:128px"`));
+  const despBox = html(V2, `<div class="abs" style="left:36px;top:272px;width:${EW}px;height:${EH2}px;border-radius:22px;background:var(--nube);overflow:hidden"></div>`);
+  html(V2, `<div class="abs" style="left:56px;top:284px;padding:4px 14px;border-radius:12px;background:var(--tinta);color:var(--lima);font:600 22px Geist">Después</div>`);
+  const VERS = ["reverse", "pitch", "eq"];
+  const desp = VERS.map((k, i) => html(despBox, svg(EW, EH2 - 30, `<defs><clipPath id="cd${i}"><rect id="cdr${i}" x="0" y="0" width="0" height="${EH2}"/></clipPath></defs>
+      <rect x="0" y="0" width="${EW}" height="${EH2}" fill="#eef0f3" clip-path="url(#cd${i})"/>
+      <path d="${ondaPath(D.edit[k], EW, EH2 - 30, 0.92)}" fill="#121212" clip-path="url(#cd${i})"/>`, `class="abs" style="left:0;top:24px;visibility:hidden"`)));
+  const capaN = [["Whoosh", D.edit.capas.w], ["Golpe", D.edit.capas.h], ["Snap", D.edit.capas.s]];
+  const capas = capaN.map(([n, mm], i) => html(despBox, `<div class="abs" style="left:0;top:${48 + i * 72}px;width:${EW}px;height:70px;opacity:0">
+      ${svg(EW, 62, `<path d="${ondaPath(mm, EW, 62, 0.95)}" fill="#121212"/>`, `class="abs" style="left:0;top:4px"`)}
+      <div class="abs" style="right:16px;top:16px;font:600 22px Geist;background:#fff;padding:2px 12px;border-radius:10px">${n}</div></div>`));
+  const suma = html(despBox, svg(EW, EH2 - 30, `<path d="${ondaPath(D.edit.capas.suma, EW, EH2 - 30, 0.92)}" fill="#121212"/>`, `class="abs" style="left:0;top:24px;opacity:0"`));
+  const cab2 = html(despBox, `<div class="abs" style="left:0;top:0;width:4px;height:${EH2}px;background:var(--tinta);opacity:0"></div>`);
+  // ---- vista 3: la vista previa del reel ----
+  const V3 = html(M, `<div class="vista" style="visibility:hidden;opacity:0"></div>`);
+  const TOMAS = [[0, 1.0, "3 trucos", "#eef0f3", "#121212"], [1.0, 2.2, "para editar", "#c3e43a", "#121212"], [2.2, 3.0, "Título", "#121212", "#ffffff"],
+                 [3.0, 4.2, "Zoom", "#eef0f3", "#121212"], [4.2, 5.4, "Cambio", "#c3e43a", "#121212"], [5.4, 5.86, "Listo", "#121212", "#ffffff"]];
+  const prev = TOMAS.map(([a, b, w, bg, fg], i) => html(V3, `<div class="abs" style="left:24px;top:24px;width:952px;height:322px;border-radius:30px;background:${bg};color:${fg};visibility:${i ? "hidden" : "inherit"};overflow:hidden">
+      <div class="abs pw" style="left:0;top:0;width:952px;height:322px;display:flex;align-items:center;justify-content:center;font:800 104px Geist;letter-spacing:-.05em;white-space:nowrap">${w}</div></div>`));
+  html(V3, `<div class="abs" style="left:52px;top:46px;height:44px;padding:0 16px;border-radius:22px;background:rgba(255,255,255,.85);display:flex;align-items:center;gap:10px;font:600 22px Geist">
+      ${svg(16, 18, `<path d="M1 1l14 8-14 8z" fill="#121212"/>`)}<span id="tcPrev" class="mono" style="font:600 26px 'Geist Mono'">00:00:00</span></div>`);
+
+  // ================= CONVERSACIÓN CON CLAUDE =================
+  const C = $("#chat");
+  const burb = (txt) => html(C, `<div class="burbuja" style="top:16px;opacity:0">${txt}</div>`);
+  const B1 = burb("Escucha este golpe");
+  const B2 = burb("Conviértelo en transición");
+  const B3 = html(C, `<div class="burbuja" style="top:16px;opacity:0"><span id="tipeo"></span><span id="caret" style="display:inline-block;width:3px;height:30px;background:var(--lima);margin-left:3px"></span></div>`);
+  html(C, `<div class="claude" style="top:84px"><i></i>Claude</div>`);
+  const resp = (txt) => html(C, `<div class="resp" style="top:91px;opacity:0">${txt}</div>`);
+  const R = {
+    oye: resp(`Escuchando el golpe…`),
+    mide: resp(`Ataque ${A.ataque_ms} ms · ${A.nota.replace("#", "♯")} · cola de ${fmt(A.dur_s, 1)} s`),
+    rev: resp("Lo pongo en reverse, sin agudos…"), pit: resp("Le bajo 5 semitonos…"), eq: resp("Paso bajo a 900 Hz…"), cap: resp("Y lo sumo en 3 capas. Listo."),
+    aco: resp("Busco 6 sonidos en BizzSound…"), fin: resp("6 sonidos, cada uno al fotograma ✓"),
+    cl: D.clips.map((c, i) => resp(`${c.n} → corte ${i + 1}`)),
+  };
+
+  // ================= LÍNEA DE TIEMPO =================
+  const TL = $("#tl"), X0 = 76, PPS = 900 / 5.86, rx = r => X0 + r * PPS;
+  const tcs = html(TL, `<div class="abs" style="left:0;top:10px;width:1000px;height:26px"></div>`);
+  for (let s = 0; s <= 5; s++) html(tcs, `<div class="abs mono" style="left:${rx(s) - 4}px;top:0;font:500 21px 'Geist Mono';color:var(--gris)">${s ? `0:0${s}` : "0:00"}</div>`);
+  const filaV = html(TL, `<div class="abs" style="left:0;top:40px;width:1000px;height:56px"><div class="ico" style="top:6px">${svg(22, 18, `<rect x="1" y="2" width="14" height="14" rx="3" fill="none" stroke="#6c7079" stroke-width="2"/><path d="M15 9l6-4v8z" fill="#6c7079"/>`)}</div></div>`);
+  const carrilV = html(filaV, `<div class="carril" style="top:0;height:56px;background:none"></div>`);
+  TOMAS.forEach(([a, b, w, bg, fg]) => html(carrilV, `<div class="toma" style="left:${(a) * PPS + 2}px;width:${(b - a) * PPS - 4}px;background:${bg};color:${fg}">${(b - a) > 0.7 ? w : ""}</div>`));
+  const filas = [0, 1, 2].map(i => { const f = html(TL, `<div class="abs" style="left:0;top:${104 + i * 46}px;width:1000px;height:40px"><div class="ico" style="top:-2px">A${i + 1}</div></div>`); return { f, c: html(f, `<div class="carril" style="top:0;height:40px"></div>`) }; });
+  // el golpe seleccionado (0-13,5)
+  const heroClip = html(filas[0].c, `<div class="clip" style="left:${0.3 * PPS}px;width:${2.0 * PPS}px;box-shadow:inset 0 0 0 3px #121212;background:var(--lima)"><div class="n">Golpe de corte</div></div>`);
+  // los 6 clips que acomoda Claude
+  const LUGAR = [[1.0, 0], [2.2, 1], [3.0, 0], [4.2, 1], [4.2, 0], [5.4, 2]];
+  const clips = D.clips.map((c, i) => {
+    const [r, p] = LUGAR[i]; const ini = i === 5 ? r - c.d : r - c.a; const w = Math.max(c.d * PPS, 104);
+    const el = html(filas[p].c, `<div class="clip" style="left:${(ini) * PPS}px;width:${w}px;opacity:0">${svg(w - 16, 50, `<path d="${barrasPath(c.b, w - 16, 50, 0.3)}" fill="#121212"/>`, `class="wv" style="left:8px;bottom:17px;opacity:0"`)}</div>`);
+    return { el, r, p };
+  });
+  const snap = html(TL, `<div class="abs" style="left:0;top:34px;width:4px;height:200px;background:var(--tinta);opacity:0">
+      <div id="snapTag" style="position:absolute;left:0;top:-32px;transform:translateX(-50%);height:44px;padding:0 16px;border-radius:22px;background:var(--tinta);color:#fff;display:flex;align-items:center;gap:10px;white-space:nowrap;font:600 23px Geist"><span id="snapN">Obturador</span><span id="snapTC" class="mono" style="font:700 23px 'Geist Mono';color:var(--lima)">00:01:00</span></div></div>`);
+  const cabTL = html(TL, `<div class="abs" style="left:${rx(0)}px;top:34px;width:4px;height:200px;background:var(--tinta)"><div style="position:absolute;left:-8px;top:0;width:20px;height:20px;border-radius:10px;background:var(--tinta)"></div></div>`);
+
+  // ================= HERRAMIENTAS (abajo, decorativo) =================
+  const HER = [["Cortar", `<path d="M6 4l12 16M18 4L6 20" stroke="#121212" stroke-width="2.4" stroke-linecap="round"/>`], ["Sonidos", `<path d="M3 12h2M8 7v10M12 3v18M16 8v8M20 12h1" stroke="#121212" stroke-width="2.4" stroke-linecap="round"/>`],
+    ["Claude", `<circle cx="12" cy="12" r="5" fill="#121212"/>`], ["Texto", `<path d="M5 6h14M12 6v13" stroke="#121212" stroke-width="2.6" stroke-linecap="round"/>`], ["Música", `<path d="M9 18V6l10-2v12" stroke="#121212" stroke-width="2.4" fill="none"/><circle cx="7" cy="18" r="2.6" fill="#121212"/><circle cx="17" cy="16" r="2.6" fill="#121212"/>`]];
+  HER.forEach(([n, ic], i) => html($("#herr"), `<div class="herr" style="left:${i * 168}px"><div style="${n === "Claude" ? "background:#121212" : ""}">${svg(26, 26, n === "Claude" ? `<circle cx="13" cy="13" r="6" fill="#d6f25a"/>` : ic, `viewBox="0 0 24 24"`)}</div>${n}</div>`));
+
+  // ================= HOJA DE LA BIBLIOTECA =================
+  const HJ = $("#hoja");
+  html(HJ, `<div class="abs" style="left:450px;top:16px;width:100px;height:8px;border-radius:4px;background:var(--nube2)"></div>
+    <div class="abs" style="left:40px;top:50px;display:flex;align-items:center;gap:16px">${marca(56)}<div style="font:700 38px Geist;letter-spacing:-.035em">Biblioteca</div></div>
+    <div class="abs" style="left:40px;top:124px;width:920px;height:72px;border-radius:36px;background:var(--nube);font:500 27px Geist;color:var(--gris);display:flex;align-items:center;padding-left:30px;box-sizing:border-box">Pídele a Claude: “un whoosh suave para el zoom”</div>`);
+  const CATS = Object.entries(D.categorias);
+  const ondaCat = c => (D.filas.find(f => f[2] === c) || D.filas[0])[4];
+  const cats = CATS.map(([n, k], i) => html(HJ, `<div class="cat" style="left:${40 + (i % 3) * 314}px;top:${226 + Math.floor(i / 3) * 196}px;opacity:0"><b>${n}</b><span>${k}</span>
+      ${svg(110, 40, `<path d="${barrasPath(ondaCat(n), 110, 40, 0.35)}" fill="#121212"/>`)}</div>`));
+  html(HJ, `<div class="abs" style="left:40px;top:850px;width:920px;font:500 26px Geist;color:var(--gris);text-align:center">WAV 48 kHz · 24 bit · nombrados por uso y carácter</div>`);
+
+  // ================= LLAMADA A LA ACCIÓN =================
+  const CT = $("#cta");
+  html(CT, `<div class="abs" style="left:0;top:150px;width:1000px;text-align:center;font:800 120px Geist;letter-spacing:-.055em">Comenta</div>`);
+  const soundW = 640, soundH = 200;
+  const SOUND = html(CT, `<div class="abs" style="left:${500 - soundW / 2}px;top:320px;width:${soundW}px;height:${soundH}px;border-radius:40px;background:var(--tinta);overflow:hidden">
+      <div class="sl" style="position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;font:800 124px Geist;letter-spacing:-.04em;color:var(--lima)">SOUND</div>
+      ${svg(soundW, 44, `<path d="${barrasPath(D.pop.b.concat(D.pop.b.slice().reverse()).slice(0, 60), soundW, 44, 0.4)}" fill="#d6f25a" opacity=".45"/>`, `class="abs" style="left:0;bottom:12px"`)}
+      <div id="cabS" class="abs" style="left:0;top:0;width:5px;height:${soundH}px;background:var(--lima);opacity:0"></div></div>`);
+  html(CT, `<div class="abs" style="left:0;top:560px;width:1000px;text-align:center;font:600 56px Geist;letter-spacing:-.035em">y te lo enviamos por DM.</div>`);
+  const finCT = html(CT, `<div class="abs" style="left:0;top:720px;width:1000px;text-align:center;opacity:0">
+      <div style="font:500 30px Geist;color:var(--gris)">${D.total} sonidos · Claude los oye, edita y acomoda</div></div>`);
+
+  // ================= LA LÍNEA DE TIEMPO (GSAP) =================
+  const tl = gsap.timeline({ paused: true });
+  const entra = (el, t) => { tl.set(el, { visibility: "visible" }, t); tl.fromTo(el.querySelectorAll(".l > span"), { yPercent: 110 }, { yPercent: 0, duration: 0.55, ease: "expo.out", stagger: 0.07, immediateRender: false }, t); };
+  const sale = (el, t) => { tl.to(el.querySelectorAll(".l > span"), { yPercent: -110, duration: 0.28, ease: "power3.in", stagger: 0.03 }, t); tl.set(el, { visibility: "hidden" }, t + 0.4); };
+  const dice = (el, t, d = 0.25) => tl.fromTo(el, { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: d, ease: "power3.out", immediateRender: false }, t);
+  const calla = (el, t) => { tl.to(el, { opacity: 0, y: -10, duration: 0.1, ease: "power2.in" }, t); tl.set(el, { opacity: 0 }, t + 0.1); };
+  // cambio de vista en la tarjeta: la vieja se va a la izquierda con desenfoque, la nueva entra desde la derecha
+  const cambia = (de, a, t) => {
+    tl.to(de, { x: -260, opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, t - 0.3);
+    tl.set(de, { visibility: "hidden" }, t); tl.set(a, { visibility: "visible" }, t);
+    tl.fromTo(a, { x: 260, opacity: 0, filter: "blur(10px)" }, { x: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out", immediateRender: false }, t);
+  };
+  const empuja = (t, s = 1.012) => { tl.to("#todo", { scale: s, duration: 0.09, ease: "power2.out" }, t); tl.to("#todo", { scale: 1, duration: 0.35, ease: "power2.out" }, t + 0.09); };
+
+  // ---- reloj de la vista previa y ecualizador del "escuchando" (un set por fotograma) ----
+  const eqb = [...document.querySelectorAll(".eqb")];
+  for (let f = 0; f < 900; f++) {
+    const t = f / 30, L = D.meter.L[f] || 0;
+    tl.set("#mL", { scaleX: Math.min(1, (D.meter.L[f] || 0) / 0.85) }, t); tl.set("#mR", { scaleX: Math.min(1, (D.meter.R[f] || 0) / 0.85) }, t);
+    if (f % 1 === 0) tl.set("#relojG", { innerText: tc(t) }, t);
+    if (t < T.edita) eqb.forEach((b, k) => tl.set(b, { scaleY: Math.max(0.15, Math.min(1, L * (0.6 + 0.4 * Math.abs(Math.sin(f * 0.9 + k * 1.7))))) }, t));
+  }
+
+  // ============ 1 · GANCHO 0–3,5 ============
+  tl.set(H1, { visibility: "visible" }, 0);
+  tl.fromTo(H1.querySelectorAll(".l > span"), { yPercent: 0 }, { yPercent: 0, duration: 0.01 }, 0);
+  tl.set(B1, { opacity: 1 }, 0); tl.set(R.oye, { opacity: 1 }, 0);
+  tl.fromTo(ondaZ, { scale: 2.6 }, { scale: 1, duration: T.escucha - 0.2, ease: "power2.inOut", immediateRender: true }, 0.3);
+  tl.fromTo("#oidoR", { attr: { width: 0 } }, { attr: { width: OW }, duration: 2.6, ease: "none", immediateRender: true }, T.hero);
+  tl.fromTo(cab1, { x: 0 }, { x: OW - 4, duration: 2.6, ease: "none", immediateRender: true }, T.hero);
+  tl.fromTo(cabTL, { x: 0.3 * PPS }, { x: 2.3 * PPS, duration: 2.6, ease: "none", immediateRender: true }, T.hero);
+  tl.to(ataque, { opacity: 1, duration: 0.2 }, T.hero + 0.3);
+  empuja(T.hero, 1.02);
+  // ============ 2 · ESCUCHA 3,5–7 ============
+  sale(H1, T.escucha - 0.3); entra(H2, T.escucha + 0.05);
+  calla(R.oye, T.escucha - 0.05); dice(R.mide, T.escucha + 0.08);
+  T.datos.forEach((t, i) => { tl.fromTo(meds[i], { opacity: 0, y: 24, scale: 0.92 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "back.out(2)", immediateRender: false }, t - 0.02); });
+  tl.set("#oyeTxt", { innerText: "Analizado" }, T.datos[3]); tl.to("#oyendo", { backgroundColor: "#121212", color: "#d6f25a", duration: 0.2 }, T.datos[3]);
+  tl.to(".eqb", { backgroundColor: "#d6f25a", duration: 0.2 }, T.datos[3]);
+  empuja(T.escucha);
+  // ============ 3 · EDITA 7–13,5 ============
+  sale(H2, T.edita - 0.3); entra(H3, T.edita + 0.05);
+  cambia(V1, V2, T.edita);
+  calla(B1, T.edita - 0.25); dice(B2, T.edita - 0.05); calla(R.mide, T.edita - 0.25);
+  const RS = [R.rev, R.pit, R.eq, R.cap];
+  T.ops.forEach((t, i) => {
+    tl.to(pills[i], { backgroundColor: "#121212", color: "#d6f25a", duration: 0.12 }, t);
+    if (i) tl.to(pills[i - 1], { backgroundColor: "#eef0f3", color: "#121212", duration: 0.12 }, t);
+    tl.fromTo(pills[i], { scale: 0.92 }, { scale: 1, duration: 0.35, ease: "back.out(3)", immediateRender: false }, t);
+    if (i) calla(RS[i - 1], t - 0.1); dice(RS[i], t + 0.02);
+    tl.set(cab2, { opacity: 1 }, t + 0.1);
+    tl.fromTo(cab2, { x: 0 }, { x: EW - 4, duration: 1.3, ease: "none", immediateRender: false }, t + 0.12);
+    if (i < 3) {
+      tl.set(desp[i], { visibility: "visible" }, t + 0.1);
+      tl.fromTo(`#cdr${i}`, { attr: { width: 0 } }, { attr: { width: EW } }, t + 0.1).duration(0);
+      tl.fromTo(`#cdr${i}`, { attr: { width: 0 } }, { attr: { width: EW }, duration: 1.3, ease: "none", immediateRender: false }, t + 0.12);
+      if (i) tl.set(desp[i - 1], { visibility: "hidden" }, t + 1.45);
+      // el "antes" de cada paso es el "después" del anterior
+      if (i) tl.set("#antesP", { attr: { d: ondaPath(D.edit[VERS[i - 1]], EW, EH1, 0.9) } }, t);
+    } else {
+      tl.set("#antesP", { attr: { d: ondaPath(D.edit.eq, EW, EH1, 0.9) } }, t);
+      tl.to(desp[2], { opacity: 0, duration: 0.2 }, t + 0.02);
+      capas.forEach((c, k) => tl.fromTo(c, { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out", immediateRender: false }, t + 0.06 + k * 0.08));
+      capas.forEach((c, k) => tl.to(c, { opacity: 0, y: 72 - k * 72, duration: 0.3, ease: "power3.in" }, t + 0.75));
+      tl.fromTo(suma, { opacity: 0, scaleY: 0.3 }, { opacity: 1, scaleY: 1, duration: 0.35, ease: "back.out(1.6)", immediateRender: false, transformOrigin: "50% 50%" }, t + 1.02);
+    }
+    empuja(t + 0.12, 1.008);
+  });
+  // ============ 4 · ACOMODA 13,5–20: la línea de tiempo crece y los sonidos caen en los cortes ============
+  sale(H3, T.acomoda - 0.3); entra(H4, T.acomoda + 0.05);
+  cambia(V2, V3, T.acomoda);
+  const lay = T.acomoda - 0.3;
+  tl.to("#main", { height: 380, duration: 0.6, ease: "power3.inOut" }, lay);
+  tl.to("#chat", { top: 838, duration: 0.6, ease: "power3.inOut" }, lay);
+  tl.to("#tl", { top: 1006, height: 434, duration: 0.6, ease: "power3.inOut" }, lay);
+  tl.to(filaV, { top: 46, duration: 0.6, ease: "power3.inOut" }, lay);
+  tl.to([filaV, carrilV], { height: 84, duration: 0.6, ease: "power3.inOut" }, lay);
+  filas.forEach((f, i) => { tl.to(f.f, { top: 146 + i * 94, height: 84, duration: 0.6, ease: "power3.inOut" }, lay); tl.to(f.c, { height: 84, duration: 0.6, ease: "power3.inOut" }, lay); });
+  tl.to(".toma", { fontSize: 24, duration: 0.6 }, lay);
+  tl.to([snap, cabTL], { height: 390, duration: 0.6, ease: "power3.inOut" }, lay);
+  tl.to(heroClip, { opacity: 0, duration: 0.25 }, lay);
+  tl.set(cabTL, { x: 0 }, T.acomoda);
+  calla(B2, T.acomoda - 0.25); calla(R.cap, T.acomoda - 0.25);
+  tl.set(B3, { opacity: 1 }, T.tipeo - 0.05);
+  const PR = "Ponle sonido a los cortes";
+  for (let k = 1; k <= PR.length; k++) tl.set("#tipeo", { innerText: PR.slice(0, k) }, T.tipeo + (k - 1) / 30);
+  tl.set("#caret", { opacity: 0 }, T.enter);
+  tl.fromTo(B3, { scale: 1.05 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false, transformOrigin: "100% 50%" }, T.enter);
+  dice(R.aco, T.enter + 0.05);
+  clips.forEach((k, i) => {
+    const t = T.clips[i];
+    tl.fromTo(k.el, { opacity: 0, y: -90, scale: 1.1 }, { opacity: 1, y: 0, scale: 1, duration: 0.24, ease: "power3.out", immediateRender: false }, t - 0.2);
+    tl.to(k.el.querySelector(".wv"), { opacity: 1, duration: 0.2 }, t);
+    tl.fromTo(k.el, { backgroundColor: "#d6f25a" }, { backgroundColor: "#ffffff", duration: 0.7, ease: "power2.out", immediateRender: false }, t + 0.02);
+    tl.set(snap, { x: rx(k.r) - 2, opacity: 1 }, t - 0.02); tl.set("#snapTC", { innerText: tc(k.r) }, t - 0.02); tl.set("#snapN", { innerText: D.clips[i].n }, t - 0.02);
+    tl.set("#snapTag", { xPercent: k.r > 4.6 ? -88 : k.r < 1.2 ? -20 : 0 }, t - 0.02);
+    tl.to(snap, { opacity: 0, duration: 0.3 }, t + 0.45);
+    // la vista previa muestra la toma del corte
+    const ti = TOMAS.findIndex(([a, b]) => k.r >= a && k.r < b);
+    prev.forEach((p, j) => tl.set(p, { visibility: j === ti ? "inherit" : "hidden" }, t - 0.02));
+    tl.set("#tcPrev", { innerText: tc(k.r) }, t - 0.02);
+    tl.fromTo(prev[ti].querySelector(".pw"), { scale: 1.08 }, { scale: 1, duration: 0.5, ease: "power3.out", immediateRender: false }, t);
+    empuja(t, 1.01);
+  });
+  calla(R.aco, T.clips[0] - 0.14);
+  R.cl.forEach((r, i) => { tl.set(r, { opacity: 1, y: 0 }, T.clips[i] - 0.02); if (i < 5) tl.set(r, { opacity: 0 }, T.clips[i + 1] - 0.02); });
+  calla(R.cl[5], T.clips[5] + 0.45); dice(R.fin, T.clips[5] + 0.57);
+  // vista previa: el cabezal recorre el final y se frena con el tape stop
+  tl.fromTo(cabTL, { x: rx(3.0) - rx(0) }, { x: rx(4.75) - rx(0), duration: T.cinta - 18.9, ease: "none", immediateRender: false }, 18.9);
+  tl.to(cabTL, { x: rx(5.05) - rx(0), duration: 0.6, ease: "power2.out" }, T.cinta);
+  tl.to("#todo", { scale: 0.94, duration: 0.6, ease: "power2.out" }, T.cinta);
+  // ============ 5 · LA BIBLIOTECA 21–25 ============
+  sale(H4, T.revela - 0.1);
+  tl.set("#hoja", { visibility: "visible" }, T.build - 0.6);
+  tl.to("#hoja", { top: 440, duration: 0.7, ease: "power3.out" }, T.build - 0.6);
+  tl.to(["#main", "#chat", "#tl"], { opacity: 0, duration: 0.3 }, T.build - 0.6);
+  tl.to("#todo", { scale: 1, duration: 0.7, ease: "power3.out" }, T.build - 0.6);
+  entra(H5, T.build + 0.05);
+  const NT = Math.round((T.drop - T.build) * 30);
+  for (let k = 0; k <= NT; k++) { const p = k / NT; tl.set("#num5", { innerText: k === NT ? D.total : Math.round(D.total * Math.pow(p, 2.2)) }, T.build + k / 30); }
+  cats.forEach((c, i) => tl.fromTo(c, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out", immediateRender: false }, T.build - 0.55 + i * 0.05));
+  empuja(T.drop, 1.03);
+  for (let b = 0; b < 8; b++) { const t = T.drop + b * 0.5, c = cats[b % cats.length]; tl.set(cats, { backgroundColor: "#eef0f3" }, t); tl.set(c, { backgroundColor: "#d6f25a" }, t); }
+  // ============ 6 · LLAMADA A LA ACCIÓN 25–30 ============
+  sale(H5, T.cta - 0.3); entra(H6, T.cta + 0.05);
+  tl.to("#barra", { opacity: 0, y: -20, duration: 0.3, ease: "power2.in" }, T.cta - 0.3);
+  tl.to("#hoja", { top: 1960, duration: 0.5, ease: "power3.in" }, T.cta - 0.4);
+  tl.set("#cta", { visibility: "visible" }, T.cta - 0.05);
+  tl.fromTo("#cta", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: "expo.out", immediateRender: false }, T.cta - 0.05);
+  tl.fromTo(SOUND, { opacity: 0, scaleX: 0.15, scaleY: 0.6 }, { opacity: 1, scaleX: 1, scaleY: 1, duration: 0.3, ease: "expo.out", immediateRender: true }, T.pop - 0.12);
+  tl.fromTo(SOUND.querySelector(".sl"), { yPercent: 60, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.3, ease: "expo.out", immediateRender: true }, T.pop - 0.06);
+  empuja(T.pop, 1.02);
+  // el cabezal cruza SOUND en el relleno y lo "toca" en el remate
+  tl.set("#cabS", { opacity: 1 }, T.relleno);
+  tl.fromTo("#cabS", { x: 0 }, { x: soundW * 0.42, duration: T.remate - T.relleno, ease: "power1.in", immediateRender: false }, T.relleno);
+  tl.to(SOUND, { backgroundColor: "#d6f25a", duration: 0.08 }, T.remate); tl.to(SOUND.querySelector(".sl"), { color: "#121212", duration: 0.08 }, T.remate);
+  tl.to("#cabS", { x: soundW, duration: 1.2, ease: "none" }, T.remate); tl.set("#cabS", { opacity: 0 }, T.remate + 1.2);
+  empuja(T.remate, 1.045);
+  tl.fromTo(SOUND, { scale: 1.08 }, { scale: 1, duration: 0.6, ease: "power3.out", immediateRender: false }, T.remate);
+  tl.to(finCT, { opacity: 1, duration: 0.5 }, T.remate + 0.3);
+  tl.to({}, { duration: 0.01 }, 29.99);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["promo-sonido-c"] = tl;
+})();
+</script>
+</body></html>

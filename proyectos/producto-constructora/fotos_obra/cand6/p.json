@@ -1,0 +1,35 @@
+[
+ {
+  "k": "p00",
+  "id": "f4dcaeb4-0b4d-4237-9686-ac9f7eac46f0",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 683,
+  "titulo": "Damaged plastered wall",
+  "url": "https://live.staticflickr.com/8675/30619381635_f7a1718b62_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/f4dcaeb4-0b4d-4237-9686-ac9f7eac46f0/thumb/"
+ },
+ {
+  "k": "p16",
+  "id": "c8867d12-62b1-4024-b82e-e1453c451022",
+  "lic": "cc0",
+  "src": "wikimedia",
+  "w": 2060,
+  "h": 3000,
+  "titulo": "<div class='fn'> Section of Stenciled Plaster Wall and Lating</div>",
+  "url": "https://upload.wikimedia.org/wikipedia/commons/5/56/Section_of_Stenciled_Plaster_Wall_and_Lating-saam_1966.100.jpg",
+  "thumb": "https://api.openverse.org/v1/images/c8867d12-62b1-4024-b82e-e1453c451022/thumb/"
+ },
+ {
+  "k": "p19",
+  "id": "4f51c9ad-05da-4e86-bbb2-c70380a28559",
+  "lic": "pdm",
+  "src": "flickr",
+  "w": 1024,
+  "h": 768,
+  "titulo": "White plastered wall",
+  "url": "https://live.staticflickr.com/8510/29091690125_80a59dac9c_b.jpg",
+  "thumb": "https://api.openverse.org/v1/images/4f51c9ad-05da-4e86-bbb2-c70380a28559/thumb/"
+ }
+]

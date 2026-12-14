@@ -1,0 +1,54 @@
+200 {
+ "consulta": "tenis blancos",
+ "talla": "40",
+ "color": null,
+ "encontrados": 3,
+ "productos": [
+  {
+   "producto": "Tenis Blancos Clásicos",
+   "categoria": "Tenis",
+   "precioCop": 189900,
+   "descripcion": "Tenis de cuero blanco con suela de caucho cosida y plantilla acolchada. Combinan con todo.",
+   "variantes": [
+    {
+     "sku": "TBC-BLA-40",
+     "talla": "40",
+     "color": "Blanco",
+     "disponibles": 12,
+     "fotoUrl": "material:foto-tenis-blancos-clasicos-blanco-6ec3dcd7"
+    }
+   ]
+  },
+  {
+   "producto": "Tenis de Lona",
+   "categoria": "Tenis",
+   "precioCop": 119900,
+   "descripcion": "Tenis de lona de caña baja, puntera de caucho y cordones de algodón.",
+   "variantes": [
+    {
+     "sku": "TLO-BLA-40",
+     "talla": "40",
+     "color": "Blanco",
+     "disponibles": 11,
+     "fotoUrl": null
+    }
+   ]
+  },
+  {
+   "producto": "Tenis de Plataforma",
+   "categoria": "Tenis",
+   "precioCop": 209900,
+   "descripcion": "Tenis de cuero con plataforma de 4 cm y suela antideslizante.",
+   "variantes": [
+    {
+     "sku": "TPL-BLAH-40",
+     "talla": "40",
+     "color": "Blanco hueso",
+     "disponibles": 8,
+     "fotoUrl": "material:foto-tenis-de-plataforma-blanco-hueso-040e2994"
+    }
+   ]
+  }
+ ],
+ "guiaTallas": "Cómo recomendar la talla (35 a 42): Largo del pie (del talón a la punta del dedo más largo, de pie y en la tarde): 35 = 22,5 cm; 36 = 23,2 cm; 37 = 23,9 cm; 38 = 24,6 cm; 39 = 25,3 cm; 40 = 26,0 cm; 41 = 26,7 cm; 42 = 27,4 cm. Pregunta primero qué talla usa en tenis o cuánto mide su pie. Tenis, tenis de lona y sandalias: horma normal, su talla de siempre. Mocasines, Oxford y baletas: horma ajustada; si queda entre dos tallas, la mayor. Botas y botines: si los va a usar con media gruesa, media talla más (la siguiente). Tacones: su talla de siempre; con el pie ancho, la siguiente. Nunca recomiendes una talla sin consultar el stock real de esa referencia y color.\nPolítica de cambios y devoluciones (siempre los atiende una persona): Cambio de talla o de referencia dentro de los 30 días siguientes a la entrega: el calzado sin uso, con su caja y sus etiquetas. El primer cambio de talla no tiene costo: Calzado Rivera paga el envío de vuelta. Garantía de 60 días por defectos de fábrica (costuras, suela despegada, herrajes). No hay cambio en calzado usado en la calle ni en referencias en promoción de cierre. La IA no aprueba ni niega cambios, devoluciones ni reembolsos: pide el número de pe"
+}

@@ -1,0 +1,8 @@
+
+> bizzgrowth-arm@1.0.0 dev:seed
+> docker compose -f infra/docker/compose.dev.yaml exec -w /app/apps/api api npm run -s db:seed
+
+[seed] tenant andina-propiedades (38d5b822-1226-53c3-a761-5d63e9d3059a)
+[seed] tenant caribe-hogar (5d6261ca-bcfc-51bf-b30a-006567f736ad)
+[seed] fotos de ejemplo copiadas a /data/storage/seed
+[seed] listo (usuarios y contraseñas en src/db/seed/README.md)

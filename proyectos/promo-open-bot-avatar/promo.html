@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<!-- Promo de 15 s de open-bot-avatar (github.com/DominikScholz/open-bot-avatar, MIT) para Reels/TikTok/Shorts.
+     Los avatares son los REALES: el paquete npm open-bot-avatar 0.5.2 (vendor/), con sus materiales plano, peludo y vidrio.
+     Música a 120 BPM: cada beat dura 0,5 s y todos los cortes caen en el pulso.
+     Render: GPU_VULKAN=1 node kit/herramientas/render.js proyectos/promo-open-bot-avatar promo.html <salida> --workers 1
+     (un solo proceso: los avatares guardan estado entre fotogramas, igual que en el navegador). -->
+<style>
+  @font-face { font-family: "Inter P"; font-weight: 700; src: url("../../kit/fuentes/inter-700.woff2") format("woff2"); }
+  @font-face { font-family: "Inter P"; font-weight: 600; src: url("../../kit/fuentes/inter-600.woff2") format("woff2"); }
+  html, body { margin: 0; background: #f6f3ec; }
+  #raiz { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: #f6f3ec; font-family: "Inter P", sans-serif; }
+  .esc { position: absolute; inset: 0; overflow: hidden; }
+  .av { position: absolute; }
+  .av > div { width: 100%; height: 100%; }
+  .t { position: absolute; left: 64px; width: 876px; text-align: center; color: #151515; font-weight: 700; letter-spacing: -0.045em; line-height: 0.98; }
+  .ln { display: block; overflow: hidden; padding: 0.04em 0 0.1em; margin-bottom: -0.1em; }
+  .ln > span { display: inline-block; }
+  .naranja { color: #ff6a1a; }
+  .blanco { color: #fff; }
+  .estado { position: absolute; left: 0; width: 1080px; top: 1330px; height: 170px; text-align: center; overflow: hidden; }
+  .estado span { position: absolute; left: 64px; width: 876px; font: 700 150px "Inter P"; letter-spacing: -0.05em; color: #fff; line-height: 1.1; }
+  .prompt { position: absolute; left: 90px; width: 900px; top: 1180px; height: 150px; border-radius: 40px; background: #fff;
+    box-shadow: 0 30px 60px -20px rgba(40, 20, 0, .25), 0 0 0 3px rgba(21,21,21,.06); display: flex; align-items: center; padding: 0 44px; box-sizing: border-box;
+    font: 600 54px "Inter P"; color: #151515; letter-spacing: -0.02em; }
+  .prompt .ico { width: 62px; height: 62px; border-radius: 50%; background: #ff6a1a; margin-left: auto; flex: none; display: grid; place-items: center; }
+  .prompt .caret { display: inline-block; width: 5px; height: 62px; background: #ff6a1a; margin-left: 4px; vertical-align: -10px; }
+  .pill { position: absolute; left: 502px; border-radius: 999px; background: #ff6a1a; color: #fff; font: 700 58px "Inter P"; letter-spacing: -0.03em;
+    padding: 30px 58px 34px; white-space: nowrap; box-shadow: 0 24px 50px -18px rgba(255, 106, 26, .7); }
+  .url { position: absolute; left: 64px; width: 876px; text-align: center; font: 600 38px "Inter P"; color: #7a746b; letter-spacing: -0.01em; }
+  .chip { position: absolute; left: 50%; top: 300px; border-radius: 999px; background: rgba(255,255,255,.22); color: #fff; font: 700 44px "Inter P";
+    padding: 16px 36px 20px; white-space: nowrap; letter-spacing: -0.02em; }
+</style>
+<script src="reloj.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+</head><body>
+<div id="raiz" data-composition-id="promo-oba" data-width="1080" data-height="1920" data-duration="15">
+
+  <!-- 1 · gancho -->
+  <div class="esc" id="s1">
+    <div class="t" style="top:300px;font-size:118px"><span class="ln"><span>¿Y si tu IA</span></span><span class="ln"><span>tuviera <span class="naranja">cara?</span></span></span></div>
+  </div>
+
+  <!-- 2 · la galería -->
+  <div class="esc" id="s2" style="visibility:hidden">
+    <div class="t" style="top:290px;font-size:92px"><span class="ln"><span>Cualquier objeto.</span></span><span class="ln"><span class="naranja">Con ojos.</span></span></div>
+  </div>
+
+  <!-- 3 · estados (fondo de color que entra en círculo) -->
+  <div class="esc" id="s3" style="background:#2f6fff;clip-path:circle(0px at 502px 940px)">
+    <div class="t blanco" style="top:290px;font-size:86px"><span class="ln"><span>Te muestra</span></span><span class="ln"><span>qué está haciendo</span></span></div>
+    <div class="estado"><span id="e1">pensando…</span><span id="e2">trabajando</span><span id="e3">bloqueado</span><span id="e4">¡listo!</span></div>
+  </div>
+
+  <!-- 4 · materiales -->
+  <div class="esc" id="s4" style="background:#ffd23f;visibility:hidden">
+    <div class="t" style="top:290px;font-size:96px"><span class="ln"><span>Tres materiales</span></span></div>
+    <div class="estado"><span id="m1" style="color:#151515">plano</span><span id="m2" style="color:#151515">peludo</span><span id="m3">de vidrio</span></div>
+  </div>
+
+  <!-- 5 · lo genera una IA -->
+  <div class="esc" id="s5" style="visibility:hidden;background:#f6f3ec">
+    <div class="t" style="top:290px;font-size:90px"><span class="ln"><span>Lo describes…</span></span><span class="ln"><span class="naranja">y una IA lo crea.</span></span></div>
+    <div class="prompt" id="prompt"><span id="tecleo"></span><span class="caret" id="caret"></span>
+      <span class="ico"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></span></div>
+  </div>
+
+  <!-- 6 · cierre -->
+  <div class="esc" id="s6" style="visibility:hidden;background:#f6f3ec">
+    <div class="t" style="top:330px;font-size:168px"><span class="ln"><span>Open Bot</span></span><span class="ln"><span class="naranja">Avatar</span></span></div>
+    <div class="t" style="top:720px;font-size:60px;letter-spacing:-0.025em;color:#4a453e"><span class="ln"><span>Gratis · Open source · MIT</span></span></div>
+    <div class="url" id="url" style="top:812px">github.com/DominikScholz/open-bot-avatar</div>
+    <div class="pill" id="cta" style="top:1300px">Comenta “AVATAR”</div>
+    <div class="url" id="cta2" style="top:1450px;color:#151515">y te paso el link</div>
+  </div>
+
+  <div id="avs"></div>
+</div>
+
+<script type="module">
+import { getExample } from "./vendor/open-bot-avatar/dist/index.js";
+import { mountAvatar } from "./vendor/open-bot-avatar/dist/dom/index.js";
+import { fluffy } from "./vendor/open-bot-avatar/dist/dom/materials/fluffy.js";
+import { glass } from "./vendor/open-bot-avatar/dist/dom/materials/glass.js";
+
+const GAL = {};
+for (const id of ["cat", "brain", "bunny", "shield", "star", "rocket", "ghost", "camera", "witch-hat", "cloud", "magnifier"])
+  GAL[id] = await (await fetch(`vendor/galeria/${id}.json`)).json();
+const def = id => GAL[id] || getExample(id);
+const MAT = { flat: undefined, fluffy, glass };
+
+const tl = gsap.timeline({ paused: true });
+const $ = s => document.querySelector(s);
+
+// ---------- avatares: se montan solo mientras se usan (cada peludo o de vidrio es un contexto WebGL) ----------
+// sched: [[t, {state, mood}], ...] (vale el último con t <= T) · look(T) → {x, y} de -1 a 1
+const AVS = [];
+function avatar({ id, color, mat = "flat", size, x, y, from, to, sched = [], look, depth }) {
+  const w = document.createElement("div"); w.className = "av";
+  Object.assign(w.style, { width: size + "px", height: size + "px", left: x + "px", top: y + "px" });
+  const host = document.createElement("div"); w.appendChild(host); $("#avs").appendChild(w);
+  gsap.set(w, { xPercent: -50, yPercent: -50, autoAlpha: 0 });
+  const base = { definition: def(id), color, material: MAT[mat], reducedMotion: false, ...(depth != null ? { depth } : {}) };
+  AVS.push({ w, host, base, from: from - 0.4, to, sched, look, inst: null, last: "" });   // se monta 0,4 s antes, invisible
+  return w;
+}
+function pedido(a, T) {
+  const o = { state: "idle", mood: "neutral" };
+  for (const [t, s] of a.sched) if (t <= T) Object.assign(o, s);
+  if (a.look) { const l = a.look(T); o.lookAt = { x: Math.round(l.x * 100) / 100, y: Math.round(l.y * 100) / 100 }; }
+  return o;
+}
+const rafReal = requestAnimationFrame;
+(function conducir() {
+  const T = tl.time(); window.__T = T;
+  for (const a of AVS) {
+    const on = T >= a.from && T < a.to;
+    if (on && !a.inst) { const p = pedido(a, T); a.inst = mountAvatar(a.host, { ...a.base, ...p }); a.last = JSON.stringify(p); }
+    else if (!on && a.inst) { a.inst.destroy(); a.inst = null; a.host.innerHTML = ""; }
+    else if (a.inst) { const p = pedido(a, T); const k = JSON.stringify(p); if (k !== a.last) { a.inst.update(p); a.last = k; } }
+  }
+  rafReal(conducir);
+})();
+
+// ---------- ayudas de movimiento ----------
+const lineas = sel => [...document.querySelectorAll(sel + " .ln > span")];
+function entraTexto(sel, t, stagger = 0.18) {
+  tl.fromTo(lineas(sel), { yPercent: 115, rotation: 4 }, { yPercent: 0, rotation: 0, duration: 0.5, ease: "expo.out", stagger }, t);
+}
+function saleTexto(sel, t) { tl.to(lineas(sel), { yPercent: -115, duration: 0.3, ease: "power3.in", stagger: 0.05 }, t); }
+function pop(el, t, d = 0.5, desde = 0.3) {
+  tl.fromTo(el, { scale: desde }, { scale: 1, duration: d, ease: "back.out(2.2)", immediateRender: false }, t);
+  tl.set(el, { autoAlpha: 1 }, t);
+}
+const lento = (a, b, t0, t1) => T => { const k = gsap.utils.clamp(0, 1, (T - t0) / (t1 - t0)); const e = k * k * (3 - 2 * k); return { x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e }; };
+const tramos = (...ps) => T => { let r = ps[0][1]; for (let i = 0; i < ps.length; i++) { const [t, v] = ps[i]; if (T >= t) r = typeof v === "function" ? v(T) : v; } return r; };
+const CAM = { x: 0, y: 0 };
+
+// ============ 1 · GANCHO (0 – 2 s): el bocadillo peludo mira a un lado, al otro y a ti ============
+const chat = avatar({ id: "chat", color: "#ff6a1a", mat: "fluffy", size: 660, x: 502, y: 1020, from: 0, to: 5.0,
+  sched: [[0, { mood: "neutral" }], [1.3, { mood: "happy" }], [3.9, { mood: "happy" }]],
+  look: tramos([0, { x: -0.9, y: 0.1 }], [0.45, lento({ x: -0.9, y: 0.1 }, { x: 0.9, y: -0.1 }, 0.45, 0.75)], [0.95, lento({ x: 0.9, y: -0.1 }, CAM, 0.95, 1.15)],
+                [2.6, lento(CAM, { x: 0, y: -0.9 }, 2.6, 2.8)], [3.9, lento({ x: 0, y: -0.9 }, CAM, 3.9, 4.1)]) });
+tl.fromTo(chat, { scale: 0.55, y: 120 }, { scale: 1, y: 0, duration: 0.6, ease: "back.out(1.8)" }, 0);
+tl.set(chat, { autoAlpha: 1 }, 0);
+entraTexto("#s1 .t", 0.12, 0.32);
+// pequeño rebote al ponerse feliz
+tl.to(chat, { scale: 1.05, duration: 0.12, ease: "power2.out", yoyo: true, repeat: 1 }, 1.3);
+saleTexto("#s1 .t", 1.75);
+// en el drop (2,0 s) se encoge a su casilla de la galería
+tl.to(chat, { top: 940, scale: 280 / 660, duration: 0.42, ease: "expo.inOut" }, 1.8);
+
+// ============ 2 · GALERÍA (2 – 5 s): nueve objetos con ojos, miran el texto y luego a ti ============
+tl.set("#s2", { visibility: "visible" }, 2.0);
+const XS = [192, 502, 812], YS = [640, 940, 1240];
+const GRID = [
+  ["cat", "#ffb300", "fluffy"], ["rocket", "#e9473f", "flat"], ["brain", "#ff5fb0", "fluffy"],
+  ["star", "#ff7a1a", "fluffy"], null, ["shield", "#2f6fff", "fluffy"],
+  ["ghost", "#7c5cff", "flat"], ["bunny", "#ff5fb0", "fluffy"], ["camera", "#14b8a6", "fluffy"],
+];
+const ORDEN = [0, 8, 2, 6, 5, 3, 7, 1];
+const GRIDEL = [];   // en qué orden aparecen (un 32vo cada uno, desde el drop)
+GRID.forEach((g, i) => {
+  if (!g) return;
+  const [id, color, mat] = g, x = XS[i % 3], y = YS[Math.floor(i / 3)];
+  const t = 2.0 + ORDEN.indexOf(i) * 0.0625;
+  // miran hacia el texto de arriba (en dirección a él desde su casilla) y en 3,9 s a cámara
+  const haciaTexto = { x: gsap.utils.clamp(-1, 1, (502 - x) / 420), y: -0.95 };
+  const el = avatar({ id, color, mat, size: 280, x, y, from: t, to: 5.0,
+    sched: [[0, {}], [3.95 + (i % 3) * 0.04, { mood: "happy" }]],
+    look: tramos([0, CAM], [2.55, lento(CAM, haciaTexto, 2.55, 2.75)], [3.9, lento(haciaTexto, CAM, 3.9, 4.1)]) });
+  pop(el, t, 0.55, 0.2); GRIDEL.push(el);
+});
+entraTexto("#s2 .t", 2.5, 0.5);
+// al final de la galería todo se encoge hacia el centro y entra el círculo azul
+tl.to(["#s2 .t"], { autoAlpha: 0, duration: 0.2 }, 4.6);
+tl.to([...GRIDEL, chat], { scale: 0, duration: 0.32, ease: "back.in(2)", stagger: 0.02 }, 4.4);
+
+// ============ 3 · ESTADOS (5 – 9 s): la taza peluda blanca, sobre azul ============
+tl.to("#s3", { clipPath: "circle(1300px at 502px 940px)", duration: 0.5, ease: "power3.in" }, 4.5);
+const taza = avatar({ id: "mug", color: "#f4f1ea", mat: "fluffy", size: 640, x: 502, y: 900, from: 4.8, to: 9.15,
+  sched: [[0, {}], [5.25, { state: "thinking" }], [6.25, { state: "working" }], [7.25, { state: "blocked" }], [8.25, { state: "done", mood: "happy" }]],
+  look: () => CAM });
+tl.fromTo(taza, { scale: 0.4, y: 80 }, { scale: 1, y: 0, duration: 0.6, ease: "back.out(1.7)", immediateRender: false }, 4.85);
+tl.set(taza, { autoAlpha: 1 }, 4.85);
+entraTexto("#s3 .t", 5.0, 0.14);
+const ES = ["#e1", "#e2", "#e3", "#e4"], TE = [5.25, 6.25, 7.25, 8.25];
+gsap.set(ES, { yPercent: 110 });
+ES.forEach((e, i) => {
+  tl.fromTo(e, { yPercent: 110 }, { yPercent: 0, duration: 0.32, ease: "expo.out" }, TE[i]);
+  if (i < 3) tl.to(e, { yPercent: -110, duration: 0.22, ease: "power3.in" }, TE[i + 1] - 0.12);
+  tl.fromTo(taza, { scale: 0.93 }, { scale: 1, duration: 0.4, ease: "back.out(3)" }, TE[i]);
+});
+// el fondo acompaña: rojo al bloquearse, verde al terminar
+tl.to("#s3", { backgroundColor: "#ef3b3b", duration: 0.25, ease: "power2.out" }, 7.25);
+tl.to("#s3", { backgroundColor: "#16b364", duration: 0.25, ease: "power2.out" }, 8.25);
+
+// ============ 4 · MATERIALES (9 – 11,5 s): la misma estrella en plano, peluda y de vidrio ============
+tl.set("#s4", { visibility: "visible", x: 1080 }, 8.8);
+tl.to("#s4", { x: 0, duration: 0.32, ease: "expo.out" }, 8.86);
+tl.to(["#s3", taza], { x: -700, duration: 0.32, ease: "expo.out" }, 8.86);
+const TM = [9.0, 9.75, 10.5], MATS = ["flat", "fluffy", "glass"];
+const estrellas = MATS.map((m, i) => avatar({ id: "star", color: m === "glass" ? "#ff8a3d" : "#ff6a1a", mat: m, size: 660, x: 502, y: 900,
+  from: TM[i], to: i < 2 ? TM[i + 1] + 0.02 : 11.55, sched: [[0, { mood: "happy" }]], look: () => CAM }));
+estrellas.forEach((e, i) => {
+  if (i === 0) { tl.fromTo(e, { x: 1080 }, { x: 0, duration: 0.32, ease: "expo.out", immediateRender: false }, 8.86); tl.set(e, { autoAlpha: 1 }, 8.86); }
+  else { tl.set(estrellas[i - 1], { autoAlpha: 0 }, TM[i]); pop(e, TM[i], 0.45, 0.8); }
+});
+tl.to("#s4", { backgroundColor: "#ffb3d9", duration: 0.2 }, 9.75);
+tl.set("#s4", { background: "linear-gradient(160deg, #6d28d9 0%, #2f6fff 100%)" }, 10.5);
+entraTexto("#s4 .t", 9.0);
+tl.set("#s4 .t", { color: "#151515" }, 9.0); tl.set("#s4 .t", { color: "#fff" }, 10.5);
+const MS = ["#m1", "#m2", "#m3"];
+gsap.set(MS, { yPercent: 110 });
+MS.forEach((e, i) => {
+  tl.fromTo(e, { yPercent: 110 }, { yPercent: 0, duration: 0.3, ease: "expo.out" }, TM[i]);
+  if (i < 2) tl.to(e, { yPercent: -110, duration: 0.2, ease: "power3.in" }, TM[i + 1] - 0.1);
+});
+
+// ============ 5 · LO GENERA UNA IA (11,5 – 13 s) ============
+tl.set("#s5", { visibility: "visible", yPercent: 100 }, 11.2);
+tl.to("#s5", { yPercent: 0, duration: 0.32, ease: "expo.out" }, 11.25);
+tl.to("#s4", { y: -700, duration: 0.32, ease: "expo.out" }, 11.25);
+tl.to(estrellas[2], { y: -1100, scale: 0.6, duration: 0.32, ease: "power3.in" }, 11.2);
+entraTexto("#s5 .t", 11.45, 0.32);
+const FRASE = "un cohete con prisa";
+const tecleo = { n: 0 };
+tl.to(tecleo, { n: FRASE.length, duration: 0.6, ease: "none" }, 11.55);
+// el texto tecleado se pinta desde un tween de "n" (sin onUpdate: lo lee el conductor de abajo)
+(function teclear() { $("#tecleo").textContent = FRASE.slice(0, Math.round(tecleo.n)); rafReal(teclear); })();
+tl.fromTo("#caret", { autoAlpha: 1 }, { autoAlpha: 0, duration: 0.01, repeat: 3, yoyo: true, repeatDelay: 0.24 }, 12.2);
+tl.fromTo("#prompt", { scale: 1 }, { scale: 0.96, duration: 0.08, yoyo: true, repeat: 1, ease: "power2.out" }, 12.2);
+const cohete = avatar({ id: "rocket", color: "#e9473f", mat: "fluffy", size: 520, x: 502, y: 800, from: 12.25, to: 13.3,
+  sched: [[0, { mood: "happy" }], [12.6, { state: "working" }]], look: () => CAM });
+pop(cohete, 12.25, 0.5, 0.15);
+tl.to(cohete, { y: -1400, scaleY: 1.15, duration: 0.36, ease: "power2.in" }, 12.62);   // despega y sale antes del cierre
+tl.set(cohete, { autoAlpha: 0 }, 12.99);
+
+// ============ 6 · CIERRE (13 – 15 s) ============
+tl.set("#s6", { visibility: "visible" }, 13.0);
+tl.set("#s5", { visibility: "hidden" }, 13.0);
+entraTexto("#s6 .t:nth-of-type(1)", 13.0, 0.14);
+entraTexto("#s6 .t:nth-of-type(2)", 13.3);
+tl.fromTo("#url", { autoAlpha: 0, y: 20 }, { autoAlpha: 1, y: 0, duration: 0.4, ease: "power3.out" }, 13.45);
+const FILA = [["ghost", "#7c5cff", "fluffy"], ["cat", "#ffb300", "fluffy"], ["chat", "#ff6a1a", "fluffy"], ["shield", "#2f6fff", "fluffy"], ["bunny", "#ff5fb0", "fluffy"]];
+FILA.forEach(([id, color, mat], i) => {
+  const x = 102 + i * 200, t = 13.1 + i * 0.0625;
+  const el = avatar({ id, color, mat, size: 200, x, y: 1080, from: t, to: 15.2,
+    sched: [[0, {}], [14.0 + i * 0.05, { mood: "happy" }]],
+    look: tramos([0, { x: 0, y: -0.9 }], [13.9, lento({ x: 0, y: -0.9 }, CAM, 13.9, 14.1)]) });
+  pop(el, t, 0.5, 0.2);
+});
+tl.fromTo("#cta", { xPercent: -50, autoAlpha: 0, scale: 0.6 }, { xPercent: -50, autoAlpha: 1, scale: 1, duration: 0.5, ease: "back.out(2)" }, 13.75);
+tl.fromTo("#cta2", { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0, duration: 0.35, ease: "power3.out" }, 13.95);
+tl.fromTo("#cta", { scale: 1 }, { scale: 1.05, duration: 0.25, yoyo: true, repeat: 1, ease: "sine.inOut" }, 14.5);
+tl.set({}, {}, 15);
+
+await document.fonts.load('700 100px "Inter P"'); await document.fonts.load('600 100px "Inter P"');
+window.__timelines["promo-oba"] = tl;
+</script>
+</body></html>

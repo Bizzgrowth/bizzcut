@@ -1,0 +1,10 @@
+{
+  "tomas": [
+    {"archivo": "tomas/CAMBIA_ESTO.mov", "desde": 0.0, "hasta": 5.0}
+  ],
+  "encima": [],
+  "destellos": [],
+  "capa": "salida/capa_subs.mov",
+  "audio": {"lufs": -14, "pico": -1.5},
+  "salida": "salida/final.mp4"
+}

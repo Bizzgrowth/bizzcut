@@ -1,0 +1,468 @@
+{
+ "_": "Efectos del promo v2, SIN música (la pone el editor). Librerías: Boom Library Casual UI y Cymatics x Henry Fong.",
+ "duracion": 15.0,
+ "salida": "salida/sfx_v2.wav",
+ "agachar_db": 0,
+ "ganancia_db": 8,
+ "librerias": {
+  "boom": "/media/dikay/Archivos/Sounds/Boom Library - Casual UI/Designed",
+  "cym": "/media/dikay/Archivos/Samples & Pressets/Cymatics x Henry Fong - Artist Pack"
+ },
+ "sonidos": {
+  "viento": {
+   "archivo": "boom:UIMvmt_WHOOSH NEUTRAL-Wind Blow_B00M_CUDS.wav",
+   "var": [
+    1,
+    3,
+    2
+   ],
+   "ancla": "pico",
+   "hp": 160,
+   "max": 1.3,
+   "db": -8
+  },
+  "rapido": {
+   "archivo": "boom:UIMvmt_WHOOSH NEUTRAL -Speedster_B00M_CUDS.wav",
+   "var": [
+    0,
+    2,
+    1,
+    3
+   ],
+   "ancla": "pico",
+   "hp": 300,
+   "db": -10
+  },
+  "suave": {
+   "archivo": "boom:UIMvmt_WHOOSH NEUTRAL -Soft Blow_B00M_CUDS.wav",
+   "var": [
+    2,
+    3
+   ],
+   "ancla": "pico",
+   "hp": 140,
+   "db": -10
+  },
+  "burbuja": {
+   "archivo": "boom:UIMvmt_POP UP-Short Appearance_B00M_CUDS.wav",
+   "var": [
+    1,
+    0,
+    2,
+    3
+   ],
+   "ancla": "inicio",
+   "adelanto": 0.012,
+   "hp": 200,
+   "db": -9
+  },
+  "ficha": {
+   "archivo": "boom:UIMvmt_POP UP-Tutorial_B00M_CUDS.wav",
+   "var": [
+    2,
+    0,
+    1,
+    3
+   ],
+   "ancla": "pico",
+   "hp": 160,
+   "db": -9
+  },
+  "clic": {
+   "archivo": "boom:UIClick_CLICK-Woody_B00M_CUDS.wav",
+   "var": [
+    2
+   ],
+   "ancla": "inicio",
+   "adelanto": 0.012,
+   "hp": 400,
+   "db": -9
+  },
+  "tecleo1": {
+   "archivo": "cym:Foley/Cymatics - Foley (Typing1).wav",
+   "kit": false,
+   "ancla": "inicio",
+   "hp": 300,
+   "db": -12
+  },
+  "tecleo2": {
+   "archivo": "cym:Foley/Cymatics - Foley (Typing2).wav",
+   "kit": false,
+   "ancla": "inicio",
+   "hp": 300,
+   "db": -12
+  },
+  "golpe": {
+   "archivo": "cym:Foley/Cymatics - Foley (Punch1).wav",
+   "kit": false,
+   "ancla": "inicio",
+   "hp": 90,
+   "db": -8
+  },
+  "listo": {
+   "archivo": "boom:UIClick_CONFIRM-Check_B00M_CUDS.wav",
+   "var": [
+    3
+   ],
+   "ancla": "inicio",
+   "hp": 300,
+   "max": 0.7,
+   "db": -10
+  },
+  "impacto": {
+   "archivo": "cym:FX/Impacts/Cymatics - Impact (Hook).wav",
+   "kit": false,
+   "ancla": "inicio",
+   "hp": 35,
+   "max": 1.1,
+   "db": -6
+  },
+  "brillo": {
+   "archivo": "cym:FX/Impacts/Cymatics - Impact (Instant).wav",
+   "kit": false,
+   "ancla": "inicio",
+   "hp": 1500,
+   "max": 0.6,
+   "db": -12
+  }
+ },
+ "cues": [
+  [
+   0.12,
+   "clic",
+   "tarjeta: ¿Y si tu IA",
+   {
+    "db": -6
+   }
+  ],
+  [
+   0.42,
+   "clic",
+   "tarjeta: tuviera cara?",
+   {
+    "db": -6
+   }
+  ],
+  [
+   1.25,
+   "viento",
+   "la cámara se aleja del pelaje",
+   {
+    "db": 2
+   }
+  ],
+  [
+   1.72,
+   "burbuja",
+   "sonríe"
+  ],
+  [
+   1.98,
+   "burbuja",
+   "multitud 1",
+   {
+    "db": -5
+   }
+  ],
+  [
+   2.04,
+   "ficha",
+   "multitud 2",
+   {
+    "db": -6
+   }
+  ],
+  [
+   2.11,
+   "burbuja",
+   "multitud 3",
+   {
+    "db": -6
+   }
+  ],
+  [
+   2.15,
+   "rapido",
+   "pasa el cohete cercano",
+   {
+    "db": -2
+   }
+  ],
+  [
+   2.17,
+   "ficha",
+   "multitud 4",
+   {
+    "db": -6
+   }
+  ],
+  [
+   2.23,
+   "burbuja",
+   "multitud 5",
+   {
+    "db": -7
+   }
+  ],
+  [
+   2.27,
+   "rapido",
+   "pasa el fantasma cercano",
+   {
+    "db": -3
+   }
+  ],
+  [
+   2.3,
+   "ficha",
+   "multitud 6",
+   {
+    "db": -7
+   }
+  ],
+  [
+   2.47,
+   "clic",
+   "tarjeta: Cualquier objeto",
+   {
+    "db": -6
+   }
+  ],
+  [
+   2.82,
+   "clic",
+   "tarjeta: Con ojos",
+   {
+    "db": -6
+   }
+  ],
+  [
+   4.4,
+   "suave",
+   "la cámara vuelve al bocadillo"
+  ],
+  [
+   4.9,
+   "viento",
+   "entra por el ojo",
+   {
+    "db": 2
+   }
+  ],
+  [
+   4.97,
+   "impacto",
+   "sale por el iris azul (único impacto)"
+  ],
+  [
+   4.97,
+   "brillo",
+   "capa aguda del iris"
+  ],
+  [
+   5.17,
+   "clic",
+   "tarjeta: Te muestra",
+   {
+    "db": -6
+   }
+  ],
+  [
+   5.25,
+   "ficha",
+   "pensando…"
+  ],
+  [
+   5.35,
+   "rapido",
+   "la taza entra girando"
+  ],
+  [
+   6.25,
+   "rapido",
+   "trabajando (fondo morado)"
+  ],
+  [
+   6.25,
+   "clic",
+   "tarjeta",
+   {
+    "db": -5
+   }
+  ],
+  [
+   7.25,
+   "golpe",
+   "bloqueado (fondo rojo)"
+  ],
+  [
+   8.25,
+   "listo",
+   "¡listo! (fondo verde)"
+  ],
+  [
+   8.95,
+   "viento",
+   "barrido a los materiales"
+  ],
+  [
+   9.02,
+   "clic",
+   "tarjeta: Tres materiales",
+   {
+    "db": -6
+   }
+  ],
+  [
+   9.7,
+   "rapido",
+   "gira el carrusel"
+  ],
+  [
+   9.86,
+   "ficha",
+   "peludo al frente"
+  ],
+  [
+   10.45,
+   "rapido",
+   "gira el carrusel"
+  ],
+  [
+   10.61,
+   "burbuja",
+   "vidrio al frente"
+  ],
+  [
+   11.4,
+   "viento",
+   "paneo vertical al prompt"
+  ],
+  [
+   11.44,
+   "clic",
+   "tarjeta: Lo describes",
+   {
+    "db": -6
+   }
+  ],
+  [
+   11.62,
+   "tecleo1",
+   "teclea"
+  ],
+  [
+   11.9,
+   "tecleo2",
+   "teclea"
+  ],
+  [
+   12.2,
+   "clic",
+   "enviar"
+  ],
+  [
+   12.27,
+   "ficha",
+   "nace el cohete"
+  ],
+  [
+   12.42,
+   "rapido",
+   "el cohete gira",
+   {
+    "db": -3
+   }
+  ],
+  [
+   12.75,
+   "rapido",
+   "rayas de velocidad",
+   {
+    "db": -4
+   }
+  ],
+  [
+   12.82,
+   "suave",
+   "pasa una nube",
+   {
+    "db": -3
+   }
+  ],
+  [
+   12.85,
+   "viento",
+   "despegue: la cámara sube con el cohete",
+   {
+    "db": 2
+   }
+  ],
+  [
+   12.93,
+   "suave",
+   "pasa otra nube",
+   {
+    "db": -4
+   }
+  ],
+  [
+   13.1,
+   "golpe",
+   "aterriza el cierre"
+  ],
+  [
+   13.1,
+   "clic",
+   "tarjeta: Open Bot Avatar",
+   {
+    "db": -5
+   }
+  ],
+  [
+   13.42,
+   "burbuja",
+   "cae personaje 1",
+   {
+    "db": -5
+   }
+  ],
+  [
+   13.49,
+   "ficha",
+   "cae personaje 2",
+   {
+    "db": -6
+   }
+  ],
+  [
+   13.56,
+   "burbuja",
+   "cae personaje 3",
+   {
+    "db": -6
+   }
+  ],
+  [
+   13.63,
+   "ficha",
+   "cae personaje 4",
+   {
+    "db": -6
+   }
+  ],
+  [
+   13.7,
+   "burbuja",
+   "cae personaje 5",
+   {
+    "db": -6
+   }
+  ],
+  [
+   13.85,
+   "ficha",
+   "Comenta AVATAR"
+  ]
+ ]
+}

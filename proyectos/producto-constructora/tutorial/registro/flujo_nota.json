@@ -1,0 +1,105 @@
+{
+ "vista": {
+  "id": "3f439072-9cc1-45be-8d55-be7f49b534fa",
+  "folio": "P-0136",
+  "clienteId": null,
+  "clienteNombre": "Marcela Rojas",
+  "obra": "Pintura de sala",
+  "estado": "borrador",
+  "transcripcion": "Sala de cuatro por cinco, muros y techo, hay que resanar una pared que tiene fisuras. La altura es de dos cuarenta, tiene una puerta y una ventana grande. Es donde la señora Marcela Rojas, en Cedritos.",
+  "partidas": [
+   {
+    "codigo": "PS01",
+    "descripcion": "Protección de pisos, muebles y ventanas con plástico y cinta",
+    "unidad": "lote",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 1,
+    "precioUnitario": 80000,
+    "subtotal": 80000,
+    "servicioId": "d151cb1b-695d-4f81-ae1e-11af0cd56504"
+   },
+   {
+    "codigo": "PS02",
+    "descripcion": "Lijado y limpieza de muros y techos (retiro de pintura suelta)",
+    "unidad": "m²",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 62,
+    "precioUnitario": 3500,
+    "subtotal": 217000,
+    "servicioId": "f82df907-d2fc-437d-9dda-065530d39ca8"
+   },
+   {
+    "codigo": "PS03",
+    "descripcion": "Resane de muro con masilla y malla en fisuras, lijado",
+    "unidad": "m²",
+    "capitulo": "Preparación de superficie",
+    "cantidad": 12,
+    "precioUnitario": 14000,
+    "subtotal": 168000,
+    "servicioId": "0974ed62-4f87-4f46-8670-5ae7e555374c"
+   },
+   {
+    "codigo": "PT01",
+    "descripcion": "Pintura de techo en vinilo blanco tipo 1, dos manos",
+    "unidad": "m²",
+    "capitulo": "Pintura de techos",
+    "cantidad": 20,
+    "precioUnitario": 11500,
+    "subtotal": 230000,
+    "servicioId": "fa5d3380-13a7-4a62-8dab-1a2780dfe851"
+   },
+   {
+    "codigo": "PM01",
+    "descripcion": "Pintura de muros en vinilo tipo 1, dos manos",
+    "unidad": "m²",
+    "capitulo": "Pintura de muros",
+    "cantidad": 42,
+    "precioUnitario": 10500,
+    "subtotal": 441000,
+    "servicioId": "1428eeaa-be80-4603-9bd3-09ca1ac27ba1"
+   },
+   {
+    "codigo": "GE01",
+    "descripcion": "Aseo final y retiro de escombros menores",
+    "unidad": "lote",
+    "capitulo": "Generales",
+    "cantidad": 1,
+    "precioUnitario": 60000,
+    "subtotal": 60000,
+    "servicioId": "ffaf1f76-3239-49d9-ba92-5ca63f60ae7a"
+   }
+  ],
+  "preguntas": [
+   "¿Los muros van en vinilo tipo 1 o en lavable premium?",
+   "¿Cuánto mide la ventana, para descontarla?"
+  ],
+  "supuestos": [
+   "Altura de 2,40 m; puerta de 0,90 × 2,10 m.",
+   "Se resana la pared de 5 m: fisuras superficiales, sin humedad.",
+   "Dos manos en muros y techo, colores de carta."
+  ],
+  "subtotal": 1196000,
+  "ivaPct": 19,
+  "iva": 227240,
+  "total": 1423240,
+  "ordenId": null,
+  "ordenNumero": null,
+  "pdfUrl": "/api/presupuestos-obra/3f439072-9cc1-45be-8d55-be7f49b534fa/pdf",
+  "fotos": 0,
+  "historial": [
+   {
+    "de": "contratista",
+    "en": "2026-12-14T09:16:35.605Z",
+    "texto": "Sala de cuatro por cinco, muros y techo, hay que resanar una pared que tiene fisuras. La altura es de dos cuarenta, tiene una puerta y una ventana grande. Es donde la señora Marcela Rojas, en Cedritos."
+   },
+   {
+    "de": "ia",
+    "en": "2026-12-14T09:16:35.605Z",
+    "texto": "Entendí: sala de 4 × 5 m en Cedritos, muros y techo a 2,40 m, resane de una pared con fisuras. Armé el borrador con tu lista de precios; me faltan dos datos para cerrarlo."
+   }
+  ],
+  "creadoEn": "2026-12-14T09:16:35.606Z",
+  "aprobadoEn": null
+ },
+ "respuesta": "Entendí: sala de 4 × 5 m en Cedritos, muros y techo a 2,40 m, resane de una pared con fisuras. Armé el borrador con tu lista de precios; me faltan dos datos para cerrarlo.\n\n*Borrador P-0136* · Marcela Rojas · Pintura de sala\n\n• PS01 Protección de pisos, muebles y ventanas con plásti: 1 lote = $80.000\n• PS02 Lijado y limpieza de muros y techos (retiro de pin: 62 m² = $217.000\n• PS03 Resane de muro con masilla y malla en fisuras, lij: 12 m² = $168.000\n• PT01 Pintura de techo en vinilo blanco tipo 1, dos mano: 20 m² = $230.000\n• PM01 Pintura de muros en vinilo tipo 1, dos manos: 42 m² = $441.000\n• GE01 Aseo final y retiro de escombros menores: 1 lote = $60.000\n\nSubtotal $1.196.000 + IVA 19 % $227.240 = *Total $1.423.240*\n\nPreguntas:\n• ¿Los muros van en vinilo tipo 1 o en lavable premium?\n• ¿Cuánto mide la ventana, para descontarla?\n\nResponda con las correcciones o escriba «Aprobar»."
+}

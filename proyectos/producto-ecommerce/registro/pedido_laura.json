@@ -1,0 +1,20 @@
+201 {
+ "numero": 1027,
+ "estadoOrden": "emitida",
+ "metodoPago": "contraentrega",
+ "estadoEnvio": "por_confirmar",
+ "subtotalCop": 169900,
+ "costoEnvioCop": 12000,
+ "totalCop": 181900,
+ "items": [
+  {
+   "sku": "VLI-NEG-M",
+   "producto": "Vestido de lino",
+   "talla": "M",
+   "color": "Negro",
+   "cantidad": 1,
+   "precioUnitarioCop": 169900
+  }
+ ],
+ "siguientePaso": "Pídele que confirme el pedido contraentrega (resumen, total y dirección). Con su «sí», usa confirmar_contraentrega. Sin confirmar no se despacha. Despacho: sale en el siguiente despacho hábil y la transportadora le avisa con la guía; nunca digas un día exacto de salida ni de entrega."
+}

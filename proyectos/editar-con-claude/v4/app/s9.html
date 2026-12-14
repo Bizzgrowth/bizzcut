@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8">
+<link rel="stylesheet" href="app.css">
+<script src="lib/gsap-3.14.2.min.js"></script>
+<script src="comun.js"></script>
+<style>
+  #bg { background: radial-gradient(120% 80% at 50% 38%, #23232c 0%, #15151a 50%, #0b0b0e 100%); }
+  .blob { opacity: .22; }
+  #vig { background: radial-gradient(130% 95% at 50% 45%, rgba(0,0,0,0) 55%, rgba(0,0,0,.45) 100%); }
+  .win { background: #0e0e11 !important; box-shadow: 0 0 0 2px #2a2a33, 0 50px 120px rgba(0,0,0,.6) !important; }
+  .m-top { color: #e8e8ee; justify-content: flex-start; gap: 14px; padding-left: 34px; border-bottom: 2px solid #2a2a33; background: #141418; font-family: "UI"; }
+  .m-top img { width: 48px; height: 48px; border-radius: 11px; }
+  .m-top .wm { display: inline-flex; gap: .24em; font-size: 36px; letter-spacing: -.03em; }
+  .m-top .wm b { font-weight: 700; color: #e8e8ee; } .m-top .wm i { font-style: normal; font-weight: 500; color: #ffd60a; }
+  .m-top .pj { font-size: 25px; color: #80808e; }
+  .m-top .share { background: rgba(255,214,10,.12); border: 0; color: #ffd60a; display: flex; align-items: center; gap: 10px; top: 20px; }
+  .m-top .share i { width: 12px; height: 12px; border-radius: 50%; background: #ffd60a; box-shadow: 0 0 10px #ffd60a; }
+  .r-head { color: #e8e8ee; font-family: "UI"; font-weight: 700; letter-spacing: -.02em; }
+  .prog { background: #26262b; } .prog i { background: linear-gradient(90deg, #ffd60a, #ffe45c); }
+  .sheet { background: #141418; border-color: #2a2a33; box-shadow: 0 10px 40px rgba(0,0,0,.4); }
+  .sh-h { color: #e8e8ee; border-bottom-color: #2a2a33; }
+  .sh-h .fi { background: #ffd60a; } .sh-h .fi svg * { stroke: #16130a !important; }
+  .sh-h em { color: #80808e; } .sh-h .cnt { color: #ffd60a; }
+  .tile { background: #1a1a20; }
+  .tile .hl { background: rgba(255,214,10,.35); }
+  .rowscan { background: #ffd60a !important; box-shadow: 0 0 26px 8px rgba(255,214,10,.45) !important; }
+</style>
+</head><body>
+<!-- S9 · 17,40 → 20,70 s del reel (99 fotogramas): "Y antes de entregármelo, lo revisa cuadro por cuadro." -->
+<div id="root" data-composition-id="s9" data-width="1080" data-height="1920" data-duration="3.3">
+  <div id="bg">
+    <div class="blob" id="b1" style="left:-260px;top:-160px;width:900px;height:900px;background:rgba(240,160,120,.55)"></div>
+    <div class="blob" id="b2" style="left:520px;top:1200px;width:900px;height:900px;background:rgba(236,190,140,.55)"></div>
+    <div class="blob" id="b3" style="left:600px;top:200px;width:600px;height:600px;background:rgba(255,236,214,.9)"></div>
+  </div>
+  <svg width="0" height="0" style="position:absolute">
+    <filter id="ink" x="-5%" y="-5%" width="110%" height="110%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="4" result="n"/>
+      <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.0 2.25" result="m"/>
+      <feComposite in="SourceGraphic" in2="m" operator="in"/>
+    </filter>
+  </svg>
+  <div id="shake" style="position:absolute;inset:0">
+    <div id="stage"><div id="cam"></div></div>
+  </div>
+  <div id="vig"></div>
+</div>
+
+<script>
+const { burst, ico, cam, pos } = AC;
+const D0 = 17.40, T = t => +(t - D0).toFixed(4);
+const MAIN = 0;
+const V = n => `assets/v/${n}.jpg`, A = n => `assets/app/app_${n}.jpg`;
+
+// --- los 36 fotogramas del propio reel, en orden (versiones en miniatura de cada plano)
+const big = (txt, top, size, color = "#fff") => `<div class="t-big" style="top:${top}%;font-size:${size}px;color:${color}">${txt}</div>`;
+const chip = t => `<span class="t-chip">${t}</span>`;
+const rec = `<span class="t-rec"><i></i>REC 00:0${1}</span>`;
+const sub = (a, b) => `<div class="t-sub">${a} <b>${b}</b></div>`;
+const tlBars = `<div class="t-tl"><i style="width:80%"></i><i style="width:55%;margin-left:20%"></i><i style="width:68%;margin-left:10%"></i></div>`;
+const box = t => `<div class="t-box" style="top:14%">${t}</div>`;
+const cm = t => `<div class="t-cm"><span></span>${t}</div>`;
+const wall = s => `<div class="t-wall">${s.map(n => `<img src="${V(n)}">`).join("")}</div>`;
+const BN = "grayscale(1) contrast(1.15)";
+// --- 36 fotogramas del propio reel v4 (salen del storyboard compuesto: img/rv/NN.jpg)
+const FR = Array.from({ length: 36 }, (_, i) => [`img/rv/${String(i).padStart(2, "0")}.jpg`, "", ""]);
+const tiles = FR.map(([src, ov, f, z], i) => `<div class="tile" id="tl${i}">${src ? `<img src="${src}" style="${f ? `filter:${f};` : ""}${z ? `transform:scale(${z});` : ""}">` : ""}<div class="ov">${ov}</div>
+  <span class="fn">${String(i * 19 + 1).padStart(3, "0")}</span><div class="hl"></div><div class="ok"></div><span class="tk">${ico.check}</span></div>`).join("");
+
+
+document.getElementById("cam").innerHTML =
+  `<div class="win" id="win" style="width:1040px"><div class="main" style="left:0"><div class="lights" style="position:absolute;left:30px;top:30px"><i></i><i></i><i></i></div>
+    <div class="m-top"><img src="img/isotype.svg"><span class="wm"><b>Reel</b><i>Studio</i></span><span class="pj">tomas_dayanne · Review</span><span class="share"><i></i>Claude revisando</span></div>
+    <div class="resp" style="top:108px">
+      <div class="r-head" id="rhead" style="font-size:58px;height:92px"><div class="bl" id="rlogo" style="width:80px;height:80px">${burst(80)}</div><span id="rtxt">Revisando 669 cuadros…</span></div>
+      <div class="prog" style="margin-left:100px"><i id="pbar"></i></div>
+    </div>
+    <div class="sheet" id="sheet" style="top:276px">
+      <div class="sh-h"><span class="fi">${ico.film}</span>reel_final.mp4 <em>· cuadro por cuadro</em><span class="cnt"><span id="num">0</span> / 669</span></div>
+      <div class="grid" id="grid">${tiles}<div class="rowscan" id="rs"></div></div>
+    </div>
+  </div></div>
+  <div class="splash" id="splash"></div>
+  <div class="stamp" id="stamp">APROBADO<small>669 / 669 CUADROS</small></div>`;
+
+Promise.all([document.fonts.load('500 80px "Serif"'), document.fonts.load('600 30px "UI"'), document.fonts.load('900 80px "Black"'), document.fonts.load('600 24px "Mono"')]).then(() => {
+  const tl = gsap.timeline({ paused: true });
+  const W = document.getElementById("cam");
+  const P = id => pos(document.getElementById(id), W);
+
+  // fondo vivo
+  tl.fromTo("#b1", { x: 0, y: 0 }, { x: 160, y: 120, duration: 3.3, ease: "none" }, 0);
+  tl.fromTo("#b2", { x: 0, y: 0 }, { x: -200, y: -140, duration: 3.3, ease: "none" }, 0);
+  tl.fromTo("#b3", { x: 0, y: 0 }, { x: -140, y: 220, duration: 3.3, ease: "none" }, 0);
+
+  // cámara: entra inclinada sobre la hoja como una mesa de luz y la recorre fila por fila
+  cam(tl, "#cam", 0, 0, { fx: 500, fy: 1000, s: 0.8, rx: 26, ry: -16, rz: 2.5 });
+  cam(tl, "#cam", T(17.40), 0.9, { fx: 520, fy: 760, s: 1.04, rx: 15, ry: 7, rz: 0 }, "expo.out");
+  cam(tl, "#cam", T(18.30), 1.1, { fx: 520, fy: 1120, s: 1.06, rx: 12, ry: -6, rz: 0 }, "sine.inOut");
+  cam(tl, "#cam", T(19.40), 0.8, { fx: 520, fy: 910, s: 0.88, rx: 9, ry: 3, rz: 0 }, "power2.inOut");
+  cam(tl, "#cam", T(20.20), 0.5, { fx: 520, fy: 910, s: 0.91, rx: 8, ry: 2, rz: 0 }, "power2.out");
+
+  // mensaje y hoja
+  tl.fromTo("#rtxt", { x: -16 }, { x: 0, duration: 0.4, ease: "power3.out" }, 0);
+  tl.fromTo("#rlogo", { rotation: 0 }, { rotation: 420, duration: 2.8, ease: "none" }, 0);
+  for (let i = 0; i < 36; i++) {
+    const r = Math.floor(i / 6), c = i % 6;
+    tl.fromTo("#tl" + i, { scale: 0.9, filter: "brightness(0.55)" }, { scale: 1, filter: "brightness(1)", duration: 0.35, ease: "back.out(1.6)" }, (r + c) * 0.025);
+  }
+  tl.fromTo("#num", { textContent: 0 }, { textContent: 669, snap: { textContent: 1 }, duration: 2.6, ease: "power1.inOut" }, T(17.60));
+  tl.fromTo("#pbar", { scaleX: 0 }, { scaleX: 1, duration: 2.6, ease: "power1.inOut" }, T(17.60));
+
+  // línea de escaneo fila por fila
+  const g = P("grid"), t0 = P("tl0"), t35 = P("tl35");
+  const y0 = t0.y - g.y - 8, y1 = t35.y + t35.h - g.y + 2;
+  tl.fromTo("#rs", { y: y0, opacity: 0 }, { y: y1, duration: 1.6, ease: "none" }, T(17.75));
+  tl.to("#rs", { opacity: 1, duration: 0.08 }, T(17.75));
+  tl.to("#rs", { opacity: 0, duration: 0.12 }, T(19.30));
+  for (let r = 0; r < 6; r++) {
+    const tr = T(17.75) + 1.6 * (r + 0.5) / 6;
+    const ids = Array.from({ length: 6 }, (_, c) => `#tl${r * 6 + c} .hl`).join(",");
+    tl.fromTo(ids, { opacity: 0 }, { opacity: 1, duration: 0.08 }, tr - 0.1);
+    tl.to(ids, { opacity: 0, duration: 0.3 }, tr + 0.02);
+  }
+
+  // "cuadro por cuadro" (19,40–20,54): barrido de ✓ verdes, una fila cada 0,14 s
+  for (let r = 0; r < 6; r++) for (let c = 0; c < 6; c++) {
+    const i = r * 6 + c, t = T(19.40) + r * 0.14 + c * 0.022;
+    tl.fromTo(`#tl${i} .tk`, { opacity: 0, scale: 0.2 }, { opacity: 1, scale: 1, duration: 0.2, ease: "back.out(3)" }, t);
+    tl.fromTo(`#tl${i} .ok`, { opacity: 0 }, { opacity: 1, duration: 0.12 }, t);
+  }
+  tl.set("#rtxt", { textContent: "669 cuadros revisados" }, T(20.22));
+  tl.set(".cnt", { color: "#59d66b" }, T(20.22));
+
+  // 20,30: cae el sello APROBADO dentro de la app
+  const st = document.getElementById("stamp"), sw = st.offsetWidth, sh = st.offsetHeight;
+  const cx = MAIN + 60 + 460, cy = 262 + g.y - 262 + (y0 + y1) / 2 + 10;
+  gsap.set("#stamp", { x: cx - sw / 2, y: cy - sh / 2, transformOrigin: "50% 50%" });
+  gsap.set("#splash", { x: cx - 450, y: cy - 450 });
+  tl.fromTo("#stamp", { z: 1300, rotation: -34, opacity: 0 }, { z: 40, rotation: -11, duration: 0.2, ease: "power4.in" }, T(20.10));
+  tl.to("#stamp", { opacity: 1, duration: 0.06 }, T(20.10));
+  tl.to("#stamp", { scale: 1.04, duration: 0.05, ease: "power2.out" }, T(20.30));
+  tl.to("#stamp", { scale: 1, duration: 0.3, ease: "elastic.out(1, .5)" }, T(20.35));
+  tl.fromTo("#splash", { scale: 0.35, opacity: 0.9, z: 20 }, { scale: 1.25, opacity: 0, duration: 0.42, ease: "power2.out", immediateRender: false }, T(20.30));
+  tl.to("#sheet", { scale: 0.985, duration: 0.05, ease: "power2.out" }, T(20.30));
+  tl.to("#sheet", { scale: 1, duration: 0.35, ease: "elastic.out(1, .4)" }, T(20.35));
+  // golpe: sacudida corta que se apaga
+  [[14, -10], [-11, 8], [7, -5], [-4, 3], [0, 0]].forEach(([x, y], k) => tl.to("#shake", { x, y, duration: 0.035, ease: "none" }, T(20.30) + k * 0.035));
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines["s9"] = tl;
+});
+</script>
+</body></html>
