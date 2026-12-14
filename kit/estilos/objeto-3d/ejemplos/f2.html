@@ -1,0 +1,45 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../base.css"><script src="../comun.js"></script><script src="../disp.js"></script><style>
+body{background:radial-gradient(90% 60% at 80% 20%,#FF4FB0 0%,rgba(255,79,176,0) 60%),radial-gradient(80% 60% at 10% 95%,#FF8A1A 0%,rgba(255,138,26,0) 55%),linear-gradient(160deg,#5B2BFF,#3A12C9 60%,#2A0E8F);color:#fff}
+.marca{color:#fff}
+.claude{position:absolute;top:104px;right:80px;display:flex;align-items:center;gap:10px;font:600 24px Inter;color:#fff;background:rgba(255,255,255,.14);border-radius:30px;padding:10px 20px}
+.claude svg{width:24px;height:24px;color:#FFD60A}
+.h1{position:absolute;top:206px;left:76px;font:800 150px/.95 Jakarta;letter-spacing:-7px}
+.h1 span{color:#FFD60A}
+.sub{position:absolute;top:530px;left:80px;width:900px;font:500 32px/1.38 Inter;color:#E3DBFF}
+.cta{position:absolute;left:78px;right:78px;top:1748px;display:flex;align-items:center;gap:22px}
+.cta .bt{background:#fff;color:#3A12C9;font:800 34px Jakarta;padding:22px 38px;border-radius:50px;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.cta span{font:600 25px/1.35 Inter;color:#E3DBFF}
+.tk{position:absolute;width:250px;height:150px;border-radius:22px;background:#fff;box-shadow:0 26px 50px -14px rgba(20,0,80,.55);padding:16px 18px;overflow:hidden}
+.tk b{font:700 15px Mono;letter-spacing:.12em;color:#7a7a86}
+.tk .o{position:absolute;left:18px;right:18px;bottom:20px;height:70px;display:flex;align-items:center;gap:2px}
+.tk .o u{display:block;flex:1;border-radius:2px;background:#2A0E8F}
+.tk .x{position:absolute;right:14px;top:12px;width:34px;height:34px;border-radius:50%;background:#E5484D;color:#fff;display:grid;place-items:center;font:800 20px Inter}
+.tk.mal{opacity:1}
+.tk.mal .o u{background:#c9c3dc}
+.tk.ok{outline:5px solid #22C55E}
+.tk.ok .x{background:#22C55E;width:auto;padding:0 14px;border-radius:20px;font:700 18px Inter}
+</style></head><body>
+<div class="marca" id="marca"></div><div class="claude" id="cl"></div>
+<div class="h1">De 14 tomas<br><span>a 1 reel.</span></div>
+<div class="sub">BizzCut escucha todas, elige la mejor, quita los silencios y la deja lista para publicar.</div>
+<div id="esc" class="abs" style="left:0;top:0;width:1080px;height:1920px"></div>
+<div class="cta"><div class="bt">Pruébalo hoy →</div><span>Reels · Clases<br>Tutoriales · Promos</span></div>
+<div class="grano" style="opacity:.05"></div>
+<script>
+document.getElementById('marca').innerHTML=logo('#fff','#4A1EE0')+'BizzCut';
+document.getElementById('cl').innerHTML=CHISPA+'Funciona con Claude';
+const E=document.getElementById('esc');
+bizzcut(E,{x:330,y:800,escala:.84,rx:46,rz:-22,cuerpo:'#F7F5FF',canto:'#CFC6F2',pad:'#ECE8FB',acento:'#6E3BFF',pant:'#FFFFFF',tinta:'#1B1340',gris:'#8E88A8',lit:[0,7],perilla:0,leds:11,sombra:.5,estado:'14 TOMAS → 1',
+  clips:[[0,160],[166,330],[336,510]],grads:['#6E3BFF,#FF4FB0','#FFD60A,#FF8A1A','#22C55E,#2A55FF'],palabras:['Hoy','te','muestro','cómo'],palabraOn:2});
+// las 14 tomas en abanico, entrando a la consola
+const T=[[44,650,-8,0],[300,690,6,0],[40,830,-5,0],[150,1000,-3,2],[30,1190,-7,0]];
+let n=0;
+T.forEach(([x,y,r,k],i)=>{n=[3,6,11,9,14][i];
+ const d=h('div','',E); d.className='tk '+(k===2?'ok':'mal'); d.style.left=x+'px'; d.style.top=y+'px'; d.style.transform='rotate('+r+'deg)'+(k===2?' scale(1.22)':''); if(k===2)d.style.zIndex=5;
+ d.innerHTML='<b>TOMA '+n+'</b><div class="x">'+(k===2?'★ la mejor':'✕')+'</div><div class="o"></div>';
+ onda(d.querySelector('.o'),46,k===2?'#22C55E':'#c9c3dc',60,n*7+3,k===2?null:[[10,16],[30,37]]);
+});
+h('div','left:40px;top:1370px;transform:rotate(-4deg);color:#fff;font:700 26px Inter;opacity:.9',E,'+ 9 tomas más');
+h('div','left:660px;top:640px;transform:rotate(6deg);background:#FFD60A;color:#1B1340;border-radius:24px;padding:14px 24px;box-shadow:0 24px 50px rgba(20,0,80,.45);font:800 56px/1 Jakarta;letter-spacing:-2px',E,'−38 s<small style="display:block;font:700 20px Inter;letter-spacing:0;margin-top:6px">de silencios y errores</small>');
+h('div','left:560px;top:1580px;transform:rotate(-3deg);background:#fff;color:#1B1340;border-radius:40px;padding:16px 28px;font:700 28px Inter;display:flex;align-items:center;gap:12px;box-shadow:0 24px 50px rgba(20,0,80,.45)',E,'<span style="width:30px;height:30px;color:#6E3BFF;display:inline-block">'+TIJERA+'</span>Sin tocar la línea de tiempo');
+</script></body></html>

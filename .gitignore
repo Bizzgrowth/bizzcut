@@ -18,3 +18,36 @@ proyectos/*/bloques_borrador.js
 material/*
 !material/LEEME.md
 proyectos/*/salida/_broll/
+
+# clones de repos de producto dentro de los proyectos (traen .env con claves): no van
+proyectos/*/repo/
+proyectos/*/tutorial/marca/
+**/.env
+**/.env.*
+!**/.env.example
+# renders, fotos de revisión y cachés que se regeneran
+proyectos/**/salida/
+proyectos/**/fotos/
+proyectos/**/muro/
+proyectos/**/tomas/
+proyectos/**/*.studio/
+*.npy
+*.npz
+*.log
+*.lock
+*.info.json
+proyectos/editor-imagenes-ig/render/
+# audio en cualquier formato
+*.mpeg
+*.mpga
+*.opus
+# capturas de pantalla (pesadas; se regeneran con los capturar*.js de cada proyecto y quedan en la PC)
+proyectos/**/capturas*/
+proyectos/**/cap/
+proyectos/**/cap2/
+proyectos/**/capas/
+challenge/proyectos/**/capturas*/
+# fotogramas de revisión
+proyectos/**/revision/
+proyectos/**/revisar/
+proyectos/**/hoja*/

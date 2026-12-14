@@ -10,11 +10,26 @@ Cada look es un **estilo** reutilizable.
 
 Se parte siempre de las **tomas en crudo**. Lo puede manejar una persona, pero está pensado para que **Claude Code** haga casi todo: lee `CLAUDE.md` y sigue la guía.
 
+## Qué trae este repo (todo junto)
+| Carpeta | Qué es |
+|---|---|
+| `kit/`, `docs/`, `proyectos/` | Bizzcut: herramientas de reels, los 6 estilos (`docs/estilos/`) y todos los proyectos con sus fuentes. No van videos, audios, renders, tomas, capturas de pantalla (se regeneran con los `capturar*.js`) ni clones de repos de producto |
+| `challenge/` | **AI Challenge** completo: kit (componentes de macOS, VS Code, Safari, Claude Code, motor de animación, `render.js`, montaje en FilmCraft, sonido), editor `estudio/`, referencias y fuentes de cada día. Trae sus skills y agentes en `challenge/.claude/` (`guion-clase`, `videos-soporte`, `montaje-soporte`, `preparar-dia`; `animador`, `guionista`, `revisor-visual`). Para usarlos, abre Claude dentro de `challenge/` |
+| `laboratorio/` | Lo propio de OpusVideos: engine-film, bidflow, pruebas de HyperFrames (ver `laboratorio/LEEME.md`) |
+| `reel-studio/` (aquí) + `../reel-studio` | Aquí está el estilo medido y su importador. El editor reel-studio completo lo clona e instala `./instalar.sh` al lado, con sus skills (`reel-edit`, `scene-design`, `sound-design`, `support-takes`, `class-video`, `scene-to-ae`) y su conocimiento (`knowledge/recipes`) |
+
+`./instalar.sh` deja todo andando. También ajusta las rutas de los scripts si el repo está en otra carpeta.
+
 ## Estilos
 
 | Estilo | Para qué | Cómo se ve |
 |---|---|---|
 | **caso-cliente** (violeta) | Casos de clientes: qué se le hizo, cómo funciona, el resultado | Subtítulos de 3 niveles con la palabra clave en serif violeta; insignias de vidrio; escenas violeta que muestran el caso real (la bandeja que se llena, el agente respondiendo, la llamada, la cita agendada) |
+| **producto-promo** (16:9, corto) | Videos de producto para vender software: el dolor del sector, el producto funcionando (WhatsApp en un iPhone junto al panel real) y el cierre | Mac real en Safari, abre y cierra en el README, zooms limpios, mudo con voz guía y luego la voz real encajada palabra por palabra. Ficha: [docs/estilos/producto-promo.md](docs/estilos/producto-promo.md) |
+| **objeto-3d** (imágenes 9:16) | Imágenes de producto para redes: el producto como objeto 3D con un titular-beneficio | Consola o aparato en 3D inclinado, fondos saturados, tarjetas «Tú a Claude», nunca personas. Ficha: [docs/estilos/objeto-3d.md](docs/estilos/objeto-3d.md) |
+| **promo-animada** (9:16, sin personas) | Promo animada de un producto para redes (BizzSound, Open Bot Avatar) | Producto como objeto 3D en movimiento, cámara virtual, solo SFX, sin música ni voz, «Comenta PALABRA». Ficha: [docs/estilos/promo-animada.md](docs/estilos/promo-animada.md) |
+| **reel-promo** (9:16, con Dayanne) | Reel promocional que vende algo nuestro con Dayanne hablando | Dayanne protagonista, efectos alrededor y detrás de ella con reel-studio, cortes rápidos, nada sobre la cara. Ficha: [docs/estilos/reel-promo.md](docs/estilos/reel-promo.md) |
+| **tutorial-repo** (16:9) | Tutorial de instalar, usar y adaptar un repo o producto | Empieza en GitHub, Mac real a pantalla completa, Claude Code, adaptación real, ritmo lento. Ficha: [docs/estilos/tutorial-repo.md](docs/estilos/tutorial-repo.md) |
 
 Los estilos nuevos van al lado, en `kit/estilos/<nombre>/`. Ver [Agregar un estilo](#agregar-un-estilo).
 

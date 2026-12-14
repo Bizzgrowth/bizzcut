@@ -2,10 +2,23 @@
 
 Bizzcut es el kit de edición de reels de Bizzgrowth. Los reels son verticales (1080×1920, 30 fps) y se hacen a partir de **tomas en crudo**. Dayanne narra y graba; tú preparas el corte, los subtítulos, las escenas de gráficos, el armado y la revisión.
 
-Cada look es un **estilo** en `kit/estilos/<nombre>/`, con su ficha en `docs/estilos/<nombre>.md`. Hoy hay uno: **caso-cliente** (violeta), para casos de clientes. Si piden un video que no es un caso de cliente, pregunta qué estilo usar o si se arma uno nuevo (ver "Agregar un estilo" en el README). No fuerces caso-cliente en todo.
+Cada look es un **estilo** con su ficha en `docs/estilos/<nombre>.md` (y su código en `kit/estilos/<nombre>/` cuando lo tiene). Hay seis:
+- **caso-cliente** (violeta): reels de casos de clientes.
+- **producto-promo** (16:9): videos de producto que venden software (ejemplos en `proyectos/producto-*/`).
+- **tutorial-repo** (16:9): tutoriales de instalar, usar y adaptar un repo.
+- **reel-promo** (9:16): reel promocional **con Dayanne** a cámara.
+- **promo-animada** (9:16): promo animada de un producto, **sin personas**.
+- **objeto-3d**: imágenes 9:16 de producto, **sin personas** (kit en `kit/estilos/objeto-3d/`).
+
+**Primero ubica el pedido en UN estilo y lee solo esa ficha. No mezcles reglas entre estilos.** Si el pedido cabe en dos (por ejemplo, «una promo de BizzCut»: imagen, promo animada o reel con Dayanne), haz una sola pregunta corta. Si no cabe en ninguno, pregunta si se arma uno nuevo (ver "Agregar un estilo" en el README). No fuerces caso-cliente en todo.
+
+## Qué más hay en el repo
+- `challenge/`: el AI Challenge completo, con su kit, sus skills y sus agentes en `challenge/.claude/`. Sus videos de clase usan el estilo **challenge** (paleta crema), y ese estilo no se usa fuera de las clases.
+- `laboratorio/`: código propio de OpusVideos (engine-film y otros), como fuente de ideas.
+- `../reel-studio`: el editor, que se instala con `./instalar.sh`.
 
 ## Antes de empezar un reel
-1. Lee `docs/01-flujo.md` (el flujo completo, igual para todos los estilos) y la ficha del estilo elegido (`docs/estilos/caso-cliente.md`).
+1. Lee `docs/01-flujo.md` (el flujo completo, igual para todos los estilos) y la ficha del estilo elegido (`docs/estilos/<estilo>.md`).
 2. Mira el ejemplo del estilo: para caso-cliente, `proyectos/fede/`. Es el estándar aprobado: subtítulos (`capa_subs.html`) y tres escenas.
 3. Si el entorno no está instalado (falta `.venv/` o `kit/herramientas/node_modules/`), corre `./instalar.sh`.
 
